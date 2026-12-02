@@ -1,0 +1,438 @@
+[
+  {
+    "family": "GMJ",
+    "style": "Regular",
+    "em": 1200,
+    "glyph_count": 2485,
+    "sources": [
+      {
+        "source": "ENGMJ",
+        "src_em": 1200,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 660,
+        "curves": 695,
+        "hints": 0
+      },
+      {
+        "source": "HGGMJ",
+        "src_em": 1200,
+        "glyphs": 2390,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 19804,
+        "curves": 79238,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 343687,
+    "ttf_size": 1061796,
+    "svg_size": 2447327
+  },
+  {
+    "family": "JGT",
+    "style": "Regular",
+    "em": 1200,
+    "glyph_count": 7373,
+    "sources": [
+      {
+        "source": "ENJGT",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 613,
+        "curves": 439,
+        "hints": 0
+      },
+      {
+        "source": "HGJGT",
+        "src_em": 1200,
+        "glyphs": 2390,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 51265,
+        "curves": 17809,
+        "hints": 0
+      },
+      {
+        "source": "HJJGT",
+        "src_em": 1200,
+        "glyphs": 4888,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 177809,
+        "curves": 94088,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 669374,
+    "ttf_size": 2161824,
+    "svg_size": 5835526
+  },
+  {
+    "family": "SMJ",
+    "style": "Regular",
+    "em": 1200,
+    "glyph_count": 7373,
+    "sources": [
+      {
+        "source": "ENSMJ",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 654,
+        "curves": 708,
+        "hints": 0
+      },
+      {
+        "source": "HGSMJ",
+        "src_em": 1200,
+        "glyphs": 2390,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 15331,
+        "curves": 89363,
+        "hints": 0
+      },
+      {
+        "source": "HJSMJ",
+        "src_em": 1200,
+        "glyphs": 4888,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 229479,
+        "curves": 150289,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 1144835,
+    "ttf_size": 3576480,
+    "svg_size": 9192627
+  },
+  {
+    "family": "HCDNR",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 2485,
+    "sources": [
+      {
+        "source": "HCENDNR",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 441,
+        "curves": 978,
+        "hints": 0
+      },
+      {
+        "source": "HCHGDNR",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 38625,
+        "curves": 70309,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 276725,
+    "ttf_size": 782616,
+    "svg_size": 2364868
+  },
+  {
+    "family": "HCSGRP",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 2485,
+    "sources": [
+      {
+        "source": "HCENSGRP",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 521,
+        "curves": 603,
+        "hints": 0
+      },
+      {
+        "source": "HCHGSGRP",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 46800,
+        "curves": 39664,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 187225,
+    "ttf_size": 579980,
+    "svg_size": 1689508
+  },
+  {
+    "family": "TEDNR",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 2485,
+    "sources": [
+      {
+        "source": "TEDNREN",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 324,
+        "curves": 723,
+        "hints": 0
+      },
+      {
+        "source": "TEDNRHG",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 5263,
+        "curves": 83710,
+        "hints": 68
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 430807,
+    "ttf_size": 1061584,
+    "svg_size": 2387883
+  },
+  {
+    "family": "TEGMJ",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 7373,
+    "sources": [
+      {
+        "source": "TEGMJEN",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 665,
+        "curves": 771,
+        "hints": 0
+      },
+      {
+        "source": "TEGMJHG",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 18107,
+        "curves": 109403,
+        "hints": 416
+      },
+      {
+        "source": "TEGMJHJ",
+        "src_em": 1000,
+        "glyphs": 4888,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 199425,
+        "curves": 192849,
+        "hints": 10745
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 1380827,
+    "ttf_size": 4074348,
+    "svg_size": 10326080
+  },
+  {
+    "family": "TEJGT",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 7373,
+    "sources": [
+      {
+        "source": "TEJGTEN",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 534,
+        "curves": 438,
+        "hints": 0
+      },
+      {
+        "source": "TEJGTHG",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 29001,
+        "curves": 60380,
+        "hints": 115
+      },
+      {
+        "source": "TEJGTHJ",
+        "src_em": 1000,
+        "glyphs": 4888,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 160062,
+        "curves": 188494,
+        "hints": 4189
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 1199083,
+    "ttf_size": 3252260,
+    "svg_size": 8755701
+  },
+  {
+    "family": "TEJMJ",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 7373,
+    "sources": [
+      {
+        "source": "TEJMJEN",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 669,
+        "curves": 764,
+        "hints": 0
+      },
+      {
+        "source": "TEJMJHG",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 17415,
+        "curves": 121523,
+        "hints": 87
+      },
+      {
+        "source": "TEJMJHJ",
+        "src_em": 1000,
+        "glyphs": 4888,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 133716,
+        "curves": 325804,
+        "hints": 39355
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 1795485,
+    "ttf_size": 5180716,
+    "svg_size": 13317176
+  },
+  {
+    "family": "TESGR",
+    "style": "Regular",
+    "em": 1000,
+    "glyph_count": 2485,
+    "sources": [
+      {
+        "source": "TESGREN",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": false,
+        "winding": "CCW",
+        "lines": 558,
+        "curves": 439,
+        "hints": 234
+      },
+      {
+        "source": "TESGRHG",
+        "src_em": 1000,
+        "glyphs": 2390,
+        "encrypted": false,
+        "winding": "CW",
+        "lines": 44608,
+        "curves": 34813,
+        "hints": 42
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 167333,
+    "ttf_size": 534764,
+    "svg_size": 1542687
+  },
+  {
+    "family": "ENGMJI",
+    "style": "Italic",
+    "em": 1200,
+    "glyph_count": 95,
+    "sources": [
+      {
+        "source": "ENGMJI",
+        "src_em": 1200,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 577,
+        "curves": 768,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 3680,
+    "ttf_size": 13836,
+    "svg_size": 31377
+  },
+  {
+    "family": "ENJGTI",
+    "style": "Italic",
+    "em": 1000,
+    "glyph_count": 95,
+    "sources": [
+      {
+        "source": "ENJGTI",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 650,
+        "curves": 467,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 2535,
+    "ttf_size": 10472,
+    "svg_size": 24355
+  },
+  {
+    "family": "ENSMJI",
+    "style": "Italic",
+    "em": 1000,
+    "glyph_count": 95,
+    "sources": [
+      {
+        "source": "ENSMJI",
+        "src_em": 1000,
+        "glyphs": 95,
+        "encrypted": true,
+        "winding": "CW",
+        "lines": 575,
+        "curves": 782,
+        "hints": 0
+      }
+    ],
+    "collisions": 0,
+    "quad_points": 3628,
+    "ttf_size": 13556,
+    "svg_size": 31362
+  }
+]
