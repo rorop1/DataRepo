@@ -1,5 +1,5 @@
-# Unused / archived assets
-/unused/
+# Archived / outdated assets
+/Archive/
 
 # Python / OS / Temp
 __pycache__/
@@ -10,20 +10,11 @@ Thumbs.db
 *.tmp
 *.log
 
-# 30+ page & large PDFs (textbooks, rubric, 10yr legacy, large question books, 33p attachment)
-raw/02_reference/textbooks/
-raw/02_reference/rubric/
-raw/04_legacy_kice_10yr/
+# Large live raw PDFs (30+ pages / large question books)
 raw/통합과학 선별 기출 문제집*.pdf
 raw/01_Main Sample/\[붙임\] 2028*.pdf
 
-# Bulk binary images, figures, fonts, HWP, SQLite DB, cache
-processed/images/
-processed/figures/
-processed/cache/
-processed/db/*.db
-hwp_format/hft to ttf/ttf/
-hwp_format/hft to ttf/svg/
-hwp_format/nonhft font file/
-hwp_format/raw/*.hwp
-hwp_format/raw/chem2_2021_06_crops/*.png
+# Secrets / Environment
+.env
+.env.local
+*.pem
