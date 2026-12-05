@@ -1,4 +1,4 @@
-# Archived / outdated assets
+# Archived / outdated assets (textbooks, legacy DBs, bulk archives)
 /Archive/
 
 # Python / OS / Temp
@@ -10,11 +10,29 @@ Thumbs.db
 *.tmp
 *.log
 
-# Large live raw PDFs (30+ pages / large question books)
+# Large PDFs (question books, curriculum/rubric reports, large guides >= 5MB)
 raw/통합과학 선별 기출 문제집*.pdf
-raw/01_Main Sample/\[붙임\] 2028*.pdf
+raw/01_Main Sample/*개편안*예시문항*.pdf
+work/reference/rubric_pdf/*.pdf
+
+# Reproducible binary assets in live work/ (JSON/JSONL/MD/PY remain tracked)
+work/*/images/*.png
+work/*/images/*.jpg
+work/*/db/*.db
+work/pilot37/images/*.png
+work/pilot37/db/*.db
+
+# Model weights, checkpoints & archives (V2/V3)
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.gguf
+*.zip
+*.tar.gz
 
 # Secrets / Environment
 .env
 .env.local
 *.pem
+*.key
