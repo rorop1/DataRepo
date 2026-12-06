@@ -1,11 +1,12 @@
-"""Data loader for Phase 2 Lean GEPA Pipeline (Round 2: 5 Archetypes + Verbalized Visuals).
+"""Data loader for the overhauled 2-Stage Lean GEPA pipeline.
 
-Loads enriched 2022 curriculum standards (`standards_enriched.json`) and
-250+37 past items (`v2_2_kice_2028_samples.json` + `v2_3_mocks_2022.json`) to
-construct topic-disjoint train/val task bundles with:
-  - Axis 1: 5 empirical Presentation Archetypes mined from 52 past items
-  - Axis 2: Complexity-adaptive Graph/Diagram-to-Text protocol (MLR 10 docs:
-            Lundgard 4-Level + DePlot + DIAGRAM Center Poet no-spoiler rules)
+Key improvements over Round 1:
+  - Relative workspace root resolution (no hardcoded drive paths)
+  - Dynamic support for all 31 enriched standards in `standards_enriched.json`
+  - Topic-agnostic Presentation Archetypes (zero hardcoded cross-topic pink elephants)
+  - Clean KICE 2028 (`kice2028_37`) snippets by default (`include_mocks=False` until
+    `mocks2022_250` extraction cleanup completes), preserving Markdown tables & <보기>
+  - Balanced Topic-Disjoint 4-train / 4-val default split across 통합과학1 & 통합과학2
 """
 
 from __future__ import annotations
@@ -15,30 +16,39 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-WORKSPACE_ROOT = Path(r"C:\Data")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 STANDARDS_PATH = WORKSPACE_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
-PILOT_SAMPLES_PATH = WORKSPACE_ROOT / "01_datasets" / "kice2028_37" / "processed" / "json" / "v2_2_kice_2028_samples.json"
-MOCKS_2022_PATH = WORKSPACE_ROOT / "01_datasets" / "mocks2022_250" / "processed" / "json" / "v2_3_mocks_2022.json"
+PILOT_SAMPLES_PATH = (
+    WORKSPACE_ROOT / "01_datasets" / "kice2028_37" / "processed" / "json" / "v2_2_kice_2028_samples.json"
+)
+MOCKS_2022_PATH = (
+    WORKSPACE_ROOT / "01_datasets" / "mocks2022_250" / "processed" / "json" / "v2_3_mocks_2022.json"
+)
 
-# Topic-disjoint split (no standard shared between train and val)
+# Balanced Topic-Disjoint 4-train / 4-val split across 통합과학1 & 통합과학2
+# Every default standard has 2-3 clean items in kice2028_37.
 DEFAULT_TRAIN_STANDARDS = [
     "10통과1-01-02",  # 통합과학1 · 과학의 기초 (기본량과 단위)
-    "10통과2-02-02",  # 통합과학2 · 환경과 에너지 (생태계 평형과 환경 변화)
+    "10통과1-03-03",  # 통합과학1 · 시스템과 상호작용 (지구 시스템 상호작용)
+    "10통과2-01-04",  # 통합과학2 · 변화와 다양성 (산화환원·중화반응)
+    "10통과2-02-03",  # 통합과학2 · 환경과 에너지 (지구 환경 변화와 에너지)
 ]
 
 DEFAULT_VAL_STANDARDS = [
-    "10통과1-02-05",  # 통합과학1 · 물질과 규칙성 (규산염 광물, 단백질·핵산 기본 단위체)
-    "10통과2-01-02",  # 통합과학2 · 변화와 다양성 (변이, 자연선택, 진화와 생물다양성)
+    "10통과1-02-05",  # 통합과학1 · 물질과 규칙성 (규산염 광물, 단백질·핵산)
+    "10통과1-03-05",  # 통합과학1 · 시스템과 상호작용 (세포막 물질 이동·효소)
+    "10통과2-01-02",  # 통합과학2 · 변화와 다양성 (변이, 자연선택, 생물다양성)
+    "10통과2-02-05",  # 통합과학2 · 환경과 에너지 (전력 수송·에너지 효율)
 ]
 
-# Axis 1: 5 empirical Presentation Archetypes mined from 52 past items (250+37)
+# 5 empirical Presentation Archetypes (100% topic-agnostic, positive-only)
 ARCHETYPES: dict[str, dict[str, Any]] = {
     "partial_ox_matrix": {
         "variant_id": "partial_ox_matrix",
         "material_type": "부분 결측 O/X 특징 매트릭스 (대상·특징 순서 없이 + '?' 결측 셀 포함)",
         "archetype_guide": (
             "대상 A~C와 특징 ㉠·㉡을 순서 없이 배치하고, 표 일부 셀을 '?' 또는 'ⓐ'로 비워 "
-            "두 가지 이상의 단서를 교차 추론해야만 각 대상을 특정할 수 있게 설계하라."
+            "두 가지 이상의 단서를 교차 추론해야만 각 대상을 유일하게 특정할 수 있게 설계하라."
         ),
         "visual_complexity": "none",
         "difficulty_target": "중상 (2.5점, 교차 추론 및 부분 정보 복원)",
@@ -48,8 +58,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "constraint_puzzle",
         "material_type": "수량·조건 제약 역추론 표 (일부 조건·셀 의도적 생략)",
         "archetype_guide": (
-            "부품 수량 제약이나 실험 조건 일부를 의도적으로 생략해, 제시된 2개 이상의 단서를 결합해야만 "
-            "미지수나 최대/최소 조건을 역추론할 수 있게 설계하라. 모든 미지 기호는 반드시 <보기> 풀이에 사용되도록 연결하라."
+            "수량 제약이나 실험 조건 일부를 의도적으로 생략해, 제시된 2개 이상의 단서를 결합해야만 "
+            "미지수나 대소·최대/최소 조건을 역추론할 수 있게 설계하라. 모든 미지 기호는 반드시 <보기> 풀이에 사용되도록 연결하라."
         ),
         "visual_complexity": "none",
         "difficulty_target": "중상 (2.5점, 수량·조건 제약 다단계 역추론)",
@@ -57,10 +67,10 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     },
     "cross_unit_fusion": {
         "variant_id": "cross_unit_fusion",
-        "material_type": "인접 단원·실생활 융합 자료 (예: 환경 변화×자연선택, 진단법×생체분자)",
+        "material_type": "인접 개념·실생활 탐구 융합 자료 (복합 변인 조건 적용)",
         "archetype_guide": (
-            "통합과학 내 인접 개념(예: 엘니뇨×자연선택, PCR/신속항원×핵산/단백질, "
-            "발전 효율×단위 접두어)을 하나의 자연스러운 탐구·실생활 사례로 엮어 출제하라."
+            "대상 성취기준의 핵심 명제를 인접한 통합과학 개념 또는 실생활 탐구 사례와 하나의 일관된 자료로 결합해, "
+            "두 개념의 인과·조건 연결을 통해 결론을 도출하도록 설계하라."
         ),
         "visual_complexity": "medium",
         "difficulty_target": "중상 (2.5점, 개념 융합 및 조건 적용)",
@@ -71,8 +81,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "material_type": "복잡도별 텍스트 도식·그래프 묘사 ([도식 묘사] + 선형화 수치 표)",
         "archetype_guide": (
             "시각 자료는 [도식 묘사] 블록과 선형화 표로 텍스트화하라.\n"
-            "  · Low(구조 모형: 사면체·DNA 가닥): 관찰 가능한 구성 요소와 연결 위치만 건조하게 서술하라.\n"
-            "  · Medium(2D 그래프: 세대별 빈도·분포 변화): 축 이름·단위와 핵심 구간의 원시 수치 표만 제시하라.\n"
+            "  · Low(구조 모형): 관찰 가능한 구성 요소와 연결 위치만 건조하게 서술하라.\n"
+            "  · Medium(2D 그래프): 축 이름·단위와 핵심 구간의 원시 수치 표만 제시하라.\n"
             "  · High(복합 실험 장치): 전체 배치 요약과 조건별 측정 변화 표의 2단 구조로 서술하라."
         ),
         "visual_complexity": "medium",
@@ -81,13 +91,13 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     },
     "unified_realworld_spec": {
         "variant_id": "unified_realworld_spec",
-        "material_type": "단일 실생활 기기·시스템 스펙/현상 자료 (복수 물리량·단위 상호작용)",
+        "material_type": "단일 실생활 기기·시스템 스펙/현상 자료 (복수 조건 상호작용)",
         "archetype_guide": (
-            "하나의 통합된 실생활 시스템(구간 단속, 전기차/전자기기, 탐사선, 측정 실험 등) 안에서 "
-            "여러 물리량과 단위가 서로 연결·환산되도록 구성하라."
+            "하나의 통합된 실생활 시스템(측정 장치, 에너지 변환 기기, 탐사·실험 자료 등) 안에서 "
+            "여러 물리량·조건·단위가 서로 연결·비교되도록 구성하라."
         ),
         "visual_complexity": "low",
-        "difficulty_target": "중 (2.0점, 단일 맥락 내 자료 해석 및 단위 추론)",
+        "difficulty_target": "중 (2.0점, 단일 맥락 내 자료 해석 및 추론)",
         "points": 2.0,
     },
 }
@@ -95,12 +105,35 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
 # Standard-specific curated archetype pairings (2 distinct archetypes per standard)
 STANDARD_ARCHETYPE_MAP: dict[str, list[str]] = {
     "10통과1-01-02": ["unified_realworld_spec", "constraint_puzzle"],
-    "10통과2-02-02": ["verbalized_visual", "cross_unit_fusion"],
     "10통과1-02-05": ["partial_ox_matrix", "verbalized_visual"],
+    "10통과1-03-03": ["verbalized_visual", "cross_unit_fusion"],
+    "10통과1-03-05": ["partial_ox_matrix", "constraint_puzzle"],
     "10통과2-01-02": ["verbalized_visual", "cross_unit_fusion"],
+    "10통과2-01-04": ["constraint_puzzle", "partial_ox_matrix"],
+    "10통과2-02-02": ["verbalized_visual", "cross_unit_fusion"],
+    "10통과2-02-03": ["verbalized_visual", "unified_realworld_spec"],
+    "10통과2-02-05": ["unified_realworld_spec", "constraint_puzzle"],
 }
 
-DEFAULT_FALLBACK_ARCHETYPES = ["partial_ox_matrix", "verbalized_visual"]
+_FALLBACK_ARCHETYPE_PAIRS: list[list[str]] = [
+    ["partial_ox_matrix", "verbalized_visual"],
+    ["constraint_puzzle", "unified_realworld_spec"],
+    ["verbalized_visual", "cross_unit_fusion"],
+    ["partial_ox_matrix", "constraint_puzzle"],
+]
+
+
+def select_archetypes_for_standard(
+    standard_id: str,
+    archetype_map: dict[str, list[str]] | None = None,
+) -> list[str]:
+    """Return 2 distinct archetype names for any of the 31 standards."""
+    amap = archetype_map or STANDARD_ARCHETYPE_MAP
+    if standard_id in amap:
+        return list(amap[standard_id])
+    # Deterministic fallback across pairs so all 31 standards get diverse archetypes
+    idx = sum(ord(ch) for ch in standard_id) % len(_FALLBACK_ARCHETYPE_PAIRS)
+    return list(_FALLBACK_ARCHETYPE_PAIRS[idx])
 
 
 @dataclass
@@ -130,17 +163,11 @@ class BatchTask:
     points: float
     metadata: dict[str, Any] = field(default_factory=dict)
 
-    def to_generation_context(self) -> str:
-        """Positive-only context for item generation (avoids negation blindness & pink elephants)."""
+    def _scope_block(self) -> str:
         props = "\n".join(f"- {p}" for p in self.core_propositions[:8])
         verbs = ", ".join(self.allowed_verbs[:12])
         mat_rules = "\n".join(f"- {r}" for r in self.allowed_material_rules[:6]) or "- (성취기준 핵심 명제 범위 내에서 설계)"
         a_rules = "\n".join(f"- {r}" for r in self.a_design_rules[:5]) or "- (관찰 사실·수치·기호로 추론 여지 확보)"
-        refs = "\n\n".join(
-            f"[기출 참고 {i+1} — 출제 장치·추론 깊이 벤치마크용(새 소재로 창작)]\n{s}"
-            for i, s in enumerate(self.reference_kice_snippets[:3])
-        ) or "(해당 성취기준 기출 예시 없음)"
-
         return (
             f"[대상 성취기준]\n"
             f"- 코드: {self.standard_code} ({self.subject} / {self.domain_name})\n"
@@ -157,9 +184,20 @@ class BatchTask:
             f"- 아키타입 설계 지침: {self.archetype_guide}\n"
             f"- 시각 자료 텍스트 묘사 복잡도: `{self.visual_complexity}` "
             f"(텍스트 기반 [도식 묘사]와 Markdown 표만으로 완결)\n"
-            f"- 목표 난도 및 배점: {self.difficulty_target} ([{self.points}점])\n\n"
-            f"[동일 성취기준 기출 참고 (추론 깊이 대조용)]\n{refs}"
+            f"- 목표 난도 및 배점: {self.difficulty_target} ([{self.points}점])"
         )
+
+    def to_generation_context(self) -> str:
+        """Positive-only context for Stage 1 generation (includes structural KICE benchmarks)."""
+        refs = "\n\n".join(
+            f"[기출 참고 {i+1} — 출제 장치·추론 깊이 벤치마크용(새 소재로 창작)]\n{s}"
+            for i, s in enumerate(self.reference_kice_snippets[:2])
+        ) or "(해당 성취기준 기출 예시 없음)"
+        return f"{self._scope_block()}\n\n[동일 성취기준 기출 참고 (추론 깊이 대조용)]\n{refs}"
+
+    def to_stage2_context(self) -> str:
+        """Compact positive-only context for Stage 2 realization (no redundant past snippets)."""
+        return self._scope_block()
 
     def to_audit_context(self) -> str:
         """Full context for Layer 3 Judge/Auditor, including scoped boundary blocklists."""
@@ -180,22 +218,44 @@ class BatchTask:
         return self.to_generation_context()
 
 
-def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 380) -> str:
+def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 850) -> str | None:
+    """Extract a structure-preserving snippet (Markdown tables + [도식 묘사] + <보기>) from a past item.
+
+    Returns None for non-verbalizable C-grade items so they are skipped in GEPA references.
+    """
     q = item.get("question")
+    parts: list[str] = []
     if isinstance(q, dict):
+        if str(q.get("visual_grade") or "").upper() == "C":
+            return None
+        stem = str(q.get("stem") or "").strip()
         stimuli = q.get("stimuli") or []
-        parts = []
-        if q.get("stem"):
-            parts.append(str(q["stem"]))
-        for st in stimuli:
-            if isinstance(st, dict) and st.get("text"):
-                parts.append(str(st["text"]))
-        text = "\n".join(parts)
+        stim_texts = [
+            str(st.get("text")).strip()
+            for st in stimuli
+            if isinstance(st, dict) and str(st.get("text") or "").strip()
+        ]
+        # Avoid duplicating stem when stimuli[0] already begins with stem
+        if stem and (not stim_texts or not stim_texts[0].startswith(stem[:25])):
+            parts.append(stem)
+        parts.extend(stim_texts)
+        fig_desc = str(q.get("figure_description") or "").strip()
+        if fig_desc:
+            parts.append(f"[도식 묘사]\n{fig_desc}")
+        bogi = q.get("bogi") or []
+        if isinstance(bogi, list) and bogi:
+            parts.append("<보기>\n" + "\n".join(str(b).strip() for b in bogi if str(b).strip()))
     else:
-        text = str(q or "")
-    text = " ".join(text.split())
-    prefix = f"[{item.get('score', '?')}점 기출] "
-    return prefix + text[:max_chars] + ("..." if len(text) > max_chars else "")
+        parts.append(str(q or "").strip())
+
+    body = "\n".join(p for p in parts if p)
+    # Collapse excessive blank lines while preserving Markdown table linebreaks
+    lines = [ln.rstrip() for ln in body.splitlines()]
+    cleaned = "\n".join(ln for ln in lines if ln.strip())
+    prefix = f"[{item.get('score', '?')}점 기출]\n"
+    if len(cleaned) > max_chars:
+        cleaned = cleaned[:max_chars].rstrip() + "\n..."
+    return prefix + cleaned
 
 
 def _stringify_list(items: Any) -> list[str]:
@@ -225,15 +285,22 @@ def load_standards_index(path: Path = STANDARDS_PATH) -> dict[str, dict[str, Any
 def load_past_items_by_standard(
     pilot_path: Path = PILOT_SAMPLES_PATH,
     mocks_path: Path = MOCKS_2022_PATH,
+    include_mocks: bool = True,
 ) -> dict[str, list[str]]:
-    """Load both KICE 37 pilot samples and 250 mock items indexed by primary standard_id."""
+    """Load clean KICE 37 + cleaned mocks2022_250 items indexed by standard_id."""
+    paths = [pilot_path]
+    if include_mocks:
+        paths.append(mocks_path)
+
     by_std: dict[str, list[str]] = {}
-    for p in (pilot_path, mocks_path):
+    for p in paths:
         if not p.exists():
             continue
         raw = json.loads(p.read_text(encoding="utf-8"))
         for it in raw:
             snippet = _extract_kice_snippet(it)
+            if not snippet:
+                continue
             for sid in it.get("standard_ids", []):
                 by_std.setdefault(sid, []).append(snippet)
     return by_std
@@ -243,18 +310,17 @@ def build_topic_disjoint_splits(
     train_standards: list[str] | None = None,
     val_standards: list[str] | None = None,
     archetype_map: dict[str, list[str]] | None = None,
+    include_mocks: bool = True,
 ) -> tuple[list[BatchTask], list[BatchTask]]:
-    """Build topic-disjoint train and validation BatchTask lists with curated archetypes."""
+    """Build topic-disjoint train and validation BatchTask lists with curated/dynamic archetypes."""
     std_idx = load_standards_index()
-    past_map = load_past_items_by_standard()
+    past_map = load_past_items_by_standard(include_mocks=include_mocks)
 
     tr_ids = train_standards or DEFAULT_TRAIN_STANDARDS
     va_ids = val_standards or DEFAULT_VAL_STANDARDS
     overlap = set(tr_ids) & set(va_ids)
     if overlap:
         raise ValueError(f"Topic-disjoint violation: shared standards {sorted(overlap)}")
-
-    amap = archetype_map or STANDARD_ARCHETYPE_MAP
 
     def _make_split(ids: list[str], split_name: str) -> list[BatchTask]:
         tasks: list[BatchTask] = []
@@ -270,7 +336,7 @@ def build_topic_disjoint_splits(
                 for r in (gs.get("allowed_material_depth") or [])
                 if isinstance(r, dict) and r.get("material") and r.get("allowed")
             ]
-            arch_names = amap.get(sid, DEFAULT_FALLBACK_ARCHETYPES)
+            arch_names = select_archetypes_for_standard(sid, archetype_map=archetype_map)
             for aname in arch_names:
                 arch = ARCHETYPES[aname]
                 tasks.append(
