@@ -1,8 +1,8 @@
 import json, os, sys
 
-STANDARDS_PATH = r"C:\Data\work\reference\rubric_json\v1\standards.json"
-SHARDS_DIR = r"C:\Data\work\reference\rubric_json\v1\enriched_shards"
-OUT_PATH = r"C:\Data\work\reference\rubric_json\v1\standards_enriched.json"
+STANDARDS_PATH = r"C:\Data\02_curriculum\standards\standards.json"
+SHARDS_DIR = r"C:\Data\02_curriculum\standards\enriched_shards"
+OUT_PATH = r"C:\Data\02_curriculum\standards\standards_enriched.json"
 
 with open(STANDARDS_PATH, encoding="utf-8") as f:
     stds = json.load(f)

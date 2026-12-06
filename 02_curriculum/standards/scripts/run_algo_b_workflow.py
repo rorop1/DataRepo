@@ -8,15 +8,15 @@ TARGET_SIDS = args.get("sids") or ([args["sid"]] if "sid" in args else [])
 if not TARGET_SIDS:
     raise ValueError("Either 'sid' or 'sids' must be provided in args")
 
-SCRATCH_DIR = args.get("scratch_dir", r"C:\Data\work\reference\rubric_json\v1\tmp_s033")
-SHARDS_DIR = args.get("shards_dir", r"C:\Data\work\reference\rubric_json\v1\enriched_shards")
-PREVIEWS_DIR = args.get("previews_dir", r"C:\Data\work\reference\rubric_json\v1\preview")
+SCRATCH_DIR = args.get("scratch_dir", r"C:\Data\02_curriculum\standards\tmp_s033")
+SHARDS_DIR = args.get("shards_dir", r"C:\Data\02_curriculum\standards\enriched_shards")
+PREVIEWS_DIR = args.get("previews_dir", r"C:\Data\02_curriculum\standards\preview")
 SINGLE_SHARD_OUT = args.get("shard_out")
 SINGLE_PREVIEW_OUT = args.get("preview_out")
 SKIP_EXISTING = args.get("skip_existing", True)
 RESUME_FROM_MAP = args.get("resume_from_map", True)
 CONCURRENCY = max(1, int(args.get("concurrency", 1)))
-NEW_ATLAS_PDF = args.get("new_atlas_pdf", r"C:\Data\work\Atlas_New_예시문항_분석서_2028.pdf")
+NEW_ATLAS_PDF = args.get("new_atlas_pdf", r"C:\Data\02_curriculum\official_pdfs\Atlas_New_예시문항_분석서_2028.pdf")
 
 _ATLAS_PAGES_CACHE = None
 
@@ -70,7 +70,7 @@ def load_new_atlas_context(sid: str) -> str:
 
     # Part 3 (p.18-33): find item sections mentioning sid or mapped via v2_2_kice_2028_samples.json
     item_nums = set()
-    v2_path = r"C:\Data\work\reference\rubric_json\v2\v2_2_kice_2028_samples.json"
+    v2_path = r"C:\Data\01_datasets\kice2028_37\processed\json\v2_2_kice_2028_samples.json"
     if os.path.exists(v2_path):
         with open(v2_path, encoding="utf-8") as f:
             for it in json.load(f):

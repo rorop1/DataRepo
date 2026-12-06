@@ -1,6 +1,6 @@
 # `Z_core` – `Z_nuisance` 분리 설계 가이드 (GEPA 적용판)
 
-> **출처 발췌:** [v1_output_schema.md](file:///C:/Data/Archive/promptcot2_plan/v1_output_schema.md), [main_plan_promptcot2.md](file:///C:/Data/Archive/promptcot2_plan/main_plan_promptcot2.md), [z_seeds.jsonl](file:///C:/Data/work/pilot37/outputs/golden_calibration/z_seeds.jsonl)에서 `Z_core`와 `Z_nuisance` 분리 원칙만 추출해 GEPA 프롬프트 최적화·평가기에 바로 적용할 수 있도록 재구성한 가이드입니다.
+> **출처 발췌:** [v1_output_schema.md](file:///C:/Data/Archive/promptcot2_plan/v1_output_schema.md), [main_plan_promptcot2.md](file:///C:/Data/Archive/promptcot2_plan/main_plan_promptcot2.md), [z_seeds.jsonl](file:///C:/Data/01_datasets/kice2028_37/processed/outputs/golden_calibration/z_seeds.jsonl)에서 `Z_core`와 `Z_nuisance` 분리 원칙만 추출해 GEPA 프롬프트 최적화·평가기에 바로 적용할 수 있도록 재구성한 가이드입니다.
 
 ---
 

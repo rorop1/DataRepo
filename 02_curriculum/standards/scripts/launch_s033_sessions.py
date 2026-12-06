@@ -4,7 +4,7 @@ LS = os.environ["ANTIGRAVITY_LS_ADDRESS"]
 CSRF = os.environ["ANTIGRAVITY_CSRF_TOKEN"]
 PROJ = os.environ["ANTIGRAVITY_PROJECT_ID"]
 
-with open(r"C:\Data\work\reference\rubric_json\v1\standards.json", encoding="utf-8") as f:
+with open(r"C:\Data\02_curriculum\standards\standards.json", encoding="utf-8") as f:
     stds = json.load(f)
 
 sids = [s["id"] for s in stds]
@@ -15,14 +15,14 @@ def build_prompt(sid: str, domain: str) -> str:
         f"[S0.33 Algo B — {sid} ({domain})]\n"
         f"아래 3단계를 순서대로 실행해 성취기준 `{sid}`의 보강 샤드 JSON과 프리뷰를 생성하고 TDD 테스트를 통과시켜라.\n\n"
         f"1. 전처리 실행 (PowerShell):\n"
-        f"   `python C:\\Data\\work\\reference\\rubric_json\\v1\\scripts\\prep_standard.py {sid}`\n"
+        f"   `python C:\\Data\\02_curriculum\\standards\\scripts\\prep_standard.py {sid}`\n"
         f"2. Algo B 워크플로우 실행 (`run_workflow` 도구 호출):\n"
-        f"   - `ScriptPath`: `C:\\Data\\work\\reference\\rubric_json\\v1\\scripts\\run_algo_b_workflow.py`\n"
+        f"   - `ScriptPath`: `C:\\Data\\02_curriculum\\standards\\scripts\\run_algo_b_workflow.py`\n"
         f"   - `Cwd`: `C:\\Data`\n"
         f"   - `Description`: `S0.33 Algo B for {sid}`\n"
-        f"   - `Args`: `{{\"sid\": \"{sid}\", \"scratch_dir\": \"C:\\\\Data\\\\work\\\\reference\\\\rubric_json\\\\v1\\\\tmp_s033\", \"shard_out\": \"C:\\\\Data\\\\work\\\\reference\\\\rubric_json\\\\v1\\\\enriched_shards\\\\{sid}.json\", \"preview_out\": \"C:\\\\Data\\\\work\\\\reference\\\\rubric_json\\\\v1\\\\preview\\\\{sid}.md\"}}`\n"
+        f"   - `Args`: `{{\"sid\": \"{sid}\", \"scratch_dir\": \"C:\\\\Data\\\\02_curriculum\\\\standards\\\\tmp_s033\", \"shard_out\": \"C:\\\\Data\\\\02_curriculum\\\\standards\\\\enriched_shards\\\\{sid}.json\", \"preview_out\": \"C:\\\\Data\\\\02_curriculum\\\\standards\\\\preview\\\\{sid}.md\"}}`\n"
         f"3. TDD pytest 검증 (PowerShell):\n"
-        f"   `$env:S033_SID=\"{sid}\"; pytest C:\\Data\\work\\reference\\rubric_json\\v1\\tests\\test_s033_rubric.py -v`\n"
+        f"   `$env:S033_SID=\"{sid}\"; pytest C:\\Data\\02_curriculum\\standards\\tests\\test_s033_rubric.py -v`\n"
         f"   - Fail 항목이 있으면 원인에 맞게 샤드 JSON을 보정 후 pytest가 전부 PASS(Green)될 때까지 재검증하라.\n"
         f"4. 최종 보고: 샤드 경로, 프리뷰 경로, `ring_concepts` / `consensus_semi_verbs` / `textbook_exceeds_warnings` 건수, pytest 결과를 3줄로 요약 보고하고 종료하라."
     )
@@ -56,7 +56,7 @@ for sid in target_sids:
         created.append({"sid": sid, "conversation_id": cid})
         print(f"CREATED {sid} -> {cid}")
 
-out_log = r"C:\Data\work\reference\rubric_json\v1\tmp_s033\launched_sessions.jsonl"
+out_log = r"C:\Data\02_curriculum\standards\tmp_s033\launched_sessions.jsonl"
 os.makedirs(os.path.dirname(out_log), exist_ok=True)
 with open(out_log, "a", encoding="utf-8") as f:
     for row in created:

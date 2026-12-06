@@ -23,13 +23,13 @@ from typing import Any
 import pdfplumber
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-RAW_DIR = BASE_DIR / "raw" / "01_Main Sample"
-PROCESSED_DIR = BASE_DIR / "processed"
-V1_DIR = PROCESSED_DIR / "rubric" / "v1"
-V2_DIR = PROCESSED_DIR / "rubric" / "v2"
+BASE_DIR = Path(__file__).resolve().parents[4]
+RAW_DIR = BASE_DIR / "01_datasets" / "kice2028_37" / "raw"
+PROCESSED_DIR = BASE_DIR / "01_datasets" / "kice2028_37" / "processed"
+V1_DIR = BASE_DIR / "02_curriculum" / "standards"
+V2_DIR = PROCESSED_DIR / "json"
 IMAGES_DIR = PROCESSED_DIR / "images"
-FIGURES_SUBDIR = Path("figures") / "통합과학 exampe figures"
+FIGURES_SUBDIR = Path("figures")
 FIGURES_DIR = PROCESSED_DIR / FIGURES_SUBDIR
 
 EXAM_PDF = RAW_DIR / "2028학년도_수능_예시문항_평가원_통합과학_문제지.pdf"

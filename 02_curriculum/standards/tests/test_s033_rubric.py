@@ -1,9 +1,9 @@
 import json, os, re, glob
 import pytest
 
-SHARDS_DIR = r"C:\Data\work\reference\rubric_json\v1\enriched_shards"
-STANDARDS_PATH = r"C:\Data\work\reference\rubric_json\v1\standards.json"
-TMP_ROOT = r"C:\Data\work\reference\rubric_json\v1\tmp_s033"
+SHARDS_DIR = r"C:\Data\02_curriculum\standards\enriched_shards"
+STANDARDS_PATH = r"C:\Data\02_curriculum\standards\standards.json"
+TMP_ROOT = r"C:\Data\02_curriculum\standards\tmp_s033"
 VALID_PUBLISHERS = {"동아출판", "미래엔", "비상교육", "지학사", "천재교과서"}
 
 # New Atlas (42p) Part 2.9: Mandatory forbidden-tool keywords by standard_id

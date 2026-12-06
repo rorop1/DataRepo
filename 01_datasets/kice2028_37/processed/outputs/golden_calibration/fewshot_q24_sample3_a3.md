@@ -52,4 +52,4 @@
 ---
 
 ## 참조 문항 `B`
-- [text_items.jsonl](file:///C:/Data/work/pilot37/outputs/golden_calibration/text_items.jsonl) (`kice-2028-sample-24`, 정답: ④)
+- [text_items.jsonl](file:///C:/Data/01_datasets/kice2028_37/processed/outputs/golden_calibration/text_items.jsonl) (`kice-2028-sample-24`, 정답: ④)

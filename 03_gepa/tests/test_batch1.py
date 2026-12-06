@@ -6,9 +6,9 @@ import json
 import sys
 from pathlib import Path
 
-THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+SRC_DIR = Path(__file__).resolve().parent.parent / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from data_loader import build_topic_disjoint_splits
 from evaluator import SEED_CANDIDATE, format_student_item, load_human_golden_rationales, run_hard_gate

@@ -5,11 +5,11 @@ from collections import defaultdict
 from pathlib import Path
 import pdfplumber
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-RAW_DIR = str(BASE_DIR / "raw" / "02_reference" / "rubric")
+BASE_DIR = Path(__file__).resolve().parents[2]
+RAW_DIR = str(BASE_DIR / "02_curriculum" / "official_pdfs")
 CURRICULUM_PDF = os.path.join(RAW_DIR, "[별책9]22개정과학과교육과정.pdf")
 LEVELS_PDF = os.path.join(RAW_DIR, "(고)2022개정_11_과학과_성취수준.pdf")
-OUT_DIR = str(BASE_DIR / "processed" / "rubric" / "v1")
+OUT_DIR = str(BASE_DIR / "02_curriculum" / "standards")
 
 DOMAIN_META = [
     {"id": "10통과1-01", "parent_id": "10통과1", "subject": "통합과학1", "domain_number": 1, "domain_name": "과학의 기초"},

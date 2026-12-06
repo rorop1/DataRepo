@@ -22,12 +22,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = BASE_DIR / "processed"
-DB_PATH = PROCESSED_DIR / "db" / "questions.db"
-V1_DIR = PROCESSED_DIR / "rubric" / "v1"
-V2_DIR = PROCESSED_DIR / "rubric" / "v2"
-FIGURES_SUBDIR = Path("figures") / "통합과학 exampe figures"
+BASE_DIR = Path(__file__).resolve().parents[4]
+PROCESSED_DIR = BASE_DIR / "01_datasets" / "mocks2022_250" / "processed"
+DB_PATH = PROCESSED_DIR / "db" / "mocks250.db"
+V1_DIR = BASE_DIR / "02_curriculum" / "standards"
+V2_DIR = PROCESSED_DIR / "json"
+FIGURES_SUBDIR = Path("figures")
 FIGURES_DIR = PROCESSED_DIR / FIGURES_SUBDIR
 
 TAGS_JSON = V2_DIR / "v2_3_standard_tags.json"

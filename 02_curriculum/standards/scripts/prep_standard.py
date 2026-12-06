@@ -3,13 +3,13 @@ from collections import defaultdict, Counter
 import pymupdf
 
 SID = sys.argv[1]
-OUT_ROOT = sys.argv[2] if len(sys.argv) > 2 else r"C:\Data\work\reference\rubric_json\v1\tmp_s033"
+OUT_ROOT = sys.argv[2] if len(sys.argv) > 2 else r"C:\Data\02_curriculum\standards\tmp_s033"
 OUT_DIR = os.path.join(OUT_ROOT, SID)
 os.makedirs(OUT_DIR, exist_ok=True)
 
-with open(r"C:\Data\work\reference\rubric_json\v1\standards.json", encoding="utf-8") as f:
+with open(r"C:\Data\02_curriculum\standards\standards.json", encoding="utf-8") as f:
     std = [x for x in json.load(f) if x["id"] == SID][0]
-with open(r"C:\Data\work\reference\rubric_json\v1\domains.json", encoding="utf-8") as f:
+with open(r"C:\Data\02_curriculum\standards\domains.json", encoding="utf-8") as f:
     dom = [x for x in json.load(f) if x["id"] == std["parent_id"]][0]
 
 subject = std["subject"]
@@ -40,7 +40,7 @@ def extract_ngrams(text: str):
     return c
 
 pub_data = {}
-pdf_pattern = fr"C:\Data\work\reference\textbookrubric\*{subject}*.pdf"
+pdf_pattern = fr"C:\Data\02_curriculum\textbooks\*{subject}*.pdf"
 for p in sorted(glob.glob(pdf_pattern)):
     doc = pymupdf.open(p)
     toc = doc.get_toc()

@@ -16,9 +16,9 @@ from pathlib import Path
 from typing import Any
 
 WORKSPACE_ROOT = Path(r"C:\Data")
-STANDARDS_PATH = WORKSPACE_ROOT / "work" / "reference" / "rubric_json" / "v1" / "standards_enriched.json"
-PILOT_SAMPLES_PATH = WORKSPACE_ROOT / "work" / "reference" / "rubric_json" / "v2" / "v2_2_kice_2028_samples.json"
-MOCKS_2022_PATH = WORKSPACE_ROOT / "work" / "reference" / "rubric_json" / "v2" / "v2_3_mocks_2022.json"
+STANDARDS_PATH = WORKSPACE_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
+PILOT_SAMPLES_PATH = WORKSPACE_ROOT / "01_datasets" / "kice2028_37" / "processed" / "json" / "v2_2_kice_2028_samples.json"
+MOCKS_2022_PATH = WORKSPACE_ROOT / "01_datasets" / "mocks2022_250" / "processed" / "json" / "v2_3_mocks_2022.json"
 
 # Topic-disjoint split (no standard shared between train and val)
 DEFAULT_TRAIN_STANDARDS = [

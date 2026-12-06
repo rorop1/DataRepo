@@ -32,7 +32,7 @@ from agy_lm import (
 from data_loader import BatchTask, build_topic_disjoint_splits
 from evaluator import SEED_CANDIDATE, format_student_item, make_gepa_evaluator
 
-OUTPUT_DIR = THIS_DIR / "outputs"
+OUTPUT_DIR = THIS_DIR.parent / "runs"
 
 
 def _evaluate_split(

@@ -9,11 +9,11 @@
 | 구분 | 대상 파일 / 경로 | 기준 및 이유 |
 | --- | --- | --- |
 | **✅ 반드시 추적** | `*.md`, `*.py`, `*.json`, `*.jsonl`, `*.yaml`, `*.toml`, `.gitignore` | 기획서, 가이드, 스크립트, 스키마, `(A, B, Z)` 데이터셋, Q-Matrix, Few-Shot 등 모든 텍스트 단일 진실 소스(SSOT) |
-| **✅ 추적** | `work/*/outputs/*.jsonl`, `work/*/outputs/*.json` | V1~V3 산출물 (`text_items`, `atomic_cards`, `ab_pairs`, `q_matrix`, `z_seeds`, `z_dump` 등) |
-| **✅ 추적** | `work/pilot37/db/*.json`, `work/reference/rubric_json/**` | SQLite `.db`의 1:1 텍스트 미러(`.json`) 및 루브릭 JSON/추출 스크립트 |
-| **✅ 추적** | `Z extract papers/*.html`, `*.md` / `fewshot/*` / 소형 기출 PDF(`< 5MB`, `raw/01_Main Sample/`, `raw/03_mocks_2022/`) | 리서치 합성 문서, 소형 검증 이미지, 이미 추적 중인 소형 원본 기출 PDF |
-| **🚫 반드시 제외** | **대용량 PDF (`≥ 5MB`)**: `raw/통합과학 선별 기출 문제집*.pdf`, `work/reference/rubric_pdf/*.pdf`, `Archive/` | 저장소 비대화 방지 (원본 로컬 보관, 필요 시 텍스트/JSON만 발췌해 추적) |
-| **🚫 반드시 제외** | **재생성 가능한 바이너리**: `work/*/images/*.png`, `*.jpg`, `work/*/db/*.db` | PDF에서 재생성 가능한 문항 크롭 이미지 및 Diff 불가능한 SQLite 바이너리 (`.db` 수정 시 반드시 `.json` 미러와 동기화 후 `.json`을 커밋) |
+| **✅ 추적** | `01_datasets/*/processed/outputs/*.jsonl`, `03_gepa/runs/**` | V1~V3 산출물 및 GEPA 배치 실행 결과 (`batch1_exam.md`, `gepa_result.json` 등) |
+| **✅ 추적** | `01_datasets/*/processed/db/*.json`, `01_datasets/*/processed/json/**`, `02_curriculum/standards/**` | SQLite `.db`의 1:1 텍스트 미러(`.json`) 및 루브릭 JSON/추출 스크립트 |
+| **✅ 추적** | `04_docs_refs/papers_promptcot/*.html`, `*.md` / `01_datasets/kice2028_37/processed/fewshot/*` / 소형 기출 PDF(`< 5MB`, `01_datasets/kice2028_37/raw/`, `01_datasets/mocks2022_250/raw/`) | 리서치 합성 문서, 소형 검증 이미지, 이미 추적 중인 소형 원본 기출 PDF |
+| **🚫 반드시 제외** | **대용량 PDF (`≥ 5MB`)**: `01_datasets/extra_selected_837/raw/*.pdf`, `01_datasets/legacy_kice_10yr/raw/`, `02_curriculum/official_pdfs/*.pdf`, `02_curriculum/textbooks/*.pdf`, `Archive/` | 저장소 비대화 방지 (원본 로컬 보관, 필요 시 텍스트/JSON만 발췌해 추적) |
+| **🚫 반드시 제외** | **재생성 가능한 바이너리**: `01_datasets/*/processed/images/*.png`, `figures/**/*.png`, `db/*.db`, `**/tmp_s033/` | PDF에서 재생성 가능한 문항 크롭 이미지 및 Diff 불가능한 SQLite 바이너리 (`.db` 수정 시 반드시 `.json` 미러와 동기화 후 `.json`을 커밋) |
 | **🚫 반드시 제외** | **모델 가중치·체크포인트**: `*.safetensors`, `*.bin`, `*.pt`, `*.ckpt`, `*.gguf`, `*.zip`, `*.tar.gz` | V2 LoRA 가중치·모델 체크포인트는 GCP 버킷/로컬 스토리지 관리 |
 | **🚫 반드시 제외** | **비밀정보·임시파일**: `.env*`, `*.pem`, `*.key`, `__pycache__/`, `*.log`, `*.tmp` | API 키·인증서 유출 방지 |
 
