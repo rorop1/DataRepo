@@ -60,9 +60,10 @@
   - **2-Stage `Z_core`/`Z_nuisance` 분리:** `z_core_design_prompt`(Stage 1 청사진) → `item_realization_prompt`(Stage 2 문항·보기·선지 구현) 2-컴포넌트 DD-GEPA 분리, 고정 JSON 스키마(`schemas.py`, `agy --json-schema`) 강제.
   - **비왜곡 Gated Scoring:** L1 task-aware 하드게이트(`hard_gate.py`, `0.0`) → L2 CoT-First 블라인드 솔버(정답+ㄱ/ㄴ/ㄷ 개별 진위, `0.05~0.08`) → L3 유효성 3게이트(`0.10~0.15` 상한) → 통과 문항만 품질 4차원(`z_core_reasoning_depth` 등)으로 `0.20~1.00` 차등 채점 + 컴포넌트 귀속 `side_info`.
   - **데이터 로더 & 실행기 정비:** 31개 성취기준 동적 분할(기본 Train 4 / Val 4), `runs/<run_id>/` 버전 격리 저장, 중복 val 평가 제거, `max_metric_calls=40` 기본값.
-- [x] **기출 250+37문항 텍스트 정화 & 무스포일러 도식 묘사 보강 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
-  - **`mocks2022_250/` (`250/250` 완료):** [clean_mocks250_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/clean_mocks250_agy.py)로 250문항 PNG 전수 대조·기호/분수/첨자/표/말풍선 복원 + `A: 134 / B: 69 / NONE: 47` 도식 묘사 203건 보강 → `v2_3_mocks_2022.json` & `mocks250.db` 동기화.
-  - **`kice2028_37/` (`32/32` 도판 완료):** [enrich_kice37_visuals_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/enrich_kice37_visuals_agy.py)로 `A: 28 / B: 4 / NONE: 5` 무스포일러 도식 묘사 32건(17번 수륙 분포 정밀 묘사, 20번 모눈종이 격자 좌표 전수 포함) 보강 → `v2_2_kice_2028_samples.json` & `pilot_kice25.json` & `pilot_kice25.db` 동기화.
+- [x] **기출 250+37문항 텍스트 정화·도식 묘사 보강 & `[figN]` 인라인 앵커링 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
+  - **`mocks2022_250/` (`250/250` 완료):** [clean_mocks250_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/clean_mocks250_agy.py)로 250문항 PNG 전수 대조·복원 + `A: 134 / B: 69 / NONE: 47` 도식 묘사 203건 보강 후, [anchor_mocks250_figs_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/anchor_mocks250_figs_agy.py)로 본문·선지 `[fig1]`/`[fig2]`... 인라인 앵커 삽입 및 `figure_description` 분리 매칭 **203/203건 1:1 정합(`100%`)** 완료 → `v2_3_mocks_2022.json` 반영.
+  - **`kice2028_37/` (`32/32` 도판 완료):** [enrich_kice37_visuals_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/enrich_kice37_visuals_agy.py)로 `A: 28 / B: 4 / NONE: 5` 무스포일러 도식 묘사 32건 보강 후, [anchor_kice37_figs_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/anchor_kice37_figs_agy.py)로 본문·선지 `[fig1]`/`[fig2]`... 인라인 앵커 삽입 및 `figure_description` 분리 매칭 **32/32건 1:1 정합(`100%`)** 완료 → `v2_2_kice_2028_samples.json` 반영.
+  - **287문항 시각 검수 HTML 뷰어 구축:** [db_visual_viewer_287.html](file:///C:/Data/01_datasets/db_visual_viewer_287.html) ([build_db_visual_viewer.py](file:///C:/Data/01_datasets/build_db_visual_viewer.py)) — 이미지+문항본문+자료모사 우선 대조 및 기타 메타 체크박스 토글·검색·필터 지원.
   - **GEPA 기본 기출 풀 연동:** `data_loader.py`에서 `kice2028_37 + mocks2022_250` 287문항 전체의 표·`[도식 묘사]`·`<보기>` 스니펫을 기본 참조하도록 연결 완료.
 
 ### Phase 2-R2 (다음 실행 단계): 재정비된 2-Stage GEPA 실행 & 2차 인간 검수
