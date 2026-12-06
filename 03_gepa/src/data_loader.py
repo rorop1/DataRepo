@@ -37,9 +37,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "partial_ox_matrix",
         "material_type": "부분 결측 O/X 특징 매트릭스 (대상·특징 순서 없이 + '?' 결측 셀 포함)",
         "archetype_guide": (
-            "기출 패턴(mock-2025-06-g1-17, mock-2026-06-g1-23): 대상 A~C뿐만 아니라 특징 ㉠·㉡도 "
-            "순서 없이 제시하고, 표 일부 셀을 '?' 또는 'ⓐ'로 비워 교차 추론해야만 각 대상을 특정할 수 있게 설계하라. "
-            "교과서 정의 문장이나 핵심 용어를 그대로 나열하는 단순 짝짓기 표는 금지."
+            "대상 A~C와 특징 ㉠·㉡을 순서 없이 배치하고, 표 일부 셀을 '?' 또는 'ⓐ'로 비워 "
+            "두 가지 이상의 단서를 교차 추론해야만 각 대상을 특정할 수 있게 설계하라."
         ),
         "visual_complexity": "none",
         "difficulty_target": "중상 (2.5점, 교차 추론 및 부분 정보 복원)",
@@ -49,9 +48,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "constraint_puzzle",
         "material_type": "수량·조건 제약 역추론 표 (일부 조건·셀 의도적 생략)",
         "archetype_guide": (
-            "기출 패턴(kice-2028-sample-19, kice-2028-sample-24, mock-2025-06-g1-18): "
             "부품 수량 제약이나 실험 조건 일부를 의도적으로 생략해, 제시된 2개 이상의 단서를 결합해야만 "
-            "미지수나 최대/최소 조건을 역추론할 수 있게 설계하라. 모든 미지 기호는 반드시 <보기> 풀이에 사용되어야 한다."
+            "미지수나 최대/최소 조건을 역추론할 수 있게 설계하라. 모든 미지 기호는 반드시 <보기> 풀이에 사용되도록 연결하라."
         ),
         "visual_complexity": "none",
         "difficulty_target": "중상 (2.5점, 수량·조건 제약 다단계 역추론)",
@@ -61,9 +59,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "cross_unit_fusion",
         "material_type": "인접 단원·실생활 융합 자료 (예: 환경 변화×자연선택, 진단법×생체분자)",
         "archetype_guide": (
-            "기출 패턴(kice-2028-sample-04, mock-2026-09-g2-23, mock-2026-09-g2-22): "
-            "단일 교과서 예제에서 벗어나 통합과학 내 인접 개념(예: 엘니뇨×자연선택, PCR/신속항원×핵산/단백질, "
-            "발전 효율×단위 접두어)을 하나의 자연스러운 탐구/사례로 엮어 출제하라."
+            "통합과학 내 인접 개념(예: 엘니뇨×자연선택, PCR/신속항원×핵산/단백질, "
+            "발전 효율×단위 접두어)을 하나의 자연스러운 탐구·실생활 사례로 엮어 출제하라."
         ),
         "visual_complexity": "medium",
         "difficulty_target": "중상 (2.5점, 개념 융합 및 조건 적용)",
@@ -73,12 +70,10 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "verbalized_visual",
         "material_type": "복잡도별 텍스트 도식·그래프 묘사 ([도식 묘사] + 선형화 수치 표)",
         "archetype_guide": (
-            "MLR 10편(Lundgard 4-Level + DePlot + DIAGRAM Center Poet 무스포일러 원칙) 적용: "
-            "실제 그림/그래프 이미지 대신 [도식 묘사] 블록으로 시각 자료를 텍스트화하라.\n"
-            "  · Low(구조 모형: 사면체·DNA 가닥): Lundgard L1(구성 요소·연결 위상)만 건조하게 서술(정답 개념어 스포일러 금지).\n"
-            "  · Medium(2D 그래프: 세대별 빈도·분포 변화): DePlot 방식으로 축·단위 + 핵심 구간 수치 표로 선형화하되, "
-            "L3/L4 추세 해석은 절대 미리 써주지 말라.\n"
-            "  · High(복합 실험 장치): W3C/DAISY 2단 구조(전체 배치 요약 + 조건별 변화 표)."
+            "시각 자료는 [도식 묘사] 블록과 선형화 표로 텍스트화하라.\n"
+            "  · Low(구조 모형: 사면체·DNA 가닥): 관찰 가능한 구성 요소와 연결 위치만 건조하게 서술하라.\n"
+            "  · Medium(2D 그래프: 세대별 빈도·분포 변화): 축 이름·단위와 핵심 구간의 원시 수치 표만 제시하라.\n"
+            "  · High(복합 실험 장치): 전체 배치 요약과 조건별 측정 변화 표의 2단 구조로 서술하라."
         ),
         "visual_complexity": "medium",
         "difficulty_target": "중 (2.0점, 도식·그래프 텍스트 해석 및 추론)",
@@ -88,9 +83,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variant_id": "unified_realworld_spec",
         "material_type": "단일 실생활 기기·시스템 스펙/현상 자료 (복수 물리량·단위 상호작용)",
         "archetype_guide": (
-            "기출 패턴(mock-2026-06-g2-06, mock-2026-09-g2-02): 서로 무관한 3가지 상황을 나열하지 말고, "
-            "하나의 실생활 시스템(구간 단속, 전기차/전자기기, 탐사선, 측정 실험 등) 안에서 여러 물리량·단위가 "
-            "서로 연결·환산되도록 구성하라."
+            "하나의 통합된 실생활 시스템(구간 단속, 전기차/전자기기, 탐사선, 측정 실험 등) 안에서 "
+            "여러 물리량과 단위가 서로 연결·환산되도록 구성하라."
         ),
         "visual_complexity": "low",
         "difficulty_target": "중 (2.0점, 단일 맥락 내 자료 해석 및 단위 추론)",
@@ -162,7 +156,7 @@ class BatchTask:
             f"- 아키타입: `{self.variant_id}` — {self.material_type}\n"
             f"- 아키타입 설계 지침: {self.archetype_guide}\n"
             f"- 시각 자료 텍스트 묘사 복잡도: `{self.visual_complexity}` "
-            f"(이미지 파일 없이 [도식 묘사] 텍스트 또는 Markdown 표만으로 완결)\n"
+            f"(텍스트 기반 [도식 묘사]와 Markdown 표만으로 완결)\n"
             f"- 목표 난도 및 배점: {self.difficulty_target} ([{self.points}점])\n\n"
             f"[동일 성취기준 기출 참고 (추론 깊이 대조용)]\n{refs}"
         )
@@ -200,7 +194,7 @@ def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 380) -> str:
     else:
         text = str(q or "")
     text = " ".join(text.split())
-    prefix = f"({item.get('id', '')}, {item.get('score', '?')}점) "
+    prefix = f"[{item.get('score', '?')}점 기출] "
     return prefix + text[:max_chars] + ("..." if len(text) > max_chars else "")
 
 

@@ -136,11 +136,24 @@ def test_archetypes_and_past_items_attached():
 
 
 def test_generation_vs_audit_context_separation():
+    from evaluator import build_generation_prompt
+
     train_tasks, val_tasks = build_topic_disjoint_splits()
+    leak_tokens = [
+        "New Atlas", "Lundgard", "DePlot", "DIAGRAM Center", "MLR 10",
+        "mock-202", "kice-2028", "금지", "하지 마세요", "쓰지 마세요", "consensus_semi_verbs",
+    ]
+    instruction_only_pink_elephants = ["그림과 같이", "오른쪽 그림은"]
     for t in train_tasks + val_tasks:
         gen_ctx = t.to_generation_context()
         audit_ctx = t.to_audit_context()
+        full_gen_prompt = build_generation_prompt(SEED_CANDIDATE, t)
+        prompt_without_past_quotes = full_gen_prompt.split("[동일 성취기준 기출 참고")[0]
         assert "[허용 출제 범위 및 정량 상한]" in gen_ctx
         assert "[검수 전용 — 출제선 초과 판별 기준 (Audit Only)]" not in gen_ctx
         assert "forbidden_single_subject_tools" not in gen_ctx
         assert "[검수 전용 — 출제선 초과 판별 기준 (Audit Only)]" in audit_ctx
+        for tok in leak_tokens:
+            assert tok not in full_gen_prompt, f"Attention leak / pink elephant '{tok}' found in generation prompt for {t.task_id}"
+        for tok in instruction_only_pink_elephants:
+            assert tok not in prompt_without_past_quotes, f"Pink elephant '{tok}' found in generator instructions for {t.task_id}"
