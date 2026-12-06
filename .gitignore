@@ -18,12 +18,14 @@ Archive/
 02_curriculum/official_pdfs/*.pdf
 02_curriculum/textbooks/*.pdf
 
-# Reproducible binary assets in datasets (JSON/JSONL/MD/PY remain tracked)
+# Reproducible binary assets & transient extraction backups/checkpoints in datasets
 01_datasets/*/processed/images/*.png
 01_datasets/*/processed/images/*.jpg
 01_datasets/*/processed/figures/*.png
 01_datasets/*/processed/figures/**/*.png
 01_datasets/*/processed/db/*.db
+01_datasets/*/processed/json/*_backup.json
+01_datasets/*/processed/json/*_checkpoint.jsonl
 
 # Model weights, checkpoints & archives
 *.safetensors
