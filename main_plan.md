@@ -55,23 +55,18 @@
 - [x] 타 단원 Pink Elephant(232→0), `New Atlas`/`Part 2.x/3` 유령 인용(40→0), `consensus_semi_verbs` 스키마 용어(73→0), `generation_scope` 내 부정어·교과서 페이지 번호 전량 제거
 - [x] `03_gepa/src/` 생성기 프롬프트(`ARCHETYPES`, `SEED_CANDIDATE`, `to_generation_context`)에서 논문 인용·내부 기출 ID·부정 핑크코끼리 제거 및 회귀 테스트 확보 (`pytest` **168/168 PASS**)
 
-### Phase 2-Overhaul: GEPA 구조·기준 전면 재정비 & 기출 DB 정화 *(다음 세션 최우선 작업)*
-> **원칙:** Round 2 본 실행으로 넘어가기 전에, 아래 두 가지 기반 결함을 먼저 근본적으로 해결한다.
+### Phase 2-Overhaul: GEPA 구조·기준 전면 재정비 & 기출 DB 정화 *(완료)*
+- [x] **GEPA 파이프라인 구조 & 평가 기준 전면 개편 ([03_gepa/src/](file:///C:/Data/03_gepa/src), `pytest` 164/164 PASS):**
+  - **2-Stage `Z_core`/`Z_nuisance` 분리:** `z_core_design_prompt`(Stage 1 청사진) → `item_realization_prompt`(Stage 2 문항·보기·선지 구현) 2-컴포넌트 DD-GEPA 분리, 고정 JSON 스키마(`schemas.py`, `agy --json-schema`) 강제.
+  - **비왜곡 Gated Scoring:** L1 task-aware 하드게이트(`hard_gate.py`, `0.0`) → L2 CoT-First 블라인드 솔버(정답+ㄱ/ㄴ/ㄷ 개별 진위, `0.05~0.08`) → L3 유효성 3게이트(`0.10~0.15` 상한) → 통과 문항만 품질 4차원(`z_core_reasoning_depth` 등)으로 `0.20~1.00` 차등 채점 + 컴포넌트 귀속 `side_info`.
+  - **데이터 로더 & 실행기 정비:** 31개 성취기준 동적 분할(기본 Train 4 / Val 4), `runs/<run_id>/` 버전 격리 저장, 중복 val 평가 제거, `max_metric_calls=40` 기본값.
+- [x] **기출 250+37문항 텍스트 정화 & 무스포일러 도식 묘사 보강 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
+  - **`mocks2022_250/` (`250/250` 완료):** [clean_mocks250_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/clean_mocks250_agy.py)로 250문항 PNG 전수 대조·기호/분수/첨자/표/말풍선 복원 + `A: 123 / B: 80 / NONE: 47` 도식 묘사 203건 보강 → `v2_3_mocks_2022.json` & `mocks250.db` 동기화.
+  - **`kice2028_37/` (`32/32` 도판 완료):** [enrich_kice37_visuals_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/enrich_kice37_visuals_agy.py)로 `A: 28 / B: 4 / NONE: 5` 무스포일러 도식 묘사 32건(17번 수륙 분포 정밀 묘사, 20번 모눈종이 격자 좌표 전수 포함) 보강 → `v2_2_kice_2028_samples.json` & `pilot_kice25.json` & `pilot_kice25.db` 동기화.
+  - **GEPA 기본 기출 풀 연동:** `data_loader.py`에서 `kice2028_37 + mocks2022_250` 287문항 전체의 표·`[도식 묘사]`·`<보기>` 스니펫을 기본 참조하도록 연결 완료.
 
-1. **GEPA 파이프라인 구조 & 평가 기준 전면 뜯어고치기 ([03_gepa/](file:///C:/Data/03_gepa)):**
-   - 현재 `03_gepa/`의 임시방편적·부실한 구조와 평가 기준을 처음부터 다시 감사하고 재설계한다.
-   - 주요 점검·개편 대상:
-     - 생성 파이프라인 구조(컴포넌트 분리, 아키타입 강제 방식, 기출 스니펫 주입 방식 등)
-     - Layer 1~3 평가 기준(하드게이트 규칙, 블라인드 솔버 판정 로직, Judge 4차원 루브릭·가중치·이진 기준의 변별력 및 인간 기준 정합성)
-     - GEPA 최적화 루프(반성 피드백 구조, train/val 분할, 후보 진화 기준)
-2. **기출 데이터셋 텍스트 추출 DB·JSON 품질 정화 ([01_datasets/](file:///C:/Data/01_datasets)):**
-   - **`mocks2022_250/` (학평 250문항 추출 DB/JSON — 우선 정화):**
-     - `kice2028_37/`(평가원 예시 37문항) 대비 텍스트 깨짐, 누락, 오염이 다수 존재함.
-     - `mocks250.db` 및 `v2_3_mocks_2022.json`의 깨진 텍스트·누락 보기/선지·오염 항목을 전수 진단하고 재추출/정화하여 37문항 수준으로 품질을 끌어올린다.
-   - **`legacy_kice_10yr/` (평가원 2018~2027 과탐 10년 기출 — 후속 정비):**
-     - 현재 원본 PDF(240개)와 도판 PNG(4,212장) 위주로 적재되어 있으며, 250문항 정화 이후 텍스트·문항 구조 추출 및 정제 파이프라인을 적용해 고품질 기출 풀로 확장한다.
-
-### Phase 2-R2 (보류 → Overhaul 이후 실행): 재정비된 GEPA 실행 & 2차 인간 검수
-1. `Phase 2-Overhaul` 완료 후 새 GEPA 구조·정화된 기출 DB 기준으로 본 실행 및 2차 인간 검수 진행.
+### Phase 2-R2 (다음 실행 단계): 재정비된 2-Stage GEPA 실행 & 2차 인간 검수
+1. `python 03_gepa/src/run_gepa.py --mode baseline --run-name r2_baseline` → `python 03_gepa/src/run_gepa.py --mode gepa --run-name r2_overhaul` 실행 및 2차 인간 검수 진행.
 2. 2.5점 고난도 문항 추론 깊이 A/B 비교 (`Hydrogen Low` vs `Hydrogen Medium`).
-3. **Phase 3 (확장):** 1배치 품질이 안정화되면 나머지 성취기준(31개 전체)으로 확장하고, 대량 배치 시 `agy_lm.py` 한 곳만 Vertex AI Gemini API(GCP `$600` 크레딧)로 교체 + `Parallel Proposals`(`PxNSampling`) 활성화.
+3. **`legacy_kice_10yr/` (후속 확장):** 2018~2027 과탐 10년 기출 PDF(240개)·도판(4,212장)에 동일 `agy -p` 정제 파이프라인 적용.
+4. **Phase 3 (확장):** 1배치 품질이 안정화되면 나머지 성취기준(31개 전체)으로 확장하고, 대량 배치 시 `agy_lm.py` 한 곳만 Vertex AI Gemini API(GCP `$600` 크레딧)로 교체 + `Parallel Proposals`(`PxNSampling`) 활성화.

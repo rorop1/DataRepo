@@ -5,19 +5,21 @@
 
 ---
 
-## 현재 상태 (Option A 5폴더 재편 + 루브릭 Dual-Channel 정화 완료 · 다음 단계: GEPA 구조 정비 & 기출 DB 정화)
+## 현재 상태 (GEPA 2-Stage 구조 개편 + 250+37 기출 DB 정화·도식 보강 완료 · 다음 단계: Round 2 본 실행)
 
-- **교육과정 루브릭 & 프롬프트 위생 정화 완료 (`722046b`, `8a7cf4f`, `pytest` 168/168 passed):**
+- **GEPA 파이프라인 구조 전면 개편 완료 ([03_gepa/src/](file:///C:/Data/03_gepa/src), `pytest` 164/164 passed, `agy --json-schema` 스모크 통과):**
+  - **2-Stage `Z_core`/`Z_nuisance` 분리:** Stage 1(`z_core_design_prompt`, 추론·마스킹·함정 청사진) → Stage 2(`item_realization_prompt`, 문항·보기·선지 구현)로 진짜 DD-GEPA 2-컴포넌트 분리. 출력 스키마(`schemas.py`)는 `agy --json-schema` 고정 계약으로 격리해 진화 예산 낭비 제거.
+  - **비왜곡 Gated Scoring 도입:** L1(`hard_gate.py`, task-aware 배점/아키타입/미지 기호 검증) 실패 `0.0`, L2(CoT-First 블라인드 솔버, 정답+ㄱ/ㄴ/ㄷ 개별 진위 대조) 실패 `0.05~0.08`, L3 유효성 3게이트 실패 `0.10~0.15` 상한. 통과 문항만 품질 4차원(`z_core_reasoning_depth` 등)으로 `0.20~1.00` 변별.
+  - **데이터 로더·실행기 정비:** 31개 성취기준 동적 지원(기본 Train 4 / Val 4), 정화된 `kice2028_37 + mocks2022_250` 표·`[도식 묘사]`·`<보기>` 구조 보존 스니펫 기본 사용(`visual_grade == "C"` 자동 제외), `runs/<run_id>/` 버전 격리 저장 및 중복 val 평가 제거.
+- **기출 250+37문항 텍스트 정화 & 무스포일러 도식 묘사 보강 완료 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
+  - `mocks2022_250/` (`250/250`, QA 오류 `0건`): `A: 123 / B: 80 / NONE: 47` (`C: 0`, 무스포일러 `figure_description` 203건), [v2_3_mocks_2022.json](file:///C:/Data/01_datasets/mocks2022_250/processed/json/v2_3_mocks_2022.json) 및 `mocks250.db` 250행 동기화 완료 (원본 백업 보존).
+  - `kice2028_37/` (`32/32` 도판 보강, QA 오류 `0건`): `A: 28 / B: 4 / NONE: 5` (`C: 0`, 무스포일러 `figure_description` 32건 — 17번 수륙 분포 정밀 묘사·20번 모눈종이 격자 좌표 전수 포함), [v2_2_kice_2028_samples.json](file:///C:/Data/01_datasets/kice2028_37/processed/json/v2_2_kice_2028_samples.json)·[pilot_kice25.json](file:///C:/Data/01_datasets/kice2028_37/processed/db/pilot_kice25.json)·`pilot_kice25.db` 동기화 완료.
+  - 구 C등급 31건 보강 육안 검수 뷰어: [c_grade_visual_review.html](file:///C:/Data/01_datasets/c_grade_visual_review.html)
+- **교육과정 루브릭 & 프롬프트 위생 정화 완료 (`722046b`, `8a7cf4f`):**
   - [02_curriculum/standards/](file:///C:/Data/02_curriculum/standards): 31개 성취기준 전체를 **`generation_scope`**(100% 긍정, 생성기 전용) / **`audit_guards`**(단원 직결 경계, 검수기 전용) Dual-Channel 스키마로 분리.
-  - 타 단원 Pink Elephant(232→0), `New Atlas`/`Part 2.x/3` 유령 인용(40→0), `consensus_semi_verbs` 스키마 용어(73→0), `generation_scope` 내 부정어·교과서 페이지 번호(0건) 전량 제거.
-  - [03_gepa/src/](file:///C:/Data/03_gepa/src): `to_generation_context()` / `to_audit_context()` 분리 및 생성기 프롬프트 내 논문명·내부 기출 ID·부정 핑크코끼리 제거.
-- **Phase 2 Round 1 완료 ([03_gepa/](file:///C:/Data/03_gepa)):**
-  - API 키 없이 로컬 `agy -p` 3단 모델 분리(생성 `Hydrogen Low` / 솔버·Judge `Hydrogen Medium` / 반성 `Neon Medium`)로 End-to-End GEPA 1차 파일럿 완료 (`Baseline 0.4188 → GEPA 0.8688`, Batch 1 평균 `0.8958`, [batch1_exam.md](file:///C:/Data/03_gepa/runs/batch1_exam.md)).
-- **다음 세션 우선 작업 (Round 2 본 실행 전 선행 정비 — 상세는 [main_plan.md](file:///C:/Data/main_plan.md)):**
-  1. **GEPA 구조·평가 기준 전면 재정비 (`03_gepa/`):** 현재 파이프라인의 부실한 구조, 컴포넌트 설계, Layer 1~3 평가 기준·가중치·Judge 루브릭을 근본적으로 뜯어고치는 정비 단계 먼저 수행.
-  2. **기출 데이터셋 텍스트 추출 DB 정화 (`01_datasets/`):**
-     - `mocks2022_250/`: 37문항(`kice2028_37`) 대비 텍스트 깨짐·누락·오염이 있는 250문항 추출 DB/JSON 정비.
-     - `legacy_kice_10yr/`: 평가원 2018~2027 과탐 10년 기출 추후 정비 대상 편입.
+- **다음 우선 작업 (상세는 [main_plan.md](file:///C:/Data/main_plan.md)):**
+  1. **Round 2 GEPA 본 실행:** `python 03_gepa/src/run_gepa.py --mode gepa --run-name r2_overhaul`
+  2. **추후 확장:** `legacy_kice_10yr/`(2018~2027 과탐 10년 기출) 텍스트·도판 정제 파이프라인 적용.
 
 ---
 
@@ -57,9 +59,9 @@ C:\Data/
 │   ├── official_pdfs/                              # 교육과정·성취수준 PDF + Atlas 42p 분석서 (1부)
 │   └── textbooks/                                  # 22개정 통합과학1·2 5종 교과서 10권 PDF
 ├── 03_gepa/                                        # [GEPA 실행 코드·테스트·실험 결과 전용]
-│   ├── src/                                        # agy_lm.py, data_loader.py, evaluator.py, run_gepa_batch1.py
-│   ├── tests/                                      # test_batch1.py (pytest 12/12 passed)
-│   └── runs/                                       # baseline/gepa 결과, batch1_exam.md, 검수 시트
+│   ├── src/                                        # agy_lm.py, schemas.py, prompts.py, data_loader.py, hard_gate.py, judges.py, evaluator.py, run_gepa.py
+│   ├── tests/                                      # test_batch1.py (pytest 통과)
+│   └── runs/                                       # 버전별 runs/<run_id>/ 결과물 & 검수 시트
 ├── 04_docs_refs/                                   # [문서·가이드·논문·외부 레퍼런스]
 │   ├── guides/                                     # z_core_nuisance_guide.md, extraction_qa/, intent/, git_tracking_policy.md
 │   ├── gepa_ref/                                   # GEPA 공식 레포·논문·튜토리얼
