@@ -109,7 +109,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "제임스웹 우주 망원경 사진",
+      "figure_description": "제임스웹 우주 망원경의 모습.",
       "extraction_notes": "밑줄 범위(㉠ [밑줄: 지름], ㉡ [밑줄: 면적]) 및 윗첨자(m²) 복원, 제임스웹 우주 망원경 삽화는 C등급"
     },
     "answer": "⑤",
@@ -238,8 +238,8 @@
           "page": 1
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "자연 현상 세 가지 삽화",
+      "visual_grade": "A",
+      "figure_description": "자연 현상을 나타낸 세 개의 그림이다. (가)는 '낮 동안 태양의 위치 변화'로 지면 위의 나무 위로 태양이 왼쪽에서 위쪽을 거쳐 오른쪽으로 이동하는 경로가 화살표로 표시되어 있다. (나)는 '사람의 심장 박동'으로 사람 윤곽선 안에 심장이 그려져 있으며, (다)는 '세슘 원자에서 나오는 빛(전자기파)의 진동'으로 둥근 입자 오른쪽으로 물결 모양의 파동과 진행 방향 화살표가 나타나 있다.",
       "extraction_notes": "하단 질문 문장('<보기>에서 있는 대로 고른 것은? [1.5점]') 누락 복원."
     },
     "answer": "①",
@@ -845,8 +845,8 @@
           "page": 3
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "원자 모형 다섯 개",
+      "visual_grade": "A",
+      "figure_description": "선택지 ①~⑤에 중심의 원자핵을 둘러싼 동심원 궤도와 검은 점으로 표시된 전자 배치 모형이 제시되어 있다. ①은 2개의 궤도에 안쪽부터 2개, 1개의 점이, ②는 3개의 궤도에 안쪽부터 2개, 8개, 1개의 점이 배치되어 있다. ③은 3개의 궤도에 2개, 8개, 2개, ④는 3개의 궤도에 2개, 8개, 7개, ⑤는 4개의 궤도에 2개, 8개, 8개, 1개의 점이 배치되어 있다.",
       "extraction_notes": "위첨자(X⁺, Cl⁻) 정규화 및 선지가 이미지 전용 원자 모형이므로 visual_grade C로 분류."
     },
     "answer": "②",
@@ -1400,7 +1400,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "규소와 규산염 광물 사진",
+      "figure_description": "(가) 규소 덩어리와 (나) 규산염 광물 결정의 흑백 사진.",
       "extraction_notes": "하단 발문 및 배점 복원, (가)와 (나)가 실사 사진이므로 visual_grade를 C로 분류하고 visual_desc를 빈 문자열로 처리"
     },
     "answer": "⑤",
@@ -1818,7 +1818,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "자연 규모 비교 삽화",
+      "figure_description": "적혈구와 각 선지 대상(수소 원자, 고양이, 산, 지구, 은하)을 나타낸 삽화",
       "extraction_notes": "적혈구 지름(7×10⁻⁶ m) 위첨자 정규화 및 선지별 삽화 확인"
     },
     "answer": "①",
@@ -2810,7 +2810,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "높이뛰기 착지 삽화",
+      "figure_description": "높이뛰기 선수가 매트에 착지하는 삽화",
       "extraction_notes": "선지 텍스트의 띄어쓰기를 복원하고, 삽화는 단순 장식이므로 visual_grade를 C로 분류함."
     },
     "answer": "③",
@@ -3680,7 +3680,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "마그네슘 연소 실험 삽화",
+      "figure_description": "알코올램프로 마그네슘을 가열하는 실험 삽화",
       "extraction_notes": "실험 과정 삽화는 단순 장식 성격이므로 visual_grade를 C, visual_desc를 빈 문자열로 처리. 화학식 아래첨자 O₂ 정규화."
     },
     "answer": "②",
@@ -3747,7 +3747,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "과속경보시스템 전광판 삽화",
+      "figure_description": "제한 속도와 현재 속도를 표시한 과속경보시스템 전광판 삽화",
       "extraction_notes": "㉠ 밑줄 범위('㉠ [밑줄: 빛]') 복원. 우측 표지판 삽화는 단순 장식 삽화이므로 visual_grade C, visual_desc 빈 문자열 처리."
     },
     "answer": "④",
@@ -3946,7 +3946,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "반도체와 소자 삽화",
+      "figure_description": "순수한 반도체와 반도체 소자 부품을 나타낸 삽화",
       "extraction_notes": "밑줄 범위(㉠ 불순물, ㉡ 반도체 소자) 복원 및 문항 번호·배점 제거, visual_grade C 분류"
     },
     "answer": "④",
@@ -4015,8 +4015,8 @@
           "page": 3
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "체온 측정 삽화",
+      "visual_grade": "A",
+      "figure_description": "왼쪽에는 한 사람이 다른 사람의 이마에 손을 대어 온도를 가늠하는 모습과 함께 '㉠ 손을 대어 온도를 가늠한다.'라는 설명이 있다. 오른쪽에는 한 사람의 이마 근처에 비접촉식 디지털 온도계를 대고 측정하는 모습(화면에 36.5가 표시됨)과 함께 '㉡ 디지털 온도계로 온도를 측정한다.'라는 설명이 나란히 제시되어 있다.",
       "extraction_notes": "그림 하단 캡션(㉠ 손을 대어 온도를 가늠한다., ㉡ 디지털 온도계로 온도를 측정한다.) 및 밑줄 범위 복원, visual_grade C 분류"
     },
     "answer": "⑤",
@@ -4149,8 +4149,8 @@
           "page": 3
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "매트에 넘어지는 삽화",
+      "visual_grade": "A",
+      "figure_description": "두 개의 매트가 나란히 놓여 있고 그 사이의 틈새에 발이 걸려 앞으로 넘어지는 사람의 연속 동작이 점선으로 그려져 있다. 마지막 동작에서는 사람이 오른쪽 매트 위에 두 손과 무릎을 짚고 엎어진 채 당황한 표정을 짓고 있으며, 아래쪽에는 두 매트를 가리키는 '매트' 지시선이 있다.",
       "extraction_notes": "bogi ㄱ의 불필요한 띄어쓰기('현상 이다.' -> '현상이다.') 교정, visual_grade C 분류"
     },
     "answer": "③",
@@ -5279,8 +5279,8 @@
           "page": 1
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "전기 자전거 탑승 삽화",
+      "visual_grade": "A",
+      "figure_description": "헬멧과 가방을 착용한 사람이 페달 보조형 전기 자전거를 타는 그림 주위에 세 개의 설명이 지시선으로 연결되어 있다. 팔 부분은 '근육에서 ㉠ 포도당을 이용한 세포호흡을 통해 근육 운동에 필요한 에너지를 얻는다.', 안장 뒤쪽 배터리는 '㉡ 배터리에서 생성되는 전기 에너지로 전동기를 회전시켜 바퀴가 쉽게 굴러가도록 할 수 있다.', 아래쪽 체인은 '철로 만든 체인은 시간이 지날수록 공기 중의 산소와 반응하면서 ㄷ 붉은색의 녹이 슨다.'로 연결되어 있다.",
       "extraction_notes": "㉠ [밑줄: 포도당을 이용한 세포호흡], ㉡ [밑줄: 배터리에서 생성되는 전기 에너지], ㉢ [밑줄: 붉은색의 녹] 밑줄 범위를 이미지와 대조하여 복원함. 삽화는 단순 장식이므로 visual_grade C로 분류함."
     },
     "answer": "④",
@@ -6446,7 +6446,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "스마트 워치 착용 삽화",
+      "figure_description": "화면에 심박수 '98 bpm'이 표시된 손목 착용 스마트 워치 삽화이다.",
       "extraction_notes": "자료 박스 내 밑줄(㉠, ㉡) 및 하단 발문/배점 복원, 단순 장식 삽화 C등급 판정"
     },
     "answer": "⑤",
@@ -6785,7 +6785,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "산 정상부 호수 삽화",
+      "figure_description": "호수가 있는 'A의 정상부' 산 지형 삽화이다.",
       "extraction_notes": "산 A의 정상부 삽화가 포함되어 있으나 단순 장식 삽화이므로 visual_grade를 C로 분류함. ㉠ 밑줄 범위('기온') 및 누락된 하단 발문('[1.5점]')을 복원함."
     },
     "answer": "④",
@@ -7105,8 +7105,8 @@
           "page": 2
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "손가락 혈액으로 혈당을 측정하는 디지털 혈당 측정기 삽화",
+      "visual_grade": "A",
+      "figure_description": "혈액 방울이 맺힌 손가락 끝을 혈당 측정기의 시험지에 가까이 대고 있는 모습을 나타낸 그림이다. 혈당 측정기의 화면에는 '98 mg/dL'이라는 수치가 디지털 숫자로 표시되어 있다.",
       "extraction_notes": "누락된 하단 발문과 ㉠ [밑줄: 농도], ㉡ [밑줄: 효소] 밑줄 범위를 복원함. 삽화는 단순 장식 삽화이므로 visual_grade를 C로 분류함."
     },
     "answer": "④",
@@ -9388,8 +9388,8 @@
           "page": 4
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "실험 전후 적혈구 모양 변화를 나타낸 표",
+      "visual_grade": "A",
+      "figure_description": "실험 결과를 나타낸 표로, 세로축은 과정 (가), (다), 가로축은 표본 Ⅰ, Ⅱ, Ⅲ으로 구분되어 있다. (가)에서는 Ⅰ, Ⅱ, Ⅲ 모두 가운데가 오목한 원반 모양의 정상 적혈구 그림이 제시되어 있다. (다)에서는 Ⅰ이 '부풀어 오름'이라는 문구와 함께 둥글게 팽창한 모양, Ⅱ가 '쭈그러듦'이라는 문구와 함께 불규칙하게 수축한 모양, Ⅲ이 '변화 없음'이라는 문구와 함께 (가)와 같은 모양으로 나타나 있다.",
       "extraction_notes": "실험 결과 표 및 하단 단서 '(단, 제시된 조건 이외의 다른 조건은 동일하다.)' 복원 완료."
     },
     "answer": "①",
@@ -10135,7 +10135,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "진동하는 그네와 자전하는 지구·인공위성 삽화",
+      "figure_description": "진동하는 그네를 타는 아이(가)와 자전축을 중심으로 회전하는 지구 및 인공위성(나)을 나타낸 그림이다.",
       "extraction_notes": "표 구조 복원 및 아래첨자(t₁, t₂, L₁, L₂) 정규화, 문항 번호 및 배점 분리"
     },
     "answer": "②",
@@ -11809,7 +11809,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "광물 X 덩어리와 태양 전지판 삽화",
+      "figure_description": "고체 덩어리 X와 격자무늬 패널 형태의 태양 전지를 나란히 나타낸 그림이다.",
       "extraction_notes": "그림 아래 라벨(X, 태양 전지) 및 하단 발문('X로 가장 적절한 것은?') 복원 완료."
     },
     "answer": "③",
@@ -12646,8 +12646,8 @@
           "page": 3
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "조개 껍데기 생장 정도를 비교한 현미경 사진",
+      "visual_grade": "A",
+      "figure_description": "(가), (나), (다) 세 개의 상자 안에 각각 100μm 길이의 축척 막대와 함께 조개 껍데기 사진이 제시되어 있다. 조개 껍데기의 크기는 (가)가 가장 크고, (나)가 중간 크기이며, (다)가 가장 작다.",
       "extraction_notes": "화학식 아래첨자/윗첨자(CO₂, H₂CO₃, HCO₃⁻, CO₃²⁻, CaCO₃)와 ㉠, ㉢의 밑줄 범위를 복원하고, 누락된 하단 발문 및 '(단, 제시된 조건 이외는 고려하지 않는다.) [2.5점]' 단서를 추가함."
     },
     "answer": "③",
@@ -12723,8 +12723,8 @@
           "page": 4
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "적혈구 변화 실험 결과 삽화",
+      "visual_grade": "A",
+      "figure_description": "[실험 결과] 표에 시험관 Ⅰ, Ⅱ, Ⅲ의 적혈구 관찰 결과가 그림과 함께 제시되어 있다. 시험관 Ⅰ에서는 가운데가 오목한 원반 모양의 적혈구가 '변화가 거의 없었다.'로, 시험관 Ⅱ에서는 둥글고 팽팽하게 커진 적혈구가 '부풀어 올랐다.'로, 시험관 Ⅲ에서는 표면이 뾰족하게 오그라든 적혈구가 '쭈그러들었다.'로 나타나 있다.",
       "extraction_notes": "[실험 결과] 표를 Markdown 표로 복원하고, 누락된 하단 발문 및 '(단, 제시된 조건 이외의 다른 조건은 동일하다.) [2점]' 단서를 추가함."
     },
     "answer": "④",
@@ -13273,7 +13273,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "신속항원검사와 PCR 검사 삽화",
+      "figure_description": "신속항원검사 키트와 PCR 검사 장비 삽화.",
       "extraction_notes": "누락된 하단 질문 복원. 그림은 '신속항원검사' 키트와 'PCR 검사' 장비의 단순 삽화이므로 visual_grade를 C로 분류함."
     },
     "answer": "②",
@@ -13553,7 +13553,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "모래시계와 원자시계 삽화",
+      "figure_description": "모래시계 A와 원자시계 B의 모습을 나타낸 삽화.",
       "extraction_notes": "PNG 육안 대조 완료. 누락된 하단 발문('<보기>에서 있는 대로 고른 것은? [1.5점]') 복원. A, B는 단순 삽화이므로 visual_grade C 처리."
     },
     "answer": "①",
@@ -14351,8 +14351,8 @@
           "page": 3
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "운동 경기 선수들 삽화",
+      "visual_grade": "A",
+      "figure_description": "(가)는 축구 선수가 바닥에 놓인 정지한 공 옆에 서서 내려다보는 모습이다. (나)는 육상 선수가 결승선 테이프를 끊은 뒤에도 앞으로 계속 달려 나가는 모습으로, 결승선 통과 직전 위치가 점선으로 함께 표시되어 있다. (다)는 포수 장비를 착용한 야구 선수가 공을 받으며 글러브를 몸 쪽으로 뒤로 빼는 모습으로, 글러브의 이동 전 위치가 점선으로 표시되어 있다.",
       "extraction_notes": "기존 추출에서 누락된 (가), (나), (다) 그림 캡션 및 하단 발문('이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]')을 복원함. 그림은 단순 삽화이므로 visual_grade를 C로 분류함."
     },
     "answer": "③",
@@ -14419,7 +14419,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "구피 삽화",
+      "figure_description": "반점이 있는 구피 한 마리 삽화.",
       "extraction_notes": "밑줄 범위('㉠ [밑줄: 반점 수의 차이]'), 네모 박스('[ⓐ]'), 하단 발문 및 단서('(단, 제시된 조건 이외는 고려하지 않는다.) [1.5점]')를 복원함."
     },
     "answer": "③",
@@ -14807,7 +14807,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "압축 천연가스 버스 삽화",
+      "figure_description": "압축 천연가스(CNG) 버스 그림",
       "extraction_notes": "㉠ 밑줄 범위('메테인(CH₄)의 연소 반응'), 화학식 아래첨자(CH₄), 하단 발문·배점([1.5점])을 복원함. 버스 삽화는 단순 장식 삽화이므로 visual_grade는 C로 분류함."
     },
     "answer": "①",
@@ -15621,7 +15621,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "수국 꽃 삽화",
+      "figure_description": "수국 꽃과 잎 그림",
       "extraction_notes": "밑줄 범위(㉠ [밑줄: 토양의 성질에 따라 꽃색이 달라진다.]) 복원 완료. 우측 수국 삽화는 단순 장식 삽화로 visual_grade C 처리."
     },
     "answer": "⑤",
@@ -16207,7 +16207,7 @@
         }
       ],
       "visual_grade": "B",
-      "figure_description": "방역복 차림으로 바닥에 가루를 뿌리는 사람 삽화",
+      "figure_description": "방역복을 입은 사람이 바닥에 가루를 뿌리는 그림",
       "extraction_notes": "OK"
     },
     "answer": "①",
@@ -16343,8 +16343,8 @@
           "page": 5
         }
       ],
-      "visual_grade": "B",
-      "figure_description": "PCR 장치 삽화",
+      "visual_grade": "A",
+      "figure_description": "왼쪽 표에는 검사 (가)와 (나)에서 검출되는 물질이 각각 '병원체의 핵산'과 '병원체의 ㉠단백질'로 제시되어 있다. 오른쪽 그림에는 'PCR 장치'가 나타나 있으며, 전면 화면에 '설정 온도 55℃'가 표시되어 있고 화면 오른쪽에는 원형 버튼 4개가, 장치 상단에는 열린 덮개와 작은 홈들이 있는 구조가 그려져 있다.",
       "extraction_notes": "OK"
     },
     "answer": "④",

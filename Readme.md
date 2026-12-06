@@ -12,7 +12,7 @@
   - **비왜곡 Gated Scoring 도입:** L1(`hard_gate.py`, task-aware 배점/아키타입/미지 기호 검증) 실패 `0.0`, L2(CoT-First 블라인드 솔버, 정답+ㄱ/ㄴ/ㄷ 개별 진위 대조) 실패 `0.05~0.08`, L3 유효성 3게이트 실패 `0.10~0.15` 상한. 통과 문항만 품질 4차원(`z_core_reasoning_depth` 등)으로 `0.20~1.00` 변별.
   - **데이터 로더·실행기 정비:** 31개 성취기준 동적 지원(기본 Train 4 / Val 4), 정화된 `kice2028_37 + mocks2022_250` 표·`[도식 묘사]`·`<보기>` 구조 보존 스니펫 기본 사용(`visual_grade == "C"` 자동 제외), `runs/<run_id>/` 버전 격리 저장 및 중복 val 평가 제거.
 - **기출 250+37문항 텍스트 정화 & 무스포일러 도식 묘사 보강 완료 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
-  - `mocks2022_250/` (`250/250`, QA 오류 `0건`): `A: 123 / B: 80 / NONE: 47` (`C: 0`, 무스포일러 `figure_description` 203건), [v2_3_mocks_2022.json](file:///C:/Data/01_datasets/mocks2022_250/processed/json/v2_3_mocks_2022.json) 및 `mocks250.db` 250행 동기화 완료 (원본 백업 보존).
+  - `mocks2022_250/` (`250/250`, QA 오류 `0건`): `A: 134 / B: 69 / NONE: 47` (`C: 0`, 무스포일러 `figure_description` 203건), [v2_3_mocks_2022.json](file:///C:/Data/01_datasets/mocks2022_250/processed/json/v2_3_mocks_2022.json) 및 `mocks250.db` 250행 동기화 완료 (원본 백업 보존).
   - `kice2028_37/` (`32/32` 도판 보강, QA 오류 `0건`): `A: 28 / B: 4 / NONE: 5` (`C: 0`, 무스포일러 `figure_description` 32건 — 17번 수륙 분포 정밀 묘사·20번 모눈종이 격자 좌표 전수 포함), [v2_2_kice_2028_samples.json](file:///C:/Data/01_datasets/kice2028_37/processed/json/v2_2_kice_2028_samples.json)·[pilot_kice25.json](file:///C:/Data/01_datasets/kice2028_37/processed/db/pilot_kice25.json)·`pilot_kice25.db` 동기화 완료.
   - 구 C등급 31건 보강 육안 검수 뷰어: [c_grade_visual_review.html](file:///C:/Data/01_datasets/c_grade_visual_review.html)
 - **교육과정 루브릭 & 프롬프트 위생 정화 완료 (`722046b`, `8a7cf4f`):**
