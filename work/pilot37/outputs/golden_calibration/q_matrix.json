@@ -1,0 +1,47 @@
+{
+  "schema_version": "v1.0-draft",
+  "scope": "S0.5 golden calibration (3 items + 1 contrast pair)",
+  "max_active_slots": 6,
+  "concepts": [
+    "10통과2-01-04.a",
+    "10통과2-01-04.b",
+    "10통과2-01-04.c",
+    "10통과1-03-04.a",
+    "10통과1-03-04.b",
+    "10통과1-03-05.a",
+    "10통과1-03-06.a",
+    "INQ-01"
+  ],
+  "items": {
+    "kice-2028-sample-24": {
+      "active_concepts": [
+        "10통과2-01-04.a",
+        "10통과2-01-04.b",
+        "10통과2-01-04.c"
+      ],
+      "binary_vector": [1, 1, 1, 0, 0, 0, 0, 0]
+    },
+    "kice-2028-sample-18": {
+      "active_concepts": [
+        "10통과1-03-04.a",
+        "10통과1-03-04.b"
+      ],
+      "binary_vector": [0, 0, 0, 1, 1, 0, 0, 0]
+    },
+    "kice-2028-sample-23": {
+      "active_concepts": [
+        "10통과1-03-05.a",
+        "10통과1-03-06.a",
+        "INQ-01"
+      ],
+      "binary_vector": [0, 0, 0, 0, 0, 1, 1, 1]
+    },
+    "kice-2028-sample-23-c1": {
+      "active_concepts": [
+        "10통과1-03-05.a",
+        "INQ-01"
+      ],
+      "binary_vector": [0, 0, 0, 0, 0, 1, 0, 1]
+    }
+  }
+}

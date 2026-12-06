@@ -1,0 +1,73 @@
+[
+  {
+    "task_id": "val_10통과1-02-05_table_comparison",
+    "standard_id": "10통과1-02-05",
+    "auto_score": 0.9,
+    "auto_failed_dimensions": [
+      "novelty_and_kice_style"
+    ],
+    "auto_feedback": "[novelty_and_kice_style FAIL] 표에 '아미노산', '뉴클레오타이드' 및 교과서 정의 문장을 그대로 노출한 채 ㉠~㉢만 단순 마스킹하여 자료 해석·추론 깊이 없이 교과서 개념을 1:1로 짝짓기하는 수준에 머물러 있습니다. 평가원 문항처럼 특징 유무(O/X) 매트릭스나 부분 정보 생략·간접 단서 조합을 통해 A~C를 특정하도록 자료 구조를 재설계해야 합니다.\n[TOP FIX] 표에서 '아미노산', '뉴클레오타이드'와 교과서 정의 문장을 직접 제시하고 ㉠~㉢만 가리는 단순 마스킹 짝짓기를 폐기하고, 특징 유무(O/X) 매트릭스나 일부 셀 생략·간접 단서 조합을 통해 물질 A~C를 추론하게 하도록 자료 제시 방식을 수정하세요.",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  },
+  {
+    "task_id": "val_10통과1-02-05_experiment_or_case",
+    "standard_id": "10통과1-02-05",
+    "auto_score": 0.9,
+    "auto_failed_dimensions": [
+      "novelty_and_kice_style"
+    ],
+    "auto_feedback": "[novelty_and_kice_style FAIL] 교과서 정의를 그대로 나열한 표에서 핵심 용어만 ㉠~㉢, ⓐ, ⓑ로 단순 마스킹하여 짝짓기 수준에 머물렀으며(심지어 ㉡은 선지에서 활용조차 안 됨), 2.5점 중상 난도와 탐구·사례 자료 조건에 걸맞은 부분 정보 생략이나 O/X 매트릭스 기반 복합 추론이 전혀 구현되지 않았습니다.\n[TOP FIX] 단순 개념 마스킹(㉠~㉢) 짝짓기 표를 폐기하고, 탐구 실험 결과나 O/X 특징 매트릭스의 일부 셀·조건을 의도적으로 비워 수험생이 간접 단서를 교차 추론해야 물질과 특징을 특정할 수 있는 2.5점 수준의 자료로 재설계하세요.",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  },
+  {
+    "task_id": "val_10통과2-01-02_table_comparison",
+    "standard_id": "10통과2-01-02",
+    "auto_score": 0.775,
+    "auto_failed_dimensions": [
+      "scientific_rigor",
+      "novelty_and_kice_style"
+    ],
+    "auto_feedback": "[scientific_rigor FAIL] 표의 (나) 지역에서 종 A 개체 수가 70이고 잎 표면에 털이 많은 개체 비율이 85%로 제시되어 있는데, 70 × 0.85 = 59.5로 실제 개체 수가 정수로 떨어지지 않는 수치 오류가 있다.\n[novelty_and_kice_style FAIL] 인간 검수자 기준에서 실패 사례로 명시한 '25/25/25/25 vs 85/5/5/5'와 사실상 동일한 단편적 개체 수 표(25/25/25/25 vs 70/10/10/10)를 사용하여 자료 해석의 추론 깊이가 지나치게 낮고, ㄱ 선지는 표 자료 없이도 텍스트만으로 판별 가능하다.\n[TOP FIX] 25/25/25/25 vs 70/10/10/10 같은 단순 교과서형 개체 수 표를 폐기하고, 세대 변화나 환경 변화에 따른 비율 추이·일부 셀 생략 등 다단계 추론이 필요하며 개체 수가 정수로 맞아떨어지는 자료로 재설계하라.",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  },
+  {
+    "task_id": "val_10통과2-01-02_experiment_or_case",
+    "standard_id": "10통과2-01-02",
+    "auto_score": 0.9,
+    "auto_failed_dimensions": [
+      "novelty_and_kice_style"
+    ],
+    "auto_feedback": "[novelty_and_kice_style FAIL] 2.5점(중상) 문항임에도 단서 한 줄과 1세대 생존 수만으로 ㉠·㉡과 A~C가 즉각 1:1 짝짓기되며, 표에 뚫어둔 ⓐ, ⓑ 빈칸이 ㄱ~ㄷ 어느 선지 풀이에도 전혀 쓰이지 않는(ㄷ은 표의 A=2, B=10만으로도 즉시 판별됨) 장식용 마스킹에 그쳐 추론 깊이가 지나치게 낮다. 또한 교과서 기본 모의실험을 단순 재현하는 데 그쳐 조건 변형 적용이나 매력적 오답 설계가 부족하다.\n[TOP FIX] 표의 미지수(ⓐ, ⓑ)나 생략된 조건을 직접 추론해야만 <보기> 선지의 참·거짓을 판별할 수 있도록 자료와 선지를 긴밀히 연계하고, 세대 중 환경 변화나 새로운 조건 변형을 도입해 2.5점에 걸맞은 추론 깊이를 확보하세요.",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  },
+  {
+    "task_id": "train_10통과1-01-02_table_comparison",
+    "standard_id": "10통과1-01-02",
+    "auto_score": 0.9,
+    "auto_failed_dimensions": [
+      "novelty_and_kice_style"
+    ],
+    "auto_feedback": "[novelty_and_kice_style FAIL] 기출과 소재는 겹치지 않으나, 표에 측정한 물리량 명칭('달린 거리', '최대 풍속', '물의 부피')과 측정값이 모두 그대로 나열되어 있어 자료 해석이나 추론 단계 없이 개념을 직독직해하게 만든다. 특히 ㄷ은 표를 보지 않고도 접두어 암기만으로 풀 수 있어 2.0점(중) 평가원 문항으로서 자료 구성과 변별력 설계가 단순하다.\n[TOP FIX] 표에서 물리량 명칭이나 일부 셀(또는 단위 표기)을 의도적으로 비우거나 동일 대상에 대한 서로 다른 단위 측정값을 제시해, 수험생이 자료를 비교·해석하고 추론해야 <보기>의 진위를 판단할 수 있도록 표 구조를 고도화하세요.",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  },
+  {
+    "task_id": "train_10통과1-01-02_experiment_or_case",
+    "standard_id": "10통과1-01-02",
+    "auto_score": 1.0,
+    "auto_failed_dimensions": [],
+    "auto_feedback": "전 차원 통과(PASS).",
+    "human_pass": null,
+    "failure_tags": [],
+    "human_rationale": ""
+  }
+]

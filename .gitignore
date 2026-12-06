@@ -1,6 +1,3 @@
-# Archived / outdated assets (textbooks, legacy DBs, bulk archives)
-/Archive/
-
 # Python / OS / Temp
 __pycache__/
 *.py[cod]
@@ -9,18 +6,24 @@ __pycache__/
 Thumbs.db
 *.tmp
 *.log
+**/tmp_s033/
 
 # Large PDFs (question books, curriculum/rubric reports, large guides >= 5MB)
+Archive/
 raw/통합과학 선별 기출 문제집*.pdf
 raw/01_Main Sample/*개편안*예시문항*.pdf
 work/reference/rubric_pdf/*.pdf
+work/reference/textbookrubric/*.pdf
 
 # Reproducible binary assets in live work/ (JSON/JSONL/MD/PY remain tracked)
 work/*/images/*.png
 work/*/images/*.jpg
+work/*/figures/*.png
 work/*/db/*.db
 work/pilot37/images/*.png
 work/pilot37/db/*.db
+work/legacy_kice_10yr/raw/
+work/legacy_kice_10yr/processed/figures/**/*.png
 
 # Model weights, checkpoints & archives (V2/V3)
 *.safetensors
@@ -36,3 +39,7 @@ work/pilot37/db/*.db
 .env.local
 *.pem
 *.key
+
+# GEPA local references (cloned repos & downloaded papers >= 5MB)
+gepa_ref/repos/
+gepa_ref/papers/

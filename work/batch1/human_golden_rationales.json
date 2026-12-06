@@ -1,0 +1,23 @@
+[
+  {
+    "task_id": "val_10통과1-02-05_table_comparison",
+    "standard_id": "10통과1-02-05",
+    "human_pass": false,
+    "failure_tags": ["too_easy_material", "simple_masking_only", "low_inference_depth"],
+    "human_rationale": "자료가 풀이하기 너무 쉬움. 표에서 단순히 ㉠, ㉡만 마스킹하고 핵심 용어('뉴클레오타이드' 등)나 교과서 정의를 그대로 나열하는 짝짓기 표는 FAIL. 평가원 예시문항 24번처럼 표의 특정 셀·조건을 의도적으로 비워두거나(부분 정보 제시), 특징 유무(O/X) 매트릭스·복합 조건 교차 추론 등 제시 방식을 변형해 수험생이 자료를 해석·추론해야 대상을 특정할 수 있게 설계해야 함."
+  },
+  {
+    "task_id": "val_10통과1-02-05_experiment_or_case",
+    "standard_id": "10통과1-02-05",
+    "human_pass": false,
+    "failure_tags": ["too_easy_material", "simple_masking_only", "mismatch_difficulty_2_5"],
+    "human_rationale": "2.5점(중상) 문항인데 자료가 교과서 개념 짝짓기 수준으로 너무 쉬움. 단순 ㉠/㉡ 마스킹을 넘어 표의 일부 정보를 의도적으로 생략하거나 간접 단서(예: 원소 유무, 결합 특징 조합, 실험 결과 일부만 공개)를 조합해야 X, Y, Z를 추론할 수 있는 구조로 제시 방식을 고도화해야 함."
+  },
+  {
+    "task_id": "val_10통과2-01-02_table_comparison",
+    "standard_id": "10통과2-01-02",
+    "human_pass": false,
+    "failure_tags": ["overly_simple_material", "weak_standard_core"],
+    "human_rationale": "자료가 너무 단순함(25/25/25/25 vs 85/5/5/5 같은 단편적 교과서 기본 개체수 표는 자동 Judge가 통과시켜도 FAIL). 복수 조건 비교, 시간/환경 변화에 따른 집단 비율 추이, 일부 정보 생략 등 추론 단계가 필요한 자료로 구성하고 성취기준 핵심 개념이 자료 해석에 직접 쓰이게 해야 함."
+  }
+]

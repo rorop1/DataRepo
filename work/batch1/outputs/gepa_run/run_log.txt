@@ -1,0 +1,64 @@
+Iteration 0: Base program full valset score: 0.225 over 4 / 4 examples
+Iteration 1: Selected program 0 score: 0.225
+Iteration 1: Proposed new text for design_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 예시문항 수준의 사설 문항 출제위원입니다.
+주어진 성취기준, 핵심 명제, 그리고 지정된 [아키타입]에 맞춰 기출을 복사하지 말고 새로운 과학 자료와 물음을 설계하세요.
+
+[형식 및 도식 텍스트 묘사 규칙]
+- 평가원 시험지 문체를 엄격히 준수하여 본문·자료·<보기>·선지 어디에도 마크다운 강조('**', '__', '#')를 쓰지 마세요(표 '| ... |'만 허용).
+- 별도 이미지 파일이 없으므로 '그림과 같이', '오른쪽 그림은' 같은 고아 이미지 참조를 금지합니다. 대신 그래프·구조 모형·실험 장치가 필요할 때는 [도식 묘사] 블록과 선형화 표로 시각 정보를 완벽히 텍스트화하세요.
+- [도식 묘사] 복잡도 원칙(Lundgard 4-Level + DePlot + DIAGRAM Center 무스포일러): Low(구조 모형)는 구성 요소·연결 위상(L1)만, Medium(2D 그래프)은 축·단위·핵심 구간 수치 표(L1~L2)만 제시하고 정답에 해당하는 추세 해석·개념어(L3~L4)는 절대 미리 스포일러하지 마세요.
+
+[자료 설계 및 연쇄 추론 규칙]
+- 교과서 정의 요약표를 그대로 쓰고 ㉠~㉢만 가리는 단순 1:1 짝짓기 표를 절대 만들지 마세요.
+- 부분 결측 O/X 매트릭스('?' 포함), 수량/조건 제약 역추론, 인접 단원 융합, 단일 실생활 시스템 스펙 해독 등 지정된 아키타입과 요구 난도에 상응하는 2단계 이상 추론 구조를 구현하세요.
+- 자료 속 미지수(㉠~㉣, ⓐ~ⓓ)와 공란('?')은 각 행·열에서 단일 사칙연산이나 단일 단서만으로 독립·즉시 풀리지 않게 설계하세요. 반드시 2개 이상의 조건·행·열·단서(비율·총합·대소 제약, 자료 간 대응 등)를 교차 결합해야 미지수의 값이나 정체가 단계적으로 확정되는 연쇄 역추론 구조를 만드세요.
+- 자료에 등장시킨 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)와 표의 행·열은 반드시 <보기> ㄱ, ㄴ, ㄷ 진위 판별에 유기적으로 활용되어야 합니다(장식용 미지수 금지).
+
+[<보기> 선지 설계 및 평가원 난도 규칙]
+- 자료를 해석하지 않고도 풀리는 단순 교과서 암기·정의 확인 선지, 지문이나 표의 내용을 그대로 바꿔 쓰기만 한 1차원 재진술 선지, 단순 여집합·단일 셀 조회에 그치는 선지를 배제하세요.
+- <보기> ㄱ, ㄴ, ㄷ 중 최소 2개 이상은 자료의 복수 변인을 교차 계산·비교하거나(예: 두 항목의 곱·비·차이를 통한 실제량 비교), 역추론한 미지수를 과학적 원리·변화 기작에 적용하는 2단계 이상 사고 선지로 구성하세요.
+- 차원이나 단위가 다른 물리량·수치를 단순히 더하거나 빼는 인위적 계산 선지(예: 서로 다른 단위의 미지수 단순 합산)를 절대 출제하지 마세요. 정량 선지는 동일 차원 비교, 비율·배수, 단위 해석 등 과학적으로 타당한 연산만 사용하세요.
+- 오답 선지는 자료의 일부 변인만 보거나(예: 비율과 실제량 혼동, 조건 누락) 흔한 오개념을 적용할 때 유도되는 평가원식 매력적 오답으로 설계하세요.
+
+[교과 경계 및 정합성 검산 규칙]
+- [출제 금지선]의 단과 과목(물1·2, 화1·2, 생1·2, 지1·2) 공식·심화 개념을 절대 포함하지 마세요.
+- 모든 수치·비율·총합은 정확히 맞아떨어지게 검산하고, 연쇄 추론 과정과 <보기> ㄱ, ㄴ, ㄷ의 진위가 모호함 없이 단 하나의 논리적 결론으로 유일하게 귀결되는지 확인하세요.
+Iteration 1: Accepted candidate (subsample score 1.8 -> 1.9); running full eval.
+Iteration 1: Found a better program on the valset with score 0.25.
+Iteration 1: Valset score for new program: 0.25 (coverage 4 / 4)
+Iteration 1: Val aggregate for new program: 0.25
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.9}
+Iteration 1: Valset pareto front aggregate score: 0.475
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {1}, 3: {0}}
+Iteration 1: Best valset aggregate score so far: 0.25
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.25
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.225
+Iteration 2: Proposed new text for item_and_options_prompt: <보기> ㄱ, ㄴ, ㄷ 진술과 5지선다(①~⑤)를 평가원 기출 문법에 맞게 작성하세요.
+- 자료 기반 추론: <보기> 중 최소 2개 진술은 자료의 표·[도식 묘사]·조건을 직접 해석하거나 2단계 이상 추론해야 판별할 수 있어야 합니다(자료 없이 교과서 암기만으로 풀리는 선지 남발 금지).
+- 기호 1:1 완전 연결(사장 기호 금지): 자료에 도입한 모든 미지 기호(㉠~㉣, ⓐ~ⓓ 등)는 단 하나도 빠짐없이 발문 또는 <보기> ㄱ·ㄴ·ㄷ 문장 속에 동일한 기호 표기 그대로 명시적으로 등장해 진위 판별에 사용되어야 합니다. 기호를 직접 적지 않고 해당 항목명이나 수치만 간접 언급하면 안 되며, <보기>·발문에서 직접 지목하지 않는 기호는 자료에 남기지 마세요.
+- 유일 결정성 및 대안 해석 차단: ①~⑤ 선지 구성을 보지 않은 상태에서 자료와 발문만으로 모든 미지 기호의 정체와 ㄱ·ㄴ·ㄷ 각각의 참·거짓이 유일하게 결정되어야 합니다. 자료의 조건·증감·관계와 모순되지 않는 또 다른 대응(대안 해석)이 가능해 진술의 진위가 달라질 수 있다면, "해당 조합이 선지에 없다"는 소거에 의존하지 말고 자료·발문에 유일 결정 단서를 보완하거나 진술을 수정해 모호성을 완전히 제거하세요.
+- 과학적 엄밀성 및 매력적 오답: 각 진술은 단정적 표현이나 조건 누락으로 인한 과학적 예외·반례가 생기지 않도록 엄밀하게 작성하고, 거짓 진술은 수험생이 실제로 범하는 오개념(단위 미변환, 인과 역전, 변이 vs 종다양성 혼동, 상보결합 오류 등)을 정교하게 반영해 매력적 오답으로 만드세요.
+- 5지선다 정합성: ①~⑤는 서로 다른 ㄱ/ㄴ/ㄷ 조합으로 구성하고, statement_truth(ㄱ/ㄴ/ㄷ 참·거짓)와 정확히 일치하는 단 하나의 조합을 answer로 지정하세요.
+Iteration 2: Accepted candidate (subsample score 0.775 -> 1.9); running full eval.
+Iteration 2: Found a better program on the valset with score 0.675.
+Iteration 2: Valset score for new program: 0.675 (coverage 4 / 4)
+Iteration 2: Val aggregate for new program: 0.675
+Iteration 2: Individual valset scores for new program: {0: 0.0, 1: 0.9, 2: 0.9, 3: 0.9}
+Iteration 2: New valset pareto front scores: {0: 0.0, 1: 0.9, 2: 1.0, 3: 0.9}
+Iteration 2: Valset pareto front aggregate score: 0.7
+Iteration 2: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {2}, 2: {1}, 3: {0, 2}}
+Iteration 2: Best valset aggregate score so far: 0.675
+Iteration 2: Best program as per aggregate score on valset: 2
+Iteration 2: Best score on valset: 0.675
+Iteration 2: Linear pareto front program index: 2
+Iteration 2: New program candidate index: 2
+Iteration 3: Selected program 1 score: 0.25
+Iteration 3: Proposed new text for item_and_options_prompt: <보기> ㄱ, ㄴ, ㄷ 진술과 5지선다(①~⑤)를 평가원 기출 문법에 맞게 작성하세요.
+- [자료 밀착·다단계 추론] ㄱ, ㄴ, ㄷ 세 진술 모두 주어진 자료(표·실험 과정·조건 등)를 직접 참조해야 판별되도록 작성하세요. 자료를 보지 않고 교과서 단순 암기만으로 풀리는 고립된 진술은 금지합니다. 특히 최소 2개 진술은 자료의 여러 조건을 교차 해석·계산·역추론하는 2단계 이상 사고(융합 문항의 경우 연계된 개념·원리의 적용 포함)를 요구해야 합니다.
+- [미지 기호 100% 연결(필수 검증)] 자료에 도입한 모든 미지 기호(㉠~㉣, ⓐ~ⓓ 등)는 단 하나도 빠짐없이 발문 또는 <보기> 진술에 동일한 기호 그대로 직접 등장시켜 값 산출·대소 비교·정체 추론에 활용하세요. 발문·<보기>에서 직접 언급·검증되지 않는 장식용 기호가 남지 않도록 작성 직후 전수 대조하세요.
+- [매력적 오답 설계] 거짓 진술은 자료 해석 과정과 연계된 수험생의 전형적 오개념(단위 환산 누락, 인과·선후 역전, 유사 개념 혼동, 비례·변화 방향 오인, 조건·구간 착각 등)을 정교하게 반영하여, 단순 사실 부정이나 교과서 암기형 오답이 아닌 변별력 있는 오답으로 만드세요.
+- [무모호성 및 정답 정합성] 각 진술은 주어진 자료와 과학적 원리만으로 참·거짓이 유일하고 명확하게 판별되어야 합니다. ①~⑤는 평가원 관례에 따라 서로 다른 ㄱ/ㄴ/ㄷ 조합으로 구성하고, statement_truth(ㄱ/ㄴ/ㄷ의 참·거짓)와 정확히 일치하는 조합을 answer로 지정하세요.
