@@ -123,6 +123,18 @@ def test_no_negation_blindness_or_cross_chapter_pink_elephants(shard_path):
     ]
     assert not cross_refs, f"{sid} audit_guards.forbidden_single_subject_tools has cross-chapter pink elephants: {cross_refs[:3]}"
 
+    # 4. Zero phantom internal citations (New Atlas / Part 2.x / Part 3) anywhere in shard
+    full_blob = json.dumps(rec, ensure_ascii=False)
+    atlas_pat = re.compile(r"(?:New\s*)?Atlas|아틀라스|Part\s*[23](?:\.\d+)?", re.I)
+    assert not atlas_pat.search(full_blob), f"{sid} contains phantom Atlas/Part citation"
+
+    # 5. Zero schema jargon or textbook page citations in generation_scope
+    gs_blob = json.dumps(gs, ensure_ascii=False)
+    assert "consensus_semi_verbs" not in gs_blob, f"{sid} generation_scope leaks consensus_semi_verbs jargon"
+    assert not re.search(r"(?:동아|미래엔|비상|지학사|천재)[가-힣]*\s*\(?p\.\d+", gs_blob), f"{sid} generation_scope leaks textbook page citation"
+    bad_facts = [f for f in gs["safe_A_facts"] if re.search(r"금지|하지\s*마|배제|제외|불가", f)]
+    assert not bad_facts, f"{sid} generation_scope.safe_A_facts contains negation: {bad_facts[:2]}"
+
 @pytest.mark.parametrize("shard_path", SHARD_PATHS, ids=lambda p: os.path.basename(p))
 def test_ring_textbook_grounding_rate(shard_path):
     """If tmp_s033/{sid}/manifest.json exists, >=90% of claimed (ring_term, publisher) pairs must appear in raw text."""

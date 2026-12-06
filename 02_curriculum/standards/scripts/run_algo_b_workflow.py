@@ -442,9 +442,9 @@ async def process_one_sid(SID: str):
 [엄격 규칙]
 1. `publishers` 배열에는 반드시 실제 Map 결과에서 근거가 확인된 출판사 이름만 정확히 기입하라 (과장/추측 금지).
 2. `ring_concepts`와 `consensus_semi_verbs`는 **반드시 2종 이상(len(publishers) >= 2)**에 공통 등장한 항목만 채택하라. `ring_concepts[].allowed_role`은 괄호 부정어 없이 긍정적 허용 역할만 서술하라.
-3. `generation_scope`(`quant_ceiling`, `allowed_material_depth`, `safe_A_facts`, `A_design_rules`)는 문항 생성기 전용이며, 부정어(`금지`, `하지 마`, `차단`, `배제` 등) 없이 **100% 긍정적 허용 범위 및 설계 원칙**으로 작성하라.
-4. `audit_guards`(`depth_exceeds_boundaries`, `forbidden_depth`, `forbidden_single_subject_tools`, `textbook_exceeds_warnings`)는 검수기(Audit) 전용이며, **본 성취기준({SID})과 직접 관련된 항목만** 간결하게 기입하라(타 단원 개념·공식 절대 포함하지 않음).
-5. `generation_scope.safe_A_facts`에는 `consensus_semi_verbs` 중 `A` 원자료로 안전하게 줄 수 있는 형태를 연결하라.
+3. `generation_scope`(`quant_ceiling`, `allowed_material_depth`, `safe_A_facts`, `A_design_rules`)는 문항 생성기 전용이며, 부정어(`금지`, `하지 마`, `차단`, `배제` 등), 내부 문서 표기(`New Atlas`, `Part 2.x/3`, `consensus_semi_verbs`), 교과서 출판사/페이지 번호(`p.18` 등) 없이 **100% 긍정적 허용 범위 및 설계 원칙**으로 작성하라.
+4. `audit_guards`(`depth_exceeds_boundaries`, `forbidden_depth`, `forbidden_single_subject_tools`, `textbook_exceeds_warnings`)는 검수기(Audit) 전용이며, **본 성취기준({SID})과 직접 관련된 항목만** 간결하게 기입하고 내부 문서 표기(`New Atlas`, `Part 2.x/3`)나 타 단원 개념을 넣지 마라.
+5. `generation_scope.safe_A_facts`에는 `consensus_semi_verbs` 중 `A` 원자료로 안전하게 줄 수 있는 형태를 순수 과학적 설명만으로 연결하라.
 
 [New Atlas (42p 완전판) 해당 성취기준 출제선·함정 근거]
 {new_atlas_ctx}
