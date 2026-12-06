@@ -4,8 +4,9 @@ Key improvements over Round 1:
   - Relative workspace root resolution (no hardcoded drive paths)
   - Dynamic support for all 31 enriched standards in `standards_enriched.json`
   - Topic-agnostic Presentation Archetypes (zero hardcoded cross-topic pink elephants)
-  - Clean KICE 2028 (`kice2028_37`) snippets by default (`include_mocks=False` until
-    `mocks2022_250` extraction cleanup completes), preserving Markdown tables & <보기>
+  - Clean KICE 2028 (`kice2028_37`) + cleaned `mocks2022_250` snippets by default
+    (`include_mocks=True`), preserving original wording, Markdown tables, [도식 묘사], & <보기>
+  - Diverse KICE + Mock snippet pairing across sibling archetypes of the same standard
   - Balanced Topic-Disjoint 4-train / 4-val default split across 통합과학1 & 통합과학2
 """
 
@@ -70,7 +71,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "material_type": "인접 개념·실생활 탐구 융합 자료 (복합 변인 조건 적용)",
         "archetype_guide": (
             "대상 성취기준의 핵심 명제를 인접한 통합과학 개념 또는 실생활 탐구 사례와 하나의 일관된 자료로 결합해, "
-            "두 개념의 인과·조건 연결을 통해 결론을 도출하도록 설계하라."
+            "두 개념의 인과·조건 연결을 통해 결론을 도출하도록 설계하라. 시각 자료가 필요하면 [도식 묘사]와 수치 표로 건조하게 제시하라."
         ),
         "visual_complexity": "medium",
         "difficulty_target": "중상 (2.5점, 개념 융합 및 조건 적용)",
@@ -82,8 +83,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "archetype_guide": (
             "시각 자료는 [도식 묘사] 블록과 선형화 표로 텍스트화하라.\n"
             "  · Low(구조 모형): 관찰 가능한 구성 요소와 연결 위치만 건조하게 서술하라.\n"
-            "  · Medium(2D 그래프): 축 이름·단위와 핵심 구간의 원시 수치 표만 제시하라.\n"
-            "  · High(복합 실험 장치): 전체 배치 요약과 조건별 측정 변화 표의 2단 구조로 서술하라."
+            "  · Medium(2D 그래프·실험): 축 이름·단위와 핵심 구간의 원시 수치 표만 제시하라."
         ),
         "visual_complexity": "medium",
         "difficulty_target": "중 (2.0점, 도식·그래프 텍스트 해석 및 추론)",
@@ -213,15 +213,58 @@ class BatchTask:
             f"* 교과서 초과 주의(textbook_exceeds_warnings):\n{exceeds}"
         )
 
-    def to_prompt_context(self) -> str:
-        """Backward-compatible alias defaulting to positive-only generation context."""
-        return self.to_generation_context()
+
+def _format_stimulus(st: Any) -> str:
+    """Serialize a stimulus dict (text, table, or dialogue) into clean verbatim text."""
+    if not isinstance(st, dict):
+        return str(st or "").strip()
+    txt = str(st.get("text") or "").strip()
+    if txt:
+        return txt
+    kind = str(st.get("kind") or "").lower()
+    if kind == "table" or isinstance(st.get("rows"), list):
+        rows = st.get("rows") or []
+        lines: list[str] = []
+        title = str(st.get("title") or "").strip()
+        if title:
+            lines.append(title)
+        if rows and isinstance(rows[0], dict):
+            headers = list(st.get("columns") or rows[0].keys())
+            lines.append("| " + " | ".join(str(h).strip() for h in headers) + " |")
+            lines.append("| " + " | ".join("---" for _ in headers) + " |")
+            for row in rows:
+                if isinstance(row, dict):
+                    cells = [str(row.get(h, "")).strip() for h in headers]
+                    lines.append("| " + " | ".join(cells) + " |")
+                else:
+                    lines.append(str(row).strip())
+        else:
+            for r_idx, row in enumerate(rows):
+                if isinstance(row, list):
+                    cells = [str(c).strip() for c in row]
+                    lines.append("| " + " | ".join(cells) + " |")
+                    if r_idx == 0:
+                        lines.append("| " + " | ".join("---" for _ in cells) + " |")
+                else:
+                    lines.append(str(row).strip())
+        return "\n".join(lines)
+    if kind == "dialogue" or isinstance(st.get("lines"), list):
+        d_lines: list[str] = []
+        for entry in st.get("lines") or []:
+            if isinstance(entry, dict):
+                spk = str(entry.get("speaker") or "").strip()
+                uttr = str(entry.get("text") or entry.get("utterance") or "").strip()
+                d_lines.append(f"{spk}: {uttr}" if spk else uttr)
+            else:
+                d_lines.append(str(entry).strip())
+        return "\n".join(ln for ln in d_lines if ln)
+    return ""
 
 
-def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 850) -> str | None:
-    """Extract a structure-preserving snippet (Markdown tables + [도식 묘사] + <보기>) from a past item.
+def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 1400) -> str | None:
+    """Extract a verbatim, structure-preserving snippet (text + tables + dialogue + [도식 묘사] + <보기>) from a past item.
 
-    Returns None for non-verbalizable C-grade items so they are skipped in GEPA references.
+    Preserves original past-exam text verbatim and returns None for non-verbalizable C-grade items.
     """
     q = item.get("question")
     parts: list[str] = []
@@ -230,11 +273,7 @@ def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 850) -> str | N
             return None
         stem = str(q.get("stem") or "").strip()
         stimuli = q.get("stimuli") or []
-        stim_texts = [
-            str(st.get("text")).strip()
-            for st in stimuli
-            if isinstance(st, dict) and str(st.get("text") or "").strip()
-        ]
+        stim_texts = [s for s in (_format_stimulus(st) for st in stimuli) if s]
         # Avoid duplicating stem when stimuli[0] already begins with stem
         if stem and (not stim_texts or not stim_texts[0].startswith(stem[:25])):
             parts.append(stem)
@@ -245,6 +284,12 @@ def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 850) -> str | N
         bogi = q.get("bogi") or []
         if isinstance(bogi, list) and bogi:
             parts.append("<보기>\n" + "\n".join(str(b).strip() for b in bogi if str(b).strip()))
+        else:
+            raw_choices = q.get("choices")
+            if isinstance(raw_choices, list) and raw_choices:
+                parts.append("선지: " + " / ".join(str(c).strip() for c in raw_choices if str(c).strip()))
+            elif isinstance(raw_choices, dict) and raw_choices:
+                parts.append("선지: " + " / ".join(f"{k} {v}" for k, v in raw_choices.items()))
     else:
         parts.append(str(q or "").strip())
 
@@ -252,7 +297,9 @@ def _extract_kice_snippet(item: dict[str, Any], max_chars: int = 850) -> str | N
     # Collapse excessive blank lines while preserving Markdown table linebreaks
     lines = [ln.rstrip() for ln in body.splitlines()]
     cleaned = "\n".join(ln for ln in lines if ln.strip())
-    prefix = f"[{item.get('score', '?')}점 기출]\n"
+    score_val = item.get("score")
+    score_label = f"{score_val}" if score_val is not None and str(score_val).strip() else "?"
+    prefix = f"[{score_label}점 기출]\n"
     if len(cleaned) > max_chars:
         cleaned = cleaned[:max_chars].rstrip() + "\n..."
     return prefix + cleaned
@@ -266,15 +313,28 @@ def _stringify_list(items: Any) -> list[str]:
         if isinstance(x, str):
             out.append(x.strip())
         elif isinstance(x, dict):
-            val = (
-                x.get("proposition")
-                or x.get("warning")
-                or x.get("text")
-                or x.get("description")
-                or json.dumps(x, ensure_ascii=False)
-            )
-            out.append(str(val).strip())
+            if x.get("term_or_topic"):
+                term = str(x["term_or_topic"]).strip()
+                risk = str(x.get("risk") or x.get("warning") or "").strip()
+                out.append(f"{term}: {risk}" if risk else term)
+            else:
+                val = (
+                    x.get("proposition")
+                    or x.get("warning")
+                    or x.get("text")
+                    or x.get("description")
+                    or json.dumps(x, ensure_ascii=False)
+                )
+                out.append(str(val).strip())
     return out
+
+
+def _item_score_float(item: dict[str, Any]) -> float:
+    try:
+        v = item.get("score")
+        return float(v) if v is not None else 0.0
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def load_standards_index(path: Path = STANDARDS_PATH) -> dict[str, dict[str, Any]]:
@@ -287,23 +347,55 @@ def load_past_items_by_standard(
     mocks_path: Path = MOCKS_2022_PATH,
     include_mocks: bool = True,
 ) -> dict[str, list[str]]:
-    """Load clean KICE 37 + cleaned mocks2022_250 items indexed by standard_id."""
-    paths = [pilot_path]
-    if include_mocks:
-        paths.append(mocks_path)
+    """Load clean KICE 37 + cleaned mocks2022_250 items indexed by standard_id.
 
-    by_std: dict[str, list[str]] = {}
-    for p in paths:
-        if not p.exists():
-            continue
-        raw = json.loads(p.read_text(encoding="utf-8"))
-        for it in raw:
+    Sorts higher-point items first within each source (reducing downward difficulty
+    anchoring) and interleaves KICE and Mock pools so both sources are represented.
+    """
+    kice_by_std: dict[str, list[tuple[float, str]]] = {}
+    mock_by_std: dict[str, list[tuple[float, str]]] = {}
+
+    if pilot_path.exists():
+        for it in json.loads(pilot_path.read_text(encoding="utf-8")):
             snippet = _extract_kice_snippet(it)
             if not snippet:
                 continue
+            sc = _item_score_float(it)
             for sid in it.get("standard_ids", []):
-                by_std.setdefault(sid, []).append(snippet)
+                kice_by_std.setdefault(sid, []).append((sc, snippet))
+
+    if include_mocks and mocks_path.exists():
+        for it in json.loads(mocks_path.read_text(encoding="utf-8")):
+            snippet = _extract_kice_snippet(it)
+            if not snippet:
+                continue
+            sc = _item_score_float(it)
+            for sid in it.get("standard_ids", []):
+                mock_by_std.setdefault(sid, []).append((sc, snippet))
+
+    by_std: dict[str, list[str]] = {}
+    all_sids = set(kice_by_std.keys()) | set(mock_by_std.keys())
+    for sid in all_sids:
+        k_list = [sn for _, sn in sorted(kice_by_std.get(sid, []), key=lambda x: -x[0])]
+        m_list = [sn for _, sn in sorted(mock_by_std.get(sid, []), key=lambda x: -x[0])]
+        interleaved: list[str] = []
+        for idx in range(max(len(k_list), len(m_list))):
+            if idx < len(k_list):
+                interleaved.append(k_list[idx])
+            if idx < len(m_list):
+                interleaved.append(m_list[idx])
+        by_std[sid] = interleaved
     return by_std
+
+
+def _select_snippets_for_archetype(pool: list[str], archetype_index: int, count: int = 2) -> list[str]:
+    """Select distinct reference snippets for sibling archetypes of the same standard."""
+    if not pool:
+        return []
+    if len(pool) <= count:
+        return list(pool)
+    start = (archetype_index * count) % len(pool)
+    return [pool[(start + offset) % len(pool)] for offset in range(count)]
 
 
 def build_topic_disjoint_splits(
@@ -337,7 +429,8 @@ def build_topic_disjoint_splits(
                 if isinstance(r, dict) and r.get("material") and r.get("allowed")
             ]
             arch_names = select_archetypes_for_standard(sid, archetype_map=archetype_map)
-            for aname in arch_names:
+            std_pool = past_map.get(sid, [])
+            for arch_idx, aname in enumerate(arch_names):
                 arch = ARCHETYPES[aname]
                 tasks.append(
                     BatchTask(
@@ -357,7 +450,7 @@ def build_topic_disjoint_splits(
                         forbidden_depth=_stringify_list(ag.get("forbidden_depth")),
                         forbidden_single_subject_tools=_stringify_list(ag.get("forbidden_single_subject_tools")),
                         textbook_exceeds_warnings=_stringify_list(ag.get("textbook_exceeds_warnings")),
-                        reference_kice_snippets=past_map.get(sid, []),
+                        reference_kice_snippets=_select_snippets_for_archetype(std_pool, arch_idx, count=2),
                         variant_id=arch["variant_id"],
                         material_type=arch["material_type"],
                         archetype_guide=arch["archetype_guide"],

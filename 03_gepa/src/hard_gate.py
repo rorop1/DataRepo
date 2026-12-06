@@ -27,14 +27,20 @@ FORBIDDEN_FORMULA_PATTERNS = [
     (r"반감기\s*(계산|공식|이용하여\s*절대연령)", "단과 지구과학Ⅰ 반감기 정량 계산 금지"),
 ]
 
-ORPHAN_FIGURE_PATTERNS = [
-    r"그림과\s*같이",
-    r"그림\s*\(?[가나다A-Z]\)?[는은을를의에]",
+# Always forbidden regardless of [도식 묘사]
+ALWAYS_FORBIDDEN_VISUAL_PATTERNS = [
     r"오른쪽\s*그림",
     r"다음\s*그림[은는을를]",
     r"아래\s*그림[은는을를]",
-    r"그래프[는은을를]\s*나타낸",
     r"<svg",
+    r"\[fig\d+\]",
+]
+
+# Forbidden when no [도식 묘사] block exists to verbalize the figure/graph
+ORPHAN_VISUAL_WITHOUT_DESC_PATTERNS = [
+    r"그림과\s*같이",
+    r"그림\s*\(?[가나다A-Z]\)?[는은을를의에]",
+    r"그래프[는은을를].{0,40}나타낸",
 ]
 
 
@@ -49,16 +55,21 @@ def parse_choice_subset(choice_str: str) -> frozenset[str] | None:
     return frozenset(found)
 
 
-def validate_blueprint(raw_text: str) -> tuple[bool, list[str], dict[str, Any] | None]:
+def validate_blueprint(
+    raw_text: str,
+    task: BatchTask | None = None,
+) -> tuple[bool, list[str], dict[str, Any] | None]:
     """Deterministic Stage 1 Blueprint gate ($0)."""
     errors: list[str] = []
-    bp = extract_json_object(raw_text)
+    bp = extract_json_object(raw_text, expected_keys=("z_core_slots", "z_nuisance"))
     if bp is None:
         return False, ["[STAGE1_FORMAT_FATAL] Stage 1 청사진 응답에서 유효한 JSON 객체를 파싱할 수 없음."], None
 
     slots = bp.get("z_core_slots")
     if not isinstance(slots, list) or len(slots) < 2:
         errors.append("[STAGE1_SLOTS_INSUFFICIENT] z_core_slots는 최소 2개 이상의 독립 슬롯을 포함해야 함.")
+    elif len(slots) > 4:
+        errors.append("[STAGE1_SLOTS_EXCESSIVE] z_core_slots는 최대 4개까지만 허용됨.")
     else:
         for idx, slot in enumerate(slots, 1):
             if not isinstance(slot, dict):
@@ -76,6 +87,22 @@ def validate_blueprint(raw_text: str) -> tuple[bool, list[str], dict[str, Any] |
             if not str(nuisance.get(req, "")).strip():
                 errors.append(f"[STAGE1_NUISANCE_FIELD_MISSING] z_nuisance.{req} 누락.")
 
+    unk_plan = bp.get("unknown_symbols_plan")
+    if not isinstance(unk_plan, list):
+        errors.append("[STAGE1_UNKNOWN_PLAN_INVALID] unknown_symbols_plan은 배열이어야 함.")
+    else:
+        if task is not None and task.variant_id in ("partial_ox_matrix", "constraint_puzzle") and len(unk_plan) < 1:
+            errors.append(
+                f"[STAGE1_UNKNOWN_PLAN_EMPTY] {task.variant_id} 아키타입은 unknown_symbols_plan에 최소 1개 이상의 미지 기호 계획을 포함해야 함."
+            )
+        for idx, entry in enumerate(unk_plan, 1):
+            if not isinstance(entry, dict):
+                errors.append(f"[STAGE1_UNKNOWN_ENTRY_INVALID] unknown_symbols_plan[{idx}]가 객체가 아님.")
+                continue
+            for req in ("symbol", "hidden_meaning", "used_in_bogi"):
+                if not str(entry.get(req, "")).strip():
+                    errors.append(f"[STAGE1_UNKNOWN_FIELD_MISSING] unknown_symbols_plan[{idx}].{req} 누락.")
+
     if not str(bp.get("numerical_verification", "")).strip():
         errors.append("[STAGE1_VERIFICATION_MISSING] numerical_verification 사전 검산 내용이 누락됨.")
 
@@ -88,7 +115,7 @@ def run_hard_gate(raw_text: str, task: BatchTask) -> tuple[bool, list[str], dict
     Returns (passed, errors, parsed_item).
     """
     errors: list[str] = []
-    item = extract_json_object(raw_text)
+    item = extract_json_object(raw_text, expected_keys=("stem", "material_markdown", "statements"))
     if item is None:
         return False, ["[FORMAT_FATAL] 응답에서 유효한 JSON 객체를 파싱할 수 없음."], None
 
@@ -156,18 +183,25 @@ def run_hard_gate(raw_text: str, task: BatchTask) -> tuple[bool, list[str], dict
         if re.search(pat, full_text, re.I):
             errors.append(f"[FORBIDDEN_FORMULA] {msg}")
 
-    for pat in ORPHAN_FIGURE_PATTERNS:
+    has_visual_desc = "[도식 묘사]" in mat_text
+    for pat in ALWAYS_FORBIDDEN_VISUAL_PATTERNS:
         if re.search(pat, student_text, re.I):
             errors.append(
-                f"[ORPHAN_FIGURE_REF] 이미지 없는 텍스트+표 문항인데 그림/그래프 참조 표현('{pat}')이 포함됨."
+                f"[ORPHAN_FIGURE_REF] 이미지 없는 텍스트 문항에 허용되지 않는 시각/태그 참조('{pat}')가 포함됨."
             )
+    if not has_visual_desc:
+        for pat in ORPHAN_VISUAL_WITHOUT_DESC_PATTERNS:
+            if re.search(pat, student_text, re.I):
+                errors.append(
+                    f"[ORPHAN_FIGURE_REF] '[도식 묘사]' 블록 없이 그림/그래프 참조 표현('{pat}')이 포함됨."
+                )
 
     if re.search(r"<\s*보\s*기\s*>", mat_text):
         errors.append(
             "[DUPLICATE_BOGI_IN_MATERIAL] material_markdown 안에 '<보기>'가 중복 포함됨(statements 필드에만 작성)."
         )
-    if "**" in student_text or "__" in student_text:
-        errors.append("[RAW_MARKDOWN_BOLD] 평가원 시험지 문체에 맞지 않는 마크다운 강조('**' 또는 '__')가 포함됨.")
+    if "**" in student_text or re.search(r"__(?!_)\S.*?(?<!_)__", student_text):
+        errors.append("[RAW_MARKDOWN_BOLD] 평가원 시험지 문체에 맞지 않는 마크다운 강조('**' 또는 '__word__')가 포함됨.")
     if re.search(r"(?m)^\s*#{1,6}\s+", student_text):
         errors.append("[RAW_MARKDOWN_HEADING] 평가원 시험지 문체에 맞지 않는 마크다운 제목('#')이 포함됨.")
 
@@ -179,19 +213,41 @@ def run_hard_gate(raw_text: str, task: BatchTask) -> tuple[bool, list[str], dict
             errors.append(
                 "[ARCHETYPE_STRUCTURE_MISSING] partial_ox_matrix 아키타입은 Markdown 표('|')와 결측('?') 또는 미지 기호 마스킹을 포함해야 함."
             )
+    elif task.variant_id == "constraint_puzzle":
+        has_struct = ("|" in mat_text) or bool(re.search(r"\d", mat_text))
+        has_mask = ("?" in mat_text) or bool(re.search(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", mat_text))
+        if not has_struct or not has_mask:
+            errors.append(
+                "[ARCHETYPE_STRUCTURE_MISSING] constraint_puzzle 아키타입은 표/수치 조건과 결측('?') 또는 미지 기호 마스킹을 포함해야 함."
+            )
     elif task.variant_id == "verbalized_visual":
-        if "[도식 묘사]" not in mat_text:
+        if not has_visual_desc:
             errors.append(
                 "[ARCHETYPE_STRUCTURE_MISSING] verbalized_visual 아키타입은 '[도식 묘사]' 블록을 포함해야 함."
             )
+        else:
+            after_tag = mat_text.split("[도식 묘사]", 1)[1].strip()
+            if len(after_tag) < 20:
+                errors.append(
+                    "[ARCHETYPE_STRUCTURE_MISSING] '[도식 묘사]' 블록 본문이 비어 있거나 지나치게 짧음(20자 이상 필요)."
+                )
 
-    # Dead-clue check ($0 deterministic): every unknown symbol in material must be used in stem or statements
-    unknown_symbols = set(re.findall(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", mat_text))
-    used_text = stem_text + "\n" + bogi_text
-    unused_symbols = sorted(sym for sym in unknown_symbols if sym not in used_text)
+    # Dead-clue & ghost-symbol checks ($0 deterministic):
+    # 1) Every unknown symbol in material MUST be tested in <보기> (bogi_text) — stem mention alone cannot bypass
+    # 2) Every unknown symbol referenced in <보기> must be defined in material or stem
+    mat_symbols = set(re.findall(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", mat_text))
+    stem_symbols = set(re.findall(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", stem_text))
+    bogi_symbols = set(re.findall(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", bogi_text))
+
+    unused_symbols = sorted(sym for sym in mat_symbols if sym not in bogi_symbols)
     if unused_symbols:
         errors.append(
-            f"[DEAD_CLUE_UNUSED_SYMBOL] 자료에 도입된 미지 기호 {unused_symbols}가 발문·<보기> 어디에서도 활용되지 않음(장식용 마스킹 금지)."
+            f"[DEAD_CLUE_UNUSED_SYMBOL] 자료에 도입된 미지 기호 {unused_symbols}가 <보기>(ㄱ/ㄴ/ㄷ) 풀이에 직접 활용되지 않음(장식용 마스킹 금지)."
+        )
+    ghost_symbols = sorted(bogi_symbols - (mat_symbols | stem_symbols))
+    if ghost_symbols:
+        errors.append(
+            f"[GHOST_SYMBOL_IN_BOGI] <보기>에 등장한 미지 기호 {ghost_symbols}가 자료·발문에 정의되지 않음."
         )
 
     return len(errors) == 0, errors, item

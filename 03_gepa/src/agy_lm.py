@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 import threading
 import time
+import warnings
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -21,8 +23,6 @@ DEFAULT_GEN_MODEL = "Gemini 4 Hydrogen (Low)"
 DEFAULT_SOLVER_MODEL = "Gemini 4 Hydrogen (Medium)"
 DEFAULT_JUDGE_MODEL = "Gemini 4 Hydrogen (Medium)"
 DEFAULT_REFLECTION_MODEL = "Gemini 4 Neon (Medium)"
-# Backwards-compatible alias
-DEFAULT_FLASH_MODEL = DEFAULT_GEN_MODEL
 
 
 @dataclass
@@ -74,20 +74,45 @@ def _normalize_prompt(prompt: str | list[dict[str, Any]]) -> str:
     return "\n\n".join(parts)
 
 
+# Windows CreateProcessW hard command-line limit is 32,767 chars; leave margin for flags/paths
+_WIN_MAX_PROMPT_CHARS = 28000
+
+
+def _guard_windows_cli_length(text_prompt: str) -> str:
+    """Prevent WinError 206 by safely trimming the middle of oversized prompts on Windows."""
+    if os.name != "nt" or len(text_prompt) <= _WIN_MAX_PROMPT_CHARS:
+        return text_prompt
+    warnings.warn(
+        f"Prompt length ({len(text_prompt)} chars) exceeded Windows CLI guard ({_WIN_MAX_PROMPT_CHARS}); "
+        "trimming middle section.",
+        RuntimeWarning,
+        stacklevel=2,
+    )
+    head = _WIN_MAX_PROMPT_CHARS // 2
+    tail = _WIN_MAX_PROMPT_CHARS - head - 80
+    return (
+        text_prompt[:head]
+        + "\n\n...[TRUNCATED_FOR_WIN_CLI_LIMIT]...\n\n"
+        + text_prompt[-tail:]
+    )
+
+
 class AgyCLIModel:
     """Callable LM backed by `agy -p` (non-interactive print mode)."""
 
     def __init__(
         self,
-        model: str = DEFAULT_FLASH_MODEL,
+        model: str = DEFAULT_GEN_MODEL,
         timeout_s: int = 90,
         max_retries: int = 2,
         no_tools_preamble: bool = True,
+        on_call: Callable[[dict[str, Any]], None] | None = None,
     ) -> None:
         self.model = model
         self.timeout_s = timeout_s
         self.max_retries = max_retries
         self.no_tools_preamble = no_tools_preamble
+        self.on_call = on_call
         self.stats = UsageStats()
         # Isolated empty working directory so agy does not scan workspace files
         self._sandbox_dir = Path(tempfile.gettempdir()) / "agy_gepa_empty_cwd"
@@ -105,6 +130,7 @@ class AgyCLIModel:
                 "Respond directly with the requested text or JSON only.\n\n"
                 + text_prompt
             )
+        text_prompt = _guard_windows_cli_length(text_prompt)
 
         schema_path: Path | None = None
         try:
@@ -152,19 +178,49 @@ class AgyCLIModel:
                     try:
                         payload = json.loads(proc.stdout)
                         if payload.get("status") == "SUCCESS":
-                            usage = payload.get("usage") or {}
-                            self.stats.record(
-                                elapsed,
-                                input_tokens=int(usage.get("input_tokens", 0)),
-                                output_tokens=int(usage.get("output_tokens", 0)),
-                                failed=False,
-                            )
-                            return str(payload.get("response", "")).strip()
-                        last_err = f"agy status={payload.get('status')} error={payload.get('error')}"
+                            resp_text = str(payload.get("response", "")).strip()
+                            if not resp_text:
+                                last_err = "agy returned SUCCESS with empty response"
+                            else:
+                                usage = payload.get("usage") or {}
+                                in_tok = int(usage.get("input_tokens", 0))
+                                out_tok = int(usage.get("output_tokens", 0))
+                                self.stats.record(
+                                    elapsed,
+                                    input_tokens=in_tok,
+                                    output_tokens=out_tok,
+                                    failed=False,
+                                )
+                                if self.on_call is not None:
+                                    self.on_call(
+                                        {
+                                            "model": self.model,
+                                            "duration_s": round(elapsed, 3),
+                                            "input_tokens": in_tok,
+                                            "output_tokens": out_tok,
+                                            "prompt": text_prompt,
+                                            "response": resp_text,
+                                        }
+                                    )
+                                return resp_text
+                        else:
+                            last_err = f"agy status={payload.get('status')} error={payload.get('error')}"
                     except json.JSONDecodeError:
                         # Fallback if stdout wasn't JSON
+                        resp_text = proc.stdout.strip()
                         self.stats.record(elapsed, failed=False)
-                        return proc.stdout.strip()
+                        if self.on_call is not None:
+                            self.on_call(
+                                {
+                                    "model": self.model,
+                                    "duration_s": round(elapsed, 3),
+                                    "input_tokens": 0,
+                                    "output_tokens": 0,
+                                    "prompt": text_prompt,
+                                    "response": resp_text,
+                                }
+                            )
+                        return resp_text
                 else:
                     last_err = f"rc={proc.returncode} stderr={proc.stderr.strip()[:300]} stdout={proc.stdout.strip()[:200]}"
 

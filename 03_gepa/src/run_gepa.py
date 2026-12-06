@@ -3,7 +3,7 @@
 Usage:
     python run_gepa.py --mode smoke
     python run_gepa.py --mode baseline --run-name baseline_r2
-    python run_gepa.py --mode gepa --run-name r2_pilot --max-metric-calls 40
+    python run_gepa.py --mode gepa --run-name r2_pilot --max-metric-calls 64
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ from data_loader import BatchTask, build_topic_disjoint_splits
 from evaluator import make_gepa_evaluator
 from hard_gate import format_student_item
 from prompts import SEED_CANDIDATE
+from trace_logger import RunTraceLogger
 
 RUNS_ROOT = THIS_DIR.parent / "runs"
 
@@ -53,18 +54,42 @@ def _evaluate_split(
     gen_lm: AgyCLIModel,
     solver_lm: AgyCLIModel,
     judge_lm: AgyCLIModel,
+    trace_logger: RunTraceLogger | None = None,
 ) -> tuple[float, list[dict[str, Any]]]:
     records: list[dict[str, Any]] = []
-    ev = make_gepa_evaluator(gen_lm, solver_lm, judge_lm, record_store=records)
+    ev = make_gepa_evaluator(gen_lm, solver_lm, judge_lm, record_store=records, trace_logger=trace_logger)
     scores: list[float] = []
     for t in tasks:
-        sc, _ = ev(candidate, t)
-        scores.append(sc)
-        si = records[-1]["side_info"]
-        print(
-            f"  [{t.task_id}] score={sc:.3f} stage={si['stage_stopped']} failed={si['failed_dimensions']}",
-            flush=True,
-        )
+        try:
+            sc, _ = ev(candidate, t)
+            scores.append(sc)
+            si = records[-1]["side_info"]
+            print(
+                f"  [{t.task_id}] score={sc:.3f} stage={si['stage_stopped']} failed={si['failed_dimensions']}",
+                flush=True,
+            )
+        except Exception as exc:
+            scores.append(0.0)
+            err_msg = f"실행 예외: {type(exc).__name__}: {exc}"
+            err_si = {
+                "task_id": t.task_id,
+                "standard_id": t.standard_id,
+                "variant_id": t.variant_id,
+                "stage_stopped": "runtime_error",
+                "failed_dimensions": ["runtime_error"],
+                "actionable_feedback": err_msg,
+            }
+            records.append(
+                {
+                    "task_id": t.task_id,
+                    "standard_id": t.standard_id,
+                    "score": 0.0,
+                    "side_info": err_si,
+                    "blueprint": None,
+                    "item": None,
+                }
+            )
+            print(f"  [{t.task_id}] ERROR: {err_msg}", flush=True)
     avg = round(sum(scores) / max(1, len(scores)), 4)
     return avg, records
 
@@ -137,7 +162,8 @@ def _render_exam_markdown(
         else:
             lines.append(f"*(단계 `{si.get('stage_stopped', '')}` 탈락 — 완성 문항 미생성)*")
             lines.append("")
-        lines.append(f"> **진단 피드백:** {si.get('actionable_feedback', '')}")
+        fb_quoted = str(si.get("actionable_feedback", "")).replace("\n", "\n> ")
+        lines.append(f"> **진단 피드백:** {fb_quoted}")
         lines.append("")
 
     return "\n".join(lines)
@@ -173,6 +199,7 @@ def run_baseline(
     run_name: str | None,
 ) -> None:
     out_dir = _make_run_dir(run_name, "baseline")
+    trace_logger = RunTraceLogger(out_dir)
     _, val_tasks = build_topic_disjoint_splits(
         train_standards=train_standards,
         val_standards=val_standards,
@@ -187,7 +214,9 @@ def run_baseline(
         f"(gen={gen_model}, solver={solver_model}, judge={judge_model}) -> {out_dir}",
         flush=True,
     )
-    avg, records = _evaluate_split(SEED_CANDIDATE, val_tasks, gen_lm, solver_lm, judge_lm)
+    avg, records = _evaluate_split(
+        SEED_CANDIDATE, val_tasks, gen_lm, solver_lm, judge_lm, trace_logger=trace_logger
+    )
     payload = {
         "run_dir": str(out_dir),
         "gen_model": gen_model,
@@ -206,7 +235,9 @@ def run_baseline(
         encoding="utf-8",
     )
     _export_human_review_sheet(records, out_dir / "human_review_sheet.json")
-    print(f"[BASELINE] Done! val_avg={avg:.4f} | saved to {out_dir}", flush=True)
+    trace_logger.write_candidates_history([SEED_CANDIDATE], [avg])
+    trace_logger.write_audit_summary(f"Baseline Audit Summary ({out_dir.name})")
+    print(f"[BASELINE] Done! val_avg={avg:.4f} | traces & audit saved to {out_dir / 'traces'}", flush=True)
 
 
 def run_gepa_pipeline(
@@ -221,8 +252,10 @@ def run_gepa_pipeline(
     include_mocks: bool,
     run_name: str | None,
     seed_from_json: str | None = None,
+    skip_final_eval: bool = False,
 ) -> None:
     out_dir = _make_run_dir(run_name, "gepa")
+    trace_logger = RunTraceLogger(out_dir)
     t_start = time.perf_counter()
 
     seed_candidate = dict(SEED_CANDIDATE)
@@ -247,7 +280,7 @@ def run_gepa_pipeline(
     gen_lm = AgyCLIModel(model=gen_model, timeout_s=90)
     solver_lm = AgyCLIModel(model=solver_model, timeout_s=90)
     judge_lm = AgyCLIModel(model=judge_model, timeout_s=90)
-    refl_lm = AgyCLIModel(model=reflection_model, timeout_s=120)
+    refl_lm = AgyCLIModel(model=reflection_model, timeout_s=120, on_call=trace_logger.log_reflection)
 
     print(
         f"[STEP 1/2] Running gepa.optimize_anything -> {out_dir}\n"
@@ -256,7 +289,7 @@ def run_gepa_pipeline(
         f"  models: gen={gen_model} | solver={solver_model} | judge={judge_model} | refl={reflection_model}",
         flush=True,
     )
-    gepa_evaluator = make_gepa_evaluator(gen_lm, solver_lm, judge_lm)
+    gepa_evaluator = make_gepa_evaluator(gen_lm, solver_lm, judge_lm, trace_logger=trace_logger)
     config = oa.GEPAConfig(
         engine=oa.EngineConfig(
             run_dir=str(out_dir / "gepa_state"),
@@ -283,14 +316,17 @@ def run_gepa_pipeline(
         objective=(
             "2022 개정 교육과정 통합과학1·2 2단계 사설 문항 생성 프롬프트(z_core_design_prompt, item_realization_prompt)를 진화시켜, "
             "보지 못한 성취기준(Topic-Disjoint)에서도 ① 3단 유효성 게이트(하드게이트·블라인드 솔버·교육과정/경계/과학엄밀성) 100% 통과 "
-            "② Z_core 2단계 이상 교차·역추론 깊이 ③ 오개념 기반 매력적 오답 및 단서 100% 활용 ④ 아키타입·무스포일러 도식 충실도 "
+            "② Z_core 2단계 이상 교차·역추론 깊이 ③ 오개념 기반 매력적 오답 및 단서 100% 활용 ④ 아키타입·도식 충실도 "
             "⑤ 기출 비복제 참신성 및 평가원 문체를 극대화하라."
         ),
         background=(
-            "출력 JSON 스키마는 고정 계약으로 강제되므로 스키마 문법을 변형하지 말고, "
-            "z_core_design_prompt(Stage 1 추론·마스킹·함정 청사진)와 item_realization_prompt(Stage 2 문항·보기·선지 구현)만 "
-            "side_info의 z_core_feedback / item_realization_feedback 귀속에 맞춰 각각 일반화 가능한 규칙으로 개선하라. "
-            "특정 학습 성취기준의 사례나 답을 암기하지 말고, 긍정형 규칙(생성 프롬프트 내 부정/금지 나열 지양)으로 작성하라."
+            "출력 JSON 스키마는 고정 계약으로 강제되므로 스키마 문법을 변형하지 마라. "
+            "역할 경계를 엄격히 분리하라: z_core_design_prompt는 Stage 1(추론·마스킹·함정 청사진과 사전 검산)만 다루고, "
+            "item_realization_prompt는 Stage 2(발문·자료·<보기>·검산 해설·5지선다 구현)만 다룬다. "
+            "Gated Scoring 특성상 유효성 게이트(0.00~0.15) 통과가 품질 점수(0.20~1.00)보다 최우선이므로, "
+            "형식·솔버·과학·경계 결함이 있으면 스타일 미세조정보다 먼저 해결하라. "
+            "각 컴포넌트 전용 feedback과 생성 산출물(generated_blueprint / generated_item) 트레이스를 대조해 "
+            "특정 학습 성취기준을 암기하지 말고 간결하고 일반화 가능한 긍정형 규칙으로 개선하라."
         ),
         config=config,
     )
@@ -304,9 +340,16 @@ def run_gepa_pipeline(
         flush=True,
     )
 
-    # STEP 2: Generate final held-out batch on val_tasks with best_candidate
-    print(f"[STEP 2/2] Producing final val batch ({len(val_tasks)} items) with best_candidate...", flush=True)
-    final_val_avg, final_records = _evaluate_split(best_candidate, val_tasks, gen_lm, solver_lm, judge_lm)
+    # STEP 2: Generate final held-out batch on val_tasks with best_candidate (optional)
+    final_records: list[dict[str, Any]] = []
+    final_val_avg = search_best_val
+    if not skip_final_eval:
+        print(f"[STEP 2/2] Producing final val batch ({len(val_tasks)} items) with best_candidate...", flush=True)
+        final_val_avg, final_records = _evaluate_split(
+            best_candidate, val_tasks, gen_lm, solver_lm, judge_lm, trace_logger=trace_logger
+        )
+    else:
+        print("[STEP 2/2] Skipped final val re-evaluation (--skip-final-eval).", flush=True)
 
     elapsed_total = round(time.perf_counter() - t_start, 2)
     gepa_summary = {
@@ -335,20 +378,23 @@ def run_gepa_pipeline(
         },
     }
     (out_dir / "gepa_result.json").write_text(json.dumps(gepa_summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out_dir / "batch_items.json").write_text(json.dumps(final_records, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out_dir / "batch_exam.md").write_text(
-        _render_exam_markdown(
-            final_records,
-            f"GEPA 2-Stage 최종 산출물 ({out_dir.name})",
-            baseline_val_avg=baseline_val_avg,
-            gepa_val_avg=final_val_avg,
-        ),
-        encoding="utf-8",
-    )
-    _export_human_review_sheet(final_records, out_dir / "human_review_sheet.json")
+    if final_records:
+        (out_dir / "batch_items.json").write_text(json.dumps(final_records, ensure_ascii=False, indent=2), encoding="utf-8")
+        (out_dir / "batch_exam.md").write_text(
+            _render_exam_markdown(
+                final_records,
+                f"GEPA 2-Stage 최종 산출물 ({out_dir.name})",
+                baseline_val_avg=baseline_val_avg,
+                gepa_val_avg=final_val_avg,
+            ),
+            encoding="utf-8",
+        )
+        _export_human_review_sheet(final_records, out_dir / "human_review_sheet.json")
+    trace_logger.write_candidates_history(result.candidates, result.val_aggregate_scores)
+    trace_logger.write_audit_summary(f"GEPA Post-Run Audit Summary ({out_dir.name})")
     print(
         f"[DONE] Total {elapsed_total}s | Seed val={baseline_val_avg:.4f} -> Final val={final_val_avg:.4f} | "
-        f"Saved to {out_dir}",
+        f"Saved to {out_dir} (traces: {out_dir / 'traces'})",
         flush=True,
     )
 
@@ -361,7 +407,7 @@ def main() -> None:
     parser.add_argument("--solver-model", default=DEFAULT_SOLVER_MODEL)
     parser.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL)
     parser.add_argument("--reflection-model", default=DEFAULT_REFLECTION_MODEL)
-    parser.add_argument("--max-metric-calls", type=int, default=40)
+    parser.add_argument("--max-metric-calls", type=int, default=64)
     parser.add_argument("--max-workers", type=int, default=2)
     parser.add_argument("--train-standards", default=None, help="Comma-separated train standard IDs")
     parser.add_argument("--val-standards", default=None, help="Comma-separated val standard IDs")
@@ -371,6 +417,11 @@ def main() -> None:
         help="Exclude mocks2022_250 snippets and use kice2028_37 only",
     )
     parser.add_argument("--seed-from-json", default=None, help="Optional gepa_result.json path to continue from")
+    parser.add_argument(
+        "--skip-final-eval",
+        action="store_true",
+        help="Skip Step 2 fresh val re-evaluation after GEPA search completes",
+    )
     args = parser.parse_args()
 
     train_stds = _parse_csv_standards(args.train_standards)
@@ -402,6 +453,7 @@ def main() -> None:
             include_mocks=include_mocks,
             run_name=args.run_name,
             seed_from_json=args.seed_from_json,
+            skip_final_eval=args.skip_final_eval,
         )
 
 

@@ -8,7 +8,6 @@ reflection budget waste and schema drift.
 from __future__ import annotations
 
 import json
-import re
 from typing import Any
 
 BLUEPRINT_SCHEMA: dict[str, Any] = {
@@ -62,16 +61,17 @@ BLUEPRINT_SCHEMA: dict[str, Any] = {
     },
 }
 
+# CoT-First Stage 2 Item Schema: explanation (verification) MUST precede statement_truth & answer
 ITEM_SCHEMA: dict[str, Any] = {
     "type": "object",
     "required": [
         "stem",
         "material_markdown",
         "statements",
+        "explanation",
         "statement_truth",
         "choices",
         "answer",
-        "explanation",
         "targeted_propositions",
         "points",
     ],
@@ -87,6 +87,7 @@ ITEM_SCHEMA: dict[str, Any] = {
                 "ㄷ": {"type": "string"},
             },
         },
+        "explanation": {"type": "string"},
         "statement_truth": {
             "type": "object",
             "required": ["ㄱ", "ㄴ", "ㄷ"],
@@ -108,7 +109,6 @@ ITEM_SCHEMA: dict[str, Any] = {
             },
         },
         "answer": {"type": "string", "enum": ["①", "②", "③", "④", "⑤"]},
-        "explanation": {"type": "string"},
         "targeted_propositions": {"type": "array", "items": {"type": "string"}},
         "points": {"type": "number"},
     },
@@ -158,7 +158,7 @@ SOLVER_SCHEMA: dict[str, Any] = {
                 "ㄷ": {"type": "boolean"},
             },
         },
-        "solved_answer": {"type": "string", "enum": ["①", "②", "③", "④", "⑤"]},
+        "solved_answer": {"type": "string", "enum": ["①", "②", "③", "④", "⑤", "NONE"]},
         "ambiguous_or_multi_answer": {"type": "boolean"},
         "requires_single_subject_formula": {"type": "boolean"},
         "diagnostic_summary": {"type": "string"},
@@ -202,21 +202,21 @@ JUDGE_SCHEMA: dict[str, Any] = {
 }
 
 
-def extract_json_object(raw_text: str) -> dict[str, Any] | None:
-    """Extract a valid JSON object from raw LLM output (handles fenced blocks and duplicate trailing JSON)."""
+def extract_json_object(
+    raw_text: str,
+    expected_keys: tuple[str, ...] | list[str] | None = None,
+) -> dict[str, Any] | None:
+    """Extract the final valid JSON object from raw LLM output.
+
+    Uses `json.JSONDecoder.raw_decode` across the full text (including inside
+    fenced code blocks) so that when `agy --json-schema` appends a schema-enforced
+    JSON object after a draft or fenced block, the final valid object is always chosen.
+    If `expected_keys` is provided, prefers the last object containing at least one expected key.
+    """
     text = (raw_text or "").strip()
     if not text:
         return None
-    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S | re.I)
-    if m:
-        try:
-            obj = json.loads(m.group(1))
-            if isinstance(obj, dict):
-                return obj
-        except json.JSONDecodeError:
-            pass
 
-    # Use raw_decode to safely handle `agy --json-schema` returning two consecutive JSON objects
     decoder = json.JSONDecoder()
     found: list[dict[str, Any]] = []
     idx = 0
@@ -232,5 +232,11 @@ def extract_json_object(raw_text: str) -> dict[str, Any] | None:
         except json.JSONDecodeError:
             idx = brace + 1
 
-    # Prefer the last valid JSON object (schema-enforced payload when agy appends it)
-    return found[-1] if found else None
+    if not found:
+        return None
+    if expected_keys:
+        key_set = set(expected_keys)
+        matching = [o for o in found if key_set & set(o.keys())]
+        if matching:
+            return matching[-1]
+    return found[-1]

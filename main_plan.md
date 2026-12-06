@@ -56,10 +56,11 @@
 - [x] `03_gepa/src/` 생성기 프롬프트(`ARCHETYPES`, `SEED_CANDIDATE`, `to_generation_context`)에서 논문 인용·내부 기출 ID·부정 핑크코끼리 제거 및 회귀 테스트 확보 (`pytest` **168/168 PASS**)
 
 ### Phase 2-Overhaul: GEPA 구조·기준 전면 재정비 & 기출 DB 정화 *(완료)*
-- [x] **GEPA 파이프라인 구조 & 평가 기준 전면 개편 ([03_gepa/src/](file:///C:/Data/03_gepa/src), `pytest` 164/164 PASS):**
-  - **2-Stage `Z_core`/`Z_nuisance` 분리:** `z_core_design_prompt`(Stage 1 청사진) → `item_realization_prompt`(Stage 2 문항·보기·선지 구현) 2-컴포넌트 DD-GEPA 분리, 고정 JSON 스키마(`schemas.py`, `agy --json-schema`) 강제.
-  - **비왜곡 Gated Scoring:** L1 task-aware 하드게이트(`hard_gate.py`, `0.0`) → L2 CoT-First 블라인드 솔버(정답+ㄱ/ㄴ/ㄷ 개별 진위, `0.05~0.08`) → L3 유효성 3게이트(`0.10~0.15` 상한) → 통과 문항만 품질 4차원(`z_core_reasoning_depth` 등)으로 `0.20~1.00` 차등 채점 + 컴포넌트 귀속 `side_info`.
-  - **데이터 로더 & 실행기 정비:** 31개 성취기준 동적 분할(기본 Train 4 / Val 4), `runs/<run_id>/` 버전 격리 저장, 중복 val 평가 제거, `max_metric_calls=40` 기본값.
+- [x] **GEPA 파이프라인 구조·평가·로깅 전면 개편 & 사전 감사 완료 ([03_gepa/src/](file:///C:/Data/03_gepa/src), `pytest` 172/172 PASS):**
+  - **2-Stage `Z_core`/`Z_nuisance` 분리 & CoT-First:** `z_core_design_prompt`(Stage 1 청사진) → `item_realization_prompt`(Stage 2 `explanation` 선행 CoT-First + 동적 `points`) 2-컴포넌트 DD-GEPA 분리, 고정 JSON 스키마(`schemas.py`, `agy --json-schema`) 강제.
+  - **GEPA 네이티브 `side_info` & 비왜곡 Gated Scoring:** `side_info["scores"]`(유효 문항 한정 품질 4차원, Pareto `hybrid` 오염 차단) + `<component>_specific_info`(무손실 `blueprint`/`item` 트레이스 격리) 적용. L1(`hard_gate.py`, `<보기>` 미지 기호·유령 기호·아키타입 검증, `0.0`) → L2(교육과정 범위 주입 CoT-First 블라인드 솔버·`NONE` 탈출구, `0.05~0.08`) → L3 유효성 3게이트(`0.10~0.15`) → 품질 4차원(`0.20~1.00`).
+  - **전과정 트레이스·사후 감사 로깅 ([trace_logger.py](file:///C:/Data/03_gepa/src/trace_logger.py)):** 모든 실행의 `runs/<run_id>/traces/`에 `eval_traces.jsonl`, `reflection_traces.jsonl`, `candidates_history.json`, `audit_summary.md`(보상 해킹·과도한 감점 Near-Miss·Hard Gate 태그 집계) 자동 저장.
+  - **데이터 로더 & 실행기 정비:** 31개 성취기준 동적 분할(기본 Train 4 / Val 4), `kice2028_37 + mocks2022_250` 고배점 우선·인터리빙·`table`/`dialogue` 원문 보존 스니펫, `runs/<run_id>/` 버전 격리(R1은 `runs/r1_legacy/`), `max_metric_calls=64` 기본값.
 - [x] **기출 250+37문항 텍스트 정화·도식 묘사 보강 & `[figN]` 인라인 앵커링 (`agy -p` Hydrogen Low, 현금 \$0, QA 오류 0건, C등급 잔여 0건):**
   - **`mocks2022_250/` (`250/250` 완료):** [clean_mocks250_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/clean_mocks250_agy.py)로 250문항 PNG 전수 대조·복원 + `A: 134 / B: 69 / NONE: 47` 도식 묘사 203건 보강 후, [anchor_mocks250_figs_agy.py](file:///C:/Data/01_datasets/mocks2022_250/processed/json/anchor_mocks250_figs_agy.py)로 본문·선지 `[fig1]`/`[fig2]`... 인라인 앵커 삽입 및 `figure_description` 분리 매칭 **203/203건 1:1 정합(`100%`)** 완료 → `v2_3_mocks_2022.json` 반영.
   - **`kice2028_37/` (`32/32` 도판 완료):** [enrich_kice37_visuals_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/enrich_kice37_visuals_agy.py)로 `A: 28 / B: 4 / NONE: 5` 무스포일러 도식 묘사 32건 보강 후, [anchor_kice37_figs_agy.py](file:///C:/Data/01_datasets/kice2028_37/processed/json/anchor_kice37_figs_agy.py)로 본문·선지 `[fig1]`/`[fig2]`... 인라인 앵커 삽입 및 `figure_description` 분리 매칭 **32/32건 1:1 정합(`100%`)** 완료 → `v2_2_kice_2028_samples.json` 반영.
