@@ -8,24 +8,24 @@ Thumbs.db
 *.log
 **/tmp_s033/
 
-# Large PDFs (question books, curriculum/rubric reports, large guides >= 5MB)
+# Read-only legacy archive
 Archive/
-raw/통합과학 선별 기출 문제집*.pdf
-raw/01_Main Sample/*개편안*예시문항*.pdf
-work/reference/rubric_pdf/*.pdf
-work/reference/textbookrubric/*.pdf
 
-# Reproducible binary assets in live work/ (JSON/JSONL/MD/PY remain tracked)
-work/*/images/*.png
-work/*/images/*.jpg
-work/*/figures/*.png
-work/*/db/*.db
-work/pilot37/images/*.png
-work/pilot37/db/*.db
-work/legacy_kice_10yr/raw/
-work/legacy_kice_10yr/processed/figures/**/*.png
+# Large PDFs (>= 5MB: question books, curriculum/rubric reports, textbooks)
+01_datasets/extra_selected_837/raw/*.pdf
+01_datasets/kice2028_37/raw/*개편안*예시문항*.pdf
+01_datasets/legacy_kice_10yr/raw/
+02_curriculum/official_pdfs/*.pdf
+02_curriculum/textbooks/*.pdf
 
-# Model weights, checkpoints & archives (V2/V3)
+# Reproducible binary assets in datasets (JSON/JSONL/MD/PY remain tracked)
+01_datasets/*/processed/images/*.png
+01_datasets/*/processed/images/*.jpg
+01_datasets/*/processed/figures/*.png
+01_datasets/*/processed/figures/**/*.png
+01_datasets/*/processed/db/*.db
+
+# Model weights, checkpoints & archives
 *.safetensors
 *.bin
 *.pt
@@ -40,6 +40,6 @@ work/legacy_kice_10yr/processed/figures/**/*.png
 *.pem
 *.key
 
-# GEPA local references (cloned repos & downloaded papers >= 5MB)
-gepa_ref/repos/
-gepa_ref/papers/
+# GEPA external references (cloned repos & downloaded papers >= 5MB)
+04_docs_refs/gepa_ref/repos/
+04_docs_refs/gepa_ref/papers/
