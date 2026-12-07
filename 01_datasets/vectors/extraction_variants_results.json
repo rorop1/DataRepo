@@ -1,0 +1,2647 @@
+{
+  "meta": {
+    "total_items": 287,
+    "vector_dim": 47,
+    "phase": "phase_3_fair_reconciled"
+  },
+  "variation_a": {
+    "silhouette_content_6": 0.3982,
+    "silhouette_format_5": 0.2121,
+    "content_clusters": {
+      "0": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+      "1": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+      "2": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+      "3": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+      "4": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+      "5": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계"
+    },
+    "format_clusters": {
+      "0": "모식도 + 글",
+      "1": "수치표 + 모식도 + 관계추론 + 복합자료",
+      "2": "실험설계 + 글 + 복합자료 + 관계추론",
+      "3": "관계추론 + 모식도",
+      "4": "표 + 수치표 + 복합자료"
+    },
+    "non_empty_cells": 30,
+    "zero_cells": 0,
+    "all_cells_30": [
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 25,
+        "mocks": 23,
+        "kice": 2,
+        "kice_lift": -0.0379,
+        "mean_obs_score": 1.688,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-05",
+          "kice-2028-draft-01"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-05"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 22,
+        "mocks": 19,
+        "kice": 3,
+        "kice_lift": 0.0051,
+        "mean_obs_score": 1.977,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-15",
+          "kice-2028-sample-22",
+          "kice-2028-sample-25"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-22",
+          "mock-2025-06-g1-23",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-11",
+          "mock-2025-10-g1-07"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 19,
+        "mocks": 17,
+        "kice": 2,
+        "kice_lift": -0.0139,
+        "mean_obs_score": 1.944,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-11",
+          "kice-2028-draft-11"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-10",
+          "mock-2025-09-g1-05",
+          "mock-2025-09-g1-10"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 18,
+        "mocks": 18,
+        "kice": 0,
+        "kice_lift": -0.072,
+        "mean_obs_score": 2.278,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-16",
+          "mock-2025-09-g1-19",
+          "mock-2025-09-g1-22",
+          "mock-2025-10-g1-20",
+          "mock-2025-10-g1-21"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 17,
+        "mocks": 12,
+        "kice": 5,
+        "kice_lift": 0.0871,
+        "mean_obs_score": 2.233,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-16",
+          "kice-2028-sample-18",
+          "kice-2028-sample-23",
+          "kice-2028-draft-03",
+          "kice-2028-draft-04"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-20",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g2-14",
+          "mock-2026-06-g2-15"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 17,
+        "mocks": 16,
+        "kice": 1,
+        "kice_lift": -0.037,
+        "mean_obs_score": 1.735,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-03"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-01",
+          "mock-2025-09-g1-02",
+          "mock-2025-09-g1-03",
+          "mock-2025-10-g1-01",
+          "mock-2025-10-g1-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 14,
+        "mocks": 13,
+        "kice": 1,
+        "kice_lift": -0.025,
+        "mean_obs_score": 2.071,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-21"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-16",
+          "mock-2025-09-g1-04",
+          "mock-2025-09-g1-06",
+          "mock-2025-09-g1-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 14,
+        "mocks": 14,
+        "kice": 0,
+        "kice_lift": -0.056,
+        "mean_obs_score": 2.179,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-14",
+          "mock-2025-06-g1-18",
+          "mock-2025-09-g1-08",
+          "mock-2025-10-g1-14",
+          "mock-2025-10-g1-18"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 12,
+        "mocks": 10,
+        "kice": 2,
+        "kice_lift": 0.0141,
+        "mean_obs_score": 1.792,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-07",
+          "kice-2028-sample-17"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-24",
+          "mock-2025-10-g1-13",
+          "mock-2026-06-g2-16",
+          "mock-2026-09-g1-23",
+          "mock-2026-09-g2-18"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 12,
+        "mocks": 11,
+        "kice": 1,
+        "kice_lift": -0.017,
+        "mean_obs_score": 2.417,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-20"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-18",
+          "mock-2026-03-g2-13",
+          "mock-2026-03-g2-24",
+          "mock-2026-06-g2-10",
+          "mock-2026-06-g2-22"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 10,
+        "mocks": 7,
+        "kice": 3,
+        "kice_lift": 0.0531,
+        "mean_obs_score": 2.111,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-09",
+          "kice-2028-draft-12"
+        ],
+        "sample_mock_ids": [
+          "mock-2026-06-g1-10",
+          "mock-2026-06-g1-18",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g1-02",
+          "mock-2026-09-g2-05"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 10,
+        "mocks": 7,
+        "kice": 3,
+        "kice_lift": 0.0531,
+        "mean_obs_score": 1.55,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "kice-2028-sample-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-12",
+          "mock-2025-10-g1-03",
+          "mock-2026-03-g2-15",
+          "mock-2026-06-g1-02",
+          "mock-2026-06-g2-06"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 10,
+        "mocks": 9,
+        "kice": 1,
+        "kice_lift": -0.009,
+        "mean_obs_score": 2.05,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-13"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-11",
+          "mock-2025-06-g1-15",
+          "mock-2025-09-g1-13",
+          "mock-2025-10-g1-08",
+          "mock-2025-10-g1-19"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 9,
+        "mocks": 7,
+        "kice": 2,
+        "kice_lift": 0.0261,
+        "mean_obs_score": 2.214,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-draft-05",
+          "kice-2028-draft-06"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-17",
+          "mock-2025-10-g1-23",
+          "mock-2026-03-g2-16",
+          "mock-2026-06-g2-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 9,
+        "mocks": 7,
+        "kice": 2,
+        "kice_lift": 0.0261,
+        "mean_obs_score": 1.938,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-draft-02"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-20",
+          "mock-2026-06-g1-05",
+          "mock-2026-06-g1-11",
+          "mock-2026-06-g1-12",
+          "mock-2026-06-g1-20"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 8,
+        "mocks": 7,
+        "kice": 1,
+        "kice_lift": -0.001,
+        "mean_obs_score": 2.062,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-08"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-10-g1-15",
+          "mock-2026-03-g2-08",
+          "mock-2026-03-g2-14",
+          "mock-2026-06-g2-08",
+          "mock-2026-09-g1-24"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 8,
+        "mocks": 7,
+        "kice": 1,
+        "kice_lift": -0.001,
+        "mean_obs_score": 2.25,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-19"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-12",
+          "mock-2025-06-g1-17",
+          "mock-2025-09-g1-07",
+          "mock-2026-06-g1-23",
+          "mock-2026-09-g1-08"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 7,
+        "mocks": 6,
+        "kice": 1,
+        "kice_lift": 0.003,
+        "mean_obs_score": 2.357,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-24"
+        ],
+        "sample_mock_ids": [
+          "mock-2026-03-g2-25",
+          "mock-2026-06-g2-02",
+          "mock-2026-06-g2-23",
+          "mock-2026-10-g1-22",
+          "mock-2026-10-g1-23"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 7,
+        "mocks": 7,
+        "kice": 0,
+        "kice_lift": -0.028,
+        "mean_obs_score": 1.786,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-07",
+          "mock-2025-10-g1-11",
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g2-21",
+          "mock-2026-09-g1-03"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 7,
+        "mocks": 7,
+        "kice": 0,
+        "kice_lift": -0.028,
+        "mean_obs_score": 1.643,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-21",
+          "mock-2025-10-g1-02",
+          "mock-2026-03-g2-04",
+          "mock-2026-06-g1-21",
+          "mock-2026-09-g2-08"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 7,
+        "mocks": 6,
+        "kice": 1,
+        "kice_lift": 0.003,
+        "mean_obs_score": 2.0,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-draft-08"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-15",
+          "mock-2026-06-g2-19",
+          "mock-2026-09-g1-14",
+          "mock-2026-09-g1-16",
+          "mock-2026-09-g2-21"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 5,
+        "mocks": 5,
+        "kice": 0,
+        "kice_lift": -0.02,
+        "mean_obs_score": 1.9,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-17",
+          "mock-2025-10-g1-12",
+          "mock-2026-09-g1-17",
+          "mock-2026-09-g2-06",
+          "mock-2026-10-g1-13"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 4,
+        "mocks": 2,
+        "kice": 2,
+        "kice_lift": 0.0461,
+        "mean_obs_score": 2.333,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-12",
+          "kice-2028-draft-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-23",
+          "mock-2026-09-g1-25"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 4,
+        "mocks": 2,
+        "kice": 2,
+        "kice_lift": 0.0461,
+        "mean_obs_score": 2.0,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-14",
+          "kice-2028-draft-09"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-10-g1-05",
+          "mock-2026-03-g2-07"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 4,
+        "mocks": 4,
+        "kice": 0,
+        "kice_lift": -0.016,
+        "mean_obs_score": 2.0,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-10-g1-04",
+          "mock-2026-09-g2-13",
+          "mock-2026-10-g1-11",
+          "mock-2026-10-g2-20"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 2,
+        "mocks": 2,
+        "kice": 0,
+        "kice_lift": -0.008,
+        "mean_obs_score": 2.25,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2026-06-g1-16",
+          "mock-2026-06-g2-12"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 2,
+        "mocks": 2,
+        "kice": 0,
+        "kice_lift": -0.008,
+        "mean_obs_score": 1.5,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-25",
+          "mock-2026-06-g2-03"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 2,
+        "mocks": 2,
+        "kice": 0,
+        "kice_lift": -0.008,
+        "mean_obs_score": 2.25,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-14",
+          "mock-2026-06-g1-17"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 1,
+        "mocks": 1,
+        "kice": 0,
+        "kice_lift": -0.004,
+        "mean_obs_score": 1.5,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2026-09-g1-20"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 1,
+        "mocks": 0,
+        "kice": 1,
+        "kice_lift": 0.027,
+        "mean_obs_score": null,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-draft-07"
+        ],
+        "sample_mock_ids": []
+      }
+    ],
+    "top_hotspots": [
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 25,
+        "mocks": 23,
+        "kice": 2,
+        "kice_lift": -0.0379,
+        "mean_obs_score": 1.688,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-05",
+          "kice-2028-draft-01"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-05"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 22,
+        "mocks": 19,
+        "kice": 3,
+        "kice_lift": 0.0051,
+        "mean_obs_score": 1.977,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-15",
+          "kice-2028-sample-22",
+          "kice-2028-sample-25"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-22",
+          "mock-2025-06-g1-23",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-11",
+          "mock-2025-10-g1-07"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 19,
+        "mocks": 17,
+        "kice": 2,
+        "kice_lift": -0.0139,
+        "mean_obs_score": 1.944,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-11",
+          "kice-2028-draft-11"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-10",
+          "mock-2025-09-g1-05",
+          "mock-2025-09-g1-10"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 3,
+        "format_desc": "관계추론 + 모식도",
+        "total": 18,
+        "mocks": 18,
+        "kice": 0,
+        "kice_lift": -0.072,
+        "mean_obs_score": 2.278,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-16",
+          "mock-2025-09-g1-19",
+          "mock-2025-09-g1-22",
+          "mock-2025-10-g1-20",
+          "mock-2025-10-g1-21"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 17,
+        "mocks": 12,
+        "kice": 5,
+        "kice_lift": 0.0871,
+        "mean_obs_score": 2.233,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-16",
+          "kice-2028-sample-18",
+          "kice-2028-sample-23",
+          "kice-2028-draft-03",
+          "kice-2028-draft-04"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-20",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g2-14",
+          "mock-2026-06-g2-15"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 17,
+        "mocks": 16,
+        "kice": 1,
+        "kice_lift": -0.037,
+        "mean_obs_score": 1.735,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-03"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-01",
+          "mock-2025-09-g1-02",
+          "mock-2025-09-g1-03",
+          "mock-2025-10-g1-01",
+          "mock-2025-10-g1-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 14,
+        "mocks": 13,
+        "kice": 1,
+        "kice_lift": -0.025,
+        "mean_obs_score": 2.071,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-21"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-16",
+          "mock-2025-09-g1-04",
+          "mock-2025-09-g1-06",
+          "mock-2025-09-g1-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 14,
+        "mocks": 14,
+        "kice": 0,
+        "kice_lift": -0.056,
+        "mean_obs_score": 2.179,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-14",
+          "mock-2025-06-g1-18",
+          "mock-2025-09-g1-08",
+          "mock-2025-10-g1-14",
+          "mock-2025-10-g1-18"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 12,
+        "mocks": 10,
+        "kice": 2,
+        "kice_lift": 0.0141,
+        "mean_obs_score": 1.792,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-07",
+          "kice-2028-sample-17"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-24",
+          "mock-2025-10-g1-13",
+          "mock-2026-06-g2-16",
+          "mock-2026-09-g1-23",
+          "mock-2026-09-g2-18"
+        ]
+      },
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 12,
+        "mocks": 11,
+        "kice": 1,
+        "kice_lift": -0.017,
+        "mean_obs_score": 2.417,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-20"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-18",
+          "mock-2026-03-g2-13",
+          "mock-2026-03-g2-24",
+          "mock-2026-06-g2-10",
+          "mock-2026-06-g2-22"
+        ]
+      }
+    ],
+    "emerging_2028": [
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 17,
+        "mocks": 12,
+        "kice": 5,
+        "kice_lift": 0.0871,
+        "mean_obs_score": 2.233,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-16",
+          "kice-2028-sample-18",
+          "kice-2028-sample-23",
+          "kice-2028-draft-03",
+          "kice-2028-draft-04"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-20",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g2-14",
+          "mock-2026-06-g2-15"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 10,
+        "mocks": 7,
+        "kice": 3,
+        "kice_lift": 0.0531,
+        "mean_obs_score": 2.111,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-09",
+          "kice-2028-draft-12"
+        ],
+        "sample_mock_ids": [
+          "mock-2026-06-g1-10",
+          "mock-2026-06-g1-18",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g1-02",
+          "mock-2026-09-g2-05"
+        ]
+      },
+      {
+        "content_cluster": 2,
+        "content_desc": "D1(과학의 기초 38/69) · 물(0.8)+22신규",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 10,
+        "mocks": 7,
+        "kice": 3,
+        "kice_lift": 0.0531,
+        "mean_obs_score": 1.55,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "kice-2028-sample-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-12",
+          "mock-2025-10-g1-03",
+          "mock-2026-03-g2-15",
+          "mock-2026-06-g1-02",
+          "mock-2026-06-g2-06"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 1,
+        "format_desc": "수치표 + 모식도 + 관계추론 + 복합자료",
+        "total": 4,
+        "mocks": 2,
+        "kice": 2,
+        "kice_lift": 0.0461,
+        "mean_obs_score": 2.333,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-12",
+          "kice-2028-draft-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-23",
+          "mock-2026-09-g1-25"
+        ]
+      },
+      {
+        "content_cluster": 4,
+        "content_desc": "D2(물질과 규칙성 17/27) · 화(0.6)/지(0.4)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 4,
+        "mocks": 2,
+        "kice": 2,
+        "kice_lift": 0.0461,
+        "mean_obs_score": 2.0,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [
+          "kice-2028-sample-14",
+          "kice-2028-draft-09"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-10-g1-05",
+          "mock-2026-03-g2-07"
+        ]
+      },
+      {
+        "content_cluster": 0,
+        "content_desc": "D4(변화와 다양성 40/40) · 화(0.5)/생(0.3)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 9,
+        "mocks": 7,
+        "kice": 2,
+        "kice_lift": 0.0261,
+        "mean_obs_score": 2.214,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-draft-05",
+          "kice-2028-draft-06"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-17",
+          "mock-2025-10-g1-23",
+          "mock-2026-03-g2-16",
+          "mock-2026-06-g2-09"
+        ]
+      },
+      {
+        "content_cluster": 3,
+        "content_desc": "D2(물질과 규칙성 64/64) · 지(0.5)/화(0.4)+15통과연계",
+        "format_cluster": 0,
+        "format_desc": "모식도 + 글",
+        "total": 9,
+        "mocks": 7,
+        "kice": 2,
+        "kice_lift": 0.0261,
+        "mean_obs_score": 1.938,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-draft-02"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-20",
+          "mock-2026-06-g1-05",
+          "mock-2026-06-g1-11",
+          "mock-2026-06-g1-12",
+          "mock-2026-06-g1-20"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "content_cluster": 1,
+        "content_desc": "D3(시스템과 상호작용 45/53) · 물(0.6)/생(0.4)+15통과연계",
+        "format_cluster": 4,
+        "format_desc": "표 + 수치표 + 복합자료",
+        "total": 1,
+        "mocks": 1,
+        "kice": 0,
+        "kice_lift": -0.004,
+        "mean_obs_score": 1.5,
+        "track": "Track1(무그림·생성기친화)",
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2026-09-g1-20"
+        ]
+      },
+      {
+        "content_cluster": 5,
+        "content_desc": "D3(시스템과 상호작용 25/34) · 지(1.0)+15통과연계",
+        "format_cluster": 2,
+        "format_desc": "실험설계 + 글 + 복합자료 + 관계추론",
+        "total": 1,
+        "mocks": 0,
+        "kice": 1,
+        "kice_lift": 0.027,
+        "mean_obs_score": null,
+        "track": "Track2(그림·시각포함)",
+        "kice_ids": [
+          "kice-2028-draft-07"
+        ],
+        "sample_mock_ids": []
+      }
+    ]
+  },
+  "variation_b": {
+    "track1_n": 50,
+    "track1_kice_n": 5,
+    "track1_obs_hi_n": 17,
+    "track1_obs_lo_n": 17,
+    "track2_n": 237,
+    "track2_kice_n": 32,
+    "track1_hotspots": [
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 6,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.917
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 0,
+        "count": 5,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.2
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 0,
+        "count": 5,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.3
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt_표": 1,
+        "exp": 1,
+        "calc": 0,
+        "count": 4,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.25
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt_표": 1,
+        "exp": 1,
+        "calc": 0,
+        "count": 3,
+        "kice_cnt": 1,
+        "mean_obs_score": 2.0
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "fmt_표": 1,
+        "exp": 1,
+        "calc": 0,
+        "count": 3,
+        "kice_cnt": 1,
+        "mean_obs_score": 2.333
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 0,
+        "count": 3,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.0
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 0,
+        "count": 2,
+        "kice_cnt": 1,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.0
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 1,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.75
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt_표": 0,
+        "exp": 1,
+        "calc": 0,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.75
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.75
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt_표": 1,
+        "exp": 1,
+        "calc": 1,
+        "count": 2,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.25
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 0,
+        "count": 1,
+        "kice_cnt": 1,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 1,
+        "count": 1,
+        "kice_cnt": 1,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 1,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.5
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt_표": 0,
+        "exp": 1,
+        "calc": 0,
+        "count": 1,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.0
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "fmt_표": 0,
+        "exp": 0,
+        "calc": 0,
+        "count": 1,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt_표": 1,
+        "exp": 0,
+        "calc": 1,
+        "count": 1,
+        "kice_cnt": 0,
+        "mean_obs_score": 1.5
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt_표": 1,
+        "exp": 1,
+        "calc": 1,
+        "count": 1,
+        "kice_cnt": 0,
+        "mean_obs_score": 2.5
+      }
+    ],
+    "track1_score_levers_obs": [
+      {
+        "feature": "text_char_len_mm",
+        "hi_25_mean": 0.562,
+        "lo_15_mean": 0.407,
+        "mm_diff": 0.155,
+        "cohens_d": 1.081
+      },
+      {
+        "feature": "is_multi_material",
+        "hi_25_mean": 0.706,
+        "lo_15_mean": 0.235,
+        "mm_diff": 0.471,
+        "cohens_d": 1.037
+      },
+      {
+        "feature": "mat_rel_graph",
+        "hi_25_mean": 0.588,
+        "lo_15_mean": 0.176,
+        "mm_diff": 0.412,
+        "cohens_d": 0.907
+      },
+      {
+        "feature": "has_realworld_context",
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.294,
+        "mm_diff": -0.294,
+        "cohens_d": -0.886
+      },
+      {
+        "feature": "fmt_표",
+        "hi_25_mean": 0.824,
+        "lo_15_mean": 0.471,
+        "mm_diff": 0.353,
+        "cohens_d": 0.771
+      },
+      {
+        "feature": "is_experiment_design",
+        "hi_25_mean": 0.412,
+        "lo_15_mean": 0.118,
+        "mm_diff": 0.294,
+        "cohens_d": 0.686
+      },
+      {
+        "feature": "is_bogi_gnd",
+        "hi_25_mean": 1.0,
+        "lo_15_mean": 0.882,
+        "mm_diff": 0.118,
+        "cohens_d": 0.501
+      },
+      {
+        "feature": "mat_num_table",
+        "hi_25_mean": 0.471,
+        "lo_15_mean": 0.294,
+        "mm_diff": 0.176,
+        "cohens_d": 0.358
+      },
+      {
+        "feature": "fmt_대화",
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.059,
+        "mm_diff": -0.059,
+        "cohens_d": -0.343
+      },
+      {
+        "feature": "is_multi_std",
+        "hi_25_mean": 0.118,
+        "lo_15_mean": 0.235,
+        "mm_diff": -0.118,
+        "cohens_d": -0.303
+      },
+      {
+        "feature": "has_calculation",
+        "hi_25_mean": 0.118,
+        "lo_15_mean": 0.176,
+        "mm_diff": -0.059,
+        "cohens_d": -0.162
+      },
+      {
+        "feature": "fmt_그래프",
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.0,
+        "mm_diff": 0.0,
+        "cohens_d": 0.0
+      },
+      {
+        "feature": "is_multi_axis_graph",
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.0,
+        "mm_diff": 0.0,
+        "cohens_d": 0.0
+      },
+      {
+        "feature": "fmt_모식도",
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.0,
+        "mm_diff": 0.0,
+        "cohens_d": 0.0
+      },
+      {
+        "feature": "fmt_글",
+        "hi_25_mean": 0.588,
+        "lo_15_mean": 0.588,
+        "mm_diff": 0.0,
+        "cohens_d": 0.0
+      }
+    ],
+    "track2_kice_shifts": [
+      {
+        "feature": "is_experiment_design",
+        "kice_mean": 0.406,
+        "mocks_mean": 0.146,
+        "mm_diff": 0.26
+      },
+      {
+        "feature": "fmt_모식도",
+        "kice_mean": 0.594,
+        "mocks_mean": 0.81,
+        "mm_diff": -0.216
+      },
+      {
+        "feature": "fmt_글",
+        "kice_mean": 0.531,
+        "mocks_mean": 0.317,
+        "mm_diff": 0.214
+      },
+      {
+        "feature": "fmt_그래프",
+        "kice_mean": 0.344,
+        "mocks_mean": 0.151,
+        "mm_diff": 0.193
+      },
+      {
+        "feature": "is_multi_std",
+        "kice_mean": 0.281,
+        "mocks_mean": 0.088,
+        "mm_diff": 0.193
+      },
+      {
+        "feature": "has_realworld_context",
+        "kice_mean": 0.312,
+        "mocks_mean": 0.127,
+        "mm_diff": 0.186
+      },
+      {
+        "feature": "is_multi_material",
+        "kice_mean": 0.625,
+        "mocks_mean": 0.498,
+        "mm_diff": 0.127
+      },
+      {
+        "feature": "is_multi_axis_graph",
+        "kice_mean": 0.156,
+        "mocks_mean": 0.063,
+        "mm_diff": 0.093
+      },
+      {
+        "feature": "has_calculation",
+        "kice_mean": 0.219,
+        "mocks_mean": 0.151,
+        "mm_diff": 0.068
+      },
+      {
+        "feature": "fmt_표",
+        "kice_mean": 0.25,
+        "mocks_mean": 0.2,
+        "mm_diff": 0.05
+      },
+      {
+        "feature": "is_legacy_15_continuous",
+        "kice_mean": 0.781,
+        "mocks_mean": 0.737,
+        "mm_diff": 0.045
+      },
+      {
+        "feature": "mat_num_table",
+        "kice_mean": 0.312,
+        "mocks_mean": 0.356,
+        "mm_diff": -0.044
+      },
+      {
+        "feature": "fmt_대화",
+        "kice_mean": 0.094,
+        "mocks_mean": 0.068,
+        "mm_diff": 0.025
+      },
+      {
+        "feature": "is_bogi_gnd",
+        "kice_mean": 0.844,
+        "mocks_mean": 0.863,
+        "mm_diff": -0.02
+      },
+      {
+        "feature": "mat_rel_graph",
+        "kice_mean": 0.594,
+        "mocks_mean": 0.6,
+        "mm_diff": -0.006
+      },
+      {
+        "feature": "text_char_len_mm",
+        "kice_mean": 0.382,
+        "mocks_mean": 0.376,
+        "mm_diff": 0.006
+      }
+    ],
+    "track2_sparse_total": 19,
+    "track2_sparse_all": [
+      {
+        "domain": "D1(과학의 기초)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 1
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "exp": 1,
+        "calc": 0,
+        "realworld": 1,
+        "count": 1
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "exp": 1,
+        "calc": 0,
+        "realworld": 0,
+        "count": 0
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 1
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "exp": 1,
+        "calc": 0,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 0
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 1
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "exp": 1,
+        "calc": 0,
+        "realworld": 1,
+        "count": 1
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 1,
+        "count": 1
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 0,
+        "count": 1
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 1
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "exp": 0,
+        "calc": 0,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "exp": 1,
+        "calc": 1,
+        "realworld": 0,
+        "count": 0
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 1,
+        "count": 0
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "exp": 1,
+        "calc": 0,
+        "realworld": 0,
+        "count": 0
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "exp": 0,
+        "calc": 1,
+        "realworld": 0,
+        "count": 0
+      }
+    ]
+  },
+  "variation_c": {
+    "drift_summary": [
+      {
+        "feature": "is_multi_std",
+        "n_compared": 37,
+        "mean_delta_01": 0.2523,
+        "pos_count": 11,
+        "neg_count": 4
+      },
+      {
+        "feature": "has_realworld_context",
+        "n_compared": 37,
+        "mean_delta_01": 0.1802,
+        "pos_count": 9,
+        "neg_count": 2
+      },
+      {
+        "feature": "is_experiment_design",
+        "n_compared": 37,
+        "mean_delta_01": 0.1622,
+        "pos_count": 11,
+        "neg_count": 1
+      },
+      {
+        "feature": "score_norm",
+        "n_compared": 25,
+        "mean_delta_01": -0.12,
+        "pos_count": 7,
+        "neg_count": 14
+      },
+      {
+        "feature": "fmt_그래프",
+        "n_compared": 37,
+        "mean_delta_01": 0.0991,
+        "pos_count": 9,
+        "neg_count": 2
+      },
+      {
+        "feature": "fmt_글",
+        "n_compared": 37,
+        "mean_delta_01": 0.0901,
+        "pos_count": 12,
+        "neg_count": 6
+      },
+      {
+        "feature": "is_bogi_gnd",
+        "n_compared": 37,
+        "mean_delta_01": -0.0811,
+        "pos_count": 2,
+        "neg_count": 6
+      },
+      {
+        "feature": "has_calculation",
+        "n_compared": 37,
+        "mean_delta_01": 0.0811,
+        "pos_count": 6,
+        "neg_count": 2
+      },
+      {
+        "feature": "is_multi_axis_graph",
+        "n_compared": 37,
+        "mean_delta_01": 0.0631,
+        "pos_count": 4,
+        "neg_count": 2
+      },
+      {
+        "feature": "mat_rel_graph",
+        "n_compared": 37,
+        "mean_delta_01": -0.0631,
+        "pos_count": 3,
+        "neg_count": 6
+      },
+      {
+        "feature": "item_num_fullrange_norm",
+        "n_compared": 18,
+        "mean_delta_01": -0.0436,
+        "pos_count": 4,
+        "neg_count": 8
+      },
+      {
+        "feature": "fmt_대화",
+        "n_compared": 37,
+        "mean_delta_01": 0.036,
+        "pos_count": 2,
+        "neg_count": 0
+      },
+      {
+        "feature": "text_char_len_mm",
+        "n_compared": 37,
+        "mean_delta_01": -0.0294,
+        "pos_count": 1,
+        "neg_count": 7
+      },
+      {
+        "feature": "fmt_모식도",
+        "n_compared": 37,
+        "mean_delta_01": -0.027,
+        "pos_count": 11,
+        "neg_count": 10
+      },
+      {
+        "feature": "mat_num_table",
+        "n_compared": 37,
+        "mean_delta_01": -0.027,
+        "pos_count": 4,
+        "neg_count": 6
+      },
+      {
+        "feature": "is_multi_material",
+        "n_compared": 37,
+        "mean_delta_01": 0.027,
+        "pos_count": 7,
+        "neg_count": 6
+      },
+      {
+        "feature": "fmt_표",
+        "n_compared": 37,
+        "mean_delta_01": 0.018,
+        "pos_count": 6,
+        "neg_count": 8
+      }
+    ],
+    "all_kice_nn3": [
+      {
+        "kice_id": "kice-2028-draft-10",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g1-25",
+          "mock-2025-09-g1-23",
+          "mock-2026-03-g2-08"
+        ],
+        "fair_dist_mean": 2.157
+      },
+      {
+        "kice_id": "kice-2028-sample-01",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-03-g2-01",
+          "mock-2026-06-g2-21",
+          "mock-2026-10-g2-07"
+        ],
+        "fair_dist_mean": 2.093
+      },
+      {
+        "kice_id": "kice-2028-draft-07",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-03-g2-22",
+          "mock-2026-10-g2-17",
+          "mock-2026-10-g2-10"
+        ],
+        "fair_dist_mean": 2.04
+      },
+      {
+        "kice_id": "kice-2028-sample-18",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-23",
+          "mock-2025-09-g1-16",
+          "mock-2025-10-g1-21"
+        ],
+        "fair_dist_mean": 1.957
+      },
+      {
+        "kice_id": "kice-2028-draft-03",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-18",
+          "mock-2026-03-g2-23",
+          "mock-2025-10-g1-20"
+        ],
+        "fair_dist_mean": 1.871
+      },
+      {
+        "kice_id": "kice-2028-sample-20",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-10-g1-25",
+          "mock-2026-06-g2-14",
+          "mock-2026-03-g2-13"
+        ],
+        "fair_dist_mean": 1.778
+      },
+      {
+        "kice_id": "kice-2028-sample-25",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-06-g2-24",
+          "mock-2026-06-g2-19",
+          "mock-2026-03-g2-22"
+        ],
+        "fair_dist_mean": 1.778
+      },
+      {
+        "kice_id": "kice-2028-sample-07",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g2-12",
+          "mock-2026-10-g1-19",
+          "mock-2026-06-g2-16"
+        ],
+        "fair_dist_mean": 1.732
+      },
+      {
+        "kice_id": "kice-2028-sample-10",
+        "domain": "과학의 기초",
+        "nn_ids": [
+          "mock-2026-06-g1-04",
+          "mock-2025-10-g1-03",
+          "mock-2026-06-g1-02"
+        ],
+        "fair_dist_mean": 1.682
+      },
+      {
+        "kice_id": "kice-2028-sample-12",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g1-25",
+          "mock-2026-06-g2-23",
+          "mock-2026-09-g1-24"
+        ],
+        "fair_dist_mean": 1.682
+      },
+      {
+        "kice_id": "kice-2028-sample-14",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-06-g2-12",
+          "mock-2025-06-g1-18",
+          "mock-2026-06-g1-22"
+        ],
+        "fair_dist_mean": 1.682
+      },
+      {
+        "kice_id": "kice-2028-sample-16",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-10-g2-17",
+          "mock-2026-09-g2-19",
+          "mock-2026-06-g2-24"
+        ],
+        "fair_dist_mean": 1.672
+      },
+      {
+        "kice_id": "kice-2028-sample-21",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-06-g1-13",
+          "mock-2026-03-g2-02",
+          "mock-2025-09-g1-06"
+        ],
+        "fair_dist_mean": 1.582
+      },
+      {
+        "kice_id": "kice-2028-draft-12",
+        "domain": "과학과 미래사회",
+        "nn_ids": [
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g2-09",
+          "mock-2026-10-g2-18"
+        ],
+        "fair_dist_mean": 1.557
+      },
+      {
+        "kice_id": "kice-2028-sample-09",
+        "domain": "과학과 미래사회",
+        "nn_ids": [
+          "mock-2026-09-g2-09",
+          "mock-2026-03-g2-19",
+          "mock-2026-10-g2-21"
+        ],
+        "fair_dist_mean": 1.532
+      },
+      {
+        "kice_id": "kice-2028-sample-08",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-03-g2-14",
+          "mock-2026-10-g2-24",
+          "mock-2025-10-g1-15"
+        ],
+        "fair_dist_mean": 1.525
+      },
+      {
+        "kice_id": "kice-2028-sample-24",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-10-g1-23",
+          "mock-2026-03-g2-25",
+          "mock-2026-10-g2-25"
+        ],
+        "fair_dist_mean": 1.525
+      },
+      {
+        "kice_id": "kice-2028-draft-06",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2025-10-g1-23",
+          "mock-2026-03-g2-25",
+          "mock-2026-10-g2-25"
+        ],
+        "fair_dist_mean": 1.525
+      },
+      {
+        "kice_id": "kice-2028-draft-05",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2025-10-g1-17",
+          "mock-2026-09-g2-10",
+          "mock-2026-03-g2-16"
+        ],
+        "fair_dist_mean": 1.52
+      },
+      {
+        "kice_id": "kice-2028-draft-08",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-06-g2-10",
+          "mock-2025-10-g1-22",
+          "mock-2026-06-g2-11"
+        ],
+        "fair_dist_mean": 1.508
+      },
+      {
+        "kice_id": "kice-2028-draft-01",
+        "domain": "과학의 기초",
+        "nn_ids": [
+          "mock-2025-06-g1-01",
+          "mock-2026-03-g2-03",
+          "mock-2026-06-g1-03"
+        ],
+        "fair_dist_mean": 1.414
+      },
+      {
+        "kice_id": "kice-2028-draft-04",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-18",
+          "mock-2025-10-g1-20",
+          "mock-2026-10-g1-18"
+        ],
+        "fair_dist_mean": 1.414
+      },
+      {
+        "kice_id": "kice-2028-sample-02",
+        "domain": "과학의 기초",
+        "nn_ids": [
+          "mock-2025-06-g1-05",
+          "mock-2025-10-g1-03",
+          "mock-2026-06-g1-02"
+        ],
+        "fair_dist_mean": 1.389
+      },
+      {
+        "kice_id": "kice-2028-sample-03",
+        "domain": "과학의 기초",
+        "nn_ids": [
+          "mock-2025-10-g1-01",
+          "mock-2025-09-g1-01",
+          "mock-2026-09-g1-02"
+        ],
+        "fair_dist_mean": 1.351
+      },
+      {
+        "kice_id": "kice-2028-sample-04",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-09-g1-06",
+          "mock-2026-06-g1-12",
+          "mock-2026-10-g1-04"
+        ],
+        "fair_dist_mean": 1.339
+      },
+      {
+        "kice_id": "kice-2028-sample-13",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2025-06-g1-11",
+          "mock-2025-10-g1-19",
+          "mock-2026-03-g2-02"
+        ],
+        "fair_dist_mean": 1.268
+      },
+      {
+        "kice_id": "kice-2028-sample-17",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-10-g2-24",
+          "mock-2026-03-g2-14",
+          "mock-2026-09-g1-24"
+        ],
+        "fair_dist_mean": 1.213
+      },
+      {
+        "kice_id": "kice-2028-sample-19",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-09-g1-12",
+          "mock-2026-09-g1-08",
+          "mock-2025-06-g1-12"
+        ],
+        "fair_dist_mean": 1.213
+      },
+      {
+        "kice_id": "kice-2028-sample-05",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2025-10-g1-11",
+          "mock-2026-10-g2-07",
+          "mock-2026-03-g2-01"
+        ],
+        "fair_dist_mean": 1.183
+      },
+      {
+        "kice_id": "kice-2028-draft-09",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-09-g1-10",
+          "mock-2026-06-g2-20",
+          "mock-2026-09-g1-09"
+        ],
+        "fair_dist_mean": 1.183
+      },
+      {
+        "kice_id": "kice-2028-draft-11",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-06-g2-07",
+          "mock-2026-09-g1-05",
+          "mock-2025-06-g1-08"
+        ],
+        "fair_dist_mean": 0.977
+      },
+      {
+        "kice_id": "kice-2028-sample-06",
+        "domain": "과학과 미래사회",
+        "nn_ids": [
+          "mock-2026-09-g2-09",
+          "mock-2026-10-g2-21",
+          "mock-2026-06-g2-25"
+        ],
+        "fair_dist_mean": 0.801
+      },
+      {
+        "kice_id": "kice-2028-sample-15",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2025-06-g1-22",
+          "mock-2025-09-g1-22",
+          "mock-2026-09-g1-21"
+        ],
+        "fair_dist_mean": 0.667
+      },
+      {
+        "kice_id": "kice-2028-draft-02",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2026-06-g1-11",
+          "mock-2025-09-g1-05",
+          "mock-2025-09-g1-09"
+        ],
+        "fair_dist_mean": 0.667
+      },
+      {
+        "kice_id": "kice-2028-sample-11",
+        "domain": "물질과 규칙성",
+        "nn_ids": [
+          "mock-2025-06-g1-08",
+          "mock-2026-09-g1-04",
+          "mock-2026-06-g2-13"
+        ],
+        "fair_dist_mean": 0.541
+      },
+      {
+        "kice_id": "kice-2028-sample-23",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-18",
+          "mock-2026-09-g2-07",
+          "mock-2026-06-g2-15"
+        ],
+        "fair_dist_mean": 0.333
+      },
+      {
+        "kice_id": "kice-2028-sample-22",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2025-06-g1-23",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-11"
+        ],
+        "fair_dist_mean": 0.0
+      }
+    ],
+    "furthest_kice_items": [
+      {
+        "kice_id": "kice-2028-draft-10",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g1-25",
+          "mock-2025-09-g1-23",
+          "mock-2026-03-g2-08"
+        ],
+        "fair_dist_mean": 2.157
+      },
+      {
+        "kice_id": "kice-2028-sample-01",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-03-g2-01",
+          "mock-2026-06-g2-21",
+          "mock-2026-10-g2-07"
+        ],
+        "fair_dist_mean": 2.093
+      },
+      {
+        "kice_id": "kice-2028-draft-07",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-03-g2-22",
+          "mock-2026-10-g2-17",
+          "mock-2026-10-g2-10"
+        ],
+        "fair_dist_mean": 2.04
+      },
+      {
+        "kice_id": "kice-2028-sample-18",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-23",
+          "mock-2025-09-g1-16",
+          "mock-2025-10-g1-21"
+        ],
+        "fair_dist_mean": 1.957
+      },
+      {
+        "kice_id": "kice-2028-draft-03",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-03-g2-18",
+          "mock-2026-03-g2-23",
+          "mock-2025-10-g1-20"
+        ],
+        "fair_dist_mean": 1.871
+      },
+      {
+        "kice_id": "kice-2028-sample-20",
+        "domain": "시스템과 상호작용",
+        "nn_ids": [
+          "mock-2026-10-g1-25",
+          "mock-2026-06-g2-14",
+          "mock-2026-03-g2-13"
+        ],
+        "fair_dist_mean": 1.778
+      },
+      {
+        "kice_id": "kice-2028-sample-25",
+        "domain": "환경과 에너지",
+        "nn_ids": [
+          "mock-2026-06-g2-24",
+          "mock-2026-06-g2-19",
+          "mock-2026-03-g2-22"
+        ],
+        "fair_dist_mean": 1.778
+      },
+      {
+        "kice_id": "kice-2028-sample-07",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g2-12",
+          "mock-2026-10-g1-19",
+          "mock-2026-06-g2-16"
+        ],
+        "fair_dist_mean": 1.732
+      },
+      {
+        "kice_id": "kice-2028-sample-10",
+        "domain": "과학의 기초",
+        "nn_ids": [
+          "mock-2026-06-g1-04",
+          "mock-2025-10-g1-03",
+          "mock-2026-06-g1-02"
+        ],
+        "fair_dist_mean": 1.682
+      },
+      {
+        "kice_id": "kice-2028-sample-12",
+        "domain": "변화와 다양성",
+        "nn_ids": [
+          "mock-2026-09-g1-25",
+          "mock-2026-06-g2-23",
+          "mock-2026-09-g1-24"
+        ],
+        "fair_dist_mean": 1.682
+      }
+    ],
+    "max_min_gaps_track1": [
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 2.0,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.899,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "표",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "format": "표",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "글",
+        "bogi_gnd": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "표",
+        "bogi_gnd": 0,
+        "calc": 0,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "글",
+        "bogi_gnd": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D3(시스템과 상호작용)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "글",
+        "bogi_gnd": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "format": "표",
+        "bogi_gnd": 0,
+        "calc": 0,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track1(무그림·생성기친화)"
+      }
+    ],
+    "max_min_gaps_track2": [
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_다축",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 0,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "그래프_다축",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 0,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.732,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 0,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 0,
+        "realworld": 1,
+        "min_fair_dist": 1.732,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.732,
+        "track": "Track2(그림·시각포함)"
+      }
+    ],
+    "max_min_gaps_top12": [
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 2.0,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "format": "글",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.899,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "그래프_다축",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "표",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track1(무그림·생성기친화)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 0,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "그래프_다축",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "format": "모식도",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "format": "그래프_단일",
+        "bogi_gnd": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_fair_dist": 1.871,
+        "track": "Track2(그림·시각포함)"
+      }
+    ]
+  }
+}

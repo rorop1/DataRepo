@@ -13,10 +13,10 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 KICE_JSON = BASE_DIR / "kice2028_37" / "processed" / "json" / "v2_2_kice_2028_samples.json"
 MOCKS_JSON = BASE_DIR / "mocks2022_250" / "processed" / "json" / "v2_3_mocks_2022.json"
-OUTPUT_HTML = BASE_DIR / "db_visual_viewer_287.html"
+OUTPUT_HTML = Path(__file__).resolve().parent / "db_visual_viewer_287.html"
 
 
 def encode_rel_path(rel_path: str) -> str:
@@ -564,9 +564,9 @@ HTML_TEMPLATE = r"""<!doctype html>
       <div class="meta-links">
         <span>생성: __GENERATED_AT__</span>
         <span>·</span>
-        <a href="kice2028_37/processed/json/v2_2_kice_2028_samples.json" target="_blank">37문항 JSON</a>
+        <a href="../kice2028_37/processed/json/v2_2_kice_2028_samples.json" target="_blank">37문항 JSON</a>
         <span>·</span>
-        <a href="mocks2022_250/processed/json/v2_3_mocks_2022.json" target="_blank">250문항 JSON</a>
+        <a href="../mocks2022_250/processed/json/v2_3_mocks_2022.json" target="_blank">250문항 JSON</a>
       </div>
     </div>
 
@@ -968,13 +968,13 @@ def main() -> None:
         KICE_JSON,
         dataset_key="kice2028_37",
         dataset_label="평가원 37",
-        proc_rel="kice2028_37/processed",
+        proc_rel="../kice2028_37/processed",
     )
     mocks_records = load_dataset(
         MOCKS_JSON,
         dataset_key="mocks2022_250",
         dataset_label="학평 250",
-        proc_rel="mocks2022_250/processed",
+        proc_rel="../mocks2022_250/processed",
     )
     all_records = kice_records + mocks_records
 

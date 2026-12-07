@@ -1,0 +1,1313 @@
+{
+  "track1_1": {
+    "n": 50,
+    "kice_n": 5,
+    "mocks_n": 45,
+    "best_k": 5,
+    "silhouette": 0.1847,
+    "clusters": [
+      {
+        "n": 14,
+        "mocks": 12,
+        "kice": 2,
+        "top_domain": "D2(물질과 규칙성 6/14)",
+        "top_disc": "화(0.71)/생(0.29)",
+        "legacy_15_rate": 1.0,
+        "mean_obs_score": 2.143,
+        "obs_score_n": 14,
+        "active_tags": [
+          "fmt_표",
+          "fmt_글",
+          "mat_rel_graph",
+          "is_bogi_gnd",
+          "is_multi_material",
+          "is_experiment_design"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-14",
+          "kice-2028-sample-23"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-08",
+          "mock-2025-09-g1-20",
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-17"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.429,
+          "domain_fair_3": 0.214,
+          "domain_fair_4": 0.357,
+          "domain_fair_5": 0.0,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.0,
+          "disc_fair_화": 0.714,
+          "disc_fair_생": 0.286,
+          "disc_fair_지": 0.0,
+          "has_secondary_std": 0.143,
+          "is_legacy_15_continuous": 1.0,
+          "fmt_표": 0.786,
+          "fmt_글": 1.0,
+          "fmt_대화": 0.0,
+          "mat_num_table": 0.286,
+          "mat_rel_graph": 0.929,
+          "is_bogi_gnd": 1.0,
+          "has_calculation": 0.071,
+          "is_multi_material": 0.857,
+          "is_experiment_design": 1.0,
+          "has_realworld_context": 0.0,
+          "text_char_len_mm": 0.643
+        },
+        "cluster_id": 3,
+        "kice_lift": 0.1333,
+        "medoid_id": "mock-2026-09-g1-09"
+      },
+      {
+        "n": 12,
+        "mocks": 9,
+        "kice": 3,
+        "top_domain": "D1(과학의 기초 6/12)",
+        "top_disc": "물(0.75)",
+        "legacy_15_rate": 0.0,
+        "mean_obs_score": 1.667,
+        "obs_score_n": 12,
+        "active_tags": [
+          "fmt_표",
+          "is_bogi_gnd"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "kice-2028-sample-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-05",
+          "mock-2025-09-g1-12",
+          "mock-2026-03-g2-11",
+          "mock-2026-03-g2-15"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.491,
+          "domain_fair_2": 0.121,
+          "domain_fair_3": 0.0,
+          "domain_fair_4": 0.121,
+          "domain_fair_5": 0.241,
+          "domain_fair_6": 0.083,
+          "disc_fair_물": 0.735,
+          "disc_fair_화": 0.0,
+          "disc_fair_생": 0.192,
+          "disc_fair_지": 0.155,
+          "has_secondary_std": 0.5,
+          "is_legacy_15_continuous": 0.0,
+          "fmt_표": 0.583,
+          "fmt_글": 0.333,
+          "fmt_대화": 0.083,
+          "mat_num_table": 0.333,
+          "mat_rel_graph": 0.083,
+          "is_bogi_gnd": 0.75,
+          "has_calculation": 0.333,
+          "is_multi_material": 0.083,
+          "is_experiment_design": 0.0,
+          "has_realworld_context": 0.417,
+          "text_char_len_mm": 0.392
+        },
+        "cluster_id": 4,
+        "kice_lift": 0.4,
+        "medoid_id": "kice-2028-sample-02"
+      },
+      {
+        "n": 11,
+        "mocks": 11,
+        "kice": 0,
+        "top_domain": "D2(물질과 규칙성 4/11)",
+        "top_disc": "화(0.45)/생(0.36)/지(0.27)",
+        "legacy_15_rate": 1.0,
+        "mean_obs_score": 2.273,
+        "obs_score_n": 11,
+        "active_tags": [
+          "fmt_표",
+          "mat_num_table",
+          "is_bogi_gnd",
+          "is_multi_material"
+        ],
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-12",
+          "mock-2025-06-g1-17",
+          "mock-2025-09-g1-14",
+          "mock-2026-03-g2-25"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.364,
+          "domain_fair_3": 0.273,
+          "domain_fair_4": 0.364,
+          "domain_fair_5": 0.0,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.064,
+          "disc_fair_화": 0.455,
+          "disc_fair_생": 0.31,
+          "disc_fair_지": 0.246,
+          "has_secondary_std": 0.0,
+          "is_legacy_15_continuous": 1.0,
+          "fmt_표": 1.0,
+          "fmt_글": 0.091,
+          "fmt_대화": 0.0,
+          "mat_num_table": 0.545,
+          "mat_rel_graph": 0.182,
+          "is_bogi_gnd": 1.0,
+          "has_calculation": 0.0,
+          "is_multi_material": 0.545,
+          "is_experiment_design": 0.0,
+          "has_realworld_context": 0.0,
+          "text_char_len_mm": 0.494
+        },
+        "cluster_id": 0,
+        "kice_lift": -0.2444,
+        "medoid_id": "mock-2026-10-g2-25"
+      },
+      {
+        "n": 11,
+        "mocks": 11,
+        "kice": 0,
+        "top_domain": "D4(변화와 다양성 6/11)",
+        "top_disc": "생(0.36)/지(0.36)/화(0.27)",
+        "legacy_15_rate": 0.818,
+        "mean_obs_score": 1.864,
+        "obs_score_n": 11,
+        "active_tags": [
+          "fmt_글",
+          "is_bogi_gnd",
+          "is_multi_material"
+        ],
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-10",
+          "mock-2025-06-g1-25",
+          "mock-2026-03-g2-01"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.091,
+          "domain_fair_2": 0.091,
+          "domain_fair_3": 0.182,
+          "domain_fair_4": 0.545,
+          "domain_fair_5": 0.091,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.091,
+          "disc_fair_화": 0.246,
+          "disc_fair_생": 0.364,
+          "disc_fair_지": 0.337,
+          "has_secondary_std": 0.0,
+          "is_legacy_15_continuous": 0.818,
+          "fmt_표": 0.0,
+          "fmt_글": 1.0,
+          "fmt_대화": 0.0,
+          "mat_num_table": 0.0,
+          "mat_rel_graph": 0.182,
+          "is_bogi_gnd": 0.909,
+          "has_calculation": 0.0,
+          "is_multi_material": 0.545,
+          "is_experiment_design": 0.0,
+          "has_realworld_context": 0.091,
+          "text_char_len_mm": 0.365
+        },
+        "cluster_id": 1,
+        "kice_lift": -0.2444,
+        "medoid_id": "mock-2026-10-g2-14"
+      },
+      {
+        "n": 2,
+        "mocks": 2,
+        "kice": 0,
+        "top_domain": "D1(과학의 기초 2/2)",
+        "top_disc": "물(1.00)",
+        "legacy_15_rate": 0.0,
+        "mean_obs_score": 2.25,
+        "obs_score_n": 2,
+        "active_tags": [
+          "fmt_표",
+          "fmt_글",
+          "mat_num_table",
+          "mat_rel_graph",
+          "is_bogi_gnd",
+          "has_calculation",
+          "is_multi_material",
+          "is_experiment_design"
+        ],
+        "kice_ids": [],
+        "sample_mock_ids": [
+          "mock-2026-06-g1-10",
+          "mock-2026-09-g1-02"
+        ],
+        "feat_means": {
+          "domain_fair_1": 1.0,
+          "domain_fair_2": 0.0,
+          "domain_fair_3": 0.0,
+          "domain_fair_4": 0.0,
+          "domain_fair_5": 0.0,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 1.0,
+          "disc_fair_화": 0.0,
+          "disc_fair_생": 0.0,
+          "disc_fair_지": 0.0,
+          "has_secondary_std": 0.0,
+          "is_legacy_15_continuous": 0.0,
+          "fmt_표": 1.0,
+          "fmt_글": 1.0,
+          "fmt_대화": 0.0,
+          "mat_num_table": 1.0,
+          "mat_rel_graph": 0.5,
+          "is_bogi_gnd": 1.0,
+          "has_calculation": 1.0,
+          "is_multi_material": 1.0,
+          "is_experiment_design": 1.0,
+          "has_realworld_context": 0.0,
+          "text_char_len_mm": 0.501
+        },
+        "cluster_id": 2,
+        "kice_lift": -0.0444,
+        "medoid_id": "mock-2026-06-g1-10"
+      }
+    ],
+    "obs_hi_25_n": 17,
+    "obs_lo_15_n": 17,
+    "score_separation": [
+      {
+        "feature": "is_legacy_15_continuous",
+        "weighted_delta": 0.4706,
+        "cohens_d": 1.17,
+        "hi_25_mean": 0.941,
+        "lo_15_mean": 0.471
+      },
+      {
+        "feature": "text_char_len_mm",
+        "weighted_delta": 0.1551,
+        "cohens_d": 1.081,
+        "hi_25_mean": 0.562,
+        "lo_15_mean": 0.407
+      },
+      {
+        "feature": "disc_fair_화",
+        "weighted_delta": 0.3206,
+        "cohens_d": 1.072,
+        "hi_25_mean": 0.571,
+        "lo_15_mean": 0.118
+      },
+      {
+        "feature": "is_multi_material",
+        "weighted_delta": 0.4706,
+        "cohens_d": 1.037,
+        "hi_25_mean": 0.706,
+        "lo_15_mean": 0.235
+      },
+      {
+        "feature": "disc_fair_물",
+        "weighted_delta": -0.279,
+        "cohens_d": -1.003,
+        "hi_25_mean": 0.059,
+        "lo_15_mean": 0.453
+      },
+      {
+        "feature": "mat_rel_graph",
+        "weighted_delta": 0.4118,
+        "cohens_d": 0.907,
+        "hi_25_mean": 0.588,
+        "lo_15_mean": 0.176
+      },
+      {
+        "feature": "has_realworld_context",
+        "weighted_delta": -0.2941,
+        "cohens_d": -0.886,
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.294
+      },
+      {
+        "feature": "fmt_표",
+        "weighted_delta": 0.3529,
+        "cohens_d": 0.771,
+        "hi_25_mean": 0.824,
+        "lo_15_mean": 0.471
+      },
+      {
+        "feature": "has_secondary_std",
+        "weighted_delta": -0.2353,
+        "cohens_d": -0.761,
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.235
+      },
+      {
+        "feature": "is_experiment_design",
+        "weighted_delta": 0.2941,
+        "cohens_d": 0.686,
+        "hi_25_mean": 0.412,
+        "lo_15_mean": 0.118
+      }
+    ]
+  },
+  "track1_2": {
+    "n": 237,
+    "kice_n": 32,
+    "mocks_n": 205,
+    "best_k": 7,
+    "silhouette": 0.1438,
+    "clusters": [
+      {
+        "n": 75,
+        "mocks": 68,
+        "kice": 7,
+        "top_domain": "D3(시스템과 상호작용 36/75)",
+        "top_disc": "지(0.63)/생(0.29)",
+        "legacy_15_rate": 0.92,
+        "mean_obs_score": 2.034,
+        "obs_score_n": 74,
+        "active_tags": [
+          "fmt_모식도",
+          "mat_rel_graph",
+          "is_bogi_gnd"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-08",
+          "kice-2028-sample-11",
+          "kice-2028-sample-12",
+          "kice-2028-sample-15",
+          "kice-2028-sample-22",
+          "kice-2028-sample-25",
+          "kice-2028-draft-11"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-22",
+          "mock-2025-06-g1-23"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.299,
+          "domain_fair_3": 0.476,
+          "domain_fair_4": 0.131,
+          "domain_fair_5": 0.111,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.107,
+          "disc_fair_화": 0.071,
+          "disc_fair_생": 0.271,
+          "disc_fair_지": 0.604,
+          "has_secondary_std": 0.067,
+          "is_legacy_15_continuous": 0.92,
+          "fmt_표": 0.067,
+          "fmt_그래프": 0.187,
+          "is_multi_axis_graph": 0.08,
+          "fmt_모식도": 0.893,
+          "fmt_글": 0.16,
+          "fmt_대화": 0.027,
+          "mat_num_table": 0.067,
+          "mat_rel_graph": 1.0,
+          "is_bogi_gnd": 0.907,
+          "has_calculation": 0.013,
+          "is_multi_material": 0.4,
+          "is_experiment_design": 0.027,
+          "has_realworld_context": 0.0,
+          "fig_count_mm": 0.036,
+          "text_char_len_mm": 0.345
+        },
+        "cluster_id": 2,
+        "kice_lift": -0.113,
+        "medoid_id": "mock-2026-06-g1-25"
+      },
+      {
+        "n": 40,
+        "mocks": 38,
+        "kice": 2,
+        "top_domain": "D1(과학의 기초 29/40)",
+        "top_disc": "물(0.95)",
+        "legacy_15_rate": 0.0,
+        "mean_obs_score": 1.692,
+        "obs_score_n": 39,
+        "active_tags": [
+          "fmt_모식도",
+          "is_bogi_gnd"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-03",
+          "kice-2028-draft-01"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-06"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.72,
+          "domain_fair_2": 0.195,
+          "domain_fair_3": 0.011,
+          "domain_fair_4": 0.025,
+          "domain_fair_5": 0.059,
+          "domain_fair_6": 0.025,
+          "disc_fair_물": 0.943,
+          "disc_fair_화": 0.0,
+          "disc_fair_생": 0.046,
+          "disc_fair_지": 0.035,
+          "has_secondary_std": 0.3,
+          "is_legacy_15_continuous": 0.0,
+          "fmt_표": 0.175,
+          "fmt_그래프": 0.05,
+          "is_multi_axis_graph": 0.0,
+          "fmt_모식도": 0.9,
+          "fmt_글": 0.35,
+          "fmt_대화": 0.15,
+          "mat_num_table": 0.425,
+          "mat_rel_graph": 0.15,
+          "is_bogi_gnd": 0.775,
+          "has_calculation": 0.275,
+          "is_multi_material": 0.375,
+          "is_experiment_design": 0.05,
+          "has_realworld_context": 0.325,
+          "fig_count_mm": 0.071,
+          "text_char_len_mm": 0.283
+        },
+        "cluster_id": 3,
+        "kice_lift": -0.1229,
+        "medoid_id": "mock-2026-10-g1-03"
+      },
+      {
+        "n": 30,
+        "mocks": 25,
+        "kice": 5,
+        "top_domain": "D2(물질과 규칙성 10/30)",
+        "top_disc": "생(0.33)/지(0.33)",
+        "legacy_15_rate": 0.9,
+        "mean_obs_score": 1.793,
+        "obs_score_n": 29,
+        "active_tags": [
+          "fmt_모식도",
+          "is_bogi_gnd"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-sample-05",
+          "kice-2028-sample-07",
+          "kice-2028-sample-17",
+          "kice-2028-draft-02"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-20",
+          "mock-2025-09-g1-17",
+          "mock-2025-09-g1-21",
+          "mock-2025-09-g1-24"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.345,
+          "domain_fair_3": 0.314,
+          "domain_fair_4": 0.307,
+          "domain_fair_5": 0.09,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.205,
+          "disc_fair_화": 0.2,
+          "disc_fair_생": 0.341,
+          "disc_fair_지": 0.312,
+          "has_secondary_std": 0.267,
+          "is_legacy_15_continuous": 0.9,
+          "fmt_표": 0.0,
+          "fmt_그래프": 0.0,
+          "is_multi_axis_graph": 0.0,
+          "fmt_모식도": 0.833,
+          "fmt_글": 0.367,
+          "fmt_대화": 0.233,
+          "mat_num_table": 0.033,
+          "mat_rel_graph": 0.0,
+          "is_bogi_gnd": 0.7,
+          "has_calculation": 0.0,
+          "is_multi_material": 0.267,
+          "is_experiment_design": 0.033,
+          "has_realworld_context": 0.2,
+          "fig_count_mm": 0.028,
+          "text_char_len_mm": 0.313
+        },
+        "cluster_id": 4,
+        "kice_lift": 0.0343,
+        "medoid_id": "mock-2025-06-g1-20"
+      },
+      {
+        "n": 28,
+        "mocks": 24,
+        "kice": 4,
+        "top_domain": "D2(물질과 규칙성 11/28)",
+        "top_disc": "화(0.43)/물(0.29)/생(0.29)",
+        "legacy_15_rate": 0.964,
+        "mean_obs_score": 2.25,
+        "obs_score_n": 24,
+        "active_tags": [
+          "fmt_표",
+          "fmt_글",
+          "mat_rel_graph",
+          "is_bogi_gnd",
+          "is_multi_material",
+          "is_experiment_design"
+        ],
+        "kice_ids": [
+          "kice-2028-draft-04",
+          "kice-2028-draft-05",
+          "kice-2028-draft-06",
+          "kice-2028-draft-09"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-14",
+          "mock-2025-06-g1-18",
+          "mock-2025-10-g1-05",
+          "mock-2025-10-g1-14"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.405,
+          "domain_fair_3": 0.25,
+          "domain_fair_4": 0.226,
+          "domain_fair_5": 0.143,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.275,
+          "disc_fair_화": 0.408,
+          "disc_fair_생": 0.275,
+          "disc_fair_지": 0.071,
+          "has_secondary_std": 0.071,
+          "is_legacy_15_continuous": 0.964,
+          "fmt_표": 0.786,
+          "fmt_그래프": 0.036,
+          "is_multi_axis_graph": 0.0,
+          "fmt_모식도": 0.393,
+          "fmt_글": 0.964,
+          "fmt_대화": 0.0,
+          "mat_num_table": 0.321,
+          "mat_rel_graph": 0.857,
+          "is_bogi_gnd": 1.0,
+          "has_calculation": 0.179,
+          "is_multi_material": 0.857,
+          "is_experiment_design": 1.0,
+          "has_realworld_context": 0.107,
+          "fig_count_mm": 0.065,
+          "text_char_len_mm": 0.568
+        },
+        "cluster_id": 1,
+        "kice_lift": 0.0079,
+        "medoid_id": "mock-2026-06-g2-20"
+      },
+      {
+        "n": 27,
+        "mocks": 23,
+        "kice": 4,
+        "top_domain": "D2(물질과 규칙성 25/27)",
+        "top_disc": "화(0.63)/지(0.37)",
+        "legacy_15_rate": 1.0,
+        "mean_obs_score": 2.111,
+        "obs_score_n": 27,
+        "active_tags": [
+          "fmt_모식도",
+          "mat_num_table",
+          "is_bogi_gnd",
+          "is_multi_material"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-13",
+          "kice-2028-sample-19",
+          "kice-2028-sample-21",
+          "kice-2028-sample-24"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-06-g1-11",
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-15",
+          "mock-2025-06-g1-16"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.926,
+          "domain_fair_3": 0.0,
+          "domain_fair_4": 0.074,
+          "domain_fair_5": 0.0,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.017,
+          "disc_fair_화": 0.641,
+          "disc_fair_생": 0.074,
+          "disc_fair_지": 0.337,
+          "has_secondary_std": 0.444,
+          "is_legacy_15_continuous": 1.0,
+          "fmt_표": 0.296,
+          "fmt_그래프": 0.259,
+          "is_multi_axis_graph": 0.0,
+          "fmt_모식도": 0.778,
+          "fmt_글": 0.111,
+          "fmt_대화": 0.037,
+          "mat_num_table": 0.963,
+          "mat_rel_graph": 0.037,
+          "is_bogi_gnd": 0.815,
+          "has_calculation": 0.222,
+          "is_multi_material": 0.593,
+          "is_experiment_design": 0.0,
+          "has_realworld_context": 0.0,
+          "fig_count_mm": 0.111,
+          "text_char_len_mm": 0.334
+        },
+        "cluster_id": 0,
+        "kice_lift": 0.0128,
+        "medoid_id": "mock-2026-03-g2-12"
+      },
+      {
+        "n": 25,
+        "mocks": 22,
+        "kice": 3,
+        "top_domain": "D3(시스템과 상호작용 13/25)",
+        "top_disc": "물(0.48)/지(0.36)",
+        "legacy_15_rate": 0.88,
+        "mean_obs_score": 2.304,
+        "obs_score_n": 23,
+        "active_tags": [
+          "fmt_모식도",
+          "mat_num_table",
+          "mat_rel_graph",
+          "is_bogi_gnd",
+          "has_calculation",
+          "is_multi_material"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-20",
+          "kice-2028-draft-08",
+          "kice-2028-draft-10"
+        ],
+        "sample_mock_ids": [
+          "mock-2025-09-g1-18",
+          "mock-2025-09-g1-23",
+          "mock-2025-10-g1-25",
+          "mock-2026-03-g2-13"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.0,
+          "domain_fair_2": 0.12,
+          "domain_fair_3": 0.52,
+          "domain_fair_4": 0.08,
+          "domain_fair_5": 0.28,
+          "domain_fair_6": 0.0,
+          "disc_fair_물": 0.468,
+          "disc_fair_화": 0.0,
+          "disc_fair_생": 0.2,
+          "disc_fair_지": 0.348,
+          "has_secondary_std": 0.0,
+          "is_legacy_15_continuous": 0.88,
+          "fmt_표": 0.2,
+          "fmt_그래프": 0.32,
+          "is_multi_axis_graph": 0.2,
+          "fmt_모식도": 1.0,
+          "fmt_글": 0.2,
+          "fmt_대화": 0.04,
+          "mat_num_table": 0.96,
+          "mat_rel_graph": 1.0,
+          "is_bogi_gnd": 0.88,
+          "has_calculation": 0.6,
+          "is_multi_material": 0.72,
+          "is_experiment_design": 0.04,
+          "has_realworld_context": 0.08,
+          "fig_count_mm": 0.087,
+          "text_char_len_mm": 0.467
+        },
+        "cluster_id": 5,
+        "kice_lift": -0.0136,
+        "medoid_id": "mock-2026-03-g2-13"
+      },
+      {
+        "n": 12,
+        "mocks": 5,
+        "kice": 7,
+        "top_domain": "D6(과학과 미래사회 8/12)",
+        "top_disc": "지(0.50)/물(0.33)/생(0.25)",
+        "legacy_15_rate": 0.333,
+        "mean_obs_score": 1.944,
+        "obs_score_n": 9,
+        "active_tags": [
+          "fmt_그래프",
+          "is_multi_axis_graph",
+          "fmt_글",
+          "mat_rel_graph",
+          "is_bogi_gnd",
+          "is_multi_material",
+          "is_experiment_design",
+          "has_realworld_context"
+        ],
+        "kice_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-09",
+          "kice-2028-sample-16",
+          "kice-2028-sample-18",
+          "kice-2028-draft-03",
+          "kice-2028-draft-07",
+          "kice-2028-draft-12"
+        ],
+        "sample_mock_ids": [
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g2-09",
+          "mock-2026-10-g2-18"
+        ],
+        "feat_means": {
+          "domain_fair_1": 0.071,
+          "domain_fair_2": 0.034,
+          "domain_fair_3": 0.167,
+          "domain_fair_4": 0.0,
+          "domain_fair_5": 0.204,
+          "domain_fair_6": 0.634,
+          "disc_fair_물": 0.417,
+          "disc_fair_화": 0.0,
+          "disc_fair_생": 0.226,
+          "disc_fair_지": 0.501,
+          "has_secondary_std": 0.333,
+          "is_legacy_15_continuous": 0.333,
+          "fmt_표": 0.167,
+          "fmt_그래프": 0.833,
+          "is_multi_axis_graph": 0.583,
+          "fmt_모식도": 0.0,
+          "fmt_글": 0.833,
+          "fmt_대화": 0.0,
+          "mat_num_table": 0.083,
+          "mat_rel_graph": 0.917,
+          "is_bogi_gnd": 1.0,
+          "has_calculation": 0.0,
+          "is_multi_material": 0.917,
+          "is_experiment_design": 0.75,
+          "has_realworld_context": 1.0,
+          "fig_count_mm": 0.069,
+          "text_char_len_mm": 0.514
+        },
+        "cluster_id": 6,
+        "kice_lift": 0.1944,
+        "medoid_id": "kice-2028-sample-06"
+      }
+    ],
+    "obs_hi_25_n": 71,
+    "obs_lo_15_n": 71,
+    "score_separation": [
+      {
+        "feature": "text_char_len_mm",
+        "weighted_delta": 0.2128,
+        "cohens_d": 1.453,
+        "hi_25_mean": 0.488,
+        "lo_15_mean": 0.275
+      },
+      {
+        "feature": "domain_fair_1",
+        "weighted_delta": -0.2321,
+        "cohens_d": -0.992,
+        "hi_25_mean": 0.0,
+        "lo_15_mean": 0.328
+      },
+      {
+        "feature": "is_legacy_15_continuous",
+        "weighted_delta": 0.3662,
+        "cohens_d": 0.87,
+        "hi_25_mean": 0.887,
+        "lo_15_mean": 0.521
+      },
+      {
+        "feature": "mat_rel_graph",
+        "weighted_delta": 0.3803,
+        "cohens_d": 0.826,
+        "hi_25_mean": 0.761,
+        "lo_15_mean": 0.38
+      },
+      {
+        "feature": "fmt_표",
+        "weighted_delta": 0.2817,
+        "cohens_d": 0.752,
+        "hi_25_mean": 0.338,
+        "lo_15_mean": 0.056
+      },
+      {
+        "feature": "domain_fair_3",
+        "weighted_delta": 0.1541,
+        "cohens_d": 0.479,
+        "hi_25_mean": 0.434,
+        "lo_15_mean": 0.216
+      },
+      {
+        "feature": "fmt_대화",
+        "weighted_delta": -0.0797,
+        "cohens_d": -0.448,
+        "hi_25_mean": 0.014,
+        "lo_15_mean": 0.127
+      },
+      {
+        "feature": "mat_num_table",
+        "weighted_delta": 0.2113,
+        "cohens_d": 0.448,
+        "hi_25_mean": 0.465,
+        "lo_15_mean": 0.254
+      },
+      {
+        "feature": "fmt_그래프",
+        "weighted_delta": 0.1195,
+        "cohens_d": 0.432,
+        "hi_25_mean": 0.282,
+        "lo_15_mean": 0.113
+      },
+      {
+        "feature": "is_experiment_design",
+        "weighted_delta": 0.1408,
+        "cohens_d": 0.43,
+        "hi_25_mean": 0.197,
+        "lo_15_mean": 0.056
+      }
+    ]
+  },
+  "track2_blue_ocean": {
+    "trend_norm": 0.4338,
+    "top_trend_axes": [
+      {
+        "feature": "is_experiment_design",
+        "weighted_shift": 0.2294
+      },
+      {
+        "feature": "has_realworld_context",
+        "weighted_shift": 0.2043
+      },
+      {
+        "feature": "fmt_모식도",
+        "weighted_shift": -0.1505
+      },
+      {
+        "feature": "fmt_그래프",
+        "weighted_shift": 0.1225
+      },
+      {
+        "feature": "is_multi_material",
+        "weighted_shift": 0.1176
+      },
+      {
+        "feature": "fmt_글",
+        "weighted_shift": 0.0944
+      },
+      {
+        "feature": "fmt_표",
+        "weighted_shift": 0.0834
+      },
+      {
+        "feature": "has_calculation",
+        "weighted_shift": 0.0682
+      },
+      {
+        "feature": "domain_fair_2",
+        "weighted_shift": -0.0673
+      },
+      {
+        "feature": "domain_fair_3",
+        "weighted_shift": -0.0602
+      },
+      {
+        "feature": "is_multi_axis_graph",
+        "weighted_shift": 0.0588
+      },
+      {
+        "feature": "domain_fair_4",
+        "weighted_shift": 0.0528
+      }
+    ],
+    "blue_ocean_track1_1_top10": [
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 2.0,
+        "kice_min_dist": 2.0,
+        "trend_cos": 0.6482,
+        "blue_ocean_score": 2.3889
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8988,
+        "kice_min_dist": 2.0,
+        "trend_cos": 0.7058,
+        "blue_ocean_score": 2.3223
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "fmt": "표",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.6551,
+        "blue_ocean_score": 2.2639
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt": "표",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.5985,
+        "blue_ocean_score": 2.2299
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.7498,
+        "blue_ocean_score": 2.1819
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.7282,
+        "blue_ocean_score": 2.1689
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.7177,
+        "blue_ocean_score": 2.1627
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.694,
+        "blue_ocean_score": 2.1484
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 2.0,
+        "trend_cos": 0.6772,
+        "blue_ocean_score": 2.1384
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt": "글",
+        "track": "Track1-1(그림X)",
+        "bogi": 1,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.6641,
+        "blue_ocean_score": 2.1305
+      }
+    ],
+    "blue_ocean_track1_2_top12": [
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "그래프_단일",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.7145,
+        "blue_ocean_score": 2.2995
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt": "그래프_단일",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.6643,
+        "blue_ocean_score": 2.2694
+      },
+      {
+        "domain": "D2(물질과 규칙성)",
+        "fmt": "그래프_단일",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.6353,
+        "blue_ocean_score": 2.252
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "그래프_다축",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.5581,
+        "blue_ocean_score": 2.2057
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt": "그래프_단일",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.5295,
+        "blue_ocean_score": 2.1885
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "모식도",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.5172,
+        "blue_ocean_score": 2.1812
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt": "모식도",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.5075,
+        "blue_ocean_score": 2.1753
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt": "그래프_다축",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 0,
+        "min_dist": 1.8708,
+        "kice_min_dist": 2.0,
+        "trend_cos": 0.5069,
+        "blue_ocean_score": 2.175
+      },
+      {
+        "domain": "D6(과학과 미래사회)",
+        "fmt": "모식도",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.4966,
+        "blue_ocean_score": 2.1688
+      },
+      {
+        "domain": "D4(변화와 다양성)",
+        "fmt": "그래프_다축",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.7259,
+        "blue_ocean_score": 2.1676
+      },
+      {
+        "domain": "D5(환경과 에너지)",
+        "fmt": "그래프_단일",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.7321,
+        "kice_min_dist": 1.7321,
+        "trend_cos": 0.7043,
+        "blue_ocean_score": 2.1546
+      },
+      {
+        "domain": "D1(과학의 기초)",
+        "fmt": "모식도",
+        "track": "Track1-2(그림O)",
+        "bogi": 0,
+        "calc": 1,
+        "exp": 1,
+        "realworld": 1,
+        "min_dist": 1.8708,
+        "kice_min_dist": 1.8708,
+        "trend_cos": 0.4646,
+        "blue_ocean_score": 2.1496
+      }
+    ],
+    "kice_frontiers_top10": [
+      {
+        "id": "kice-2028-draft-10",
+        "domain": "변화와 다양성",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.9179,
+        "nn3_mock_ids": [
+          "mock-2026-03-g2-13",
+          "mock-2026-09-g2-25",
+          "mock-2026-09-g1-25"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-18",
+        "domain": "시스템과 상호작용",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.8982,
+        "nn3_mock_ids": [
+          "mock-2026-09-g2-09",
+          "mock-2026-03-g2-23",
+          "mock-2026-10-g2-21"
+        ]
+      },
+      {
+        "id": "kice-2028-draft-03",
+        "domain": "시스템과 상호작용",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.8711,
+        "nn3_mock_ids": [
+          "mock-2026-09-g2-09",
+          "mock-2025-09-g1-08",
+          "mock-2026-03-g2-18"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-20",
+        "domain": "시스템과 상호작용",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.8067,
+        "nn3_mock_ids": [
+          "mock-2026-10-g1-25",
+          "mock-2026-06-g2-14",
+          "mock-2026-03-g2-13"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-07",
+        "domain": "변화와 다양성",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.7324,
+        "nn3_mock_ids": [
+          "mock-2026-10-g2-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-10-g1-19"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-25",
+        "domain": "환경과 에너지",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.7017,
+        "nn3_mock_ids": [
+          "mock-2026-09-g1-15",
+          "mock-2026-09-g2-23",
+          "mock-2025-10-g1-15"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-14",
+        "domain": "물질과 규칙성",
+        "has_fig": 0,
+        "nn3_mock_dist": 1.6939,
+        "nn3_mock_ids": [
+          "mock-2026-06-g2-12",
+          "mock-2025-06-g1-18",
+          "mock-2026-06-g2-20"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-10",
+        "domain": "과학의 기초",
+        "has_fig": 0,
+        "nn3_mock_dist": 1.6844,
+        "nn3_mock_ids": [
+          "mock-2026-06-g1-04",
+          "mock-2026-06-g1-02",
+          "mock-2026-03-g2-15"
+        ]
+      },
+      {
+        "id": "kice-2028-draft-07",
+        "domain": "환경과 에너지",
+        "has_fig": 1,
+        "nn3_mock_dist": 1.6628,
+        "nn3_mock_ids": [
+          "mock-2026-09-g2-09",
+          "mock-2026-06-g2-25",
+          "mock-2026-10-g2-21"
+        ]
+      },
+      {
+        "id": "kice-2028-sample-01",
+        "domain": "환경과 에너지",
+        "has_fig": 0,
+        "nn3_mock_dist": 1.6476,
+        "nn3_mock_ids": [
+          "mock-2026-10-g2-18",
+          "mock-2026-03-g2-01",
+          "mock-2026-09-g2-08"
+        ]
+      }
+    ]
+  }
+}
