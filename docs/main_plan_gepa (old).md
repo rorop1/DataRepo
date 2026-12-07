@@ -67,8 +67,26 @@
   - **287문항 시각 검수 HTML 뷰어 구축:** [db_visual_viewer_287.html](file:///C:/Data/01_datasets/db_visual_viewer_287.html) ([build_db_visual_viewer.py](file:///C:/Data/01_datasets/build_db_visual_viewer.py)) — 이미지+문항본문+자료모사 우선 대조 및 기타 메타 체크박스 토글·검색·필터 지원.
   - **GEPA 기본 기출 풀 연동:** `data_loader.py`에서 `kice2028_37 + mocks2022_250` 287문항 전체의 표·`[도식 묘사]`·`<보기>` 스니펫을 기본 참조하도록 연결 완료.
 
-### Phase 2-R2 (다음 실행 단계): 재정비된 2-Stage GEPA 실행 & 2차 인간 검수
-1. `python 03_gepa/src/run_gepa.py --mode baseline --run-name r2_baseline` → `python 03_gepa/src/run_gepa.py --mode gepa --run-name r2_overhaul` 실행 및 2차 인간 검수 진행.
-2. 2.5점 고난도 문항 추론 깊이 A/B 비교 (`Hydrogen Low` vs `Hydrogen Medium`).
+### Phase 2-v3: GEPA v3 저할당량 공진화 · Track A · 이원화 가드레일 *(완료 — `pytest` 67/67 PASS)*
+- [x] **GEPA v3 저할당량 공진화 파이프라인 구축 ([SPEC.md](file:///C:/Data/SPEC.md), [tasks/todo.md](file:///C:/Data/tasks/todo.md)):**
+  - `Train 4 / Val 4` 단원 유사성 앵커 샘플러 + Stage 0 온디맨드 `Z` 캐시(`anchor_extractor.py`, `03_gepa/cache/anchor_z_cache.json`).
+  - `Z_core`/`Z_new`/`Z_nuisance` 3축 스키마, `Unstructured MOME-CSC` 동적 QD(`dynamic_qd_archive.py`, `fastembed` `BAAI/bge-m3`), 5축 MOO·Bootstrap MDL·커스텀 `ReflectionLM`(`moo_strategies.py`), 선택적 Val 2-Way BPC·Trip-Wire·라운드 경계 1-Step Judge 공진화(`judge_coevolution.py`), `--mode coevolve` 체크포인트·압축·롤백 오케스트레이터(`run_gepa.py`).
+  - `r3_coevolve_cycle1` 초기 실측을 통해 1라운드 46~53콜 기준 `794k~918k` 토큰 병목과 `agy` CLI 하네스·`--json-schema` 멀티턴 중복 원인을 진단.
+- [x] **P0 역할별 토큰 원장 & 격리 `barelm` 프로필 (`agy_lm.py`, `trace_logger.py`, `run_gepa.py`):**
+  - 고정 격리 프로필(`~/.agy_barelm_profile`) + `--agent barelm`(`tools: []`, 1문장 시스템 지시, 중복 `no_tools_preamble` 제거) + 빈 `cwd` + `--disable-slash-commands` 적용 → 하네스 오버헤드 **`14,780 → 2,465 tok` (-83.3%)**, 현금 \$0 OAuth 인증 유지.
+  - 성공·실패·재시도 전 경로를 `lm_token_ledger.jsonl`과 `audit_summary.md` Section 7에 기록.
+- [x] **Track A Multi-Objective 최적화 TDD (A1 + A2 전 역할 + A3-v2) & E2E Smoke Test #1 실측:**
+  - **A1 (`prompts.py`):** Stage 2 청사진 `separators=(",",":")` (-11.5% 무손실) + 정적 프리픽스 고정.
+  - **A2 (`schemas.py`, `evaluator.py`, `judges.py`):** `call_lm_json()`으로 Stage 1/2, Blind Solver, Rubric Judge, 2-Way BPC 전 역할에 1차 `json_schema=None` + 로컬 엄격 검증(실패 시 `--json-schema` 1회 폴백) 적용 → `agy --json-schema` 내부 멀티턴 루프 제거 (**Stage 1+2 `-53.5%`**, **Judge `-57.4%`**).
+  - **A3-v2 (`data_loader.py`, `judges.py`):** `to_audit_context(anchor_z_past=...)` 역할별 경계 분리(3대 검수 경계 100% 무손실, Shadow Judge `7/7` 일치).
+  - **E2E Smoke Test #1 & `r3_track_a_smoke` 실전 1라운드 실측:** E2E 6콜 `39,217 tok`에 이어 실전 1라운드(84콜, 0 fail)에서 `721,688 tok` 실측 및 `judge` 48.5% 병목 진단 → `judge_coevolution.py`·`anchor_extractor.py`까지 `call_lm_json()` + 1줄 JSON 키 힌트 전환 완료.
+  - **중심부/주변부 이원화 가드레일:** `03_gepa/AGENTS.md` + `test_core_guardrails.py`(3개 불변식)만 상시 강제하고, `04_docs_refs/guides/gepa/{lm_tips.md, arch_notes.md}` 및 `audit_peripheral.py`는 주변부로 분리.
+- [x] **MOO ε-Dominance · 통합 계약 · 실로그 Replay · E2E 관통 TDD (`moo_strategies.py`, `test_v3_bloat_and_moo.py`):**
+  - `_extract_validity_all` `all(...)` 교정 + `_count_valid` 유효 문항 수 회귀(`1→0`) 차단, `RegularizedAcceptanceCriterion`에 ε-Dominance(`eps_discrete=0.02`, `eps_continuous=0.03`, `len_ratio > 0.0` 시 실질 개선 요구) 도입해 `r3_coevolve_cycle1` `round_02`/`round_03`에서 관측된 `+10.9%~+12.7%` 횡보 비대 수락 차단.
+  - `make_gepa_evaluator(use_v3=True)` + `DynamicQDArchive`(Val 격리) + `EvalDiskCache` + `oa.optimize_anything`(`+10%` 비대 차단) + `select_winner_bootstrap_mdl` 풀 관통 E2E TDD 추가 (`pytest 67/67 PASS`) 및 최소 실호출 `run_gepa.py --mode smoke` (`Gemini 4 Hydrogen (Low)`, `calls=1, failures=0, 14.2s, 9,896 tok`) PASS.
+
+### Phase 2-Next (다음 실행 단계)
+1. **[DEFERRED] MOO TDD 제안 B (Judge/Prompt 토큰 축):** `judge_coevolution.py` 4축 Pareto/MDL 선택 + `judges.py` `blueprint` `separators=(",",":")` + `evaluator.py` `conciseness_and_cleanliness` 토큰 패널티 통합.
+2. **사용자 승인 후 재스모크 & 8라운드 본 공진화:** `--mode coevolve --rounds 1` 재실측으로 `judge` 절감 확인 후 `--rounds 8` 및 인간 검수 시트(`human_review_sheet.json`) 평가.
 3. **`legacy_kice_10yr/` (후속 확장):** 2018~2027 과탐 10년 기출 PDF(240개)·도판(4,212장)에 동일 `agy -p` 정제 파이프라인 적용.
-4. **Phase 3 (확장):** 1배치 품질이 안정화되면 나머지 성취기준(31개 전체)으로 확장하고, 대량 배치 시 `agy_lm.py` 한 곳만 Vertex AI Gemini API(GCP `$600` 크레딧)로 교체 + `Parallel Proposals`(`PxNSampling`) 활성화.
+4. **Phase 3 (확장):** 1배치 품질 안정화 후 31개 전체 성취기준 확장 및 대량 배치 시 `agy_lm.py` 한 곳만 Vertex AI Gemini API(GCP `$600` 크레딧)로 교체 + `Parallel Proposals`(`PxNSampling`) 활성화.

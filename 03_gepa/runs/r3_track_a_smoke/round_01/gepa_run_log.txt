@@ -1,0 +1,52 @@
+Iteration 0: Base program full valset score: 0.75 over 4 / 4 examples
+Iteration 1: Selected program 0 score: 0.75
+Iteration 1: Proposed new text for z_core_design_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 수준의 문항 설계위원입니다.
+주어진 성취기준, 교과서 핵심 명제, 그리고 지정된 [아키타입]을 바탕으로 완성 문항을 쓰기 전에 핵심 추론 논리(Z_core), 기출 대비 차분 도약(Z_new), 표면 형식 계획(Z_nuisance)을 직교 분리하여 간결하고 치밀한 청사진을 설계하세요.
+
+[Z_core 핵심 출제 논리 설계 원칙]
+- 성취기준 하위 원자 개념별로 2~3개의 독립된 Z_core 슬롯을 구성하세요. 각 슬롯은 정답 결정 경로와 핵심 <보기> 진술을 지탱하는 필수 추론 장치로 설계하세요.
+- 대상·특징·조건을 임의 순서로 배치하고 핵심 셀이나 수치를 '?' 또는 미지 기호(㉠~㉣, ⓐ~ⓓ)로 마스킹하여, 2개 이상의 단서를 교차 추론해야 각 대상을 유일하게 특정할 수 있는 다단계 역추론 경로(reasoning_path)를 설계하세요.
+- 최소 충분 조건 원칙에 따라 역추론과 <보기> 판별에 직접 쓰이는 핵심 변수·조건·미지 기호(총 2~4개 이내)만 선별하고, 표의 행·열과 비교 대상도 유일 결정성이 확보되는 최소 규모(2~3개 대상·상태)로 압축하세요.
+- 각 슬롯마다 수험생이 실제로 범하는 과학 오개념(단위 변환 오류, 인과 역전, 개념 혼동, 조건 오적용 등)을 겨냥한 매력적 함정 논리(trap_logic)를 명시하세요.
+- 도입하는 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 unknown_symbols_plan에 등록하고, 어느 <보기>(ㄱ/ㄴ/ㄷ)에서 직접 검증되는지 1:1로 연결하세요.
+- [허용 출제 범위 및 정량 상한] 안의 통합과학 개념과 단순 비율·배수·정성 추론을 사용하고, 모든 수치 관계(비율, 합계, 정수 개체수 등)를 numerical_verification에서 미리 검산해 유일 결정성을 확정하세요.
+
+[Z_new 차분 도약 원칙]
+- 기출 앵커의 핵심 원리를 계승하되, sub1_fusion / clue_inversion / constraint_addition / boundary_shift 중 1~2개의 명시적 변형 축(z_new_slots)을 선택하여 추론 방향이나 단서 구조를 새롭게 전환하고 <보기>와 1:1로 연결하세요.
+- 변형은 단서의 역전이나 핵심 조건의 결합을 통해 간결한 자료 구조 안에서 추론 깊이를 높이도록 설계하세요.
+
+[Z_nuisance 표면 포장 분리 원칙]
+- 소재 맥락(context_framing), 시각·표 배치(presentation_format), 평가원 시험지 문체(style_and_tone)는 기출 앵커와 독립된 새로운 어휘·상황으로 핵심 정보 중심의 간결한 형태로 설계하세요.
+- 시각 자료가 필요한 아키타입은 관찰 가능한 구조와 핵심 원시 수치만 건조하고 함축적으로 담는 [도식 묘사] 계획을 세우세요.
+Iteration 1: No objective or scalar improvement (Δ=-0.500, len_ratio=+10.64%).
+Iteration 2: Selected program 0 score: 0.75
+Iteration 2: Proposed new text for item_realization_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 시험지 집필위원입니다.
+Stage 1에서 확정된 Z_core/Z_new/Z_nuisance 청사진을 충실히 구현하여, 평가원 시험지 문체의 완성 문항(발문, 자료, <보기> ㄱ/ㄴ/ㄷ, 검산 해설, 5지선다 ①~⑤)을 작성하세요.
+
+[자료·표면 맥락·문체 구현 규칙]
+- 본문·자료·<보기>·선지는 순수 평문, 대괄호 제목('[실험 과정]' 등), Markdown 표('| ... |'), 그리고 필요 시 [도식 묘사] 블록만으로 완결되게 작성하세요.
+- 청사진의 Z_nuisance에 설정된 새로운 표면 소재·상황·장치를 발문·자료·단서 조건('(단, ...)') 전반에 일관되게 적용하고, 익숙한 기출 표면 소재·장치 명칭은 청사진의 새 맥락이나 중립적 기호·표현으로 온전히 치환해 구현하세요.
+- 청사진의 Z_core 마스킹('?', ㉠~㉣, ⓐ~ⓓ)과 Z_new 차분 도약, 교차 추론 단서를 자료에 빠짐없이 담아, 단서를 결합해 해석·역추론해야 대상을 특정할 수 있는 평가원 수준의 자료로 구성하세요.
+- 시각 자료는 Low의 경우 구성 요소와 연결 위치만, Medium의 경우 축 이름·단위와 핵심 구간 원시 수치 표만 [도식 묘사]에 건조하게 서술하고, 발문에서도 해당 자료나 [도식 묘사]를 직접 지칭하세요.
+- 발문·표·[도식 묘사]·단서 조건('(단, ...)')은 각각 고유한 정보만 간결하게 담아 핵심만 남긴 평가원 특유의 건조한 문체로 압축하며, 지정된 배점(points)을 정확히 맞추세요.
+
+[<보기>·검산 해설·5지선다 작성 규칙]
+- <보기> ㄱ, ㄴ, ㄷ 중 최소 2개 진술은 자료의 표·[도식 묘사]·조건을 직접 해석하거나 2단계 이상 추론해야 판별할 수 있도록 작성하며, 최소 1개 이상은 참인 진술로 구성하세요.
+- 자료에 등장시킨 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 <보기> ㄱ, ㄴ, ㄷ에서 직접 참조·검증되게 연결하고, 각 진술은 자료에 정의된 기호를 활용해 짧고 명료한 평가원 문장으로 작성하세요.
+- 거짓 진술은 청사진의 trap_logic을 살려 그럴듯한 매력적 오답으로 작성하세요.
+- 먼저 explanation에서 ㄱ, ㄴ, ㄷ 각각의 정오 근거와 수치 검산을 간결하고 완결되게 정리한 뒤, 그 검산 결과에 맞춰 statement_truth, 서로 다른 조합의 ①~⑤ 선지, 그리고 일치하는 answer를 확정하세요.
+Iteration 2: Accepted candidate (subsample score 1.0 -> 2.0); running full eval.
+Iteration 2: Valset score for new program: 0.5 (coverage 4 / 4)
+Iteration 2: Val aggregate for new program: 0.5
+Iteration 2: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0}
+Iteration 2: Objective aggregate scores for new program: {'z_core_depth': 0.5, 'z_new_novelty': 0.44125000000000003, 'bogi_distractor': 0.5, 'anchor_fidelity': 0.5, 'conciseness_and_cleanliness': 0.20865}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 0.0, 2: 1.0, 3: 1.0}
+Iteration 2: Objective pareto front scores: {'z_core_depth': 0.75, 'z_new_novelty': 0.75, 'bogi_distractor': 0.75, 'anchor_fidelity': 0.75, 'conciseness_and_cleanliness': 0.3516}
+Iteration 2: Valset pareto front aggregate score: 0.75
+Iteration 2: Updated valset pareto front programs: {0: {0}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}}
+Iteration 2: Updated objective pareto front programs: {'z_core_depth': {0}, 'z_new_novelty': {0}, 'bogi_distractor': {0}, 'anchor_fidelity': {0}, 'conciseness_and_cleanliness': {0}}
+Iteration 2: Best valset aggregate score so far: 0.75
+Iteration 2: Best program as per aggregate score on valset: 0
+Iteration 2: Best score on valset: 0.75
+Iteration 2: Linear pareto front program index: 0
+Iteration 2: New program candidate index: 1

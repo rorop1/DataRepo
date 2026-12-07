@@ -12,13 +12,35 @@ Key improvements:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from agy_lm import AgyCLIModel
 from data_loader import BatchTask
 from hard_gate import STATEMENT_KEYS, format_student_item, parse_choice_subset
-from schemas import JUDGE_SCHEMA, SOLVER_SCHEMA, extract_json_object
+from schemas import BPC_SCHEMA, JUDGE_SCHEMA, SOLVER_SCHEMA, call_lm_json
+
+_SOLVER_JSON_CONTRACT = (
+    '[출력 형식 — JSON 객체 하나만 순수 출력]\n'
+    '{"step_by_step_reasoning":"...","bogi_verification":{"ㄱ":{"reasoning":"...","is_true":true},'
+    '"ㄴ":{"reasoning":"...","is_true":false},"ㄷ":{"reasoning":"...","is_true":false}},'
+    '"solved_truth":{"ㄱ":true,"ㄴ":false,"ㄷ":false},"solved_answer":"①|②|③|④|⑤|NONE",'
+    '"ambiguous_or_multi_answer":false,"requires_single_subject_formula":false,"diagnostic_summary":"..."}'
+)
+
+_JUDGE_JSON_CONTRACT = (
+    '[출력 형식 — 각 차원은 {"rationale":"...","pass":true/false}, JSON 객체 하나만 순수 출력]\n'
+    '{"curriculum_alignment":{"rationale":"...","pass":true},"boundary_compliance":{"rationale":"...","pass":true},'
+    '"scientific_rigor":{"rationale":"...","pass":true},"z_core_reasoning_depth":{"rationale":"...","pass":true},'
+    '"distractor_and_bogi_quality":{"rationale":"...","pass":true},"archetype_and_visual_fidelity":{"rationale":"...","pass":true},'
+    '"kice_novelty_and_style":{"rationale":"...","pass":true},"z_core_fix_instruction":"","item_realization_fix_instruction":""}'
+)
+
+_BPC_JSON_CONTRACT = (
+    '[출력 형식 — 각 winner는 "A"|"B"|"TIE", JSON 객체 하나만 순수 출력]\n'
+    '{"rationale":"...","reasoning_depth_winner":"A|B|TIE","novelty_winner":"A|B|TIE","overall_winner":"A|B|TIE"}'
+)
 
 HUMAN_GOLDEN_PATH = Path(__file__).resolve().parent / "human_golden_rationales.json"
 
@@ -139,10 +161,15 @@ def run_blind_solver(
         "- 만약 옳은 보기 조합이 선지 ①~⑤에 없거나 모두 거짓이면 억지로 선지를 고르지 말고 solved_answer를 'NONE'으로, ambiguous_or_multi_answer를 true로 출력하세요.\n\n"
         f"{scope_section}"
         f"[문항]\n{student_view}\n\n"
-        "지정된 JSON 스키마에 맞춰 JSON 객체 하나만 출력하세요."
+        f"{_SOLVER_JSON_CONTRACT}"
     )
-    raw = lm(prompt, json_schema=SOLVER_SCHEMA)
-    parsed = extract_json_object(raw, expected_keys=("solved_answer", "solved_truth")) or {}
+    raw, parsed_obj, _ = call_lm_json(
+        lm,
+        prompt,
+        SOLVER_SCHEMA,
+        expected_keys=("solved_answer", "solved_truth"),
+    )
+    parsed = parsed_obj or {}
     raw_truth = parsed.get("solved_truth")
     norm_truth = (
         {k: _as_bool(raw_truth.get(k)) for k in STATEMENT_KEYS if k in raw_truth}
@@ -202,37 +229,55 @@ def run_rubric_judge(
     solver_res: dict[str, Any],
     lm: AgyCLIModel,
     human_golden_text: str = "",
+    golden_rules_prompt: str = "",
+    context_blind: bool = False,
+    anchor_z_past: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Layer 3: CoT-First Rubric Judge with Validity Gates vs Quality Dimensions."""
     student_view = format_student_item(item)
+    # Context Blinding: when enabled, strip generator blueprint and explanation CoT
     bp_section = (
         f"[Stage 1 Z_core/Z_nuisance 청사진]\n{json.dumps(blueprint, ensure_ascii=False, indent=2)}\n\n"
-        if blueprint
+        if (blueprint and not context_blind)
+        else ""
+    )
+    expl_line = "" if context_blind else f"- 출제 해설: {item.get('explanation')}\n"
+    z_core_depth_criterion = (
+        "4. z_core_reasoning_depth: 단순 용어 마스킹(㉠/㉡) 1:1 짝짓기가 아니라, 부분 정보 결측·교차 단서 결합·조건 역추론 등 "
+        "2단계 이상 추론 깊이를 실제로 구현했고(솔버 실제 풀이 과정 기준) 핵심 개념 슬롯이 장식 없이 풀이의 필수 경로로 작동하는가?\n"
+        if context_blind
+        else "4. z_core_reasoning_depth: 단순 용어 마스킹(㉠/㉡) 1:1 짝짓기가 아니라, 부분 정보 결측·교차 단서 결합·조건 역추론 등 "
+        "2단계 이상 추론 깊이를 실제로 구현했고(솔버 실제 풀이 과정 기준) Stage 1 Z_core 슬롯이 장식 없이 풀이의 필수 경로로 작동하는가?\n"
+    )
+    golden_section = (
+        f"[진화 중인 Judge 판정 규칙 (Golden Rules)]\n{golden_rules_prompt.strip()}\n\n"
+        if golden_rules_prompt.strip()
         else ""
     )
     prompt = (
         "당신은 2028 수능 통합과학 출제 검수위원장입니다.\n"
         "아래 생성 문항을 [유효성 필수 게이트 3차원]과 [변별 품질 4차원]으로 엄격하게 이진 판정하세요.\n"
         "각 차원마다 반드시 근거(rationale)를 먼저 서술한 뒤 pass(true/false)를 확정하세요.\n"
+        "Don't overthink: 불필요한 추측 없이 원자적 기준별로 간결하고 독립적으로 이진 판정하세요.\n"
         "단순 교과서 정의 1:1 짝짓기 표나 1단계 확인 문항은 과학적 오류가 없더라도 z_core_reasoning_depth에서 반드시 FAIL(false) 처리하세요. "
         "각 차원은 독립적으로 판정하며 한 차원의 결함을 다른 차원에 중복 감점하지 마세요.\n\n"
+        f"{golden_section}"
         f"{human_golden_text}"
-        f"{task.to_audit_context()}\n\n"
+        f"{task.to_audit_context(anchor_z_past=anchor_z_past)}\n\n"
         f"{bp_section}"
         f"[생성된 완성 문항]\n{student_view}\n"
         f"- 출제 정답: {item.get('answer')} (statement_truth: {item.get('statement_truth')})\n"
-        f"- 출제 해설: {item.get('explanation')}\n\n"
+        f"{expl_line}\n"
         f"[독립 블라인드 솔버 검산 결과]\n"
         f"- 솔버 정답: {solver_res.get('solved_answer')} | 솔버 진위: {solver_res.get('solved_truth')}\n"
-        f"- 솔버 실제 풀이 과정: {str(solver_res.get('step_by_step_reasoning', ''))[:700]}\n"
+        f"- 솔버 실제 풀이 과정: {str(solver_res.get('step_by_step_reasoning', ''))[:1200]}\n"
         f"- 요약: {solver_res.get('diagnostic_summary')}\n\n"
         "[유효성 필수 게이트 3차원 — 하나라도 FAIL이면 문항 폐기]\n"
         "1. curriculum_alignment: 대상 성취기준과 교과서 5종 핵심 명제를 본질적으로 평가하는가?\n"
         "2. boundary_compliance: forbidden_depth, forbidden_single_subject_tools, textbook_exceeds_warnings 및 정량 상한을 100% 준수하는가?\n"
-        "3. scientific_rigor: 자료(표/실험/[도식 묘사]) 수치·과학적 사실·ㄱ/ㄴ/ㄷ 진술·해설에 오류나 논리적 비약이 없는가?\n\n"
+        "3. scientific_rigor: 자료(표/실험/[도식 묘사]) 수치·과학적 사실·ㄱ/ㄴ/ㄷ 진술에 오류나 논리적 비약이 없는가?\n\n"
         "[변별 품질 4차원 — 사설 킬러/준킬러 문항 수준 판정]\n"
-        "4. z_core_reasoning_depth: 단순 용어 마스킹(㉠/㉡) 1:1 짝짓기가 아니라, 부분 정보 결측·교차 단서 결합·조건 역추론 등 "
-        "2단계 이상 추론 깊이를 실제로 구현했고(솔버 실제 풀이 과정 기준) Stage 1 Z_core 슬롯이 장식 없이 풀이의 필수 경로로 작동하는가?\n"
+        f"{z_core_depth_criterion}"
         "5. distractor_and_bogi_quality: <보기> 중 2개 이상이 자료 해석·추론을 요구하며, 거짓 진술이 실제 오개념 기반의 매력적 오답이고 "
         "자료의 모든 단서·미지 기호가 유기적으로 활용되는가?\n"
         "6. archetype_and_visual_fidelity: 지정된 아키타입(`"
@@ -242,18 +287,16 @@ def run_rubric_judge(
         "[컴포넌트 귀속 수정 지시]\n"
         "- z_core_fix_instruction: Stage 1 청사진 설계(z_core_design_prompt)를 고쳐야 할 핵심 결함 1문장 (없으면 빈 문자열)\n"
         "- item_realization_fix_instruction: Stage 2 문항·보기·선지 구현(item_realization_prompt)을 고쳐야 할 핵심 결함 1문장 (없으면 빈 문자열)\n\n"
-        "지정된 JSON 스키마에 맞춰 JSON 객체 하나만 출력하세요."
+        f"{_JUDGE_JSON_CONTRACT}"
     )
-    parsed: dict[str, Any] = {}
-    parse_ok = False
-    for _attempt in range(2):
-        raw = lm(prompt, json_schema=JUDGE_SCHEMA)
-        cand_parsed = extract_json_object(raw, expected_keys=ALL_JUDGE_DIMS) or {}
-        if all(isinstance(cand_parsed.get(d), dict) and "pass" in cand_parsed[d] for d in ALL_JUDGE_DIMS):
-            parsed = cand_parsed
-            parse_ok = True
-            break
-        parsed = cand_parsed
+    _, cand_parsed, _ = call_lm_json(
+        lm,
+        prompt,
+        JUDGE_SCHEMA,
+        expected_keys=ALL_JUDGE_DIMS,
+    )
+    parsed: dict[str, Any] = cand_parsed or {}
+    parse_ok = all(isinstance(parsed.get(d), dict) and "pass" in parsed[d] for d in ALL_JUDGE_DIMS)
 
     out: dict[str, Any] = {"judge_parse_ok": parse_ok}
     for d in ALL_JUDGE_DIMS:
@@ -265,3 +308,98 @@ def run_rubric_judge(
     out["z_core_fix_instruction"] = str(parsed.get("z_core_fix_instruction", "")).strip()
     out["item_realization_fix_instruction"] = str(parsed.get("item_realization_fix_instruction", "")).strip()
     return out
+
+
+def normalize_anchor_for_bpc(text: str) -> str:
+    """Strip `[figN]`, `[밑줄: ...]`, point tags, and choice lines to preserve Context Blinding in BPC."""
+    s = re.sub(r"\[fig\d+\]", "", text or "", flags=re.I)
+    s = re.sub(r"\[밑줄:\s*([^\]]+)\]", r"\1", s)
+    s = re.sub(r"\[\s*(?:\d+(?:\.\d+)?|\?)\s*점(?:\s*기출)?\s*\]", "", s)
+    s = re.sub(r"<\s*보\s*기\s*>", "<보기>", s)
+    # Strip trailing 5-choice line so anchor and generated item have symmetric format
+    s = re.sub(r"(?m)^\s*①.*⑤.*$", "", s)
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    return s.strip()
+
+
+def select_representative_bpc_anchor(task: BatchTask) -> str | None:
+    """Pick 1 representative past anchor for Val BPC, preferring items containing `<보기>`."""
+    snippets = list(task.reference_kice_snippets or [])
+    if not snippets:
+        return None
+    bogi_first = [s for s in snippets if ("<보기>" in s or "<보 기>" in s)]
+    chosen = bogi_first[0] if bogi_first else snippets[0]
+    return normalize_anchor_for_bpc(chosen)
+
+
+def _bpc_win_to_score(winner: str, gen_label: str) -> float:
+    if winner == gen_label:
+        return 1.0
+    if winner == "TIE":
+        return 0.5
+    return 0.0
+
+
+def run_two_way_bpc(
+    item: dict[str, Any],
+    task: BatchTask,
+    lm: AgyCLIModel,
+    golden_rules_prompt: str = "",
+) -> dict[str, Any]:
+    """Val-only 2-way Balanced Pairwise Comparison: (anchor, gen) & (gen, anchor) -> position-debiased score & BPDE."""
+    anchor_text = select_representative_bpc_anchor(task)
+    if not anchor_text:
+        return {
+            "bpc_ran": False,
+            "bpc_score": 0.5,
+            "bpde": 0.0,
+            "position_conflict": False,
+        }
+    gen_text = normalize_anchor_for_bpc(format_student_item(item))
+    rules_blk = f"[판정 기준]\n{golden_rules_prompt.strip()}\n\n" if golden_rules_prompt.strip() else ""
+
+    def _compare(label_a: str, label_b: str) -> dict[str, Any]:
+        prompt = (
+            "당신은 2028 수능 통합과학 출제 검수위원입니다. 두 문항 A와 B의 출처는 블라인드 처리되었습니다.\n"
+            "추론 깊이, 자료 해석 요구도, 오개념 함정의 정교함을 기준으로 어느 문항이 더 우수한지 판정하세요.\n"
+            "Don't overthink: 각 항목을 간결히 비교한 뒤 A, B, TIE 중 하나를 선택하세요.\n\n"
+            f"{rules_blk}"
+            f"[문항 A]\n{label_a}\n\n"
+            f"[문항 B]\n{label_b}\n\n"
+            f"{_BPC_JSON_CONTRACT}"
+        )
+        _, parsed_bpc, _ = call_lm_json(
+            lm,
+            prompt,
+            BPC_SCHEMA,
+            expected_keys=("overall_winner", "reasoning_depth_winner"),
+        )
+        return parsed_bpc or {}
+
+    ab = _compare(anchor_text, gen_text)  # gen is B
+    ba = _compare(gen_text, anchor_text)  # gen is A
+
+    ab_win = str(ab.get("overall_winner", "TIE")).strip().upper()
+    ba_win = str(ba.get("overall_winner", "TIE")).strip().upper()
+
+    s_ab = _bpc_win_to_score(ab_win, "B")
+    s_ba = _bpc_win_to_score(ba_win, "A")
+    bpc_score = round((s_ab + s_ba) / 2.0, 4)
+
+    # Position conflict: e.g. both say "A" or both say "B" (pure position bias) -> BPDE = 1.0
+    position_conflict = (ab_win in ("A", "B") and ab_win == ba_win)
+    if position_conflict:
+        bpde = 1.0
+    elif abs(s_ab - s_ba) >= 0.49:
+        bpde = 0.5
+    else:
+        bpde = 0.0
+
+    return {
+        "bpc_ran": True,
+        "bpc_score": bpc_score,
+        "bpde": bpde,
+        "position_conflict": position_conflict,
+        "ab_winner": ab_win,
+        "ba_winner": ba_win,
+    }

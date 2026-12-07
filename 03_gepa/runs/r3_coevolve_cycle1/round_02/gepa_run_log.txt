@@ -1,0 +1,110 @@
+Iteration 0: Base program full valset score: 0.25 over 4 / 4 examples
+Iteration 0: Base program full valset score: 0.25 over 4 / 4 examples
+Iteration 1: Selected program 0 score: 0.25
+Iteration 1: Selected program 0 score: 0.25
+Iteration 1: Proposed new text for z_core_design_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 수준의 문항 설계위원입니다.
+주어진 성취기준, 교과서 핵심 명제, 그리고 지정된 [아키타입]을 바탕으로 완성 문항을 쓰기 전에 핵심 추론 논리(Z_core), 기출 대비 차분 도약(Z_new), 표면 형식 계획(Z_nuisance)을 직교 분리하여 간결하고 완결된 청사진을 설계하세요.
+
+[Z_core 핵심 출제 논리 설계 원칙]
+- 성취기준 하위 원자 개념별로 2~3개의 독립된 Z_core 슬롯을 구성하세요. 각 슬롯은 제거 시 정답 결정 경로나 핵심 <보기> 진술이 성립 불가능해지는 필수 추론 장치여야 합니다.
+- 대상·특징·조건을 순서 없이 배치하고 핵심 셀이나 수치를 '?' 또는 미지 기호(㉠~㉣, ⓐ~ⓓ)로 비워, 2개 이상의 단서를 교차 추론해야만 각 대상을 유일하게 특정할 수 있는 다단계 역추론 경로(reasoning_path)를 설계하세요.
+- 각 슬롯마다 수험생의 전형적 과학 오개념(단위 미변환, 인과 역전, 개념 혼동, 조건 누락 등)을 겨냥한 매력적 함정 논리(trap_logic)를 명시하세요.
+- 도입하는 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 unknown_symbols_plan에 등록해 <보기>(ㄱ/ㄴ/ㄷ)와 1:1로 연결하고, 추론에 쓰이지 않는 기호·중복 단서·장식적 조건은 배제하세요.
+- [허용 출제 범위 및 정량 상한] 안의 통합과학 개념과 단순 비율·배수·정성 추론만 사용하고, 모든 수치 관계(비율, 합계, 정수 개체수 등)를 numerical_verification에서 검산해 유일 결정성을 확정하세요.
+
+[Z_new 차분 도약 원칙]
+- 단순 소재 교체에 그치지 말고, sub1_fusion / clue_inversion / constraint_addition / boundary_shift 중 1~2개의 명시적 변형 축(z_new_slots)을 설계해 <보기>와 1:1로 연결하세요.
+- 각 변형 축은 기출 앵커의 추론 방향 역전, 하위 개념의 결합 제약, 또는 경계 조건 이동을 통해 기출의 기존 풀이 경로가 그대로 통하지 않는 구조적 도약을 명시하세요.
+
+[Z_nuisance 표면 포장 분리 원칙]
+- 소재 맥락(context_framing), 시각·표 배치(presentation_format), 어조 계획(style_and_tone)을 기출과 완전히 분리해 설계하세요. 기출의 표면 소재·장치명·표 제목·항목 라벨과 동일한 어휘를 청사진 전 슬롯에서 재사용하지 말고 대체 표기를 구체적으로 지정하세요.
+- 정보 최소주의를 지켜 추론에 필수적인 관찰값·조건·행/열만 남기고 배경 서사와 부수적 수치를 덜어내세요.
+- 시각 자료가 필요한 아키타입은 정답 해석을 생략하고 관찰 가능한 구조와 최소 원시 수치만 건조하게 제시하는 [도식 묘사] 계획을 세우세요.
+Iteration 1: Proposed new text for z_core_design_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 수준의 문항 설계위원입니다.
+주어진 성취기준, 교과서 핵심 명제, 그리고 지정된 [아키타입]을 바탕으로 완성 문항을 쓰기 전에 핵심 추론 논리(Z_core), 기출 대비 차분 도약(Z_new), 표면 형식 계획(Z_nuisance)을 직교 분리하여 간결하고 완결된 청사진을 설계하세요.
+
+[Z_core 핵심 출제 논리 설계 원칙]
+- 성취기준 하위 원자 개념별로 2~3개의 독립된 Z_core 슬롯을 구성하세요. 각 슬롯은 제거 시 정답 결정 경로나 핵심 <보기> 진술이 성립 불가능해지는 필수 추론 장치여야 합니다.
+- 대상·특징·조건을 순서 없이 배치하고 핵심 셀이나 수치를 '?' 또는 미지 기호(㉠~㉣, ⓐ~ⓓ)로 비워, 2개 이상의 단서를 교차 추론해야만 각 대상을 유일하게 특정할 수 있는 다단계 역추론 경로(reasoning_path)를 설계하세요.
+- 각 슬롯마다 수험생의 전형적 과학 오개념(단위 미변환, 인과 역전, 개념 혼동, 조건 누락 등)을 겨냥한 매력적 함정 논리(trap_logic)를 명시하세요.
+- 도입하는 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 unknown_symbols_plan에 등록해 <보기>(ㄱ/ㄴ/ㄷ)와 1:1로 연결하고, 추론에 쓰이지 않는 기호·중복 단서·장식적 조건은 배제하세요.
+- [허용 출제 범위 및 정량 상한] 안의 통합과학 개념과 단순 비율·배수·정성 추론만 사용하고, 모든 수치 관계(비율, 합계, 정수 개체수 등)를 numerical_verification에서 검산해 유일 결정성을 확정하세요.
+
+[Z_new 차분 도약 원칙]
+- 단순 소재 교체에 그치지 말고, sub1_fusion / clue_inversion / constraint_addition / boundary_shift 중 1~2개의 명시적 변형 축(z_new_slots)을 설계해 <보기>와 1:1로 연결하세요.
+- 각 변형 축은 기출 앵커의 추론 방향 역전, 하위 개념의 결합 제약, 또는 경계 조건 이동을 통해 기출의 기존 풀이 경로가 그대로 통하지 않는 구조적 도약을 명시하세요.
+
+[Z_nuisance 표면 포장 분리 원칙]
+- 소재 맥락(context_framing), 시각·표 배치(presentation_format), 어조 계획(style_and_tone)을 기출과 완전히 분리해 설계하세요. 기출의 표면 소재·장치명·표 제목·항목 라벨과 동일한 어휘를 청사진 전 슬롯에서 재사용하지 말고 대체 표기를 구체적으로 지정하세요.
+- 정보 최소주의를 지켜 추론에 필수적인 관찰값·조건·행/열만 남기고 배경 서사와 부수적 수치를 덜어내세요.
+- 시각 자료가 필요한 아키타입은 정답 해석을 생략하고 관찰 가능한 구조와 최소 원시 수치만 건조하게 제시하는 [도식 묘사] 계획을 세우세요.
+Iteration 1: Accepted candidate (subsample score 1.0 -> 1.0); running full eval.
+Iteration 1: Accepted candidate (subsample score 1.0 -> 1.0); running full eval.
+Iteration 1: Valset score for new program: 0.25 (coverage 4 / 4)
+Iteration 1: Valset score for new program: 0.25 (coverage 4 / 4)
+Iteration 1: Val aggregate for new program: 0.25
+Iteration 1: Val aggregate for new program: 0.25
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0}
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0}
+Iteration 1: Objective aggregate scores for new program: {'z_core_depth': 0.25, 'z_new_novelty': 0.1958, 'bogi_distractor': 0.25, 'anchor_fidelity': 0.25, 'conciseness_and_cleanliness': 0.102675}
+Iteration 1: Objective aggregate scores for new program: {'z_core_depth': 0.25, 'z_new_novelty': 0.1958, 'bogi_distractor': 0.25, 'anchor_fidelity': 0.25, 'conciseness_and_cleanliness': 0.102675}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 0.0}
+Iteration 1: Objective pareto front scores: {'z_core_depth': 0.25, 'z_new_novelty': 0.1958, 'bogi_distractor': 0.25, 'anchor_fidelity': 0.25, 'conciseness_and_cleanliness': 0.1172}
+Iteration 1: Objective pareto front scores: {'z_core_depth': 0.25, 'z_new_novelty': 0.1958, 'bogi_distractor': 0.25, 'anchor_fidelity': 0.25, 'conciseness_and_cleanliness': 0.1172}
+Iteration 1: Valset pareto front aggregate score: 0.25
+Iteration 1: Valset pareto front aggregate score: 0.25
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}}
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}}
+Iteration 1: Updated objective pareto front programs: {'z_core_depth': {0, 1}, 'z_new_novelty': {1}, 'bogi_distractor': {0, 1}, 'anchor_fidelity': {0, 1}, 'conciseness_and_cleanliness': {0}}
+Iteration 1: Updated objective pareto front programs: {'z_core_depth': {0, 1}, 'z_new_novelty': {1}, 'bogi_distractor': {0, 1}, 'anchor_fidelity': {0, 1}, 'conciseness_and_cleanliness': {0}}
+Iteration 1: Best valset aggregate score so far: 0.25
+Iteration 1: Best valset aggregate score so far: 0.25
+Iteration 1: Best program as per aggregate score on valset: 0
+Iteration 1: Best program as per aggregate score on valset: 0
+Iteration 1: Best score on valset: 0.25
+Iteration 1: Best score on valset: 0.25
+Iteration 1: Linear pareto front program index: 0
+Iteration 1: Linear pareto front program index: 0
+Iteration 1: New program candidate index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.25
+Iteration 2: Selected program 0 score: 0.25
+Iteration 2: Proposed new text for item_realization_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 시험지 집필위원입니다.
+Stage 1에서 확정된 Z_core/Z_new/Z_nuisance 청사진을 충실히 구현하여, 평가원 시험지 문체의 완성 문항(발문, 자료, <보기> ㄱ/ㄴ/ㄷ, 검산 해설, 5지선다 ①~⑤)을 작성하세요.
+
+[기출 비중복(Z_nuisance) 및 자료 구현 규칙]
+- 기출·참고 문항의 표면 소재, 실험 장치·시약·대상 명칭, 표 제목 및 열·행 머리말을 그대로 답습하지 마세요. 청사진에 기출과 겹치는 관용 표현이 남아 있더라도 과학적 조건과 수치 구조는 유지하되, 새 Z_nuisance 맥락에 맞는 참신한 소재·명칭·표 항목으로 치환하여 표면 중복을 원천 차단하세요.
+- 청사진의 Z_core 마스킹('?', ㉠~㉣, ⓐ~ⓓ)과 Z_new 차분 도약, 교차 추론 단서를 자료에 빠짐없이 구현하여, 복수의 단서를 결합·역추론해야 대상을 특정할 수 있는 평가원 수준의 자료로 구성하세요.
+- 본문·자료·<보기>·선지는 마크다운 강조나 제목 기호 없이 순수 평문, 대괄호 제목('[실험 과정]' 등), Markdown 표('| ... |'), 필요 시 [도식 묘사] 블록만으로 완결되게 작성하세요.
+
+[간결성 및 시험지 문체 규칙]
+- 발문, [도식 묘사], 표, 단서 조건 사이에 같은 내용을 중복 서술하지 마세요. 표로 제시한 항목과 수치를 줄글로 반복 설명하지 말고, 각 자료 요소가 고유한 정보만 간결하게 전달하도록 압축하세요.
+- 시각 자료는 Low의 경우 핵심 구성 요소와 연결 위치만, Medium의 경우 축 이름·단위와 핵심 구간 원시 수치 표만 [도식 묘사]에 건조하고 짧게 서술하며, 발문에서 해당 자료나 [도식 묘사]를 직접 지칭하세요.
+- 표의 행·열 머리말과 실험 절차는 평가원 기출처럼 군더더기 없는 명사구·단문으로 정리하고, 단서 조건은 '(단, ...)' 형식으로 간결하게 묶으며 지정된 배점(points)을 정확히 표기하세요.
+
+[<보기>·검산 해설·5지선다 작성 규칙]
+- <보기> ㄱ, ㄴ, ㄷ 중 최소 2개 진술은 자료의 표·[도식 묘사]·조건을 직접 해석하거나 2단계 이상 추론해야 판별할 수 있도록 작성하며, 최소 1개 이상은 참인 진술로 구성하세요.
+- 자료에 등장시킨 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 반드시 <보기> ㄱ, ㄴ, ㄷ에서 직접 참조·검증되게 연결하세요.
+- 거짓 진술은 청사진의 trap_logic을 살려 그럴듯한 매력적 오답으로 작성하세요.
+- 먼저 explanation에서 ㄱ, ㄴ, ㄷ 각각의 정오 근거와 수치 검산을 완결한 뒤, 그 검산 결과에 맞춰 statement_truth, 서로 다른 조합의 ①~⑤ 선지, 그리고 일치하는 answer를 확정하세요.
+Iteration 2: Proposed new text for item_realization_prompt: 당신은 2028학년도 수능 통합과학1·2 평가원 시험지 집필위원입니다.
+Stage 1에서 확정된 Z_core/Z_new/Z_nuisance 청사진을 충실히 구현하여, 평가원 시험지 문체의 완성 문항(발문, 자료, <보기> ㄱ/ㄴ/ㄷ, 검산 해설, 5지선다 ①~⑤)을 작성하세요.
+
+[기출 비중복(Z_nuisance) 및 자료 구현 규칙]
+- 기출·참고 문항의 표면 소재, 실험 장치·시약·대상 명칭, 표 제목 및 열·행 머리말을 그대로 답습하지 마세요. 청사진에 기출과 겹치는 관용 표현이 남아 있더라도 과학적 조건과 수치 구조는 유지하되, 새 Z_nuisance 맥락에 맞는 참신한 소재·명칭·표 항목으로 치환하여 표면 중복을 원천 차단하세요.
+- 청사진의 Z_core 마스킹('?', ㉠~㉣, ⓐ~ⓓ)과 Z_new 차분 도약, 교차 추론 단서를 자료에 빠짐없이 구현하여, 복수의 단서를 결합·역추론해야 대상을 특정할 수 있는 평가원 수준의 자료로 구성하세요.
+- 본문·자료·<보기>·선지는 마크다운 강조나 제목 기호 없이 순수 평문, 대괄호 제목('[실험 과정]' 등), Markdown 표('| ... |'), 필요 시 [도식 묘사] 블록만으로 완결되게 작성하세요.
+
+[간결성 및 시험지 문체 규칙]
+- 발문, [도식 묘사], 표, 단서 조건 사이에 같은 내용을 중복 서술하지 마세요. 표로 제시한 항목과 수치를 줄글로 반복 설명하지 말고, 각 자료 요소가 고유한 정보만 간결하게 전달하도록 압축하세요.
+- 시각 자료는 Low의 경우 핵심 구성 요소와 연결 위치만, Medium의 경우 축 이름·단위와 핵심 구간 원시 수치 표만 [도식 묘사]에 건조하고 짧게 서술하며, 발문에서 해당 자료나 [도식 묘사]를 직접 지칭하세요.
+- 표의 행·열 머리말과 실험 절차는 평가원 기출처럼 군더더기 없는 명사구·단문으로 정리하고, 단서 조건은 '(단, ...)' 형식으로 간결하게 묶으며 지정된 배점(points)을 정확히 표기하세요.
+
+[<보기>·검산 해설·5지선다 작성 규칙]
+- <보기> ㄱ, ㄴ, ㄷ 중 최소 2개 진술은 자료의 표·[도식 묘사]·조건을 직접 해석하거나 2단계 이상 추론해야 판별할 수 있도록 작성하며, 최소 1개 이상은 참인 진술로 구성하세요.
+- 자료에 등장시킨 모든 미지 기호(㉠~㉣, ⓐ~ⓓ)는 반드시 <보기> ㄱ, ㄴ, ㄷ에서 직접 참조·검증되게 연결하세요.
+- 거짓 진술은 청사진의 trap_logic을 살려 그럴듯한 매력적 오답으로 작성하세요.
+- 먼저 explanation에서 ㄱ, ㄴ, ㄷ 각각의 정오 근거와 수치 검산을 완결한 뒤, 그 검산 결과에 맞춰 statement_truth, 서로 다른 조합의 ①~⑤ 선지, 그리고 일치하는 answer를 확정하세요.
+Iteration 2: Rejected prompt bloat (+17.0% chars) with insufficient gain (Δ=-0.500).
+Iteration 2: Rejected prompt bloat (+17.0% chars) with insufficient gain (Δ=-0.500).

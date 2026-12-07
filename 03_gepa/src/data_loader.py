@@ -199,9 +199,61 @@ class BatchTask:
         """Compact positive-only context for Stage 2 realization (no redundant past snippets)."""
         return self._scope_block()
 
-    def to_audit_context(self) -> str:
-        """Full context for Layer 3 Judge/Auditor, including scoped boundary blocklists."""
-        base = self.to_generation_context()
+    def to_audit_context(self, anchor_z_past: list[dict[str, Any]] | None = None) -> str:
+        """Full context for Layer 3 Judge/Auditor, including scoped boundary blocklists.
+
+        When `anchor_z_past` has coverage, substitutes verbose raw past-exam snippets and
+        Stage-1-only `a_design_rules` with compact past-anchor summaries while preserving
+        100% of curriculum propositions, quantitative ceilings, and audit boundary blocklists.
+        """
+        expected_anchors = (self.metadata or {}).get("anchors") or []
+        has_anchor_coverage = bool(anchor_z_past) and (
+            len(anchor_z_past) >= min(2, len(expected_anchors)) if expected_anchors else True
+        )
+        if has_anchor_coverage:
+            props = "\n".join(f"- {p}" for p in self.core_propositions[:8])
+            verbs = ", ".join(self.allowed_verbs[:12])
+            mat_rules = "\n".join(f"- {r}" for r in self.allowed_material_rules[:6]) or "- (성취기준 핵심 명제 범위 내에서 설계)"
+            anchor_lines: list[str] = []
+            avoid_terms: list[str] = []
+            for entry in (anchor_z_past or [])[:3]:
+                zc = entry.get("z_core_past") or {}
+                parts = [
+                    p
+                    for p in (
+                        f"추론골격: {zc.get('reasoning_skeleton')}" if zc.get("reasoning_skeleton") else "",
+                        f"마스킹: {str(zc.get('masking_pattern'))[:120]}" if zc.get("masking_pattern") else "",
+                        f"함정: {str(zc.get('trap_logic'))[:120]}" if zc.get("trap_logic") else "",
+                    )
+                    if p
+                ]
+                if parts:
+                    anchor_lines.append("- " + " | ".join(parts))
+                zn = entry.get("z_nuisance_past") or {}
+                for key in ("surface_materials", "apparatus_names"):
+                    avoid_terms.extend(str(x).strip() for x in (zn.get(key) or []) if str(x).strip())
+            uniq_avoid = ", ".join(list(dict.fromkeys(avoid_terms))[:15])
+            anchor_summary = "\n".join(anchor_lines) or "- (기출 요약 없음)"
+            base = (
+                f"[대상 성취기준]\n"
+                f"- 코드: {self.standard_code} ({self.subject} / {self.domain_name})\n"
+                f"- 성취기준: {self.standard_text}\n"
+                f"- 해설: {self.explanation}\n"
+                f"- 허용 행동 동사: {verbs}\n\n"
+                f"[핵심 명제 (교과서 5종 공통)]\n{props}\n\n"
+                f"[허용 출제 범위 및 정량 상한]\n"
+                f"* 허용 정량 상한: {self.quant_ceiling}\n"
+                f"* 소재별 허용 깊이:\n{mat_rules}\n\n"
+                f"[이번 문항 아키타입 및 조건]\n"
+                f"- 아키타입: `{self.variant_id}` — {self.material_type}\n"
+                f"- 아키타입 설계 지침: {self.archetype_guide}\n"
+                f"- 시각 자료 텍스트 묘사 복잡도: `{self.visual_complexity}` | 배점: [{self.points}점]\n\n"
+                f"[기출 Z_core/Z_nuisance 요약 (참신성·표면중복 대조용)]\n{anchor_summary}\n"
+                f"- 회피 대상 표면 소재·장치: {uniq_avoid}"
+            )
+        else:
+            base = self.to_generation_context()
+
         forb_depth = "\n".join(f"- {x}" for x in self.forbidden_depth[:6]) or "- (해당 없음)"
         forb_tools = "\n".join(f"- {x}" for x in self.forbidden_single_subject_tools[:6]) or "- (본 성취기준 직결 단과 도구 없음)"
         exceeds = "\n".join(f"- {x}" for x in self.textbook_exceeds_warnings[:5]) or "- (특이 초과 경고 없음)"
@@ -398,15 +450,147 @@ def _select_snippets_for_archetype(pool: list[str], archetype_index: int, count:
     return [pool[(start + offset) % len(pool)] for offset in range(count)]
 
 
+def _item_surface_signature(item: dict[str, Any]) -> tuple[str, bool, bool, bool, bool]:
+    """Extract surface structure / type metadata for orthogonal sub-anchor selection."""
+    q = item.get("question")
+    if not isinstance(q, dict):
+        return ("unknown", False, False, False, False)
+    vgrade = str(q.get("visual_grade") or "none").upper()
+    stimuli = q.get("stimuli") or []
+    has_table = any(
+        isinstance(st, dict) and (str(st.get("kind") or "").lower() == "table" or isinstance(st.get("rows"), list))
+        for st in stimuli
+    )
+    has_dialogue = any(
+        isinstance(st, dict) and (str(st.get("kind") or "").lower() == "dialogue" or isinstance(st.get("lines"), list))
+        for st in stimuli
+    )
+    has_bogi = bool(q.get("bogi"))
+    has_figure = bool(str(q.get("figure_description") or "").strip())
+    return (vgrade, has_table, has_dialogue, has_bogi, has_figure)
+
+
+def _signature_distance(sig_a: tuple[Any, ...], sig_b: tuple[Any, ...]) -> int:
+    return sum(1 for a, b in zip(sig_a, sig_b) if a != b)
+
+
+def load_structured_past_items(
+    pilot_path: Path = PILOT_SAMPLES_PATH,
+    mocks_path: Path = MOCKS_2022_PATH,
+    include_mocks: bool = True,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Load KICE 2028 (main) and Mocks 2022 (sub) items with clean snippets and metadata."""
+    def _load(path: Path, source_name: str) -> list[dict[str, Any]]:
+        if not path.exists():
+            return []
+        rows: list[dict[str, Any]] = []
+        for idx, it in enumerate(json.loads(path.read_text(encoding="utf-8"))):
+            snippet = _extract_kice_snippet(it)
+            if not snippet:
+                continue
+            rows.append(
+                {
+                    "item_id": str(it.get("id") or f"{source_name}_{idx}"),
+                    "source": source_name,
+                    "standard_ids": list(it.get("standard_ids") or []),
+                    "snippet": snippet,
+                    "signature": _item_surface_signature(it),
+                    "raw_item": it,
+                }
+            )
+        return rows
+
+    kice_items = _load(pilot_path, "kice2028_37")
+    mock_items = _load(mocks_path, "mocks2022_250") if include_mocks else []
+    return kice_items, mock_items
+
+
+def select_similarity_anchors(
+    standard_id: str,
+    std_idx: dict[str, dict[str, Any]],
+    kice_items: list[dict[str, Any]],
+    mock_items: list[dict[str, Any]],
+    main_count: int = 2,
+    sub_count: int = 1,
+) -> list[dict[str, Any]]:
+    """Select main 2 + sub 1 anchors by topic similarity (3-tier fallback), ignoring item points.
+
+    Tier 1 (main): same standard_id in kice2028_37.
+    Tier 2 (main): same standard_id in mocks2022_250 if Tier 1 < 2.
+    Tier 3 (main): same domain_name -> same subject in kice2028_37 if still < 2.
+    Sub slot: mocks2022_250 in same standard_id (fallback: domain_name -> subject),
+              choosing the item whose surface metadata is most orthogonal to main 2.
+    """
+    target_meta = std_idx.get(standard_id, {})
+    target_domain = str(target_meta.get("domain_name") or "")
+    target_subject = str(target_meta.get("subject") or "")
+
+    def _shares_domain(item: dict[str, Any]) -> bool:
+        return any(str(std_idx.get(s, {}).get("domain_name") or "") == target_domain for s in item["standard_ids"])
+
+    def _shares_subject(item: dict[str, Any]) -> bool:
+        return any(str(std_idx.get(s, {}).get("subject") or "") == target_subject for s in item["standard_ids"])
+
+    chosen_ids: set[str] = set()
+    main_anchors: list[dict[str, Any]] = []
+
+    def _take(pool: list[dict[str, Any]], limit: int, slot_name: str, out: list[dict[str, Any]]) -> None:
+        for rec in pool:
+            if len(out) >= limit:
+                break
+            if rec["item_id"] in chosen_ids:
+                continue
+            chosen_ids.add(rec["item_id"])
+            out.append({**rec, "slot": slot_name})
+
+    # Tier 1: kice2028_37 same standard_id (dataset order, points-agnostic)
+    _take([x for x in kice_items if standard_id in x["standard_ids"]], main_count, "main", main_anchors)
+    # Tier 2: mocks2022_250 same standard_id
+    if len(main_anchors) < main_count:
+        _take([x for x in mock_items if standard_id in x["standard_ids"]], main_count, "main", main_anchors)
+    # Tier 3a: kice2028_37 same domain_name
+    if len(main_anchors) < main_count and target_domain:
+        _take([x for x in kice_items if _shares_domain(x)], main_count, "main", main_anchors)
+    # Tier 3b: kice2028_37 same subject
+    if len(main_anchors) < main_count and target_subject:
+        _take([x for x in kice_items if _shares_subject(x)], main_count, "main", main_anchors)
+
+    # Sub 1 slot: mocks2022_250 most orthogonal in surface metadata
+    sub_pool = [x for x in mock_items if standard_id in x["standard_ids"] and x["item_id"] not in chosen_ids]
+    if not sub_pool and target_domain:
+        sub_pool = [x for x in mock_items if _shares_domain(x) and x["item_id"] not in chosen_ids]
+    if not sub_pool and target_subject:
+        sub_pool = [x for x in mock_items if _shares_subject(x) and x["item_id"] not in chosen_ids]
+
+    sub_anchors: list[dict[str, Any]] = []
+    if sub_pool and sub_count > 0:
+        if main_anchors:
+            scored_sub = sorted(
+                sub_pool,
+                key=lambda cand: -sum(_signature_distance(cand["signature"], m["signature"]) for m in main_anchors),
+            )
+        else:
+            scored_sub = sub_pool
+        _take(scored_sub, sub_count, "sub", sub_anchors)
+
+    return main_anchors + sub_anchors
+
+
 def build_topic_disjoint_splits(
     train_standards: list[str] | None = None,
     val_standards: list[str] | None = None,
     archetype_map: dict[str, list[str]] | None = None,
     include_mocks: bool = True,
+    tasks_per_standard: int = 2,
+    use_similarity_anchors: bool = False,
 ) -> tuple[list[BatchTask], list[BatchTask]]:
     """Build topic-disjoint train and validation BatchTask lists with curated/dynamic archetypes."""
     std_idx = load_standards_index()
     past_map = load_past_items_by_standard(include_mocks=include_mocks)
+    kice_items: list[dict[str, Any]] = []
+    mock_items: list[dict[str, Any]] = []
+    if use_similarity_anchors:
+        kice_items, mock_items = load_structured_past_items(include_mocks=include_mocks)
 
     tr_ids = train_standards or DEFAULT_TRAIN_STANDARDS
     va_ids = val_standards or DEFAULT_VAL_STANDARDS
@@ -428,10 +612,21 @@ def build_topic_disjoint_splits(
                 for r in (gs.get("allowed_material_depth") or [])
                 if isinstance(r, dict) and r.get("material") and r.get("allowed")
             ]
-            arch_names = select_archetypes_for_standard(sid, archetype_map=archetype_map)
+            arch_names = select_archetypes_for_standard(sid, archetype_map=archetype_map)[: max(1, tasks_per_standard)]
             std_pool = past_map.get(sid, [])
+            sim_anchors = (
+                select_similarity_anchors(sid, std_idx, kice_items, mock_items)
+                if use_similarity_anchors
+                else []
+            )
             for arch_idx, aname in enumerate(arch_names):
                 arch = ARCHETYPES[aname]
+                snippets = (
+                    [a["snippet"] for a in sim_anchors]
+                    if sim_anchors
+                    else _select_snippets_for_archetype(std_pool, arch_idx, count=2)
+                )
+                meta = {"anchors": [{"item_id": a["item_id"], "source": a["source"], "slot": a["slot"], "standard_ids": a["standard_ids"], "snippet": a["snippet"]} for a in sim_anchors]} if sim_anchors else {}
                 tasks.append(
                     BatchTask(
                         task_id=f"{split_name}_{sid}_{arch['variant_id']}",
@@ -450,13 +645,14 @@ def build_topic_disjoint_splits(
                         forbidden_depth=_stringify_list(ag.get("forbidden_depth")),
                         forbidden_single_subject_tools=_stringify_list(ag.get("forbidden_single_subject_tools")),
                         textbook_exceeds_warnings=_stringify_list(ag.get("textbook_exceeds_warnings")),
-                        reference_kice_snippets=_select_snippets_for_archetype(std_pool, arch_idx, count=2),
+                        reference_kice_snippets=snippets,
                         variant_id=arch["variant_id"],
                         material_type=arch["material_type"],
                         archetype_guide=arch["archetype_guide"],
                         visual_complexity=arch["visual_complexity"],
                         difficulty_target=arch["difficulty_target"],
                         points=float(arch["points"]),
+                        metadata=meta,
                     )
                 )
         return tasks

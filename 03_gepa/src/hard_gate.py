@@ -10,10 +10,35 @@ import re
 from typing import Any
 
 from data_loader import BatchTask
-from schemas import extract_json_object
+from schemas import Z_NEW_MUTATION_TYPES, extract_json_object
 
 CHOICE_SYMBOLS = ["①", "②", "③", "④", "⑤"]
 STATEMENT_KEYS = ["ㄱ", "ㄴ", "ㄷ"]
+
+# Core science curriculum terms that must NEVER be flagged as Z_nuisance_past surface copying
+CURRICULUM_TERM_WHITELIST: frozenset[str] = frozenset(
+    {
+        "규산염", "규산염 광물", "규산염 사면체", "규소", "단백질", "핵산", "DNA", "RNA",
+        "아미노산", "뉴클레오타이드", "염기", "포도당", "산화", "환원", "중화", "전자", "이온",
+        "원자", "분자", "공유 결합", "이온 결합", "세포막", "효소", "인지질", "식물 세포",
+        "동물 세포", "엽록체", "유전 물질", "지구", "태양", "에너지", "전력", "변압기", "발전기",
+        "코일", "자석", "검류계", "자연선택", "변이", "돌연변이", "생물다양성", "질량", "시간",
+        "길이", "속력", "이동 거리", "전류", "온도", "광도", "물질량", "판", "지진", "화산",
+        "탄소", "수소", "산소", "질소", "나트륨", "염소", "이산화 탄소", "반도체", "생태계",
+        "먹이그물", "온실 기체", "스펙트럼", "빅뱅", "엘니뇨", "무역풍", "동태평양", "서태평양",
+        "표층 수온", "강수량", "상승 기류", "혼합 용액", "HCl 수용액", "NaOH 수용액", "BTB 용액",
+        "비커", "시험관", "물", "빛", "파란색", "노란색", "초록색",
+    }
+)
+
+# Generic KICE structural labels / headers that must never trigger Z_NUISANCE_PAST_OVERLAP
+STRUCTURAL_HEADER_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "구분", "특징", "실험", "실험 과정", "실험 결과", "결과", "개수", "물질", "종류",
+        "부품", "값", "크기", "상태", "방향", "시기", "지역", "조건", "자료", "탐구", "과정",
+        "(가)", "(나)", "(다)", "(라)", "Ⅰ", "Ⅱ", "Ⅲ", "가", "나", "다", "라",
+    }
+)
 
 # Global regexes for obvious single-subject (물1/화1/생1/지1) quantitative tools
 FORBIDDEN_FORMULA_PATTERNS = [
@@ -30,14 +55,14 @@ FORBIDDEN_FORMULA_PATTERNS = [
 # Always forbidden regardless of [도식 묘사]
 ALWAYS_FORBIDDEN_VISUAL_PATTERNS = [
     r"오른쪽\s*그림",
-    r"다음\s*그림[은는을를]",
-    r"아래\s*그림[은는을를]",
     r"<svg",
     r"\[fig\d+\]",
 ]
 
 # Forbidden when no [도식 묘사] block exists to verbalize the figure/graph
 ORPHAN_VISUAL_WITHOUT_DESC_PATTERNS = [
+    r"다음\s*그림[은는을를]",
+    r"아래\s*그림[은는을를]",
     r"그림과\s*같이",
     r"그림\s*\(?[가나다A-Z]\)?[는은을를의에]",
     r"그래프[는은을를].{0,40}나타낸",
@@ -58,6 +83,8 @@ def parse_choice_subset(choice_str: str) -> frozenset[str] | None:
 def validate_blueprint(
     raw_text: str,
     task: BatchTask | None = None,
+    require_z_new: bool = False,
+    z_nuisance_past: list[dict[str, Any]] | dict[str, Any] | None = None,
 ) -> tuple[bool, list[str], dict[str, Any] | None]:
     """Deterministic Stage 1 Blueprint gate ($0)."""
     errors: list[str] = []
@@ -66,10 +93,11 @@ def validate_blueprint(
         return False, ["[STAGE1_FORMAT_FATAL] Stage 1 청사진 응답에서 유효한 JSON 객체를 파싱할 수 없음."], None
 
     slots = bp.get("z_core_slots")
+    max_slots = 3 if require_z_new else 4
     if not isinstance(slots, list) or len(slots) < 2:
         errors.append("[STAGE1_SLOTS_INSUFFICIENT] z_core_slots는 최소 2개 이상의 독립 슬롯을 포함해야 함.")
-    elif len(slots) > 4:
-        errors.append("[STAGE1_SLOTS_EXCESSIVE] z_core_slots는 최대 4개까지만 허용됨.")
+    elif len(slots) > max_slots:
+        errors.append(f"[STAGE1_SLOTS_EXCESSIVE] z_core_slots는 최대 {max_slots}개까지만 허용됨.")
     else:
         for idx, slot in enumerate(slots, 1):
             if not isinstance(slot, dict):
@@ -78,6 +106,27 @@ def validate_blueprint(
             for req in ("concept_id", "core_proposition", "masking_design", "reasoning_path", "trap_logic"):
                 if not str(slot.get(req, "")).strip():
                     errors.append(f"[STAGE1_SLOT_FIELD_MISSING] z_core_slots[{idx}].{req} 누락.")
+
+    z_new = bp.get("z_new_slots")
+    if require_z_new and not isinstance(z_new, list):
+        errors.append("[STAGE1_ZNEW_MISSING] v3 청사진은 z_new_slots 배열(1~2개)을 반드시 포함해야 함.")
+    elif isinstance(z_new, list):
+        if len(z_new) < 1 or len(z_new) > 2:
+            errors.append("[STAGE1_ZNEW_COUNT] z_new_slots는 1~2개여야 함.")
+        for idx, zslot in enumerate(z_new, 1):
+            if not isinstance(zslot, dict):
+                errors.append(f"[STAGE1_ZNEW_INVALID] z_new_slots[{idx}]가 JSON 객체가 아님.")
+                continue
+            mtype = str(zslot.get("mutation_type", "")).strip()
+            if mtype not in Z_NEW_MUTATION_TYPES:
+                errors.append(
+                    f"[STAGE1_ZNEW_MUTATION_INVALID] z_new_slots[{idx}].mutation_type('{mtype}')이 허용 집합이 아님."
+                )
+            for req in ("novel_delta", "linked_bogi"):
+                if not str(zslot.get(req, "")).strip():
+                    errors.append(f"[STAGE1_ZNEW_FIELD_MISSING] z_new_slots[{idx}].{req} 누락.")
+            if require_z_new and not str(zslot.get("ablation_expectation", "")).strip():
+                errors.append(f"[STAGE1_ZNEW_FIELD_MISSING] z_new_slots[{idx}].ablation_expectation 누락.")
 
     nuisance = bp.get("z_nuisance")
     if not isinstance(nuisance, dict):
@@ -106,10 +155,91 @@ def validate_blueprint(
     if not str(bp.get("numerical_verification", "")).strip():
         errors.append("[STAGE1_VERIFICATION_MISSING] numerical_verification 사전 검산 내용이 누락됨.")
 
+    # Early Stage 1 Z_nuisance_past check scoped strictly to blueprint["z_nuisance"]
+    if z_nuisance_past and isinstance(nuisance, dict):
+        forb_terms = _collect_forbidden_nuisance_terms(z_nuisance_past, task=task)
+        nuis_text = "\n".join(
+            str(nuisance.get(k, "")) for k in ("context_framing", "presentation_format", "style_and_tone")
+        )
+        early_hits = [t for t in forb_terms if t in nuis_text]
+        if early_hits:
+            errors.append(
+                f"[Z_NUISANCE_PAST_OVERLAP] Stage 1 z_nuisance 설계에 기출 표면 소재·장치({early_hits[:5]})가 중복 포함됨."
+            )
+
     return len(errors) == 0, errors, bp
 
 
-def run_hard_gate(raw_text: str, task: BatchTask) -> tuple[bool, list[str], dict[str, Any] | None]:
+def _normalize_nuisance_term(term: str) -> str:
+    """Strip parenthetical chemical/unit symbols (e.g. '규소(Si)' -> '규소') and normalize whitespace."""
+    s = re.sub(r"\([^)]*\)", "", term or "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _is_sentence_or_measurement(term: str) -> bool:
+    """Filter out full-sentence propositions or bare numeric measurements misclassified as surface materials."""
+    t = (term or "").strip()
+    if len(t) > 15 or t.endswith(".") or t.endswith("다.") or t.endswith("다"):
+        return True
+    if re.fullmatch(r"[\d.,\s]+(?:mL|ml|L|g|kg|mg|m|cm|mm|km|s|min|h|℃|K|J|kJ|MJ|W|V|A|Ω|Hz|%|m²|cm³|m/s)", t, re.I):
+        return True
+    return False
+
+
+def _build_task_curriculum_terms(task: BatchTask | None) -> frozenset[str]:
+    if task is None:
+        return frozenset()
+    chunks = [
+        task.standard_text,
+        task.explanation,
+        *(task.core_propositions or []),
+        *(task.allowed_material_rules or []),
+    ]
+    joined = " ".join(str(c) for c in chunks if c)
+    tokens = set(re.findall(r"[가-힣A-Za-z0-9]{2,}", joined))
+    return frozenset(tokens)
+
+
+def _collect_forbidden_nuisance_terms(
+    z_nuisance_past: list[dict[str, Any]] | dict[str, Any] | None,
+    task: BatchTask | None = None,
+) -> list[str]:
+    if not z_nuisance_past:
+        return []
+    entries = z_nuisance_past if isinstance(z_nuisance_past, list) else [z_nuisance_past]
+    task_terms = _build_task_curriculum_terms(task)
+    raw_terms: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        zn = entry.get("z_nuisance_past") if "z_nuisance_past" in entry else entry
+        if not isinstance(zn, dict):
+            continue
+        # Only check concrete surface_materials and apparatus_names (table_headers cause generic structural FP)
+        for key in ("surface_materials", "apparatus_names"):
+            for term in zn.get(key) or []:
+                t = str(term).strip()
+                if len(t) < 2 or _is_sentence_or_measurement(t):
+                    continue
+                norm_t = _normalize_nuisance_term(t)
+                if (
+                    t in CURRICULUM_TERM_WHITELIST
+                    or norm_t in CURRICULUM_TERM_WHITELIST
+                    or t in STRUCTURAL_HEADER_STOPWORDS
+                    or norm_t in STRUCTURAL_HEADER_STOPWORDS
+                    or (norm_t and norm_t in task_terms)
+                ):
+                    continue
+                raw_terms.append(t)
+    return list(dict.fromkeys(raw_terms))
+
+
+def run_hard_gate(
+    raw_text: str,
+    task: BatchTask,
+    z_nuisance_past: list[dict[str, Any]] | dict[str, Any] | None = None,
+    blueprint: dict[str, Any] | None = None,
+) -> tuple[bool, list[str], dict[str, Any] | None]:
     """Layer 1: Deterministic $0 task-aware hard gate for Stage 2 exam items.
 
     Returns (passed, errors, parsed_item).
@@ -249,6 +379,57 @@ def run_hard_gate(raw_text: str, task: BatchTask) -> tuple[bool, list[str], dict
         errors.append(
             f"[GHOST_SYMBOL_IN_BOGI] <보기>에 등장한 미지 기호 {ghost_symbols}가 자료·발문에 정의되지 않음."
         )
+
+    # Duplicate <보기> statements or extreme statement/choice length skew
+    stmt_texts = [str(statements.get(k, "")).strip() for k in STATEMENT_KEYS]
+    if all(stmt_texts) and len(set(stmt_texts)) < 3:
+        errors.append("[DUPLICATE_STATEMENT] <보기> ㄱ, ㄴ, ㄷ 중 동일한 진술이 중복됨.")
+    if all(stmt_texts):
+        s_lens = [len(s) for s in stmt_texts]
+        if max(s_lens) - min(s_lens) > 120:
+            errors.append(
+                f"[CHOICE_LENGTH_SKEW] <보기> 진술 간 길이 편차가 과도함(최대 {max(s_lens)}자 vs 최소 {min(s_lens)}자)."
+            )
+    if len(choices) == 5:
+        c_lens = [len(str(choices.get(sym, "")).strip()) for sym in CHOICE_SYMBOLS]
+        if max(c_lens) - min(c_lens) > 35:
+            errors.append(
+                f"[CHOICE_LENGTH_SKEW] 선지 ①~⑤ 간 길이 편차가 과도함(최대 {max(c_lens)}자 vs 최소 {min(c_lens)}자)."
+            )
+
+    # Master-Key / boilerplate intro skeleton checks
+    if re.search(r"(만\s*알면\s*모두\s*결정|하나만으로\s*나머지가\s*자동\s*결정)", full_text):
+        errors.append("[MASTER_KEY_DETECTED] 단일 단서만으로 전체가 자동 결정되는 Master-Key 구조가 감지됨.")
+    if re.search(r"^\s*다음은\s+어떤\s+학생이\s+수행한\s+탐구이다\.", stem_text):
+        errors.append("[BOILERPLATE_SKELETON] 상투적인 도입부 스켈레톤 문장이 감지됨.")
+
+    # Blueprint unknown_symbols_plan <-> <보기> 1:1 linkage verification (when blueprint is supplied)
+    if isinstance(blueprint, dict):
+        unk_plan = blueprint.get("unknown_symbols_plan") or []
+        if isinstance(unk_plan, list):
+            for entry in unk_plan:
+                if not isinstance(entry, dict):
+                    continue
+                sym = str(entry.get("symbol", "")).strip()
+                bogi_key = str(entry.get("used_in_bogi", "")).strip()
+                if sym and re.fullmatch(r"[㉠㉡㉢㉣ⓐⓑⓒⓓ]", sym):
+                    if sym not in (mat_symbols | stem_symbols):
+                        errors.append(
+                            f"[BLUEPRINT_SYMBOL_MISSING] 청사진에 계획된 미지 기호 '{sym}'가 자료·발문에 구현되지 않음."
+                        )
+                    elif bogi_key in STATEMENT_KEYS and sym not in str(statements.get(bogi_key, "")):
+                        errors.append(
+                            f"[BLUEPRINT_BOGI_MISMATCH] 청사진 기호 '{sym}'가 지정된 <보기> '{bogi_key}' 진술에 연결되지 않음."
+                        )
+
+    # Z_nuisance_past surface material / apparatus overlap check (whitelist + task-curriculum guarded)
+    if z_nuisance_past:
+        forb_terms = _collect_forbidden_nuisance_terms(z_nuisance_past, task=task)
+        hits = [t for t in forb_terms if t in student_text]
+        if hits:
+            errors.append(
+                f"[Z_NUISANCE_PAST_OVERLAP] 기출 표면 소재·장치({hits[:5]})가 새 문항에 중복 사용됨."
+            )
 
     return len(errors) == 0, errors, item
 
