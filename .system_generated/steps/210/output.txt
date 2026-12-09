@@ -1,0 +1,11 @@
+Command exited with code 0.
+
+Command output:
+=== choice_format_cat (overall) ===
+  ('bogi_gnd_only', 214)
+  ('single_5choice_other', 58)
+  ('students_choice_only', 9)
+  ('both_bogi_and_students', 6)
+=== choice_format_cat (KICE 37) ===
+  ('bogi_gnd_only', 23)
+  ('single_5choice_other', 14)

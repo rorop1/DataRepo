@@ -2,33 +2,33 @@
   "n_items": 287,
   "block_comparison": {
     "block_a_11d": {
-      "uniq": 56,
-      "top1": 26,
-      "H_n": 0.5811,
-      "mean_cos": 0.2509,
-      "std_cos": 0.3069,
-      "coll_pct": 5.051,
+      "uniq": 94,
+      "top1": 13,
+      "H_n": 0.7187,
+      "mean_cos": 0.1503,
+      "std_cos": 0.223,
+      "coll_pct": 2.032,
       "zeros": 0
     },
     "block_c_14d": {
       "uniq": 133,
       "top1": 34,
       "H_n": 0.7597,
-      "mean_cos": 0.4346,
-      "std_cos": 0.3038,
+      "mean_cos": 0.4205,
+      "std_cos": 0.2932,
       "coll_pct": 2.641,
       "zeros": 0
     },
     "block_b_old_7d": {
-      "uniq": 51,
+      "uniq": 58,
       "top1": 41,
-      "H_n": 0.5875,
-      "mean_cos": 0.2124,
-      "std_cos": 0.3328,
-      "coll_pct": 5.341,
+      "H_n": 0.6131,
+      "mean_cos": 0.2091,
+      "std_cos": 0.3283,
+      "coll_pct": 4.729,
       "zeros": 0,
-      "r_with_a": 0.1139,
-      "r_with_c": 0.1025
+      "r_with_a": 0.138,
+      "r_with_c": 0.1154
     },
     "block_b_new_10d": {
       "uniq": 51,
@@ -38,8 +38,8 @@
       "std_cos": 0.3328,
       "coll_pct": 5.341,
       "zeros": 0,
-      "r_with_a": 0.1139,
-      "r_with_c": 0.1025
+      "r_with_a": 0.135,
+      "r_with_c": 0.1102
     }
   },
   "lofo": [

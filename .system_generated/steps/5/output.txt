@@ -1,0 +1,9 @@
+Command exited with code 0.
+
+Command output:
+
+FullName                                                                  
+--------                                                                  
+C:\Data\01_datasets\vectors\old\v2_experiments\dryrun_block_c_proposals.py
+
+

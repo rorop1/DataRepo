@@ -4,15 +4,15 @@
 
 ---
 
-## 현재 상태: 287문항 공정 피처 벡터 구축 & 출제지점 분석 완료
+## 현재 상태: `v2_67d` 공정 벡터·통합 DB 확정 & 성취기준/클러스터 출제경향성 분석 설계 중
 
-* **287문항 피처 벡터 & 출제지점 분석 완료 (2026-12-08):**
-  * [01_datasets/vectors/vectorguide.md](file:///C:/Data/01_datasets/vectors/vectorguide.md): `feature_vectors_287.json`(`287 × 47`), `fair_vectors_287.json`(`287 × 28`), `unified_287.db` 및 `P1 → P2A → P2B → P2D → P3 → P4 → P5` 전체 파이프라인·산출물 가이드
-  * [01_datasets/vectors/extraction_variants_full_report.md](file:///C:/Data/01_datasets/vectors/extraction_variants_full_report.md): 변이 A(6×5 직교 매트릭스) · 변이 B(트랙 선분리) · 변이 C(2028 NN3 이동량 & Max-Min 공백) 전체 원표
-  * [01_datasets/vectors/track_vector_report.md](file:///C:/Data/01_datasets/vectors/track_vector_report.md): Track 1-1(그림X `n=50` 핫스팟), Track 1-2(그림O `n=237` 핫스팟), Track 2(2028 벡터 외삽 × 공간 공백 블루오션 전략) 전용 벡터 분석 결과
+* **287문항 `v2_67d` 공정 벡터 & 통합 DB 구축 완료 (2026-12-09):**
+  * [UNIFIED_VECTOR_DB_GUIDE.md](file:///C:/Data/01_datasets/vectors/v2/UNIFIED_VECTOR_DB_GUIDE.md): DB 전체 스키마, Block A(42D: 31성취 + 6대단원 + 5교과 `물/화/생/지/2-03`)·Block B(11D)·Block C(14D, `BalInd`) 결정론 수식, LLM 태깅 프롬프트·검증기, `search_knn`/`search_by_spec` API 통합 가이드
+  * [v2/README.md](file:///C:/Data/01_datasets/vectors/v2/README.md) & [SPEC_v2.md](file:///C:/Data/01_datasets/vectors/v2/SPEC_v2.md): [unified_v2_287.db](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db) 및 [fair_vectors_v2_287.json](file:///C:/Data/01_datasets/vectors/v2/fair_vectors_v2_287.json) 요약·검증 수치 (단독 252 + 공동 주성취 35, Block A 방안 A-1 대칭 인코딩)
+  * 구형 v1 스크립트·리포트는 [01_datasets/vectors/old/](file:///C:/Data/01_datasets/vectors/old)로 아카이브 완료
+* **진행 중 (다음 단계 스펙):** [SPEC.md](file:///C:/Data/SPEC.md) & [curriculum-trend-analysis.md](file:///C:/Data/docs/intent/curriculum-trend-analysis.md) — `standards_enriched.json` + `v2_67d` 벡터 + 기출 원문 3자 통합 기반 31개 성취기준 출제경향성 프로파일 & Block B+C 횡단 클러스터 분석 파이프라인 설계 중
 * **기존 GEPA 방식 잠정 중단 & 아카이빙:** 기존 Black-box GEPA(`gepa.optimize_anything` + 다중 역할 공진화) 파이프라인은 1라운드당 토큰·호출 비용이 과도하여 잠정 폐기하고, 관련 계획·명세는 [`docs/`](file:///C:/Data/docs)에 `(old)` 표기로 보관했습니다.
   * [Readme_gepa (old).md](file:///C:/Data/docs/Readme_gepa%20(old).md) / [main_plan_gepa (old).md](file:///C:/Data/docs/main_plan_gepa%20(old).md) / [SPEC_gepa_v3 (old).md](file:///C:/Data/docs/SPEC_gepa_v3%20(old).md) / [plan_gepa_v3 (old).md](file:///C:/Data/docs/plan_gepa_v3%20(old).md) / [todo_gepa_v3 (old).md](file:///C:/Data/docs/todo_gepa_v3%20(old).md) / [LLM-낭비의-학술적-분류 (old).md](file:///C:/Data/docs/LLM-낭비의-학술적-분류%20(old).md)
-* **다음 방향 (새 세션):** Track 1-1(무그림 저비용 생성기) 및 Track 1-2/Track 2(2028 트렌드·블루오션) 타깃 스펙을 기반으로 저비용 생성/검수 파이프라인 설계·구현 예정.
 
 ---
 
@@ -23,7 +23,7 @@
   * `mocks2022_250/`: 2022 개정 학평 250문항 (`v2_3_mocks_2022.json`, `[figN]` 인라인 앵커·무스포일러 도식 묘사 203건 완료)
   * `legacy_kice_10yr/`: 2018~2027 6·9월·수능 과탐 PDF 240개 + 도판 4,212장
   * `extra_selected_837/`: 선별 기출 문제집 PDF
-  * [vectors/](file:///C:/Data/01_datasets/vectors): 287문항 피처 벡터(`feature_vectors_287.json` 47D, `fair_vectors_287.json` 28D), 통합 SQLite DB([unified_287.db](file:///C:/Data/01_datasets/vectors/unified_287.db)), [vectorguide.md](file:///C:/Data/01_datasets/vectors/vectorguide.md), 분석 보고서 및 [db_visual_viewer_287.html](file:///C:/Data/01_datasets/vectors/db_visual_viewer_287.html)
+  * [vectors/v2/](file:///C:/Data/01_datasets/vectors/v2): 최신 287문항 `v2_67d` 공정 벡터([fair_vectors_v2_287.json](file:///C:/Data/01_datasets/vectors/v2/fair_vectors_v2_287.json)), 통합 SQLite DB([unified_v2_287.db](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db)), [UNIFIED_VECTOR_DB_GUIDE.md](file:///C:/Data/01_datasets/vectors/v2/UNIFIED_VECTOR_DB_GUIDE.md) (구 v1 자산은 `vectors/` 및 `vectors/old/` 보관)
 * **[02_curriculum/](file:///C:/Data/02_curriculum) — 2022 개정 교육과정 자산:**
   * [standards_enriched.json](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 5종 교과서 10권 기반 31/31 성취기준 Dual-Channel(`generation_scope` / `audit_guards`) 루브릭
   * `official_pdfs/`, `textbooks/`: 교육과정·성취수준 PDF 및 교과서 10권
@@ -40,10 +40,11 @@
 ```text
 C:\Data/
 ├── Readme.md           # 현재 문서: 프로젝트 개요 & 자산 안내
-├── handoff.md          # 새 세션 인계 문서 (통합 DB·공정 벡터 스키마 및 다음 단계)
-├── docs/               # 잠정 폐기된 GEPA 관련 .md (old) 보관
+├── handoff.md          # 세션 인계 문서 (v2_67d DB·벡터 현황 및 다음 단계)
+├── SPEC.md             # 성취기준·클러스터 출제경향성 분석 파이프라인 V1 스펙
+├── docs/               # 의도 문서(intent/) 및 잠정 폐기된 GEPA (old) 보관
 ├── 01_datasets/        # 기출 데이터셋 (kice2028_37, mocks2022_250, legacy_kice_10yr, extra_selected_837, vectors)
-│   └── vectors/        # 287문항 피처 벡터(47D/28D), 통합 DB(unified_287.db), 파이프라인(P1~P5) & vectorguide.md
+│   └── vectors/v2/     # v2_67d 공정 벡터, 통합 DB(unified_v2_287.db), UNIFIED_VECTOR_DB_GUIDE.md
 ├── 02_curriculum/      # 2022 개정 교육과정 루브릭·교과서·공식 PDF
 ├── 03_gepa/            # (잠정 중단) GEPA v3 코드·테스트·실행 로그
 ├── 04_docs_refs/       # 가이드·레퍼런스 문서

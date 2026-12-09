@@ -1,0 +1,7 @@
+Command exited with code 0.
+
+Command output:
+10통과1-01-02 | solo=9 fused=7 sec=3 | gnd=OK s5=OK | props={'tested': 4, 'partial_or_secondary': 2}
+10통과2-02-06 | solo=3 fused=3 sec=2 | gnd=OK s5=OK | props={'tested': 4, 'partial_or_secondary': 3, 'untested_gap': 1}
+10통과2-03-01 | solo=2 fused=2 sec=0 | gnd=OK s5=OK | props={'tested': 4, 'untested_gap': 1, 'partial_or_secondary': 1}
+10통과2-03-03 | solo=0 fused=0 sec=1 | gnd=OK s5=null | props={'untested_gap': 5, 'partial_or_secondary': 4}

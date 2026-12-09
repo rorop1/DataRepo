@@ -1,0 +1,10 @@
+Command exited with code 1.
+
+Command output:
+usage: synthesize_profiles.py [-h] [--mode {pilot,full}]
+                              [--standards STANDARDS]
+                              [--headroom-mode {conservative,aggressive}]
+                              [--concurrency CONCURRENCY] [--model MODEL]
+                              [--db DB] [--standards-json STANDARDS_JSON]
+                              [--outputs-dir OUTPUTS_DIR]
+synthesize_profiles.py: error: unrecognized arguments: 10통과2-02-06 10통과2-03-01 10통과2-03-03

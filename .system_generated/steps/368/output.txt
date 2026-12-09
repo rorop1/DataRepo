@@ -1,0 +1,4 @@
+Command exited with code 0.
+
+Command output:
+Wrote Stage 1 summary Markdown to C:\Data\01_datasets\trends\outputs\stage1_summary.md

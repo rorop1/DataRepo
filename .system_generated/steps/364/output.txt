@@ -1,0 +1,13 @@
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 539, in <module>
+    main()
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 528, in main
+    out = render_stage1_summary(args.outputs_dir, out_name=args.stage1_out_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 507, in render_stage1_summary
+    f"- **복합종합/정량비교/인과예측 (`kice_anchor`):** 종합 `{st_a['solve_multi_synthesis_rate']*100:.0f}%` / 정량 `{st_a['demand_quant_compare_rate']*100:.0f}%` / 인과 `{st_a['demand_causal_predict_rate']*100:.0f}%`",
+                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'

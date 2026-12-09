@@ -1,0 +1,10 @@
+Command exited with code 0.
+
+Command output:
+
+FullName                  LastWriteTime        
+--------                  -------------        
+C:\Data\handoff.md        2026-12-09 오후 9:06:10
+C:\Data\handoff_barelm.md 2026-12-09 오후 4:25:31
+
+

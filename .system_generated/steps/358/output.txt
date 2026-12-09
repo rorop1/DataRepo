@@ -1,0 +1,8 @@
+Command exited with code 1.
+
+Command output:
+diag: {'n_clusters': 14, 'silhouette_cosine': 0.3341, 'min_size': 11, 'max_size': 40, 'max_share': 0.1394, 'n_tiny_lt5': 0, 'pattern_purity': 0.9895, 'mean_domain_entropy_norm': 0.6945}
+cl0 domain_spread: {'n_domains': 3, 'n_standards': 9, 'domain_entropy_norm': 0.4336, 'domains': {'2': 23, '3': 16, '4': 1}}
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+KeyError: slice(None, 3, None)

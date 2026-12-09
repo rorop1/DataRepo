@@ -1,0 +1,68 @@
+Command exited with code 0.
+
+Command output:
+Built C:\Data\01_datasets\vectors\v2\fair_vectors_v2_287.json & C:\Data\01_datasets\vectors\v2\unified_v2_287.db (287 items, FK check OK)
+=== 1. BLOCK COMPARISON (N=287) ===
+  Block A (11D)     : uniq= 94/287, top1=13, H_n=0.7187, cos=0.150±0.223, coll=2.03%, zero=0  
+  Block C (14D)     : uniq=133/287, top1=34, H_n=0.7597, cos=0.420±0.293, coll=2.64%, zero=0  
+  Block B Old (7D)  : uniq= 58/287, top1=41, H_n=0.6131, cos=0.209±0.328, coll=4.73%, zero=0  r(A)=+0.138, r(C)=+0.115
+  Block B New (10D) : uniq= 51/287, top1=41, H_n=0.5875, cos=0.212±0.333, coll=5.34%, zero=0  r(A)=+0.135, r(C)=+0.110
+
+=== 2. LOFO FEATURE CONTRIBUTION (N=287) ===
+  fmt_table                   : fire= 80 (27.9%) | Δuniq=-11, Δcoll=+0.882%, ΔH_n=-0.0559, zero=28, max|r|=0.23
+  fmt_graph_grp               : fire= 42 (14.6%) | Δuniq= -5, Δcoll=+0.931%, ΔH_n=-0.0258, zero=3, max|r|=0.55
+  fmt_graph_complex_grp       : fire= 22 ( 7.7%) | Δuniq= -1, Δcoll=+0.044%, ΔH_n=-0.0035, zero=0, max|r|=0.55
+  fmt_exp_setup               : fire= 26 ( 9.1%) | Δuniq= -7, Δcoll=+0.948%, ΔH_n=-0.0273, zero=5, max|r|=0.19
+  fmt_model_spatial           : fire=103 (35.9%) | Δuniq=-12, Δcoll=-1.143%, ΔH_n=-0.0412, zero=41, max|r|=0.32
+  fmt_photo_illust            : fire= 43 (15.0%) | Δuniq= -8, Δcoll=+0.887%, ΔH_n=-0.0332, zero=10, max|r|=0.25
+  fmt_process_schema          : fire= 44 (15.3%) | Δuniq= -5, Δcoll=+0.390%, ΔH_n=-0.0263, zero=20, max|r|=0.32
+  fmt_passage_d               : fire= 45 (15.7%) | Δuniq= -7, Δcoll=+0.353%, ΔH_n=-0.0296, zero=20, max|r|=0.25
+  fmt_dialogue                : fire= 19 ( 6.6%) | Δuniq= -6, Δcoll=+0.470%, ΔH_n=-0.0195, zero=7, max|r|=0.12
+  has_same_type_multi_panel_d : fire= 57 (19.9%) | Δuniq=-14, Δcoll=+3.034%, ΔH_n=-0.0654, zero=0, max|r|=0.25
+
+=== 3. DETERMINISTIC AUDIT FLAGS ===
+  [has_fig_no_visual] count=2
+    - {'id': 'mock-2025-10-g1-03', 'types': ['table'], 'fd_head': "[fig1] 둥근 사각형 안내판 상단에 '16시 기준', '초미세먼지 농도 12 μg/m³'라고 적혀 있고, 그 아래에 농도 등급 표가 있다. 표의 '농도 등급' 행은 '좋음', '보통', '나쁨', '매우 나쁨'이고, '초미세먼지 농도(μg/m³)' 행은 각각 '0~15', '16~3", 'reason': '초미세먼지 농도 기준과 등급을 나타낸 수치 표 1개임.'}
+    - {'id': 'mock-2026-09-g1-08', 'types': ['table'], 'fd_head': "[fig1] <활동지> 표는 W, X, Y, Z 열과 '전자가 모두 채워진 전자껍질 수', '원자가 전자 수' 행으로 구성되어 있으며, W의 '전자가 모두 채워진 전자껍질 수' 칸과 Z의 '원자가 전자 수' 칸에 각각 숫자 카드 1이 놓여 있고 나머지 6칸은 비어 있다. 오른쪽 <숫자 ", 'reason': '원소별 전자껍질 수와 원자가 전자 수를 숫자 카드로 채우는 수치 표로 구성됨.'}
+  [has_fig_dialogue_only] count=6
+    - {'id': 'kice-2028-sample-07', 'types': ['dialogue'], 'fd_head': '[fig1] 교사와 학생이 번갈아 말하는 5개의 말풍선으로 구성되어 있다. 1) 교사: "이번 실험에서 염화 암모늄이 물에 용해되는 반응이 일어날 때 수용액의 온도가 낮아지는 것을 확인했어요. 온도가 낮아지는 이유는 무엇일까요?", 2) 학생: "(가)", 3) 교사: "맞아요. 그렇다', 'reason': '열 출입에 관한 교사와 학생의 말풍선 대화 자료 1개이다.'}
+    - {'id': 'mock-2025-06-g1-01', 'types': ['dialogue'], 'fd_head': "[fig1] 세 학생(학생 A, 학생 B, 학생 C)이 원탁에 둘러앉아 대화하고 있다. 말풍선 내용은 다음과 같다. 학생 A: '측정은 질량, 길이 등을 기준이 되는 양과 비교하여 수치와 단위로 나타내는 활동이야.', 학생 B: '측정을 할 때는 저울, 자 등의 도구를 사용할 수 있어.", 'reason': '측정과 어림에 관한 세 학생의 대화 자료 1개이다.'}
+    - {'id': 'mock-2025-09-g1-24', 'types': ['dialogue'], 'fd_head': '[fig1] 온라인 수업 대화창 이미지에 선생님과 학생 A, B, C의 말풍선이 순서대로 배치되어 있다. 선생님: "생물 다양성과 보전에 대해 이야기해 봅시다." 학생 A: "생물 다양성에는 유전적 다양성, 종 다양성, 생태계 다양성이 있습니다." 학생 B: "최근 인간 활동에 의한 기', 'reason': '온라인 수업 대화창 형식의 교사-학생 대화 자료가 제시됨.'}
+    - {'id': 'mock-2026-06-g1-05', 'types': ['dialogue'], 'fd_head': "[fig1] 학생 A, B, C가 책상에 둘러앉아 대화하는 그림이다. 학생 A는 'DNA를 구성하는 당은 디옥시라이보스야.', 학생 B는 'DNA를 구성하는 염기의 종류는 4가지야.', 학생 C는 'DNA의 단위체는 인산, 당, 염기가 1:1:1로 결합한 물질이야.'라고 말풍선으로 말하", 'reason': '학생 세 명이 말풍선으로 의견을 나누는 대화 자료 1개로 구성됨.'}
+    - {'id': 'mock-2026-06-g1-21', 'types': ['dialogue'], 'fd_head': "[fig1] 학생 A와 B가 대화하는 말풍선 그림이다. A가 먼저 '화산 활동은 인간 생활에 다양한 영향을 미칠 수 있어.'라고 말하고, B가 '맞아. ㉠화산 가스, 화산 쇄설물, 용암과 같은 화산 분출물이 항공기 운항에 지장을 주거나 인명 피해를 발생시키기도 해.'라고 답하며 '화산 ", 'reason': '화산 활동에 대해 학생 A, B가 나누는 말풍선 대화 자료 1개이다.'}
+    - {'id': 'mock-2026-09-g1-17', 'types': ['dialogue'], 'fd_head': "[fig1] 스마트폰 메신저 화면 형태의 대화창에 학생 A, 학생 B, 학생 C의 말풍선이 순서대로 배치되어 있다. 학생 A는 '지구를 중심으로 원운동하는 인공위성에는 중력이 작용하지 않아.', 학생 B는 '지표면의 사과나무에서 사과가 떨어지는 이유는 사과에 중력이 작용하기 때문이야.'", 'reason': '중력과 물체의 운동에 대해 학생 A, B, C가 메신저로 나눈 대화 1개로 구성됨.'}
+  [md_table_no_table] count=0
+  [dialogue_stim_no_dialogue] count=0
+  [exp_proc_with_passage] count=1
+    - {'id': 'mock-2025-09-g1-08', 'types': ['passage'], 'stem': '다음은 알칼리 금속 A의 성질을 알아보는 실험이다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?', 'reason': '실험 과정 외에 관찰된 실험 결과가 텍스트 문장으로만 제시됨'}
+  [spectrum_anchor_drift] count=2
+    - {'id': 'kice-2028-sample-13', 'types': ['graph', 'model_spatial'], 'fd_head': "[fig1] 그림 (가)는 원형 그래프로 ㉠ 74%, ㉡ 24%, 기타 2%로 구성되어 있다.\n[fig2] 그림 (나)는 가로축 '파장(nm)'이 400에서 700까지 표시된 스펙트럼 비교 그림으로, 위에서부터 '별 S', '㉠', '㉡'이 나란히 배치되어 있다. '별 S'는 밝은 회색", 'reason': '우주 원소 질량비 원그래프와 별·원소의 선 스펙트럼 비교 모식도로 구성됨.'}
+    - {'id': 'mock-2026-06-g2-17', 'types': ['graph', 'model_spatial'], 'fd_head': '[fig1] (가)는 세로축이 질량비(%)(0, 50, 100), 가로축이 ㉠, ㉡, 기타인 막대그래프로 ㉠은 약 74~75%, ㉡은 약 24~25%, 기타는 매우 작은 값으로 나타난다.\n[fig2] (나)는 파장(nm) 400~700 구간에서 ㉠과 ㉡의 방출 스펙트럼(검은 배경에 흰색', 'reason': '원소 질량비 막대그래프와 선 스펙트럼 모식도로 구성됨.'}
+  [high_panel_count] count=5
+    - {'id': 'kice-2028-draft-01', 'panel_count': 5, 'materials_list': [{'label': '비교 표', 'type': 'table', 'is_complex_graph': 0, 'is_numeric_table': 1}, {'label': '지구 모형', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '동물 세포 모형', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '리튬 원자 모형', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '학생 대화', 'type': 'dialogue', 'is_complex_graph': 0, 'is_numeric_table': 0}], 'reason': '핵의 지름 비교 표, 지구·세포·원자 모형 3종, 학생 대화로 구성됨.'}
+    - {'id': 'kice-2028-sample-20', 'panel_count': 7, 'materials_list': [{'label': '그림1', 'type': 'exp_setup', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '그림2', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '선지1', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '선지2', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '선지3', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '선지4', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '선지5', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}], 'reason': '실험 장치도 1개와 실험 결과 및 선지 궤적 모식도 6개로 구성됨.'}
+    - {'id': 'mock-2025-06-g1-13', 'panel_count': 5, 'materials_list': [{'label': '[fig1]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig2]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig3]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig4]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig5]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}], 'reason': '원소 X의 전자 배치를 고르기 위한 5개의 원자 모형이 제시됨.'}
+    - {'id': 'mock-2025-09-g1-02', 'panel_count': 7, 'materials_list': [{'label': '지문', 'type': 'passage', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig1]', 'type': 'photo_illust', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig2]', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig3]', 'type': 'photo_illust', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig4]', 'type': 'photo_illust', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig5]', 'type': 'photo_illust', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': '[fig6]', 'type': 'photo_illust', 'is_complex_graph': 0, 'is_numeric_table': 0}], 'reason': '규모 개념 설명 지문과 적혈구·원자 모형·자연 대상 삽화들이 제시됨.'}
+    - {'id': 'mock-2026-06-g2-15', 'panel_count': 7, 'materials_list': [{'label': '실험 결과 표', 'type': 'table', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig1', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig2', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig3', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig4', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig5', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}, {'label': 'fig6', 'type': 'model_spatial', 'is_complex_graph': 0, 'is_numeric_table': 0}], 'reason': '적혈구 모양 변화 그림 6개가 포함된 정성 실험 결과 표이다.'}
+
+=== 4. v1 <-> v2 DIFF SUMMARY (N=287) ===
+  fmt_표               vs fmt_table         : agree= 98.6% | both1= 78, only_v1=  2, only_v2=  2
+  fmt_그래프             vs fmt_graph         : agree=100.0% | both1= 42, only_v1=  0, only_v2=  0
+  is_multi_axis_graph vs fmt_graph_complex : agree= 98.6% | both1= 18, only_v1=  0, only_v2=  4
+  fmt_실험도             vs fmt_exp_setup     : agree= 99.0% | both1= 25, only_v1=  2, only_v2=  1
+  fmt_대화              vs fmt_dialogue      : agree= 99.7% | both1= 18, only_v1=  0, only_v2=  1
+  fmt_글               vs fmt_passage       : agree= 76.0% | both1= 45, only_v1= 69, only_v2=  0
+
+=== 5. TOP-10 FORMAT COMBINATIONS (N=287) ===
+   41 (14.3%): model_spatial
+   28 ( 9.8%): table
+   23 ( 8.0%): model_spatial, has_same_type_multi_panel
+   20 ( 7.0%): process_schema
+   20 ( 7.0%): passage
+   12 ( 4.2%): photo_illust, passage
+   11 ( 3.8%): table, exp_setup
+   10 ( 3.5%): photo_illust
+    9 ( 3.1%): table, process_schema
+    7 ( 2.4%): table, model_spatial, has_same_type_multi_panel
+
+Saved audit report -> C:\Data\01_datasets\vectors\v2\audit_format_v2_287.json

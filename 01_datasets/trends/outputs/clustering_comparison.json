@@ -1,0 +1,6322 @@
+{
+  "candidate_a_free": {
+    "meta": {
+      "method": "candidate_a_free",
+      "description": "Pure unsupervised Ward on 25D Block B+C (30:70), best cosine silhouette in k=[8..14]",
+      "selected_k": 14,
+      "k_sweep": [
+        {
+          "k": 8,
+          "silhouette_cosine": 0.2824,
+          "min_size": 14,
+          "max_size": 66,
+          "max_share": 0.23
+        },
+        {
+          "k": 9,
+          "silhouette_cosine": 0.292,
+          "min_size": 14,
+          "max_size": 57,
+          "max_share": 0.1986
+        },
+        {
+          "k": 10,
+          "silhouette_cosine": 0.2921,
+          "min_size": 14,
+          "max_size": 51,
+          "max_share": 0.1777
+        },
+        {
+          "k": 11,
+          "silhouette_cosine": 0.3015,
+          "min_size": 13,
+          "max_size": 51,
+          "max_share": 0.1777
+        },
+        {
+          "k": 12,
+          "silhouette_cosine": 0.3206,
+          "min_size": 13,
+          "max_size": 41,
+          "max_share": 0.1429
+        },
+        {
+          "k": 13,
+          "silhouette_cosine": 0.3269,
+          "min_size": 11,
+          "max_size": 41,
+          "max_share": 0.1429
+        },
+        {
+          "k": 14,
+          "silhouette_cosine": 0.3341,
+          "min_size": 11,
+          "max_size": 40,
+          "max_share": 0.1394
+        }
+      ]
+    },
+    "diagnostics": {
+      "n_clusters": 14,
+      "silhouette_cosine": 0.3341,
+      "min_size": 11,
+      "max_size": 40,
+      "max_share": 0.1394,
+      "n_tiny_lt5": 0,
+      "pattern_purity": 0.9895,
+      "mean_domain_entropy_norm": 0.6945
+    },
+    "bc_weights": {
+      "block_b": 0.3,
+      "block_c": 0.7
+    },
+    "clusters": [
+      {
+        "cluster_id": "CA_01",
+        "label_ko": null,
+        "size": 40,
+        "share": 0.1394,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 12,
+          "g1": 26
+        },
+        "centroid_b": [
+          0.1432,
+          0.0284,
+          0.0335,
+          0.0139,
+          0.0,
+          0.9717,
+          0.0,
+          0.0,
+          0.016,
+          0.0,
+          0.1814
+        ],
+        "centroid_c": [
+          0.6472,
+          0.0,
+          0.0,
+          0.0,
+          0.1452,
+          0.0,
+          0.5384,
+          0.0,
+          0.2688,
+          0.0407,
+          0.4423,
+          0.0171,
+          0.0148,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9717
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1814
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6472
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5384
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4423
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2688
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 40
+        },
+        "puzzle_tier_dist": {
+          "L2_다중은닉": 21,
+          "L0_공개": 10,
+          "L1_단일은닉": 7,
+          "L3_복합연쇄": 2
+        },
+        "masking_mode_dist": {
+          "matching": 18,
+          "open": 12,
+          "none": 10
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.3,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 9,
+          "domain_entropy_norm": 0.4336,
+          "domains": {
+            "2": 23,
+            "3": 16,
+            "4": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-11",
+          "kice-2028-sample-04",
+          "mock-2025-09-g1-06"
+        ],
+        "member_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-sample-11",
+          "mock-2025-06-g1-11",
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-15",
+          "mock-2025-06-g1-16",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-06",
+          "mock-2025-09-g1-07",
+          "mock-2025-09-g1-09",
+          "mock-2025-09-g1-11",
+          "mock-2025-09-g1-18",
+          "mock-2025-09-g1-21",
+          "mock-2025-10-g1-02",
+          "mock-2025-10-g1-19",
+          "mock-2026-03-g2-06",
+          "mock-2026-03-g2-12",
+          "mock-2026-06-g1-07",
+          "mock-2026-06-g1-12",
+          "mock-2026-06-g1-16",
+          "mock-2026-06-g1-25",
+          "mock-2026-06-g2-12",
+          "mock-2026-06-g2-15",
+          "mock-2026-06-g2-17",
+          "mock-2026-09-g1-07",
+          "mock-2026-09-g1-12",
+          "mock-2026-09-g1-16",
+          "mock-2026-09-g1-18",
+          "mock-2026-09-g1-22",
+          "mock-2026-09-g2-04",
+          "mock-2026-09-g2-08",
+          "mock-2026-09-g2-14",
+          "mock-2026-09-g2-24",
+          "mock-2026-10-g1-08",
+          "mock-2026-10-g1-09",
+          "mock-2026-10-g1-11",
+          "mock-2026-10-g1-15",
+          "mock-2026-10-g2-03",
+          "mock-2026-10-g2-20",
+          "mock-2026-10-g2-24"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_02",
+        "label_ko": null,
+        "size": 30,
+        "share": 0.1045,
+        "tier_counts": {
+          "kice": 1,
+          "g2": 9,
+          "g1": 20
+        },
+        "centroid_b": [
+          0.0444,
+          0.0,
+          0.0272,
+          0.0,
+          0.0,
+          0.0959,
+          0.9584,
+          0.0,
+          0.2328,
+          0.0737,
+          0.0995
+        ],
+        "centroid_c": [
+          0.7527,
+          0.0,
+          0.0,
+          0.0,
+          0.0161,
+          0.6262,
+          0.0,
+          0.0,
+          0.1612,
+          0.1104,
+          0.0531,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_photo_illust",
+              "weight": 0.9584
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.2328
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7527
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6262
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.1612
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 30
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 27,
+          "L1_단일은닉": 2,
+          "L2_다중은닉": 1
+        },
+        "masking_mode_dist": {
+          "none": 27,
+          "open": 3
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0333,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.733,
+          "domains": {
+            "1": 16,
+            "2": 4,
+            "3": 3,
+            "4": 5,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-05",
+          "mock-2025-06-g1-06",
+          "mock-2025-10-g1-10"
+        ],
+        "member_ids": [
+          "kice-2028-sample-05",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-06",
+          "mock-2025-06-g1-21",
+          "mock-2025-09-g1-02",
+          "mock-2025-09-g1-03",
+          "mock-2025-10-g1-01",
+          "mock-2025-10-g1-06",
+          "mock-2025-10-g1-09",
+          "mock-2025-10-g1-10",
+          "mock-2025-10-g1-12",
+          "mock-2025-10-g1-13",
+          "mock-2026-03-g2-03",
+          "mock-2026-03-g2-04",
+          "mock-2026-03-g2-21",
+          "mock-2026-06-g1-01",
+          "mock-2026-06-g1-06",
+          "mock-2026-06-g2-04",
+          "mock-2026-09-g1-01",
+          "mock-2026-09-g1-13",
+          "mock-2026-09-g2-01",
+          "mock-2026-09-g2-12",
+          "mock-2026-10-g1-01",
+          "mock-2026-10-g1-02",
+          "mock-2026-10-g1-05",
+          "mock-2026-10-g1-13",
+          "mock-2026-10-g1-20",
+          "mock-2026-10-g2-01",
+          "mock-2026-10-g2-02",
+          "mock-2026-10-g2-16"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_03",
+        "label_ko": null,
+        "size": 27,
+        "share": 0.0941,
+        "tier_counts": {
+          "kice": 3,
+          "g2": 5,
+          "g1": 19
+        },
+        "centroid_b": [
+          0.0451,
+          0.011,
+          0.0,
+          0.0,
+          0.0,
+          0.9799,
+          0.026,
+          0.0,
+          0.0421,
+          0.1093,
+          0.1527
+        ],
+        "centroid_c": [
+          0.7453,
+          0.0,
+          0.0,
+          0.0,
+          0.0197,
+          0.62,
+          0.0,
+          0.0,
+          0.1811,
+          0.0342,
+          0.1571,
+          0.025,
+          0.0,
+          0.02
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9799
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1527
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7453
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.62
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.1811
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.1571
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 27
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 17,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 3,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 17,
+          "open": 7,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.037,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 14,
+          "domain_entropy_norm": 0.6146,
+          "domains": {
+            "1": 4,
+            "2": 17,
+            "3": 4,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-03",
+          "kice-2028-draft-02",
+          "mock-2025-09-g1-04"
+        ],
+        "member_ids": [
+          "kice-2028-draft-01",
+          "kice-2028-draft-02",
+          "kice-2028-sample-03",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-19",
+          "mock-2025-06-g1-20",
+          "mock-2025-09-g1-04",
+          "mock-2025-09-g1-13",
+          "mock-2025-09-g1-16",
+          "mock-2025-09-g1-19",
+          "mock-2025-10-g1-16",
+          "mock-2025-10-g1-18",
+          "mock-2025-10-g1-22",
+          "mock-2026-03-g2-05",
+          "mock-2026-06-g1-08",
+          "mock-2026-06-g2-01",
+          "mock-2026-06-g2-03",
+          "mock-2026-09-g1-03",
+          "mock-2026-09-g1-04",
+          "mock-2026-09-g1-06",
+          "mock-2026-09-g1-11",
+          "mock-2026-09-g1-25",
+          "mock-2026-10-g1-04",
+          "mock-2026-10-g1-16",
+          "mock-2026-10-g2-04",
+          "mock-2026-10-g2-12"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_04",
+        "label_ko": null,
+        "size": 25,
+        "share": 0.0871,
+        "tier_counts": {
+          "kice": 10,
+          "g2": 10,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.0349,
+          0.0201,
+          0.7762,
+          0.4993,
+          0.1526,
+          0.0763,
+          0.0805,
+          0.275,
+          0.0613,
+          0.0,
+          0.178
+        ],
+        "centroid_c": [
+          0.0,
+          0.672,
+          0.0,
+          0.0234,
+          0.3919,
+          0.1096,
+          0.4048,
+          0.0641,
+          0.3248,
+          0.1812,
+          0.162,
+          0.0208,
+          0.1993,
+          0.0977
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.7762
+            },
+            {
+              "dim": "fmt_graph_complex_grp",
+              "weight": 0.4993
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.275
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.178
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.672
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4048
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3919
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3248
+            },
+            {
+              "dim": "unk_axis_cond_nl_d",
+              "weight": 0.1993
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 24,
+          "inquiry_control": 1
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L3_복합연쇄": 7,
+          "L2_다중은닉": 5,
+          "L1_단일은닉": 3
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "matching": 6,
+          "hybrid": 5,
+          "open": 4
+        },
+        "mean_hops": 1.96,
+        "multi_synthesis_rate": 0.72,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 12,
+          "domain_entropy_norm": 0.8328,
+          "domains": {
+            "2": 1,
+            "3": 7,
+            "4": 6,
+            "5": 5,
+            "6": 6
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-18",
+          "mock-2026-10-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-draft-03",
+          "kice-2028-draft-07",
+          "kice-2028-draft-12",
+          "kice-2028-sample-06",
+          "kice-2028-sample-08",
+          "kice-2028-sample-09",
+          "kice-2028-sample-18",
+          "kice-2028-sample-20",
+          "kice-2028-sample-21",
+          "kice-2028-sample-25",
+          "mock-2025-09-g1-15",
+          "mock-2025-09-g1-23",
+          "mock-2025-10-g1-15",
+          "mock-2025-10-g1-21",
+          "mock-2026-03-g2-22",
+          "mock-2026-06-g2-08",
+          "mock-2026-06-g2-18",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g1-24",
+          "mock-2026-09-g2-09",
+          "mock-2026-09-g2-13",
+          "mock-2026-09-g2-21",
+          "mock-2026-09-g2-23",
+          "mock-2026-10-g2-13",
+          "mock-2026-10-g2-21"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_05",
+        "label_ko": null,
+        "size": 23,
+        "share": 0.0801,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 8,
+          "g1": 11
+        },
+        "centroid_b": [
+          0.1572,
+          0.0,
+          0.2394,
+          0.0,
+          0.0,
+          0.0,
+          0.2339,
+          0.8003,
+          0.4362,
+          0.1265,
+          0.1283
+        ],
+        "centroid_c": [
+          0.6427,
+          0.0,
+          0.0,
+          0.0,
+          0.2143,
+          0.0,
+          0.5346,
+          0.0,
+          0.1838,
+          0.2281,
+          0.3551,
+          0.0,
+          0.0485,
+          0.2022
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.8003
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.4362
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.2394
+            },
+            {
+              "dim": "fmt_photo_illust",
+              "weight": 0.2339
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6427
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5346
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.3551
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.2281
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2143
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 23
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 7,
+          "L2_다중은닉": 7,
+          "L3_복합연쇄": 7,
+          "L0_공개": 2
+        },
+        "masking_mode_dist": {
+          "matching": 10,
+          "hybrid": 6,
+          "open": 5,
+          "none": 2
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.4348,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 12,
+          "domain_entropy_norm": 0.6808,
+          "domains": {
+            "2": 4,
+            "3": 11,
+            "4": 6,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-draft-11",
+          "kice-2028-draft-10",
+          "mock-2026-10-g1-18"
+        ],
+        "member_ids": [
+          "kice-2028-draft-10",
+          "kice-2028-draft-11",
+          "kice-2028-sample-07",
+          "kice-2028-sample-15",
+          "mock-2025-06-g1-22",
+          "mock-2025-09-g1-17",
+          "mock-2025-10-g1-07",
+          "mock-2025-10-g1-11",
+          "mock-2025-10-g1-24",
+          "mock-2026-03-g2-02",
+          "mock-2026-03-g2-07",
+          "mock-2026-03-g2-08",
+          "mock-2026-03-g2-17",
+          "mock-2026-06-g1-13",
+          "mock-2026-06-g1-24",
+          "mock-2026-09-g1-21",
+          "mock-2026-09-g2-06",
+          "mock-2026-09-g2-18",
+          "mock-2026-10-g1-12",
+          "mock-2026-10-g1-14",
+          "mock-2026-10-g1-18",
+          "mock-2026-10-g2-07",
+          "mock-2026-10-g2-11"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_06",
+        "label_ko": null,
+        "size": 21,
+        "share": 0.0732,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 4,
+          "g1": 15
+        },
+        "centroid_b": [
+          0.7122,
+          0.2097,
+          0.1833,
+          0.1121,
+          0.1745,
+          0.0,
+          0.1737,
+          0.0,
+          0.1007,
+          0.5738,
+          0.0504
+        ],
+        "centroid_c": [
+          0.743,
+          0.0,
+          0.0,
+          0.0,
+          0.054,
+          0.6181,
+          0.0,
+          0.0,
+          0.1132,
+          0.1647,
+          0.1285,
+          0.0,
+          0.0,
+          0.0807
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.7122
+            },
+            {
+              "dim": "fmt_dialogue",
+              "weight": 0.5738
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.2097
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.1833
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.743
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6181
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.1647
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 21
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 13,
+          "L1_단일은닉": 5,
+          "L2_다중은닉": 2,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 13,
+          "open": 5,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0952,
+        "domain_spread": {
+          "n_domains": 6,
+          "n_standards": 15,
+          "domain_entropy_norm": 0.8886,
+          "domains": {
+            "1": 8,
+            "2": 4,
+            "3": 4,
+            "4": 2,
+            "5": 1,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-02",
+          "kice-2028-sample-01",
+          "mock-2025-10-g1-03"
+        ],
+        "member_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-07",
+          "mock-2025-09-g1-01",
+          "mock-2025-09-g1-12",
+          "mock-2025-09-g1-24",
+          "mock-2025-10-g1-03",
+          "mock-2025-10-g1-05",
+          "mock-2026-03-g2-11",
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g1-05",
+          "mock-2026-06-g1-14",
+          "mock-2026-06-g1-21",
+          "mock-2026-06-g2-06",
+          "mock-2026-09-g1-02",
+          "mock-2026-09-g1-09",
+          "mock-2026-09-g1-15",
+          "mock-2026-09-g1-17",
+          "mock-2026-09-g1-20",
+          "mock-2026-09-g2-05"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_07",
+        "label_ko": null,
+        "size": 19,
+        "share": 0.0662,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 9
+        },
+        "centroid_b": [
+          0.0653,
+          0.0377,
+          0.1265,
+          0.0,
+          0.0,
+          0.9319,
+          0.0,
+          0.0,
+          0.0,
+          0.0422,
+          0.3288
+        ],
+        "centroid_c": [
+          0.0,
+          0.6427,
+          0.0675,
+          0.0,
+          0.3565,
+          0.0374,
+          0.44,
+          0.1135,
+          0.2812,
+          0.0,
+          0.362,
+          0.1016,
+          0.1643,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9319
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.3288
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6427
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.44
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.362
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3565
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2812
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 17,
+          "quant_calc": 2
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 4,
+          "L0_공개": 3
+        },
+        "masking_mode_dist": {
+          "open": 7,
+          "matching": 5,
+          "hybrid": 4,
+          "none": 3
+        },
+        "mean_hops": 2.1579,
+        "multi_synthesis_rate": 0.6316,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 10,
+          "domain_entropy_norm": 0.6885,
+          "domains": {
+            "2": 9,
+            "3": 5,
+            "4": 3,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-22",
+          "kice-2028-sample-13",
+          "mock-2026-03-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-sample-12",
+          "kice-2028-sample-13",
+          "kice-2028-sample-17",
+          "kice-2028-sample-22",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-18",
+          "mock-2025-10-g1-08",
+          "mock-2025-10-g1-20",
+          "mock-2026-03-g2-13",
+          "mock-2026-03-g2-14",
+          "mock-2026-06-g1-11",
+          "mock-2026-06-g1-15",
+          "mock-2026-06-g1-22",
+          "mock-2026-10-g1-06",
+          "mock-2026-10-g1-24",
+          "mock-2026-10-g2-08",
+          "mock-2026-10-g2-10",
+          "mock-2026-10-g2-15",
+          "mock-2026-10-g2-22"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_08",
+        "label_ko": null,
+        "size": 18,
+        "share": 0.0627,
+        "tier_counts": {
+          "kice": 1,
+          "g2": 9,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.7775,
+          0.0,
+          0.0,
+          0.0,
+          0.5998,
+          0.0531,
+          0.0531,
+          0.0,
+          0.0,
+          0.0,
+          0.1735
+        ],
+        "centroid_c": [
+          0.6306,
+          0.0,
+          0.0,
+          0.0,
+          0.19,
+          0.0,
+          0.5246,
+          0.0,
+          0.1218,
+          0.0696,
+          0.5049,
+          0.0196,
+          0.0,
+          0.1266
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.7775
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.5998
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1735
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6306
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5246
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.5049
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.19
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 18
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L2_다중은닉": 6,
+          "L1_단일은닉": 4,
+          "L0_공개": 2
+        },
+        "masking_mode_dist": {
+          "matching": 9,
+          "open": 4,
+          "hybrid": 3,
+          "none": 2
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.3889,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.7526,
+          "domains": {
+            "2": 9,
+            "3": 3,
+            "4": 3,
+            "5": 1,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-draft-04",
+          "mock-2026-09-g2-10",
+          "mock-2026-06-g2-20"
+        ],
+        "member_ids": [
+          "kice-2028-draft-04",
+          "mock-2025-06-g1-12",
+          "mock-2025-06-g1-14",
+          "mock-2025-09-g1-10",
+          "mock-2025-09-g1-14",
+          "mock-2025-10-g1-14",
+          "mock-2026-03-g2-20",
+          "mock-2026-06-g1-17",
+          "mock-2026-06-g1-23",
+          "mock-2026-06-g2-02",
+          "mock-2026-06-g2-09",
+          "mock-2026-06-g2-20",
+          "mock-2026-06-g2-24",
+          "mock-2026-09-g1-10",
+          "mock-2026-09-g2-10",
+          "mock-2026-09-g2-22",
+          "mock-2026-10-g2-09",
+          "mock-2026-10-g2-18"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_09",
+        "label_ko": null,
+        "size": 16,
+        "share": 0.0557,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 10,
+          "g1": 4
+        },
+        "centroid_b": [
+          0.3315,
+          0.1914,
+          0.3267,
+          0.1682,
+          0.0,
+          0.6,
+          0.0793,
+          0.5452,
+          0.0,
+          0.1502,
+          0.1796
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.6524,
+          0.0,
+          0.2541,
+          0.0,
+          0.5149,
+          0.0278,
+          0.4605,
+          0.0507,
+          0.0,
+          0.1589,
+          0.0393,
+          0.0481
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.6
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.5452
+            },
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.3315
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.3267
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.6524
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5149
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.4605
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2541
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.1589
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 16
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 8,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 8,
+          "open": 7,
+          "matching": 1
+        },
+        "mean_hops": 2.0625,
+        "multi_synthesis_rate": 0.5,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.5488,
+          "domains": {
+            "1": 2,
+            "3": 7,
+            "5": 7
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-10",
+          "kice-2028-draft-08",
+          "mock-2026-09-g1-19"
+        ],
+        "member_ids": [
+          "kice-2028-draft-08",
+          "kice-2028-sample-10",
+          "mock-2025-10-g1-25",
+          "mock-2026-03-g2-15",
+          "mock-2026-03-g2-23",
+          "mock-2026-06-g1-03",
+          "mock-2026-06-g2-11",
+          "mock-2026-06-g2-19",
+          "mock-2026-06-g2-22",
+          "mock-2026-09-g1-19",
+          "mock-2026-09-g2-16",
+          "mock-2026-09-g2-17",
+          "mock-2026-09-g2-25",
+          "mock-2026-10-g1-25",
+          "mock-2026-10-g2-06",
+          "mock-2026-10-g2-23"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_10",
+        "label_ko": null,
+        "size": 15,
+        "share": 0.0523,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.8146,
+          0.0603,
+          0.0,
+          0.0,
+          0.529,
+          0.0481,
+          0.0481,
+          0.0,
+          0.1801,
+          0.0,
+          0.1263
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.0,
+          0.6907,
+          0.2541,
+          0.0871,
+          0.4874,
+          0.0,
+          0.2629,
+          0.2859,
+          0.1355,
+          0.0384,
+          0.0,
+          0.2062
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.8146
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.529
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.1801
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_inquiry_control",
+              "weight": 0.6907
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4874
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.2859
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2629
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2541
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "inquiry_control": 15
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 7,
+          "L0_공개": 5,
+          "L3_복합연쇄": 3
+        },
+        "masking_mode_dist": {
+          "open": 6,
+          "none": 5,
+          "hybrid": 3,
+          "matching": 1
+        },
+        "mean_hops": 1.8667,
+        "multi_synthesis_rate": 0.4667,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.7604,
+          "domains": {
+            "2": 5,
+            "3": 3,
+            "4": 3,
+            "5": 4
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-23",
+          "kice-2028-draft-05",
+          "mock-2026-03-g2-16"
+        ],
+        "member_ids": [
+          "kice-2028-draft-05",
+          "kice-2028-draft-09",
+          "kice-2028-sample-16",
+          "kice-2028-sample-23",
+          "mock-2025-09-g1-08",
+          "mock-2025-09-g1-20",
+          "mock-2025-10-g1-17",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-16",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g1-18",
+          "mock-2026-09-g2-11",
+          "mock-2026-09-g2-19",
+          "mock-2026-10-g1-17",
+          "mock-2026-10-g2-17"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_11",
+        "label_ko": null,
+        "size": 15,
+        "share": 0.0523,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 7,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "centroid_c": [
+          0.7484,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6226,
+          0.0,
+          0.0,
+          0.133,
+          0.1354,
+          0.1214,
+          0.0269,
+          0.0,
+          0.03
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_passage_d",
+              "weight": 1.0
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7484
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6226
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 15
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L1_단일은닉": 4,
+          "L2_다중은닉": 1
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "open": 5
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.8509,
+          "domains": {
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 5,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-06-g1-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-09-g1-23"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-05",
+          "mock-2025-06-g1-10",
+          "mock-2025-06-g1-25",
+          "mock-2026-03-g2-01",
+          "mock-2026-06-g1-04",
+          "mock-2026-06-g1-20",
+          "mock-2026-06-g2-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-06-g2-21",
+          "mock-2026-09-g1-23",
+          "mock-2026-09-g2-02",
+          "mock-2026-10-g1-19",
+          "mock-2026-10-g2-05",
+          "mock-2026-10-g2-14"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_12",
+        "label_ko": null,
+        "size": 14,
+        "share": 0.0488,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 5,
+          "g1": 9
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9982,
+          0.0423,
+          0.0,
+          0.0423
+        ],
+        "centroid_c": [
+          0.7372,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6133,
+          0.0,
+          0.0,
+          0.2516,
+          0.1058,
+          0.0763,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.9982
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7372
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6133
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2516
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 14
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 12,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 12,
+          "open": 2
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.688,
+          "domains": {
+            "1": 2,
+            "2": 7,
+            "3": 3,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-06-g1-09"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-23",
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-03-g2-10",
+          "mock-2026-06-g1-09",
+          "mock-2026-06-g1-19",
+          "mock-2026-06-g2-07",
+          "mock-2026-06-g2-10",
+          "mock-2026-06-g2-13",
+          "mock-2026-09-g1-05",
+          "mock-2026-09-g1-14",
+          "mock-2026-09-g2-03",
+          "mock-2026-10-g1-03",
+          "mock-2026-10-g1-07"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_13",
+        "label_ko": null,
+        "size": 13,
+        "share": 0.0453,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 3,
+          "g1": 10
+        },
+        "centroid_b": [
+          0.9315,
+          0.2942,
+          0.0,
+          0.0,
+          0.1127,
+          0.0,
+          0.0,
+          0.1747,
+          0.0,
+          0.0,
+          0.0507
+        ],
+        "centroid_c": [
+          0.0,
+          0.6726,
+          0.0,
+          0.0,
+          0.2503,
+          0.054,
+          0.2567,
+          0.2488,
+          0.3001,
+          0.0703,
+          0.4677,
+          0.0,
+          0.0903,
+          0.1797
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.9315
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.2942
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.1747
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6726
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4677
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3001
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.2567
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2503
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 13
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L2_다중은닉": 3,
+          "L0_공개": 2,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "hybrid": 5,
+          "open": 4,
+          "none": 2,
+          "matching": 2
+        },
+        "mean_hops": 2.3846,
+        "multi_synthesis_rate": 0.4615,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 10,
+          "domain_entropy_norm": 0.7435,
+          "domains": {
+            "1": 2,
+            "2": 3,
+            "3": 5,
+            "4": 3
+          }
+        },
+        "exemplar_ids": [
+          "mock-2026-10-g1-22",
+          "mock-2026-10-g1-10",
+          "mock-2026-09-g1-08"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-17",
+          "mock-2025-09-g1-22",
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-23",
+          "mock-2026-06-g1-02",
+          "mock-2026-06-g1-10",
+          "mock-2026-06-g2-14",
+          "mock-2026-09-g1-08",
+          "mock-2026-09-g2-07",
+          "mock-2026-09-g2-15",
+          "mock-2026-10-g1-10",
+          "mock-2026-10-g1-21",
+          "mock-2026-10-g1-22"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CA_14",
+        "label_ko": null,
+        "size": 11,
+        "share": 0.0383,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 1
+        },
+        "centroid_b": [
+          0.8573,
+          0.4042,
+          0.2127,
+          0.0555,
+          0.0,
+          0.1488,
+          0.0,
+          0.1571,
+          0.0641,
+          0.0,
+          0.0497
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.5945,
+          0.0,
+          0.263,
+          0.0,
+          0.0,
+          0.4945,
+          0.3836,
+          0.0348,
+          0.2337,
+          0.2812,
+          0.0,
+          0.2253
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.8573
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.4042
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.2127
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.1571
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.5945
+            },
+            {
+              "dim": "hops_3_d",
+              "weight": 0.4945
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3836
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.2812
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.263
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 11
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 8,
+          "L0_공개": 1,
+          "L2_다중은닉": 1,
+          "L1_단일은닉": 1
+        },
+        "masking_mode_dist": {
+          "open": 5,
+          "hybrid": 3,
+          "matching": 2,
+          "none": 1
+        },
+        "mean_hops": 3.0,
+        "multi_synthesis_rate": 0.5455,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 4,
+          "domain_entropy_norm": 0.5065,
+          "domains": {
+            "2": 2,
+            "3": 2,
+            "4": 7
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-24",
+          "kice-2028-draft-06",
+          "mock-2026-03-g2-25"
+        ],
+        "member_ids": [
+          "kice-2028-draft-06",
+          "kice-2028-sample-14",
+          "kice-2028-sample-19",
+          "kice-2028-sample-24",
+          "mock-2026-03-g2-24",
+          "mock-2026-03-g2-25",
+          "mock-2026-06-g2-23",
+          "mock-2026-09-g2-20",
+          "mock-2026-10-g1-23",
+          "mock-2026-10-g2-19",
+          "mock-2026-10-g2-25"
+        ],
+        "borrowing_notes": null
+      }
+    ],
+    "item_to_cluster": {
+      "kice-2028-draft-01": "CA_03",
+      "kice-2028-draft-02": "CA_03",
+      "kice-2028-draft-03": "CA_04",
+      "kice-2028-draft-04": "CA_08",
+      "kice-2028-draft-05": "CA_10",
+      "kice-2028-draft-06": "CA_14",
+      "kice-2028-draft-07": "CA_04",
+      "kice-2028-draft-08": "CA_09",
+      "kice-2028-draft-09": "CA_10",
+      "kice-2028-draft-10": "CA_05",
+      "kice-2028-draft-11": "CA_05",
+      "kice-2028-draft-12": "CA_04",
+      "kice-2028-sample-01": "CA_06",
+      "kice-2028-sample-02": "CA_06",
+      "kice-2028-sample-03": "CA_03",
+      "kice-2028-sample-04": "CA_01",
+      "kice-2028-sample-05": "CA_02",
+      "kice-2028-sample-06": "CA_04",
+      "kice-2028-sample-07": "CA_05",
+      "kice-2028-sample-08": "CA_04",
+      "kice-2028-sample-09": "CA_04",
+      "kice-2028-sample-10": "CA_09",
+      "kice-2028-sample-11": "CA_01",
+      "kice-2028-sample-12": "CA_07",
+      "kice-2028-sample-13": "CA_07",
+      "kice-2028-sample-14": "CA_14",
+      "kice-2028-sample-15": "CA_05",
+      "kice-2028-sample-16": "CA_10",
+      "kice-2028-sample-17": "CA_07",
+      "kice-2028-sample-18": "CA_04",
+      "kice-2028-sample-19": "CA_14",
+      "kice-2028-sample-20": "CA_04",
+      "kice-2028-sample-21": "CA_04",
+      "kice-2028-sample-22": "CA_07",
+      "kice-2028-sample-23": "CA_10",
+      "kice-2028-sample-24": "CA_14",
+      "kice-2028-sample-25": "CA_04",
+      "mock-2025-06-g1-01": "CA_06",
+      "mock-2025-06-g1-02": "CA_02",
+      "mock-2025-06-g1-03": "CA_11",
+      "mock-2025-06-g1-04": "CA_03",
+      "mock-2025-06-g1-05": "CA_11",
+      "mock-2025-06-g1-06": "CA_02",
+      "mock-2025-06-g1-07": "CA_06",
+      "mock-2025-06-g1-08": "CA_03",
+      "mock-2025-06-g1-09": "CA_07",
+      "mock-2025-06-g1-10": "CA_11",
+      "mock-2025-06-g1-11": "CA_01",
+      "mock-2025-06-g1-12": "CA_08",
+      "mock-2025-06-g1-13": "CA_01",
+      "mock-2025-06-g1-14": "CA_08",
+      "mock-2025-06-g1-15": "CA_01",
+      "mock-2025-06-g1-16": "CA_01",
+      "mock-2025-06-g1-17": "CA_13",
+      "mock-2025-06-g1-18": "CA_07",
+      "mock-2025-06-g1-19": "CA_03",
+      "mock-2025-06-g1-20": "CA_03",
+      "mock-2025-06-g1-21": "CA_02",
+      "mock-2025-06-g1-22": "CA_05",
+      "mock-2025-06-g1-23": "CA_12",
+      "mock-2025-06-g1-24": "CA_01",
+      "mock-2025-06-g1-25": "CA_11",
+      "mock-2025-09-g1-01": "CA_06",
+      "mock-2025-09-g1-02": "CA_02",
+      "mock-2025-09-g1-03": "CA_02",
+      "mock-2025-09-g1-04": "CA_03",
+      "mock-2025-09-g1-05": "CA_12",
+      "mock-2025-09-g1-06": "CA_01",
+      "mock-2025-09-g1-07": "CA_01",
+      "mock-2025-09-g1-08": "CA_10",
+      "mock-2025-09-g1-09": "CA_01",
+      "mock-2025-09-g1-10": "CA_08",
+      "mock-2025-09-g1-11": "CA_01",
+      "mock-2025-09-g1-12": "CA_06",
+      "mock-2025-09-g1-13": "CA_03",
+      "mock-2025-09-g1-14": "CA_08",
+      "mock-2025-09-g1-15": "CA_04",
+      "mock-2025-09-g1-16": "CA_03",
+      "mock-2025-09-g1-17": "CA_05",
+      "mock-2025-09-g1-18": "CA_01",
+      "mock-2025-09-g1-19": "CA_03",
+      "mock-2025-09-g1-20": "CA_10",
+      "mock-2025-09-g1-21": "CA_01",
+      "mock-2025-09-g1-22": "CA_13",
+      "mock-2025-09-g1-23": "CA_04",
+      "mock-2025-09-g1-24": "CA_06",
+      "mock-2025-09-g1-25": "CA_13",
+      "mock-2025-10-g1-01": "CA_02",
+      "mock-2025-10-g1-02": "CA_01",
+      "mock-2025-10-g1-03": "CA_06",
+      "mock-2025-10-g1-04": "CA_12",
+      "mock-2025-10-g1-05": "CA_06",
+      "mock-2025-10-g1-06": "CA_02",
+      "mock-2025-10-g1-07": "CA_05",
+      "mock-2025-10-g1-08": "CA_07",
+      "mock-2025-10-g1-09": "CA_02",
+      "mock-2025-10-g1-10": "CA_02",
+      "mock-2025-10-g1-11": "CA_05",
+      "mock-2025-10-g1-12": "CA_02",
+      "mock-2025-10-g1-13": "CA_02",
+      "mock-2025-10-g1-14": "CA_08",
+      "mock-2025-10-g1-15": "CA_04",
+      "mock-2025-10-g1-16": "CA_03",
+      "mock-2025-10-g1-17": "CA_10",
+      "mock-2025-10-g1-18": "CA_03",
+      "mock-2025-10-g1-19": "CA_01",
+      "mock-2025-10-g1-20": "CA_07",
+      "mock-2025-10-g1-21": "CA_04",
+      "mock-2025-10-g1-22": "CA_03",
+      "mock-2025-10-g1-23": "CA_13",
+      "mock-2025-10-g1-24": "CA_05",
+      "mock-2025-10-g1-25": "CA_09",
+      "mock-2026-03-g2-01": "CA_11",
+      "mock-2026-03-g2-02": "CA_05",
+      "mock-2026-03-g2-03": "CA_02",
+      "mock-2026-03-g2-04": "CA_02",
+      "mock-2026-03-g2-05": "CA_03",
+      "mock-2026-03-g2-06": "CA_01",
+      "mock-2026-03-g2-07": "CA_05",
+      "mock-2026-03-g2-08": "CA_05",
+      "mock-2026-03-g2-09": "CA_10",
+      "mock-2026-03-g2-10": "CA_12",
+      "mock-2026-03-g2-11": "CA_06",
+      "mock-2026-03-g2-12": "CA_01",
+      "mock-2026-03-g2-13": "CA_07",
+      "mock-2026-03-g2-14": "CA_07",
+      "mock-2026-03-g2-15": "CA_09",
+      "mock-2026-03-g2-16": "CA_10",
+      "mock-2026-03-g2-17": "CA_05",
+      "mock-2026-03-g2-18": "CA_10",
+      "mock-2026-03-g2-19": "CA_06",
+      "mock-2026-03-g2-20": "CA_08",
+      "mock-2026-03-g2-21": "CA_02",
+      "mock-2026-03-g2-22": "CA_04",
+      "mock-2026-03-g2-23": "CA_09",
+      "mock-2026-03-g2-24": "CA_14",
+      "mock-2026-03-g2-25": "CA_14",
+      "mock-2026-06-g1-01": "CA_02",
+      "mock-2026-06-g1-02": "CA_13",
+      "mock-2026-06-g1-03": "CA_09",
+      "mock-2026-06-g1-04": "CA_11",
+      "mock-2026-06-g1-05": "CA_06",
+      "mock-2026-06-g1-06": "CA_02",
+      "mock-2026-06-g1-07": "CA_01",
+      "mock-2026-06-g1-08": "CA_03",
+      "mock-2026-06-g1-09": "CA_12",
+      "mock-2026-06-g1-10": "CA_13",
+      "mock-2026-06-g1-11": "CA_07",
+      "mock-2026-06-g1-12": "CA_01",
+      "mock-2026-06-g1-13": "CA_05",
+      "mock-2026-06-g1-14": "CA_06",
+      "mock-2026-06-g1-15": "CA_07",
+      "mock-2026-06-g1-16": "CA_01",
+      "mock-2026-06-g1-17": "CA_08",
+      "mock-2026-06-g1-18": "CA_10",
+      "mock-2026-06-g1-19": "CA_12",
+      "mock-2026-06-g1-20": "CA_11",
+      "mock-2026-06-g1-21": "CA_06",
+      "mock-2026-06-g1-22": "CA_07",
+      "mock-2026-06-g1-23": "CA_08",
+      "mock-2026-06-g1-24": "CA_05",
+      "mock-2026-06-g1-25": "CA_01",
+      "mock-2026-06-g2-01": "CA_03",
+      "mock-2026-06-g2-02": "CA_08",
+      "mock-2026-06-g2-03": "CA_03",
+      "mock-2026-06-g2-04": "CA_02",
+      "mock-2026-06-g2-05": "CA_11",
+      "mock-2026-06-g2-06": "CA_06",
+      "mock-2026-06-g2-07": "CA_12",
+      "mock-2026-06-g2-08": "CA_04",
+      "mock-2026-06-g2-09": "CA_08",
+      "mock-2026-06-g2-10": "CA_12",
+      "mock-2026-06-g2-11": "CA_09",
+      "mock-2026-06-g2-12": "CA_01",
+      "mock-2026-06-g2-13": "CA_12",
+      "mock-2026-06-g2-14": "CA_13",
+      "mock-2026-06-g2-15": "CA_01",
+      "mock-2026-06-g2-16": "CA_11",
+      "mock-2026-06-g2-17": "CA_01",
+      "mock-2026-06-g2-18": "CA_04",
+      "mock-2026-06-g2-19": "CA_09",
+      "mock-2026-06-g2-20": "CA_08",
+      "mock-2026-06-g2-21": "CA_11",
+      "mock-2026-06-g2-22": "CA_09",
+      "mock-2026-06-g2-23": "CA_14",
+      "mock-2026-06-g2-24": "CA_08",
+      "mock-2026-06-g2-25": "CA_04",
+      "mock-2026-09-g1-01": "CA_02",
+      "mock-2026-09-g1-02": "CA_06",
+      "mock-2026-09-g1-03": "CA_03",
+      "mock-2026-09-g1-04": "CA_03",
+      "mock-2026-09-g1-05": "CA_12",
+      "mock-2026-09-g1-06": "CA_03",
+      "mock-2026-09-g1-07": "CA_01",
+      "mock-2026-09-g1-08": "CA_13",
+      "mock-2026-09-g1-09": "CA_06",
+      "mock-2026-09-g1-10": "CA_08",
+      "mock-2026-09-g1-11": "CA_03",
+      "mock-2026-09-g1-12": "CA_01",
+      "mock-2026-09-g1-13": "CA_02",
+      "mock-2026-09-g1-14": "CA_12",
+      "mock-2026-09-g1-15": "CA_06",
+      "mock-2026-09-g1-16": "CA_01",
+      "mock-2026-09-g1-17": "CA_06",
+      "mock-2026-09-g1-18": "CA_01",
+      "mock-2026-09-g1-19": "CA_09",
+      "mock-2026-09-g1-20": "CA_06",
+      "mock-2026-09-g1-21": "CA_05",
+      "mock-2026-09-g1-22": "CA_01",
+      "mock-2026-09-g1-23": "CA_11",
+      "mock-2026-09-g1-24": "CA_04",
+      "mock-2026-09-g1-25": "CA_03",
+      "mock-2026-09-g2-01": "CA_02",
+      "mock-2026-09-g2-02": "CA_11",
+      "mock-2026-09-g2-03": "CA_12",
+      "mock-2026-09-g2-04": "CA_01",
+      "mock-2026-09-g2-05": "CA_06",
+      "mock-2026-09-g2-06": "CA_05",
+      "mock-2026-09-g2-07": "CA_13",
+      "mock-2026-09-g2-08": "CA_01",
+      "mock-2026-09-g2-09": "CA_04",
+      "mock-2026-09-g2-10": "CA_08",
+      "mock-2026-09-g2-11": "CA_10",
+      "mock-2026-09-g2-12": "CA_02",
+      "mock-2026-09-g2-13": "CA_04",
+      "mock-2026-09-g2-14": "CA_01",
+      "mock-2026-09-g2-15": "CA_13",
+      "mock-2026-09-g2-16": "CA_09",
+      "mock-2026-09-g2-17": "CA_09",
+      "mock-2026-09-g2-18": "CA_05",
+      "mock-2026-09-g2-19": "CA_10",
+      "mock-2026-09-g2-20": "CA_14",
+      "mock-2026-09-g2-21": "CA_04",
+      "mock-2026-09-g2-22": "CA_08",
+      "mock-2026-09-g2-23": "CA_04",
+      "mock-2026-09-g2-24": "CA_01",
+      "mock-2026-09-g2-25": "CA_09",
+      "mock-2026-10-g1-01": "CA_02",
+      "mock-2026-10-g1-02": "CA_02",
+      "mock-2026-10-g1-03": "CA_12",
+      "mock-2026-10-g1-04": "CA_03",
+      "mock-2026-10-g1-05": "CA_02",
+      "mock-2026-10-g1-06": "CA_07",
+      "mock-2026-10-g1-07": "CA_12",
+      "mock-2026-10-g1-08": "CA_01",
+      "mock-2026-10-g1-09": "CA_01",
+      "mock-2026-10-g1-10": "CA_13",
+      "mock-2026-10-g1-11": "CA_01",
+      "mock-2026-10-g1-12": "CA_05",
+      "mock-2026-10-g1-13": "CA_02",
+      "mock-2026-10-g1-14": "CA_05",
+      "mock-2026-10-g1-15": "CA_01",
+      "mock-2026-10-g1-16": "CA_03",
+      "mock-2026-10-g1-17": "CA_10",
+      "mock-2026-10-g1-18": "CA_05",
+      "mock-2026-10-g1-19": "CA_11",
+      "mock-2026-10-g1-20": "CA_02",
+      "mock-2026-10-g1-21": "CA_13",
+      "mock-2026-10-g1-22": "CA_13",
+      "mock-2026-10-g1-23": "CA_14",
+      "mock-2026-10-g1-24": "CA_07",
+      "mock-2026-10-g1-25": "CA_09",
+      "mock-2026-10-g2-01": "CA_02",
+      "mock-2026-10-g2-02": "CA_02",
+      "mock-2026-10-g2-03": "CA_01",
+      "mock-2026-10-g2-04": "CA_03",
+      "mock-2026-10-g2-05": "CA_11",
+      "mock-2026-10-g2-06": "CA_09",
+      "mock-2026-10-g2-07": "CA_05",
+      "mock-2026-10-g2-08": "CA_07",
+      "mock-2026-10-g2-09": "CA_08",
+      "mock-2026-10-g2-10": "CA_07",
+      "mock-2026-10-g2-11": "CA_05",
+      "mock-2026-10-g2-12": "CA_03",
+      "mock-2026-10-g2-13": "CA_04",
+      "mock-2026-10-g2-14": "CA_11",
+      "mock-2026-10-g2-15": "CA_07",
+      "mock-2026-10-g2-16": "CA_02",
+      "mock-2026-10-g2-17": "CA_10",
+      "mock-2026-10-g2-18": "CA_08",
+      "mock-2026-10-g2-19": "CA_14",
+      "mock-2026-10-g2-20": "CA_01",
+      "mock-2026-10-g2-21": "CA_04",
+      "mock-2026-10-g2-22": "CA_07",
+      "mock-2026-10-g2-23": "CA_09",
+      "mock-2026-10-g2-24": "CA_01",
+      "mock-2026-10-g2-25": "CA_14"
+    }
+  },
+  "candidate_a_capped": {
+    "meta": {
+      "method": "candidate_a_capped",
+      "description": "Unsupervised Ward on 25D Block B+C (30:70) with max cluster share <= 20% (max_size=57), best cosine silhouette in k=[8..14]",
+      "max_cluster_share": 0.2,
+      "selected_k": 14,
+      "k_sweep": [
+        {
+          "base_k": 8,
+          "actual_k": 9,
+          "silhouette_cosine": 0.2842,
+          "min_size": 14,
+          "max_size": 57,
+          "max_share": 0.1986,
+          "feasible": true
+        },
+        {
+          "base_k": 9,
+          "actual_k": 9,
+          "silhouette_cosine": 0.292,
+          "min_size": 14,
+          "max_size": 57,
+          "max_share": 0.1986,
+          "feasible": true
+        },
+        {
+          "base_k": 10,
+          "actual_k": 10,
+          "silhouette_cosine": 0.2921,
+          "min_size": 14,
+          "max_size": 51,
+          "max_share": 0.1777,
+          "feasible": true
+        },
+        {
+          "base_k": 11,
+          "actual_k": 11,
+          "silhouette_cosine": 0.3015,
+          "min_size": 13,
+          "max_size": 51,
+          "max_share": 0.1777,
+          "feasible": true
+        },
+        {
+          "base_k": 12,
+          "actual_k": 12,
+          "silhouette_cosine": 0.3206,
+          "min_size": 13,
+          "max_size": 41,
+          "max_share": 0.1429,
+          "feasible": true
+        },
+        {
+          "base_k": 13,
+          "actual_k": 13,
+          "silhouette_cosine": 0.3269,
+          "min_size": 11,
+          "max_size": 41,
+          "max_share": 0.1429,
+          "feasible": true
+        },
+        {
+          "base_k": 14,
+          "actual_k": 14,
+          "silhouette_cosine": 0.3341,
+          "min_size": 11,
+          "max_size": 40,
+          "max_share": 0.1394,
+          "feasible": true
+        }
+      ]
+    },
+    "diagnostics": {
+      "n_clusters": 14,
+      "silhouette_cosine": 0.3341,
+      "min_size": 11,
+      "max_size": 40,
+      "max_share": 0.1394,
+      "n_tiny_lt5": 0,
+      "pattern_purity": 0.9895,
+      "mean_domain_entropy_norm": 0.6945
+    },
+    "bc_weights": {
+      "block_b": 0.3,
+      "block_c": 0.7
+    },
+    "clusters": [
+      {
+        "cluster_id": "CAC_01",
+        "label_ko": null,
+        "size": 40,
+        "share": 0.1394,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 12,
+          "g1": 26
+        },
+        "centroid_b": [
+          0.1432,
+          0.0284,
+          0.0335,
+          0.0139,
+          0.0,
+          0.9717,
+          0.0,
+          0.0,
+          0.016,
+          0.0,
+          0.1814
+        ],
+        "centroid_c": [
+          0.6472,
+          0.0,
+          0.0,
+          0.0,
+          0.1452,
+          0.0,
+          0.5384,
+          0.0,
+          0.2688,
+          0.0407,
+          0.4423,
+          0.0171,
+          0.0148,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9717
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1814
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6472
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5384
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4423
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2688
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 40
+        },
+        "puzzle_tier_dist": {
+          "L2_다중은닉": 21,
+          "L0_공개": 10,
+          "L1_단일은닉": 7,
+          "L3_복합연쇄": 2
+        },
+        "masking_mode_dist": {
+          "matching": 18,
+          "open": 12,
+          "none": 10
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.3,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 9,
+          "domain_entropy_norm": 0.4336,
+          "domains": {
+            "2": 23,
+            "3": 16,
+            "4": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-11",
+          "kice-2028-sample-04",
+          "mock-2025-09-g1-06"
+        ],
+        "member_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-sample-11",
+          "mock-2025-06-g1-11",
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-15",
+          "mock-2025-06-g1-16",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-06",
+          "mock-2025-09-g1-07",
+          "mock-2025-09-g1-09",
+          "mock-2025-09-g1-11",
+          "mock-2025-09-g1-18",
+          "mock-2025-09-g1-21",
+          "mock-2025-10-g1-02",
+          "mock-2025-10-g1-19",
+          "mock-2026-03-g2-06",
+          "mock-2026-03-g2-12",
+          "mock-2026-06-g1-07",
+          "mock-2026-06-g1-12",
+          "mock-2026-06-g1-16",
+          "mock-2026-06-g1-25",
+          "mock-2026-06-g2-12",
+          "mock-2026-06-g2-15",
+          "mock-2026-06-g2-17",
+          "mock-2026-09-g1-07",
+          "mock-2026-09-g1-12",
+          "mock-2026-09-g1-16",
+          "mock-2026-09-g1-18",
+          "mock-2026-09-g1-22",
+          "mock-2026-09-g2-04",
+          "mock-2026-09-g2-08",
+          "mock-2026-09-g2-14",
+          "mock-2026-09-g2-24",
+          "mock-2026-10-g1-08",
+          "mock-2026-10-g1-09",
+          "mock-2026-10-g1-11",
+          "mock-2026-10-g1-15",
+          "mock-2026-10-g2-03",
+          "mock-2026-10-g2-20",
+          "mock-2026-10-g2-24"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_02",
+        "label_ko": null,
+        "size": 30,
+        "share": 0.1045,
+        "tier_counts": {
+          "kice": 1,
+          "g2": 9,
+          "g1": 20
+        },
+        "centroid_b": [
+          0.0444,
+          0.0,
+          0.0272,
+          0.0,
+          0.0,
+          0.0959,
+          0.9584,
+          0.0,
+          0.2328,
+          0.0737,
+          0.0995
+        ],
+        "centroid_c": [
+          0.7527,
+          0.0,
+          0.0,
+          0.0,
+          0.0161,
+          0.6262,
+          0.0,
+          0.0,
+          0.1612,
+          0.1104,
+          0.0531,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_photo_illust",
+              "weight": 0.9584
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.2328
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7527
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6262
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.1612
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 30
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 27,
+          "L1_단일은닉": 2,
+          "L2_다중은닉": 1
+        },
+        "masking_mode_dist": {
+          "none": 27,
+          "open": 3
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0333,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.733,
+          "domains": {
+            "1": 16,
+            "2": 4,
+            "3": 3,
+            "4": 5,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-05",
+          "mock-2025-06-g1-06",
+          "mock-2025-10-g1-10"
+        ],
+        "member_ids": [
+          "kice-2028-sample-05",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-06",
+          "mock-2025-06-g1-21",
+          "mock-2025-09-g1-02",
+          "mock-2025-09-g1-03",
+          "mock-2025-10-g1-01",
+          "mock-2025-10-g1-06",
+          "mock-2025-10-g1-09",
+          "mock-2025-10-g1-10",
+          "mock-2025-10-g1-12",
+          "mock-2025-10-g1-13",
+          "mock-2026-03-g2-03",
+          "mock-2026-03-g2-04",
+          "mock-2026-03-g2-21",
+          "mock-2026-06-g1-01",
+          "mock-2026-06-g1-06",
+          "mock-2026-06-g2-04",
+          "mock-2026-09-g1-01",
+          "mock-2026-09-g1-13",
+          "mock-2026-09-g2-01",
+          "mock-2026-09-g2-12",
+          "mock-2026-10-g1-01",
+          "mock-2026-10-g1-02",
+          "mock-2026-10-g1-05",
+          "mock-2026-10-g1-13",
+          "mock-2026-10-g1-20",
+          "mock-2026-10-g2-01",
+          "mock-2026-10-g2-02",
+          "mock-2026-10-g2-16"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_03",
+        "label_ko": null,
+        "size": 27,
+        "share": 0.0941,
+        "tier_counts": {
+          "kice": 3,
+          "g2": 5,
+          "g1": 19
+        },
+        "centroid_b": [
+          0.0451,
+          0.011,
+          0.0,
+          0.0,
+          0.0,
+          0.9799,
+          0.026,
+          0.0,
+          0.0421,
+          0.1093,
+          0.1527
+        ],
+        "centroid_c": [
+          0.7453,
+          0.0,
+          0.0,
+          0.0,
+          0.0197,
+          0.62,
+          0.0,
+          0.0,
+          0.1811,
+          0.0342,
+          0.1571,
+          0.025,
+          0.0,
+          0.02
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9799
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1527
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7453
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.62
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.1811
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.1571
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 27
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 17,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 3,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 17,
+          "open": 7,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.037,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 14,
+          "domain_entropy_norm": 0.6146,
+          "domains": {
+            "1": 4,
+            "2": 17,
+            "3": 4,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-03",
+          "kice-2028-draft-02",
+          "mock-2025-09-g1-04"
+        ],
+        "member_ids": [
+          "kice-2028-draft-01",
+          "kice-2028-draft-02",
+          "kice-2028-sample-03",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-19",
+          "mock-2025-06-g1-20",
+          "mock-2025-09-g1-04",
+          "mock-2025-09-g1-13",
+          "mock-2025-09-g1-16",
+          "mock-2025-09-g1-19",
+          "mock-2025-10-g1-16",
+          "mock-2025-10-g1-18",
+          "mock-2025-10-g1-22",
+          "mock-2026-03-g2-05",
+          "mock-2026-06-g1-08",
+          "mock-2026-06-g2-01",
+          "mock-2026-06-g2-03",
+          "mock-2026-09-g1-03",
+          "mock-2026-09-g1-04",
+          "mock-2026-09-g1-06",
+          "mock-2026-09-g1-11",
+          "mock-2026-09-g1-25",
+          "mock-2026-10-g1-04",
+          "mock-2026-10-g1-16",
+          "mock-2026-10-g2-04",
+          "mock-2026-10-g2-12"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_04",
+        "label_ko": null,
+        "size": 25,
+        "share": 0.0871,
+        "tier_counts": {
+          "kice": 10,
+          "g2": 10,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.0349,
+          0.0201,
+          0.7762,
+          0.4993,
+          0.1526,
+          0.0763,
+          0.0805,
+          0.275,
+          0.0613,
+          0.0,
+          0.178
+        ],
+        "centroid_c": [
+          0.0,
+          0.672,
+          0.0,
+          0.0234,
+          0.3919,
+          0.1096,
+          0.4048,
+          0.0641,
+          0.3248,
+          0.1812,
+          0.162,
+          0.0208,
+          0.1993,
+          0.0977
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.7762
+            },
+            {
+              "dim": "fmt_graph_complex_grp",
+              "weight": 0.4993
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.275
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.178
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.672
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4048
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3919
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3248
+            },
+            {
+              "dim": "unk_axis_cond_nl_d",
+              "weight": 0.1993
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 24,
+          "inquiry_control": 1
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L3_복합연쇄": 7,
+          "L2_다중은닉": 5,
+          "L1_단일은닉": 3
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "matching": 6,
+          "hybrid": 5,
+          "open": 4
+        },
+        "mean_hops": 1.96,
+        "multi_synthesis_rate": 0.72,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 12,
+          "domain_entropy_norm": 0.8328,
+          "domains": {
+            "2": 1,
+            "3": 7,
+            "4": 6,
+            "5": 5,
+            "6": 6
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-18",
+          "mock-2026-10-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-draft-03",
+          "kice-2028-draft-07",
+          "kice-2028-draft-12",
+          "kice-2028-sample-06",
+          "kice-2028-sample-08",
+          "kice-2028-sample-09",
+          "kice-2028-sample-18",
+          "kice-2028-sample-20",
+          "kice-2028-sample-21",
+          "kice-2028-sample-25",
+          "mock-2025-09-g1-15",
+          "mock-2025-09-g1-23",
+          "mock-2025-10-g1-15",
+          "mock-2025-10-g1-21",
+          "mock-2026-03-g2-22",
+          "mock-2026-06-g2-08",
+          "mock-2026-06-g2-18",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g1-24",
+          "mock-2026-09-g2-09",
+          "mock-2026-09-g2-13",
+          "mock-2026-09-g2-21",
+          "mock-2026-09-g2-23",
+          "mock-2026-10-g2-13",
+          "mock-2026-10-g2-21"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_05",
+        "label_ko": null,
+        "size": 23,
+        "share": 0.0801,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 8,
+          "g1": 11
+        },
+        "centroid_b": [
+          0.1572,
+          0.0,
+          0.2394,
+          0.0,
+          0.0,
+          0.0,
+          0.2339,
+          0.8003,
+          0.4362,
+          0.1265,
+          0.1283
+        ],
+        "centroid_c": [
+          0.6427,
+          0.0,
+          0.0,
+          0.0,
+          0.2143,
+          0.0,
+          0.5346,
+          0.0,
+          0.1838,
+          0.2281,
+          0.3551,
+          0.0,
+          0.0485,
+          0.2022
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.8003
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.4362
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.2394
+            },
+            {
+              "dim": "fmt_photo_illust",
+              "weight": 0.2339
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6427
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5346
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.3551
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.2281
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2143
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 23
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 7,
+          "L2_다중은닉": 7,
+          "L3_복합연쇄": 7,
+          "L0_공개": 2
+        },
+        "masking_mode_dist": {
+          "matching": 10,
+          "hybrid": 6,
+          "open": 5,
+          "none": 2
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.4348,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 12,
+          "domain_entropy_norm": 0.6808,
+          "domains": {
+            "2": 4,
+            "3": 11,
+            "4": 6,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-draft-11",
+          "kice-2028-draft-10",
+          "mock-2026-10-g1-18"
+        ],
+        "member_ids": [
+          "kice-2028-draft-10",
+          "kice-2028-draft-11",
+          "kice-2028-sample-07",
+          "kice-2028-sample-15",
+          "mock-2025-06-g1-22",
+          "mock-2025-09-g1-17",
+          "mock-2025-10-g1-07",
+          "mock-2025-10-g1-11",
+          "mock-2025-10-g1-24",
+          "mock-2026-03-g2-02",
+          "mock-2026-03-g2-07",
+          "mock-2026-03-g2-08",
+          "mock-2026-03-g2-17",
+          "mock-2026-06-g1-13",
+          "mock-2026-06-g1-24",
+          "mock-2026-09-g1-21",
+          "mock-2026-09-g2-06",
+          "mock-2026-09-g2-18",
+          "mock-2026-10-g1-12",
+          "mock-2026-10-g1-14",
+          "mock-2026-10-g1-18",
+          "mock-2026-10-g2-07",
+          "mock-2026-10-g2-11"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_06",
+        "label_ko": null,
+        "size": 21,
+        "share": 0.0732,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 4,
+          "g1": 15
+        },
+        "centroid_b": [
+          0.7122,
+          0.2097,
+          0.1833,
+          0.1121,
+          0.1745,
+          0.0,
+          0.1737,
+          0.0,
+          0.1007,
+          0.5738,
+          0.0504
+        ],
+        "centroid_c": [
+          0.743,
+          0.0,
+          0.0,
+          0.0,
+          0.054,
+          0.6181,
+          0.0,
+          0.0,
+          0.1132,
+          0.1647,
+          0.1285,
+          0.0,
+          0.0,
+          0.0807
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.7122
+            },
+            {
+              "dim": "fmt_dialogue",
+              "weight": 0.5738
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.2097
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.1833
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.743
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6181
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.1647
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 21
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 13,
+          "L1_단일은닉": 5,
+          "L2_다중은닉": 2,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 13,
+          "open": 5,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0952,
+        "domain_spread": {
+          "n_domains": 6,
+          "n_standards": 15,
+          "domain_entropy_norm": 0.8886,
+          "domains": {
+            "1": 8,
+            "2": 4,
+            "3": 4,
+            "4": 2,
+            "5": 1,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-02",
+          "kice-2028-sample-01",
+          "mock-2025-10-g1-03"
+        ],
+        "member_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-07",
+          "mock-2025-09-g1-01",
+          "mock-2025-09-g1-12",
+          "mock-2025-09-g1-24",
+          "mock-2025-10-g1-03",
+          "mock-2025-10-g1-05",
+          "mock-2026-03-g2-11",
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g1-05",
+          "mock-2026-06-g1-14",
+          "mock-2026-06-g1-21",
+          "mock-2026-06-g2-06",
+          "mock-2026-09-g1-02",
+          "mock-2026-09-g1-09",
+          "mock-2026-09-g1-15",
+          "mock-2026-09-g1-17",
+          "mock-2026-09-g1-20",
+          "mock-2026-09-g2-05"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_07",
+        "label_ko": null,
+        "size": 19,
+        "share": 0.0662,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 9
+        },
+        "centroid_b": [
+          0.0653,
+          0.0377,
+          0.1265,
+          0.0,
+          0.0,
+          0.9319,
+          0.0,
+          0.0,
+          0.0,
+          0.0422,
+          0.3288
+        ],
+        "centroid_c": [
+          0.0,
+          0.6427,
+          0.0675,
+          0.0,
+          0.3565,
+          0.0374,
+          0.44,
+          0.1135,
+          0.2812,
+          0.0,
+          0.362,
+          0.1016,
+          0.1643,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9319
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.3288
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6427
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.44
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.362
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3565
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2812
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 17,
+          "quant_calc": 2
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 4,
+          "L0_공개": 3
+        },
+        "masking_mode_dist": {
+          "open": 7,
+          "matching": 5,
+          "hybrid": 4,
+          "none": 3
+        },
+        "mean_hops": 2.1579,
+        "multi_synthesis_rate": 0.6316,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 10,
+          "domain_entropy_norm": 0.6885,
+          "domains": {
+            "2": 9,
+            "3": 5,
+            "4": 3,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-22",
+          "kice-2028-sample-13",
+          "mock-2026-03-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-sample-12",
+          "kice-2028-sample-13",
+          "kice-2028-sample-17",
+          "kice-2028-sample-22",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-18",
+          "mock-2025-10-g1-08",
+          "mock-2025-10-g1-20",
+          "mock-2026-03-g2-13",
+          "mock-2026-03-g2-14",
+          "mock-2026-06-g1-11",
+          "mock-2026-06-g1-15",
+          "mock-2026-06-g1-22",
+          "mock-2026-10-g1-06",
+          "mock-2026-10-g1-24",
+          "mock-2026-10-g2-08",
+          "mock-2026-10-g2-10",
+          "mock-2026-10-g2-15",
+          "mock-2026-10-g2-22"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_08",
+        "label_ko": null,
+        "size": 18,
+        "share": 0.0627,
+        "tier_counts": {
+          "kice": 1,
+          "g2": 9,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.7775,
+          0.0,
+          0.0,
+          0.0,
+          0.5998,
+          0.0531,
+          0.0531,
+          0.0,
+          0.0,
+          0.0,
+          0.1735
+        ],
+        "centroid_c": [
+          0.6306,
+          0.0,
+          0.0,
+          0.0,
+          0.19,
+          0.0,
+          0.5246,
+          0.0,
+          0.1218,
+          0.0696,
+          0.5049,
+          0.0196,
+          0.0,
+          0.1266
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.7775
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.5998
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1735
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6306
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5246
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.5049
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.19
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 18
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L2_다중은닉": 6,
+          "L1_단일은닉": 4,
+          "L0_공개": 2
+        },
+        "masking_mode_dist": {
+          "matching": 9,
+          "open": 4,
+          "hybrid": 3,
+          "none": 2
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.3889,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.7526,
+          "domains": {
+            "2": 9,
+            "3": 3,
+            "4": 3,
+            "5": 1,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-draft-04",
+          "mock-2026-09-g2-10",
+          "mock-2026-06-g2-20"
+        ],
+        "member_ids": [
+          "kice-2028-draft-04",
+          "mock-2025-06-g1-12",
+          "mock-2025-06-g1-14",
+          "mock-2025-09-g1-10",
+          "mock-2025-09-g1-14",
+          "mock-2025-10-g1-14",
+          "mock-2026-03-g2-20",
+          "mock-2026-06-g1-17",
+          "mock-2026-06-g1-23",
+          "mock-2026-06-g2-02",
+          "mock-2026-06-g2-09",
+          "mock-2026-06-g2-20",
+          "mock-2026-06-g2-24",
+          "mock-2026-09-g1-10",
+          "mock-2026-09-g2-10",
+          "mock-2026-09-g2-22",
+          "mock-2026-10-g2-09",
+          "mock-2026-10-g2-18"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_09",
+        "label_ko": null,
+        "size": 16,
+        "share": 0.0557,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 10,
+          "g1": 4
+        },
+        "centroid_b": [
+          0.3315,
+          0.1914,
+          0.3267,
+          0.1682,
+          0.0,
+          0.6,
+          0.0793,
+          0.5452,
+          0.0,
+          0.1502,
+          0.1796
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.6524,
+          0.0,
+          0.2541,
+          0.0,
+          0.5149,
+          0.0278,
+          0.4605,
+          0.0507,
+          0.0,
+          0.1589,
+          0.0393,
+          0.0481
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.6
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.5452
+            },
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.3315
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.3267
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.6524
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5149
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.4605
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2541
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.1589
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 16
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 8,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 8,
+          "open": 7,
+          "matching": 1
+        },
+        "mean_hops": 2.0625,
+        "multi_synthesis_rate": 0.5,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.5488,
+          "domains": {
+            "1": 2,
+            "3": 7,
+            "5": 7
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-10",
+          "kice-2028-draft-08",
+          "mock-2026-09-g1-19"
+        ],
+        "member_ids": [
+          "kice-2028-draft-08",
+          "kice-2028-sample-10",
+          "mock-2025-10-g1-25",
+          "mock-2026-03-g2-15",
+          "mock-2026-03-g2-23",
+          "mock-2026-06-g1-03",
+          "mock-2026-06-g2-11",
+          "mock-2026-06-g2-19",
+          "mock-2026-06-g2-22",
+          "mock-2026-09-g1-19",
+          "mock-2026-09-g2-16",
+          "mock-2026-09-g2-17",
+          "mock-2026-09-g2-25",
+          "mock-2026-10-g1-25",
+          "mock-2026-10-g2-06",
+          "mock-2026-10-g2-23"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_10",
+        "label_ko": null,
+        "size": 15,
+        "share": 0.0523,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.8146,
+          0.0603,
+          0.0,
+          0.0,
+          0.529,
+          0.0481,
+          0.0481,
+          0.0,
+          0.1801,
+          0.0,
+          0.1263
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.0,
+          0.6907,
+          0.2541,
+          0.0871,
+          0.4874,
+          0.0,
+          0.2629,
+          0.2859,
+          0.1355,
+          0.0384,
+          0.0,
+          0.2062
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.8146
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.529
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.1801
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_inquiry_control",
+              "weight": 0.6907
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4874
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.2859
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2629
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2541
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "inquiry_control": 15
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 7,
+          "L0_공개": 5,
+          "L3_복합연쇄": 3
+        },
+        "masking_mode_dist": {
+          "open": 6,
+          "none": 5,
+          "hybrid": 3,
+          "matching": 1
+        },
+        "mean_hops": 1.8667,
+        "multi_synthesis_rate": 0.4667,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.7604,
+          "domains": {
+            "2": 5,
+            "3": 3,
+            "4": 3,
+            "5": 4
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-23",
+          "kice-2028-draft-05",
+          "mock-2026-03-g2-16"
+        ],
+        "member_ids": [
+          "kice-2028-draft-05",
+          "kice-2028-draft-09",
+          "kice-2028-sample-16",
+          "kice-2028-sample-23",
+          "mock-2025-09-g1-08",
+          "mock-2025-09-g1-20",
+          "mock-2025-10-g1-17",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-16",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g1-18",
+          "mock-2026-09-g2-11",
+          "mock-2026-09-g2-19",
+          "mock-2026-10-g1-17",
+          "mock-2026-10-g2-17"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_11",
+        "label_ko": null,
+        "size": 15,
+        "share": 0.0523,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 7,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "centroid_c": [
+          0.7484,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6226,
+          0.0,
+          0.0,
+          0.133,
+          0.1354,
+          0.1214,
+          0.0269,
+          0.0,
+          0.03
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_passage_d",
+              "weight": 1.0
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7484
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6226
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 15
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L1_단일은닉": 4,
+          "L2_다중은닉": 1
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "open": 5
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.8509,
+          "domains": {
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 5,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-06-g1-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-09-g1-23"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-05",
+          "mock-2025-06-g1-10",
+          "mock-2025-06-g1-25",
+          "mock-2026-03-g2-01",
+          "mock-2026-06-g1-04",
+          "mock-2026-06-g1-20",
+          "mock-2026-06-g2-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-06-g2-21",
+          "mock-2026-09-g1-23",
+          "mock-2026-09-g2-02",
+          "mock-2026-10-g1-19",
+          "mock-2026-10-g2-05",
+          "mock-2026-10-g2-14"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_12",
+        "label_ko": null,
+        "size": 14,
+        "share": 0.0488,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 5,
+          "g1": 9
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9982,
+          0.0423,
+          0.0,
+          0.0423
+        ],
+        "centroid_c": [
+          0.7372,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6133,
+          0.0,
+          0.0,
+          0.2516,
+          0.1058,
+          0.0763,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.9982
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7372
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6133
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2516
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 14
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 12,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 12,
+          "open": 2
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.688,
+          "domains": {
+            "1": 2,
+            "2": 7,
+            "3": 3,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-06-g1-09"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-23",
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-03-g2-10",
+          "mock-2026-06-g1-09",
+          "mock-2026-06-g1-19",
+          "mock-2026-06-g2-07",
+          "mock-2026-06-g2-10",
+          "mock-2026-06-g2-13",
+          "mock-2026-09-g1-05",
+          "mock-2026-09-g1-14",
+          "mock-2026-09-g2-03",
+          "mock-2026-10-g1-03",
+          "mock-2026-10-g1-07"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_13",
+        "label_ko": null,
+        "size": 13,
+        "share": 0.0453,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 3,
+          "g1": 10
+        },
+        "centroid_b": [
+          0.9315,
+          0.2942,
+          0.0,
+          0.0,
+          0.1127,
+          0.0,
+          0.0,
+          0.1747,
+          0.0,
+          0.0,
+          0.0507
+        ],
+        "centroid_c": [
+          0.0,
+          0.6726,
+          0.0,
+          0.0,
+          0.2503,
+          0.054,
+          0.2567,
+          0.2488,
+          0.3001,
+          0.0703,
+          0.4677,
+          0.0,
+          0.0903,
+          0.1797
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.9315
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.2942
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.1747
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6726
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4677
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3001
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.2567
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2503
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 13
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L2_다중은닉": 3,
+          "L0_공개": 2,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "hybrid": 5,
+          "open": 4,
+          "none": 2,
+          "matching": 2
+        },
+        "mean_hops": 2.3846,
+        "multi_synthesis_rate": 0.4615,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 10,
+          "domain_entropy_norm": 0.7435,
+          "domains": {
+            "1": 2,
+            "2": 3,
+            "3": 5,
+            "4": 3
+          }
+        },
+        "exemplar_ids": [
+          "mock-2026-10-g1-22",
+          "mock-2026-10-g1-10",
+          "mock-2026-09-g1-08"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-17",
+          "mock-2025-09-g1-22",
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-23",
+          "mock-2026-06-g1-02",
+          "mock-2026-06-g1-10",
+          "mock-2026-06-g2-14",
+          "mock-2026-09-g1-08",
+          "mock-2026-09-g2-07",
+          "mock-2026-09-g2-15",
+          "mock-2026-10-g1-10",
+          "mock-2026-10-g1-21",
+          "mock-2026-10-g1-22"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CAC_14",
+        "label_ko": null,
+        "size": 11,
+        "share": 0.0383,
+        "tier_counts": {
+          "kice": 4,
+          "g2": 6,
+          "g1": 1
+        },
+        "centroid_b": [
+          0.8573,
+          0.4042,
+          0.2127,
+          0.0555,
+          0.0,
+          0.1488,
+          0.0,
+          0.1571,
+          0.0641,
+          0.0,
+          0.0497
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.5945,
+          0.0,
+          0.263,
+          0.0,
+          0.0,
+          0.4945,
+          0.3836,
+          0.0348,
+          0.2337,
+          0.2812,
+          0.0,
+          0.2253
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.8573
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.4042
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.2127
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.1571
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.5945
+            },
+            {
+              "dim": "hops_3_d",
+              "weight": 0.4945
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3836
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.2812
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.263
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 11
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 8,
+          "L0_공개": 1,
+          "L2_다중은닉": 1,
+          "L1_단일은닉": 1
+        },
+        "masking_mode_dist": {
+          "open": 5,
+          "hybrid": 3,
+          "matching": 2,
+          "none": 1
+        },
+        "mean_hops": 3.0,
+        "multi_synthesis_rate": 0.5455,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 4,
+          "domain_entropy_norm": 0.5065,
+          "domains": {
+            "2": 2,
+            "3": 2,
+            "4": 7
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-24",
+          "kice-2028-draft-06",
+          "mock-2026-03-g2-25"
+        ],
+        "member_ids": [
+          "kice-2028-draft-06",
+          "kice-2028-sample-14",
+          "kice-2028-sample-19",
+          "kice-2028-sample-24",
+          "mock-2026-03-g2-24",
+          "mock-2026-03-g2-25",
+          "mock-2026-06-g2-23",
+          "mock-2026-09-g2-20",
+          "mock-2026-10-g1-23",
+          "mock-2026-10-g2-19",
+          "mock-2026-10-g2-25"
+        ],
+        "borrowing_notes": null
+      }
+    ],
+    "item_to_cluster": {
+      "kice-2028-draft-01": "CAC_03",
+      "kice-2028-draft-02": "CAC_03",
+      "kice-2028-draft-03": "CAC_04",
+      "kice-2028-draft-04": "CAC_08",
+      "kice-2028-draft-05": "CAC_10",
+      "kice-2028-draft-06": "CAC_14",
+      "kice-2028-draft-07": "CAC_04",
+      "kice-2028-draft-08": "CAC_09",
+      "kice-2028-draft-09": "CAC_10",
+      "kice-2028-draft-10": "CAC_05",
+      "kice-2028-draft-11": "CAC_05",
+      "kice-2028-draft-12": "CAC_04",
+      "kice-2028-sample-01": "CAC_06",
+      "kice-2028-sample-02": "CAC_06",
+      "kice-2028-sample-03": "CAC_03",
+      "kice-2028-sample-04": "CAC_01",
+      "kice-2028-sample-05": "CAC_02",
+      "kice-2028-sample-06": "CAC_04",
+      "kice-2028-sample-07": "CAC_05",
+      "kice-2028-sample-08": "CAC_04",
+      "kice-2028-sample-09": "CAC_04",
+      "kice-2028-sample-10": "CAC_09",
+      "kice-2028-sample-11": "CAC_01",
+      "kice-2028-sample-12": "CAC_07",
+      "kice-2028-sample-13": "CAC_07",
+      "kice-2028-sample-14": "CAC_14",
+      "kice-2028-sample-15": "CAC_05",
+      "kice-2028-sample-16": "CAC_10",
+      "kice-2028-sample-17": "CAC_07",
+      "kice-2028-sample-18": "CAC_04",
+      "kice-2028-sample-19": "CAC_14",
+      "kice-2028-sample-20": "CAC_04",
+      "kice-2028-sample-21": "CAC_04",
+      "kice-2028-sample-22": "CAC_07",
+      "kice-2028-sample-23": "CAC_10",
+      "kice-2028-sample-24": "CAC_14",
+      "kice-2028-sample-25": "CAC_04",
+      "mock-2025-06-g1-01": "CAC_06",
+      "mock-2025-06-g1-02": "CAC_02",
+      "mock-2025-06-g1-03": "CAC_11",
+      "mock-2025-06-g1-04": "CAC_03",
+      "mock-2025-06-g1-05": "CAC_11",
+      "mock-2025-06-g1-06": "CAC_02",
+      "mock-2025-06-g1-07": "CAC_06",
+      "mock-2025-06-g1-08": "CAC_03",
+      "mock-2025-06-g1-09": "CAC_07",
+      "mock-2025-06-g1-10": "CAC_11",
+      "mock-2025-06-g1-11": "CAC_01",
+      "mock-2025-06-g1-12": "CAC_08",
+      "mock-2025-06-g1-13": "CAC_01",
+      "mock-2025-06-g1-14": "CAC_08",
+      "mock-2025-06-g1-15": "CAC_01",
+      "mock-2025-06-g1-16": "CAC_01",
+      "mock-2025-06-g1-17": "CAC_13",
+      "mock-2025-06-g1-18": "CAC_07",
+      "mock-2025-06-g1-19": "CAC_03",
+      "mock-2025-06-g1-20": "CAC_03",
+      "mock-2025-06-g1-21": "CAC_02",
+      "mock-2025-06-g1-22": "CAC_05",
+      "mock-2025-06-g1-23": "CAC_12",
+      "mock-2025-06-g1-24": "CAC_01",
+      "mock-2025-06-g1-25": "CAC_11",
+      "mock-2025-09-g1-01": "CAC_06",
+      "mock-2025-09-g1-02": "CAC_02",
+      "mock-2025-09-g1-03": "CAC_02",
+      "mock-2025-09-g1-04": "CAC_03",
+      "mock-2025-09-g1-05": "CAC_12",
+      "mock-2025-09-g1-06": "CAC_01",
+      "mock-2025-09-g1-07": "CAC_01",
+      "mock-2025-09-g1-08": "CAC_10",
+      "mock-2025-09-g1-09": "CAC_01",
+      "mock-2025-09-g1-10": "CAC_08",
+      "mock-2025-09-g1-11": "CAC_01",
+      "mock-2025-09-g1-12": "CAC_06",
+      "mock-2025-09-g1-13": "CAC_03",
+      "mock-2025-09-g1-14": "CAC_08",
+      "mock-2025-09-g1-15": "CAC_04",
+      "mock-2025-09-g1-16": "CAC_03",
+      "mock-2025-09-g1-17": "CAC_05",
+      "mock-2025-09-g1-18": "CAC_01",
+      "mock-2025-09-g1-19": "CAC_03",
+      "mock-2025-09-g1-20": "CAC_10",
+      "mock-2025-09-g1-21": "CAC_01",
+      "mock-2025-09-g1-22": "CAC_13",
+      "mock-2025-09-g1-23": "CAC_04",
+      "mock-2025-09-g1-24": "CAC_06",
+      "mock-2025-09-g1-25": "CAC_13",
+      "mock-2025-10-g1-01": "CAC_02",
+      "mock-2025-10-g1-02": "CAC_01",
+      "mock-2025-10-g1-03": "CAC_06",
+      "mock-2025-10-g1-04": "CAC_12",
+      "mock-2025-10-g1-05": "CAC_06",
+      "mock-2025-10-g1-06": "CAC_02",
+      "mock-2025-10-g1-07": "CAC_05",
+      "mock-2025-10-g1-08": "CAC_07",
+      "mock-2025-10-g1-09": "CAC_02",
+      "mock-2025-10-g1-10": "CAC_02",
+      "mock-2025-10-g1-11": "CAC_05",
+      "mock-2025-10-g1-12": "CAC_02",
+      "mock-2025-10-g1-13": "CAC_02",
+      "mock-2025-10-g1-14": "CAC_08",
+      "mock-2025-10-g1-15": "CAC_04",
+      "mock-2025-10-g1-16": "CAC_03",
+      "mock-2025-10-g1-17": "CAC_10",
+      "mock-2025-10-g1-18": "CAC_03",
+      "mock-2025-10-g1-19": "CAC_01",
+      "mock-2025-10-g1-20": "CAC_07",
+      "mock-2025-10-g1-21": "CAC_04",
+      "mock-2025-10-g1-22": "CAC_03",
+      "mock-2025-10-g1-23": "CAC_13",
+      "mock-2025-10-g1-24": "CAC_05",
+      "mock-2025-10-g1-25": "CAC_09",
+      "mock-2026-03-g2-01": "CAC_11",
+      "mock-2026-03-g2-02": "CAC_05",
+      "mock-2026-03-g2-03": "CAC_02",
+      "mock-2026-03-g2-04": "CAC_02",
+      "mock-2026-03-g2-05": "CAC_03",
+      "mock-2026-03-g2-06": "CAC_01",
+      "mock-2026-03-g2-07": "CAC_05",
+      "mock-2026-03-g2-08": "CAC_05",
+      "mock-2026-03-g2-09": "CAC_10",
+      "mock-2026-03-g2-10": "CAC_12",
+      "mock-2026-03-g2-11": "CAC_06",
+      "mock-2026-03-g2-12": "CAC_01",
+      "mock-2026-03-g2-13": "CAC_07",
+      "mock-2026-03-g2-14": "CAC_07",
+      "mock-2026-03-g2-15": "CAC_09",
+      "mock-2026-03-g2-16": "CAC_10",
+      "mock-2026-03-g2-17": "CAC_05",
+      "mock-2026-03-g2-18": "CAC_10",
+      "mock-2026-03-g2-19": "CAC_06",
+      "mock-2026-03-g2-20": "CAC_08",
+      "mock-2026-03-g2-21": "CAC_02",
+      "mock-2026-03-g2-22": "CAC_04",
+      "mock-2026-03-g2-23": "CAC_09",
+      "mock-2026-03-g2-24": "CAC_14",
+      "mock-2026-03-g2-25": "CAC_14",
+      "mock-2026-06-g1-01": "CAC_02",
+      "mock-2026-06-g1-02": "CAC_13",
+      "mock-2026-06-g1-03": "CAC_09",
+      "mock-2026-06-g1-04": "CAC_11",
+      "mock-2026-06-g1-05": "CAC_06",
+      "mock-2026-06-g1-06": "CAC_02",
+      "mock-2026-06-g1-07": "CAC_01",
+      "mock-2026-06-g1-08": "CAC_03",
+      "mock-2026-06-g1-09": "CAC_12",
+      "mock-2026-06-g1-10": "CAC_13",
+      "mock-2026-06-g1-11": "CAC_07",
+      "mock-2026-06-g1-12": "CAC_01",
+      "mock-2026-06-g1-13": "CAC_05",
+      "mock-2026-06-g1-14": "CAC_06",
+      "mock-2026-06-g1-15": "CAC_07",
+      "mock-2026-06-g1-16": "CAC_01",
+      "mock-2026-06-g1-17": "CAC_08",
+      "mock-2026-06-g1-18": "CAC_10",
+      "mock-2026-06-g1-19": "CAC_12",
+      "mock-2026-06-g1-20": "CAC_11",
+      "mock-2026-06-g1-21": "CAC_06",
+      "mock-2026-06-g1-22": "CAC_07",
+      "mock-2026-06-g1-23": "CAC_08",
+      "mock-2026-06-g1-24": "CAC_05",
+      "mock-2026-06-g1-25": "CAC_01",
+      "mock-2026-06-g2-01": "CAC_03",
+      "mock-2026-06-g2-02": "CAC_08",
+      "mock-2026-06-g2-03": "CAC_03",
+      "mock-2026-06-g2-04": "CAC_02",
+      "mock-2026-06-g2-05": "CAC_11",
+      "mock-2026-06-g2-06": "CAC_06",
+      "mock-2026-06-g2-07": "CAC_12",
+      "mock-2026-06-g2-08": "CAC_04",
+      "mock-2026-06-g2-09": "CAC_08",
+      "mock-2026-06-g2-10": "CAC_12",
+      "mock-2026-06-g2-11": "CAC_09",
+      "mock-2026-06-g2-12": "CAC_01",
+      "mock-2026-06-g2-13": "CAC_12",
+      "mock-2026-06-g2-14": "CAC_13",
+      "mock-2026-06-g2-15": "CAC_01",
+      "mock-2026-06-g2-16": "CAC_11",
+      "mock-2026-06-g2-17": "CAC_01",
+      "mock-2026-06-g2-18": "CAC_04",
+      "mock-2026-06-g2-19": "CAC_09",
+      "mock-2026-06-g2-20": "CAC_08",
+      "mock-2026-06-g2-21": "CAC_11",
+      "mock-2026-06-g2-22": "CAC_09",
+      "mock-2026-06-g2-23": "CAC_14",
+      "mock-2026-06-g2-24": "CAC_08",
+      "mock-2026-06-g2-25": "CAC_04",
+      "mock-2026-09-g1-01": "CAC_02",
+      "mock-2026-09-g1-02": "CAC_06",
+      "mock-2026-09-g1-03": "CAC_03",
+      "mock-2026-09-g1-04": "CAC_03",
+      "mock-2026-09-g1-05": "CAC_12",
+      "mock-2026-09-g1-06": "CAC_03",
+      "mock-2026-09-g1-07": "CAC_01",
+      "mock-2026-09-g1-08": "CAC_13",
+      "mock-2026-09-g1-09": "CAC_06",
+      "mock-2026-09-g1-10": "CAC_08",
+      "mock-2026-09-g1-11": "CAC_03",
+      "mock-2026-09-g1-12": "CAC_01",
+      "mock-2026-09-g1-13": "CAC_02",
+      "mock-2026-09-g1-14": "CAC_12",
+      "mock-2026-09-g1-15": "CAC_06",
+      "mock-2026-09-g1-16": "CAC_01",
+      "mock-2026-09-g1-17": "CAC_06",
+      "mock-2026-09-g1-18": "CAC_01",
+      "mock-2026-09-g1-19": "CAC_09",
+      "mock-2026-09-g1-20": "CAC_06",
+      "mock-2026-09-g1-21": "CAC_05",
+      "mock-2026-09-g1-22": "CAC_01",
+      "mock-2026-09-g1-23": "CAC_11",
+      "mock-2026-09-g1-24": "CAC_04",
+      "mock-2026-09-g1-25": "CAC_03",
+      "mock-2026-09-g2-01": "CAC_02",
+      "mock-2026-09-g2-02": "CAC_11",
+      "mock-2026-09-g2-03": "CAC_12",
+      "mock-2026-09-g2-04": "CAC_01",
+      "mock-2026-09-g2-05": "CAC_06",
+      "mock-2026-09-g2-06": "CAC_05",
+      "mock-2026-09-g2-07": "CAC_13",
+      "mock-2026-09-g2-08": "CAC_01",
+      "mock-2026-09-g2-09": "CAC_04",
+      "mock-2026-09-g2-10": "CAC_08",
+      "mock-2026-09-g2-11": "CAC_10",
+      "mock-2026-09-g2-12": "CAC_02",
+      "mock-2026-09-g2-13": "CAC_04",
+      "mock-2026-09-g2-14": "CAC_01",
+      "mock-2026-09-g2-15": "CAC_13",
+      "mock-2026-09-g2-16": "CAC_09",
+      "mock-2026-09-g2-17": "CAC_09",
+      "mock-2026-09-g2-18": "CAC_05",
+      "mock-2026-09-g2-19": "CAC_10",
+      "mock-2026-09-g2-20": "CAC_14",
+      "mock-2026-09-g2-21": "CAC_04",
+      "mock-2026-09-g2-22": "CAC_08",
+      "mock-2026-09-g2-23": "CAC_04",
+      "mock-2026-09-g2-24": "CAC_01",
+      "mock-2026-09-g2-25": "CAC_09",
+      "mock-2026-10-g1-01": "CAC_02",
+      "mock-2026-10-g1-02": "CAC_02",
+      "mock-2026-10-g1-03": "CAC_12",
+      "mock-2026-10-g1-04": "CAC_03",
+      "mock-2026-10-g1-05": "CAC_02",
+      "mock-2026-10-g1-06": "CAC_07",
+      "mock-2026-10-g1-07": "CAC_12",
+      "mock-2026-10-g1-08": "CAC_01",
+      "mock-2026-10-g1-09": "CAC_01",
+      "mock-2026-10-g1-10": "CAC_13",
+      "mock-2026-10-g1-11": "CAC_01",
+      "mock-2026-10-g1-12": "CAC_05",
+      "mock-2026-10-g1-13": "CAC_02",
+      "mock-2026-10-g1-14": "CAC_05",
+      "mock-2026-10-g1-15": "CAC_01",
+      "mock-2026-10-g1-16": "CAC_03",
+      "mock-2026-10-g1-17": "CAC_10",
+      "mock-2026-10-g1-18": "CAC_05",
+      "mock-2026-10-g1-19": "CAC_11",
+      "mock-2026-10-g1-20": "CAC_02",
+      "mock-2026-10-g1-21": "CAC_13",
+      "mock-2026-10-g1-22": "CAC_13",
+      "mock-2026-10-g1-23": "CAC_14",
+      "mock-2026-10-g1-24": "CAC_07",
+      "mock-2026-10-g1-25": "CAC_09",
+      "mock-2026-10-g2-01": "CAC_02",
+      "mock-2026-10-g2-02": "CAC_02",
+      "mock-2026-10-g2-03": "CAC_01",
+      "mock-2026-10-g2-04": "CAC_03",
+      "mock-2026-10-g2-05": "CAC_11",
+      "mock-2026-10-g2-06": "CAC_09",
+      "mock-2026-10-g2-07": "CAC_05",
+      "mock-2026-10-g2-08": "CAC_07",
+      "mock-2026-10-g2-09": "CAC_08",
+      "mock-2026-10-g2-10": "CAC_07",
+      "mock-2026-10-g2-11": "CAC_05",
+      "mock-2026-10-g2-12": "CAC_03",
+      "mock-2026-10-g2-13": "CAC_04",
+      "mock-2026-10-g2-14": "CAC_11",
+      "mock-2026-10-g2-15": "CAC_07",
+      "mock-2026-10-g2-16": "CAC_02",
+      "mock-2026-10-g2-17": "CAC_10",
+      "mock-2026-10-g2-18": "CAC_08",
+      "mock-2026-10-g2-19": "CAC_14",
+      "mock-2026-10-g2-20": "CAC_01",
+      "mock-2026-10-g2-21": "CAC_04",
+      "mock-2026-10-g2-22": "CAC_07",
+      "mock-2026-10-g2-23": "CAC_09",
+      "mock-2026-10-g2-24": "CAC_01",
+      "mock-2026-10-g2-25": "CAC_14"
+    }
+  },
+  "candidate_b_2tier": {
+    "meta": {
+      "method": "candidate_b_2tier",
+      "description": "2-tier clustering: primary_pattern_4way split first, then Ward sub-clustering on 25D Block B+C",
+      "selected_k": 12,
+      "per_pattern": {
+        "concept": {
+          "n_items": 188,
+          "selected_sub_k": 6,
+          "sub_sizes": [
+            51,
+            41,
+            40,
+            27,
+            15,
+            14
+          ]
+        },
+        "data_trend": {
+          "n_items": 54,
+          "selected_sub_k": 3,
+          "sub_sizes": [
+            27,
+            14,
+            13
+          ]
+        },
+        "quant_calc": {
+          "n_items": 29,
+          "selected_sub_k": 2,
+          "sub_sizes": [
+            16,
+            13
+          ]
+        },
+        "inquiry_control": {
+          "n_items": 16,
+          "selected_sub_k": 1,
+          "sub_sizes": [
+            16
+          ]
+        }
+      }
+    },
+    "diagnostics": {
+      "n_clusters": 12,
+      "silhouette_cosine": 0.3081,
+      "min_size": 13,
+      "max_size": 51,
+      "max_share": 0.1777,
+      "n_tiny_lt5": 0,
+      "pattern_purity": 1.0,
+      "mean_domain_entropy_norm": 0.6887
+    },
+    "bc_weights": {
+      "block_b": 0.3,
+      "block_c": 0.7
+    },
+    "clusters": [
+      {
+        "cluster_id": "CB_CONCEPT_01",
+        "label_ko": null,
+        "size": 51,
+        "share": 0.1777,
+        "tier_counts": {
+          "kice": 3,
+          "g2": 13,
+          "g1": 35
+        },
+        "centroid_b": [
+          0.2991,
+          0.0772,
+          0.0901,
+          0.0412,
+          0.0642,
+          0.0801,
+          0.8637,
+          0.0,
+          0.2313,
+          0.2727,
+          0.1016
+        ],
+        "centroid_c": [
+          0.7505,
+          0.0,
+          0.0,
+          0.0,
+          0.0315,
+          0.6244,
+          0.0,
+          0.0,
+          0.1421,
+          0.1326,
+          0.0837,
+          0.0,
+          0.0,
+          0.0326
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_photo_illust",
+              "weight": 0.8637
+            },
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.2991
+            },
+            {
+              "dim": "fmt_dialogue",
+              "weight": 0.2727
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.2313
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7505
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6244
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 51
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 40,
+          "L1_단일은닉": 7,
+          "L2_다중은닉": 3,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 40,
+          "open": 8,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0588,
+        "domain_spread": {
+          "n_domains": 6,
+          "n_standards": 20,
+          "domain_entropy_norm": 0.8283,
+          "domains": {
+            "1": 24,
+            "2": 8,
+            "3": 7,
+            "4": 7,
+            "5": 3,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-05",
+          "kice-2028-sample-02",
+          "mock-2025-06-g1-06"
+        ],
+        "member_ids": [
+          "kice-2028-sample-01",
+          "kice-2028-sample-02",
+          "kice-2028-sample-05",
+          "mock-2025-06-g1-01",
+          "mock-2025-06-g1-02",
+          "mock-2025-06-g1-06",
+          "mock-2025-06-g1-07",
+          "mock-2025-06-g1-21",
+          "mock-2025-09-g1-01",
+          "mock-2025-09-g1-02",
+          "mock-2025-09-g1-03",
+          "mock-2025-09-g1-12",
+          "mock-2025-09-g1-24",
+          "mock-2025-10-g1-01",
+          "mock-2025-10-g1-03",
+          "mock-2025-10-g1-05",
+          "mock-2025-10-g1-06",
+          "mock-2025-10-g1-09",
+          "mock-2025-10-g1-10",
+          "mock-2025-10-g1-12",
+          "mock-2025-10-g1-13",
+          "mock-2026-03-g2-03",
+          "mock-2026-03-g2-04",
+          "mock-2026-03-g2-11",
+          "mock-2026-03-g2-19",
+          "mock-2026-03-g2-21",
+          "mock-2026-06-g1-01",
+          "mock-2026-06-g1-05",
+          "mock-2026-06-g1-06",
+          "mock-2026-06-g1-14",
+          "mock-2026-06-g1-21",
+          "mock-2026-06-g2-04",
+          "mock-2026-06-g2-06",
+          "mock-2026-09-g1-01",
+          "mock-2026-09-g1-02",
+          "mock-2026-09-g1-09",
+          "mock-2026-09-g1-13",
+          "mock-2026-09-g1-15",
+          "mock-2026-09-g1-17",
+          "mock-2026-09-g1-20",
+          "mock-2026-09-g2-01",
+          "mock-2026-09-g2-05",
+          "mock-2026-09-g2-12",
+          "mock-2026-10-g1-01",
+          "mock-2026-10-g1-02",
+          "mock-2026-10-g1-05",
+          "mock-2026-10-g1-13",
+          "mock-2026-10-g1-20",
+          "mock-2026-10-g2-01",
+          "mock-2026-10-g2-02",
+          "mock-2026-10-g2-16"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CONCEPT_02",
+        "label_ko": null,
+        "size": 41,
+        "share": 0.1429,
+        "tier_counts": {
+          "kice": 5,
+          "g2": 17,
+          "g1": 19
+        },
+        "centroid_b": [
+          0.6117,
+          0.0,
+          0.1584,
+          0.0,
+          0.3916,
+          0.0347,
+          0.1895,
+          0.5297,
+          0.2887,
+          0.0837,
+          0.1982
+        ],
+        "centroid_c": [
+          0.6421,
+          0.0,
+          0.0,
+          0.0,
+          0.2049,
+          0.0,
+          0.5342,
+          0.0,
+          0.1571,
+          0.158,
+          0.4257,
+          0.0089,
+          0.0269,
+          0.1695
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.6117
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.5297
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.3916
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.2887
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6421
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5342
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4257
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2049
+            },
+            {
+              "dim": "unk_relation_nl_d",
+              "weight": 0.1695
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 41
+        },
+        "puzzle_tier_dist": {
+          "L2_다중은닉": 13,
+          "L3_복합연쇄": 13,
+          "L1_단일은닉": 11,
+          "L0_공개": 4
+        },
+        "masking_mode_dist": {
+          "matching": 19,
+          "open": 9,
+          "hybrid": 9,
+          "none": 4
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.4146,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 18,
+          "domain_entropy_norm": 0.7828,
+          "domains": {
+            "2": 13,
+            "3": 14,
+            "4": 9,
+            "5": 3,
+            "6": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-15",
+          "kice-2028-draft-11",
+          "mock-2025-06-g1-22"
+        ],
+        "member_ids": [
+          "kice-2028-draft-04",
+          "kice-2028-draft-10",
+          "kice-2028-draft-11",
+          "kice-2028-sample-07",
+          "kice-2028-sample-15",
+          "mock-2025-06-g1-12",
+          "mock-2025-06-g1-14",
+          "mock-2025-06-g1-22",
+          "mock-2025-09-g1-10",
+          "mock-2025-09-g1-14",
+          "mock-2025-09-g1-17",
+          "mock-2025-10-g1-07",
+          "mock-2025-10-g1-11",
+          "mock-2025-10-g1-14",
+          "mock-2025-10-g1-24",
+          "mock-2026-03-g2-02",
+          "mock-2026-03-g2-07",
+          "mock-2026-03-g2-08",
+          "mock-2026-03-g2-17",
+          "mock-2026-03-g2-20",
+          "mock-2026-06-g1-13",
+          "mock-2026-06-g1-17",
+          "mock-2026-06-g1-23",
+          "mock-2026-06-g1-24",
+          "mock-2026-06-g2-02",
+          "mock-2026-06-g2-09",
+          "mock-2026-06-g2-20",
+          "mock-2026-06-g2-24",
+          "mock-2026-09-g1-10",
+          "mock-2026-09-g1-21",
+          "mock-2026-09-g2-06",
+          "mock-2026-09-g2-10",
+          "mock-2026-09-g2-18",
+          "mock-2026-09-g2-22",
+          "mock-2026-10-g1-12",
+          "mock-2026-10-g1-14",
+          "mock-2026-10-g1-18",
+          "mock-2026-10-g2-07",
+          "mock-2026-10-g2-09",
+          "mock-2026-10-g2-11",
+          "mock-2026-10-g2-18"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CONCEPT_03",
+        "label_ko": null,
+        "size": 40,
+        "share": 0.1394,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 12,
+          "g1": 26
+        },
+        "centroid_b": [
+          0.1432,
+          0.0284,
+          0.0335,
+          0.0139,
+          0.0,
+          0.9717,
+          0.0,
+          0.0,
+          0.016,
+          0.0,
+          0.1814
+        ],
+        "centroid_c": [
+          0.6472,
+          0.0,
+          0.0,
+          0.0,
+          0.1452,
+          0.0,
+          0.5384,
+          0.0,
+          0.2688,
+          0.0407,
+          0.4423,
+          0.0171,
+          0.0148,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9717
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1814
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.6472
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5384
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4423
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2688
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 40
+        },
+        "puzzle_tier_dist": {
+          "L2_다중은닉": 21,
+          "L0_공개": 10,
+          "L1_단일은닉": 7,
+          "L3_복합연쇄": 2
+        },
+        "masking_mode_dist": {
+          "matching": 18,
+          "open": 12,
+          "none": 10
+        },
+        "mean_hops": 2.0,
+        "multi_synthesis_rate": 0.3,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 9,
+          "domain_entropy_norm": 0.4336,
+          "domains": {
+            "2": 23,
+            "3": 16,
+            "4": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-11",
+          "kice-2028-sample-04",
+          "mock-2025-09-g1-06"
+        ],
+        "member_ids": [
+          "kice-2028-sample-04",
+          "kice-2028-sample-11",
+          "mock-2025-06-g1-11",
+          "mock-2025-06-g1-13",
+          "mock-2025-06-g1-15",
+          "mock-2025-06-g1-16",
+          "mock-2025-06-g1-24",
+          "mock-2025-09-g1-06",
+          "mock-2025-09-g1-07",
+          "mock-2025-09-g1-09",
+          "mock-2025-09-g1-11",
+          "mock-2025-09-g1-18",
+          "mock-2025-09-g1-21",
+          "mock-2025-10-g1-02",
+          "mock-2025-10-g1-19",
+          "mock-2026-03-g2-06",
+          "mock-2026-03-g2-12",
+          "mock-2026-06-g1-07",
+          "mock-2026-06-g1-12",
+          "mock-2026-06-g1-16",
+          "mock-2026-06-g1-25",
+          "mock-2026-06-g2-12",
+          "mock-2026-06-g2-15",
+          "mock-2026-06-g2-17",
+          "mock-2026-09-g1-07",
+          "mock-2026-09-g1-12",
+          "mock-2026-09-g1-16",
+          "mock-2026-09-g1-18",
+          "mock-2026-09-g1-22",
+          "mock-2026-09-g2-04",
+          "mock-2026-09-g2-08",
+          "mock-2026-09-g2-14",
+          "mock-2026-09-g2-24",
+          "mock-2026-10-g1-08",
+          "mock-2026-10-g1-09",
+          "mock-2026-10-g1-11",
+          "mock-2026-10-g1-15",
+          "mock-2026-10-g2-03",
+          "mock-2026-10-g2-20",
+          "mock-2026-10-g2-24"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CONCEPT_04",
+        "label_ko": null,
+        "size": 27,
+        "share": 0.0941,
+        "tier_counts": {
+          "kice": 3,
+          "g2": 5,
+          "g1": 19
+        },
+        "centroid_b": [
+          0.0451,
+          0.011,
+          0.0,
+          0.0,
+          0.0,
+          0.9799,
+          0.026,
+          0.0,
+          0.0421,
+          0.1093,
+          0.1527
+        ],
+        "centroid_c": [
+          0.7453,
+          0.0,
+          0.0,
+          0.0,
+          0.0197,
+          0.62,
+          0.0,
+          0.0,
+          0.1811,
+          0.0342,
+          0.1571,
+          0.025,
+          0.0,
+          0.02
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.9799
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.1527
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7453
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.62
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.1811
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.1571
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 27
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 17,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 3,
+          "L3_복합연쇄": 1
+        },
+        "masking_mode_dist": {
+          "none": 17,
+          "open": 7,
+          "matching": 2,
+          "hybrid": 1
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.037,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 14,
+          "domain_entropy_norm": 0.6146,
+          "domains": {
+            "1": 4,
+            "2": 17,
+            "3": 4,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-03",
+          "kice-2028-draft-02",
+          "mock-2025-09-g1-04"
+        ],
+        "member_ids": [
+          "kice-2028-draft-01",
+          "kice-2028-draft-02",
+          "kice-2028-sample-03",
+          "mock-2025-06-g1-04",
+          "mock-2025-06-g1-08",
+          "mock-2025-06-g1-19",
+          "mock-2025-06-g1-20",
+          "mock-2025-09-g1-04",
+          "mock-2025-09-g1-13",
+          "mock-2025-09-g1-16",
+          "mock-2025-09-g1-19",
+          "mock-2025-10-g1-16",
+          "mock-2025-10-g1-18",
+          "mock-2025-10-g1-22",
+          "mock-2026-03-g2-05",
+          "mock-2026-06-g1-08",
+          "mock-2026-06-g2-01",
+          "mock-2026-06-g2-03",
+          "mock-2026-09-g1-03",
+          "mock-2026-09-g1-04",
+          "mock-2026-09-g1-06",
+          "mock-2026-09-g1-11",
+          "mock-2026-09-g1-25",
+          "mock-2026-10-g1-04",
+          "mock-2026-10-g1-16",
+          "mock-2026-10-g2-04",
+          "mock-2026-10-g2-12"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_DATA_01",
+        "label_ko": null,
+        "size": 27,
+        "share": 0.0941,
+        "tier_counts": {
+          "kice": 10,
+          "g2": 12,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.0326,
+          0.0188,
+          0.8111,
+          0.4397,
+          0.1049,
+          0.184,
+          0.0752,
+          0.2568,
+          0.0573,
+          0.0,
+          0.1663
+        ],
+        "centroid_c": [
+          0.0,
+          0.6829,
+          0.0,
+          0.0,
+          0.3987,
+          0.0995,
+          0.4104,
+          0.0582,
+          0.2965,
+          0.1496,
+          0.185,
+          0.0189,
+          0.2057,
+          0.0762
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.8111
+            },
+            {
+              "dim": "fmt_graph_complex_grp",
+              "weight": 0.4397
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.2568
+            },
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.184
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6829
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4104
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3987
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2965
+            },
+            {
+              "dim": "unk_axis_cond_nl_d",
+              "weight": 0.2057
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 27
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L3_복합연쇄": 7,
+          "L2_다중은닉": 6,
+          "L1_단일은닉": 4
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "matching": 8,
+          "open": 5,
+          "hybrid": 4
+        },
+        "mean_hops": 1.963,
+        "multi_synthesis_rate": 0.7407,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 13,
+          "domain_entropy_norm": 0.8485,
+          "domains": {
+            "2": 2,
+            "3": 8,
+            "4": 7,
+            "5": 4,
+            "6": 6
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-06",
+          "kice-2028-sample-08",
+          "mock-2026-10-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-draft-03",
+          "kice-2028-draft-12",
+          "kice-2028-sample-06",
+          "kice-2028-sample-08",
+          "kice-2028-sample-09",
+          "kice-2028-sample-13",
+          "kice-2028-sample-18",
+          "kice-2028-sample-20",
+          "kice-2028-sample-21",
+          "kice-2028-sample-25",
+          "mock-2025-09-g1-15",
+          "mock-2025-09-g1-23",
+          "mock-2025-10-g1-15",
+          "mock-2025-10-g1-21",
+          "mock-2026-03-g2-14",
+          "mock-2026-03-g2-22",
+          "mock-2026-06-g2-08",
+          "mock-2026-06-g2-18",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g1-24",
+          "mock-2026-09-g2-09",
+          "mock-2026-09-g2-13",
+          "mock-2026-09-g2-21",
+          "mock-2026-09-g2-23",
+          "mock-2026-10-g2-13",
+          "mock-2026-10-g2-21",
+          "mock-2026-10-g2-22"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CALC_01",
+        "label_ko": null,
+        "size": 16,
+        "share": 0.0557,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 10,
+          "g1": 4
+        },
+        "centroid_b": [
+          0.3315,
+          0.1914,
+          0.3267,
+          0.1682,
+          0.0,
+          0.6,
+          0.0793,
+          0.5452,
+          0.0,
+          0.1502,
+          0.1796
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.6524,
+          0.0,
+          0.2541,
+          0.0,
+          0.5149,
+          0.0278,
+          0.4605,
+          0.0507,
+          0.0,
+          0.1589,
+          0.0393,
+          0.0481
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.6
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.5452
+            },
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.3315
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.3267
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.6524
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.5149
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.4605
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2541
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.1589
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 16
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 8,
+          "L1_단일은닉": 6,
+          "L2_다중은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 8,
+          "open": 7,
+          "matching": 1
+        },
+        "mean_hops": 2.0625,
+        "multi_synthesis_rate": 0.5,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.5488,
+          "domains": {
+            "1": 2,
+            "3": 7,
+            "5": 7
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-10",
+          "kice-2028-draft-08",
+          "mock-2026-09-g1-19"
+        ],
+        "member_ids": [
+          "kice-2028-draft-08",
+          "kice-2028-sample-10",
+          "mock-2025-10-g1-25",
+          "mock-2026-03-g2-15",
+          "mock-2026-03-g2-23",
+          "mock-2026-06-g1-03",
+          "mock-2026-06-g2-11",
+          "mock-2026-06-g2-19",
+          "mock-2026-06-g2-22",
+          "mock-2026-09-g1-19",
+          "mock-2026-09-g2-16",
+          "mock-2026-09-g2-17",
+          "mock-2026-09-g2-25",
+          "mock-2026-10-g1-25",
+          "mock-2026-10-g2-06",
+          "mock-2026-10-g2-23"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_INQ_01",
+        "label_ko": null,
+        "size": 16,
+        "share": 0.0557,
+        "tier_counts": {
+          "kice": 5,
+          "g2": 6,
+          "g1": 5
+        },
+        "centroid_b": [
+          0.7855,
+          0.0582,
+          0.0434,
+          0.0434,
+          0.5715,
+          0.0464,
+          0.0464,
+          0.0,
+          0.1736,
+          0.0,
+          0.1218
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.0,
+          0.6813,
+          0.2667,
+          0.0816,
+          0.4852,
+          0.0,
+          0.2706,
+          0.2921,
+          0.1269,
+          0.0359,
+          0.0325,
+          0.2134
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.7855
+            },
+            {
+              "dim": "fmt_exp_setup",
+              "weight": 0.5715
+            },
+            {
+              "dim": "fmt_passage_d",
+              "weight": 0.1736
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_inquiry_control",
+              "weight": 0.6813
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4852
+            },
+            {
+              "dim": "demand_causal_predict_d",
+              "weight": 0.2921
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2706
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2667
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "inquiry_control": 16
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 7,
+          "L0_공개": 5,
+          "L3_복합연쇄": 4
+        },
+        "masking_mode_dist": {
+          "open": 6,
+          "none": 5,
+          "hybrid": 4,
+          "matching": 1
+        },
+        "mean_hops": 1.875,
+        "multi_synthesis_rate": 0.5,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 8,
+          "domain_entropy_norm": 0.7561,
+          "domains": {
+            "2": 5,
+            "3": 3,
+            "4": 3,
+            "5": 5
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-23",
+          "kice-2028-draft-05",
+          "mock-2026-03-g2-16"
+        ],
+        "member_ids": [
+          "kice-2028-draft-05",
+          "kice-2028-draft-07",
+          "kice-2028-draft-09",
+          "kice-2028-sample-16",
+          "kice-2028-sample-23",
+          "mock-2025-09-g1-08",
+          "mock-2025-09-g1-20",
+          "mock-2025-10-g1-17",
+          "mock-2026-03-g2-09",
+          "mock-2026-03-g2-16",
+          "mock-2026-03-g2-18",
+          "mock-2026-06-g1-18",
+          "mock-2026-09-g2-11",
+          "mock-2026-09-g2-19",
+          "mock-2026-10-g1-17",
+          "mock-2026-10-g2-17"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CONCEPT_05",
+        "label_ko": null,
+        "size": 15,
+        "share": 0.0523,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 7,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "centroid_c": [
+          0.7484,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6226,
+          0.0,
+          0.0,
+          0.133,
+          0.1354,
+          0.1214,
+          0.0269,
+          0.0,
+          0.03
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_passage_d",
+              "weight": 1.0
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7484
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6226
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 15
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 10,
+          "L1_단일은닉": 4,
+          "L2_다중은닉": 1
+        },
+        "masking_mode_dist": {
+          "none": 10,
+          "open": 5
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 5,
+          "n_standards": 11,
+          "domain_entropy_norm": 0.8509,
+          "domains": {
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 5,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-06-g1-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-09-g1-23"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-03",
+          "mock-2025-06-g1-05",
+          "mock-2025-06-g1-10",
+          "mock-2025-06-g1-25",
+          "mock-2026-03-g2-01",
+          "mock-2026-06-g1-04",
+          "mock-2026-06-g1-20",
+          "mock-2026-06-g2-05",
+          "mock-2026-06-g2-16",
+          "mock-2026-06-g2-21",
+          "mock-2026-09-g1-23",
+          "mock-2026-09-g2-02",
+          "mock-2026-10-g1-19",
+          "mock-2026-10-g2-05",
+          "mock-2026-10-g2-14"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CONCEPT_06",
+        "label_ko": null,
+        "size": 14,
+        "share": 0.0488,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 5,
+          "g1": 9
+        },
+        "centroid_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9982,
+          0.0423,
+          0.0,
+          0.0423
+        ],
+        "centroid_c": [
+          0.7372,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6133,
+          0.0,
+          0.0,
+          0.2516,
+          0.1058,
+          0.0763,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.9982
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_concept",
+              "weight": 0.7372
+            },
+            {
+              "dim": "hops_1_d",
+              "weight": 0.6133
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.2516
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "concept": 14
+        },
+        "puzzle_tier_dist": {
+          "L0_공개": 12,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "none": 12,
+          "open": 2
+        },
+        "mean_hops": 1.0,
+        "multi_synthesis_rate": 0.0,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.688,
+          "domains": {
+            "1": 2,
+            "2": 7,
+            "3": 3,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-06-g1-09"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-23",
+          "mock-2025-09-g1-05",
+          "mock-2025-10-g1-04",
+          "mock-2026-03-g2-10",
+          "mock-2026-06-g1-09",
+          "mock-2026-06-g1-19",
+          "mock-2026-06-g2-07",
+          "mock-2026-06-g2-10",
+          "mock-2026-06-g2-13",
+          "mock-2026-09-g1-05",
+          "mock-2026-09-g1-14",
+          "mock-2026-09-g2-03",
+          "mock-2026-10-g1-03",
+          "mock-2026-10-g1-07"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_DATA_02",
+        "label_ko": null,
+        "size": 14,
+        "share": 0.0488,
+        "tier_counts": {
+          "kice": 2,
+          "g2": 4,
+          "g1": 8
+        },
+        "centroid_b": [
+          0.0853,
+          0.0493,
+          0.0,
+          0.0,
+          0.0,
+          0.896,
+          0.0,
+          0.0,
+          0.0,
+          0.0551,
+          0.4294
+        ],
+        "centroid_c": [
+          0.0,
+          0.6976,
+          0.0,
+          0.0,
+          0.3487,
+          0.0486,
+          0.4183,
+          0.1134,
+          0.3051,
+          0.0,
+          0.2956,
+          0.066,
+          0.1289,
+          0.0
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.896
+            },
+            {
+              "dim": "has_same_type_multi_panel_d",
+              "weight": 0.4294
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6976
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.4183
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.3487
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3051
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.2956
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 14
+        },
+        "puzzle_tier_dist": {
+          "L1_단일은닉": 5,
+          "L2_다중은닉": 3,
+          "L3_복합연쇄": 3,
+          "L0_공개": 3
+        },
+        "masking_mode_dist": {
+          "open": 5,
+          "matching": 3,
+          "hybrid": 3,
+          "none": 3
+        },
+        "mean_hops": 2.1429,
+        "multi_synthesis_rate": 0.6429,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 7,
+          "domain_entropy_norm": 0.6535,
+          "domains": {
+            "2": 7,
+            "3": 4,
+            "4": 1,
+            "5": 2
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-sample-17",
+          "kice-2028-sample-22",
+          "mock-2026-03-g2-13"
+        ],
+        "member_ids": [
+          "kice-2028-sample-17",
+          "kice-2028-sample-22",
+          "mock-2025-06-g1-09",
+          "mock-2025-06-g1-18",
+          "mock-2025-10-g1-08",
+          "mock-2025-10-g1-20",
+          "mock-2026-03-g2-13",
+          "mock-2026-06-g1-11",
+          "mock-2026-06-g1-22",
+          "mock-2026-10-g1-06",
+          "mock-2026-10-g1-24",
+          "mock-2026-10-g2-08",
+          "mock-2026-10-g2-10",
+          "mock-2026-10-g2-15"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_CALC_02",
+        "label_ko": null,
+        "size": 13,
+        "share": 0.0453,
+        "tier_counts": {
+          "kice": 5,
+          "g2": 6,
+          "g1": 2
+        },
+        "centroid_b": [
+          0.8117,
+          0.3827,
+          0.2013,
+          0.0526,
+          0.0,
+          0.3513,
+          0.0,
+          0.1488,
+          0.0607,
+          0.0,
+          0.047
+        ],
+        "centroid_c": [
+          0.0,
+          0.0,
+          0.6062,
+          0.0,
+          0.228,
+          0.0,
+          0.0404,
+          0.4639,
+          0.3624,
+          0.0301,
+          0.3096,
+          0.3122,
+          0.0,
+          0.1953
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.8117
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.3827
+            },
+            {
+              "dim": "fmt_model_spatial",
+              "weight": 0.3513
+            },
+            {
+              "dim": "fmt_graph_grp",
+              "weight": 0.2013
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_quant_calc",
+              "weight": 0.6062
+            },
+            {
+              "dim": "hops_3_d",
+              "weight": 0.4639
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3624
+            },
+            {
+              "dim": "unk_value_nl_d",
+              "weight": 0.3122
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.3096
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "quant_calc": 13
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 10,
+          "L0_공개": 1,
+          "L2_다중은닉": 1,
+          "L1_단일은닉": 1
+        },
+        "masking_mode_dist": {
+          "open": 6,
+          "hybrid": 4,
+          "matching": 2,
+          "none": 1
+        },
+        "mean_hops": 2.9231,
+        "multi_synthesis_rate": 0.4615,
+        "domain_spread": {
+          "n_domains": 3,
+          "n_standards": 5,
+          "domain_entropy_norm": 0.5163,
+          "domains": {
+            "2": 3,
+            "3": 2,
+            "4": 8
+          }
+        },
+        "exemplar_ids": [
+          "kice-2028-draft-06",
+          "kice-2028-sample-19",
+          "mock-2026-03-g2-25"
+        ],
+        "member_ids": [
+          "kice-2028-draft-06",
+          "kice-2028-sample-12",
+          "kice-2028-sample-14",
+          "kice-2028-sample-19",
+          "kice-2028-sample-24",
+          "mock-2026-03-g2-24",
+          "mock-2026-03-g2-25",
+          "mock-2026-06-g1-15",
+          "mock-2026-06-g2-23",
+          "mock-2026-09-g2-20",
+          "mock-2026-10-g1-23",
+          "mock-2026-10-g2-19",
+          "mock-2026-10-g2-25"
+        ],
+        "borrowing_notes": null
+      },
+      {
+        "cluster_id": "CB_DATA_03",
+        "label_ko": null,
+        "size": 13,
+        "share": 0.0453,
+        "tier_counts": {
+          "kice": 0,
+          "g2": 3,
+          "g1": 10
+        },
+        "centroid_b": [
+          0.9315,
+          0.2942,
+          0.0,
+          0.0,
+          0.1127,
+          0.0,
+          0.0,
+          0.1747,
+          0.0,
+          0.0,
+          0.0507
+        ],
+        "centroid_c": [
+          0.0,
+          0.6726,
+          0.0,
+          0.0,
+          0.2503,
+          0.054,
+          0.2567,
+          0.2488,
+          0.3001,
+          0.0703,
+          0.4677,
+          0.0,
+          0.0903,
+          0.1797
+        ],
+        "signature_features": {
+          "block_b": [
+            {
+              "dim": "fmt_table_grp",
+              "weight": 0.9315
+            },
+            {
+              "dim": "fmt_table_numeric_grp",
+              "weight": 0.2942
+            },
+            {
+              "dim": "fmt_process_schema",
+              "weight": 0.1747
+            }
+          ],
+          "block_c": [
+            {
+              "dim": "pat_data_trend",
+              "weight": 0.6726
+            },
+            {
+              "dim": "unk_entity_nl_d",
+              "weight": 0.4677
+            },
+            {
+              "dim": "demand_quant_compare_d",
+              "weight": 0.3001
+            },
+            {
+              "dim": "hops_2_d",
+              "weight": 0.2567
+            },
+            {
+              "dim": "solve_multi_synthesis",
+              "weight": 0.2503
+            }
+          ]
+        },
+        "dominant_patterns": {
+          "data_trend": 13
+        },
+        "puzzle_tier_dist": {
+          "L3_복합연쇄": 6,
+          "L2_다중은닉": 3,
+          "L0_공개": 2,
+          "L1_단일은닉": 2
+        },
+        "masking_mode_dist": {
+          "hybrid": 5,
+          "open": 4,
+          "none": 2,
+          "matching": 2
+        },
+        "mean_hops": 2.3846,
+        "multi_synthesis_rate": 0.4615,
+        "domain_spread": {
+          "n_domains": 4,
+          "n_standards": 10,
+          "domain_entropy_norm": 0.7435,
+          "domains": {
+            "1": 2,
+            "2": 3,
+            "3": 5,
+            "4": 3
+          }
+        },
+        "exemplar_ids": [
+          "mock-2026-10-g1-22",
+          "mock-2026-10-g1-10",
+          "mock-2026-09-g1-08"
+        ],
+        "member_ids": [
+          "mock-2025-06-g1-17",
+          "mock-2025-09-g1-22",
+          "mock-2025-09-g1-25",
+          "mock-2025-10-g1-23",
+          "mock-2026-06-g1-02",
+          "mock-2026-06-g1-10",
+          "mock-2026-06-g2-14",
+          "mock-2026-09-g1-08",
+          "mock-2026-09-g2-07",
+          "mock-2026-09-g2-15",
+          "mock-2026-10-g1-10",
+          "mock-2026-10-g1-21",
+          "mock-2026-10-g1-22"
+        ],
+        "borrowing_notes": null
+      }
+    ],
+    "item_to_cluster": {
+      "kice-2028-draft-01": "CB_CONCEPT_04",
+      "kice-2028-draft-02": "CB_CONCEPT_04",
+      "kice-2028-draft-03": "CB_DATA_01",
+      "kice-2028-draft-04": "CB_CONCEPT_02",
+      "kice-2028-draft-05": "CB_INQ_01",
+      "kice-2028-draft-06": "CB_CALC_02",
+      "kice-2028-draft-07": "CB_INQ_01",
+      "kice-2028-draft-08": "CB_CALC_01",
+      "kice-2028-draft-09": "CB_INQ_01",
+      "kice-2028-draft-10": "CB_CONCEPT_02",
+      "kice-2028-draft-11": "CB_CONCEPT_02",
+      "kice-2028-draft-12": "CB_DATA_01",
+      "kice-2028-sample-01": "CB_CONCEPT_01",
+      "kice-2028-sample-02": "CB_CONCEPT_01",
+      "kice-2028-sample-03": "CB_CONCEPT_04",
+      "kice-2028-sample-04": "CB_CONCEPT_03",
+      "kice-2028-sample-05": "CB_CONCEPT_01",
+      "kice-2028-sample-06": "CB_DATA_01",
+      "kice-2028-sample-07": "CB_CONCEPT_02",
+      "kice-2028-sample-08": "CB_DATA_01",
+      "kice-2028-sample-09": "CB_DATA_01",
+      "kice-2028-sample-10": "CB_CALC_01",
+      "kice-2028-sample-11": "CB_CONCEPT_03",
+      "kice-2028-sample-12": "CB_CALC_02",
+      "kice-2028-sample-13": "CB_DATA_01",
+      "kice-2028-sample-14": "CB_CALC_02",
+      "kice-2028-sample-15": "CB_CONCEPT_02",
+      "kice-2028-sample-16": "CB_INQ_01",
+      "kice-2028-sample-17": "CB_DATA_02",
+      "kice-2028-sample-18": "CB_DATA_01",
+      "kice-2028-sample-19": "CB_CALC_02",
+      "kice-2028-sample-20": "CB_DATA_01",
+      "kice-2028-sample-21": "CB_DATA_01",
+      "kice-2028-sample-22": "CB_DATA_02",
+      "kice-2028-sample-23": "CB_INQ_01",
+      "kice-2028-sample-24": "CB_CALC_02",
+      "kice-2028-sample-25": "CB_DATA_01",
+      "mock-2025-06-g1-01": "CB_CONCEPT_01",
+      "mock-2025-06-g1-02": "CB_CONCEPT_01",
+      "mock-2025-06-g1-03": "CB_CONCEPT_05",
+      "mock-2025-06-g1-04": "CB_CONCEPT_04",
+      "mock-2025-06-g1-05": "CB_CONCEPT_05",
+      "mock-2025-06-g1-06": "CB_CONCEPT_01",
+      "mock-2025-06-g1-07": "CB_CONCEPT_01",
+      "mock-2025-06-g1-08": "CB_CONCEPT_04",
+      "mock-2025-06-g1-09": "CB_DATA_02",
+      "mock-2025-06-g1-10": "CB_CONCEPT_05",
+      "mock-2025-06-g1-11": "CB_CONCEPT_03",
+      "mock-2025-06-g1-12": "CB_CONCEPT_02",
+      "mock-2025-06-g1-13": "CB_CONCEPT_03",
+      "mock-2025-06-g1-14": "CB_CONCEPT_02",
+      "mock-2025-06-g1-15": "CB_CONCEPT_03",
+      "mock-2025-06-g1-16": "CB_CONCEPT_03",
+      "mock-2025-06-g1-17": "CB_DATA_03",
+      "mock-2025-06-g1-18": "CB_DATA_02",
+      "mock-2025-06-g1-19": "CB_CONCEPT_04",
+      "mock-2025-06-g1-20": "CB_CONCEPT_04",
+      "mock-2025-06-g1-21": "CB_CONCEPT_01",
+      "mock-2025-06-g1-22": "CB_CONCEPT_02",
+      "mock-2025-06-g1-23": "CB_CONCEPT_06",
+      "mock-2025-06-g1-24": "CB_CONCEPT_03",
+      "mock-2025-06-g1-25": "CB_CONCEPT_05",
+      "mock-2025-09-g1-01": "CB_CONCEPT_01",
+      "mock-2025-09-g1-02": "CB_CONCEPT_01",
+      "mock-2025-09-g1-03": "CB_CONCEPT_01",
+      "mock-2025-09-g1-04": "CB_CONCEPT_04",
+      "mock-2025-09-g1-05": "CB_CONCEPT_06",
+      "mock-2025-09-g1-06": "CB_CONCEPT_03",
+      "mock-2025-09-g1-07": "CB_CONCEPT_03",
+      "mock-2025-09-g1-08": "CB_INQ_01",
+      "mock-2025-09-g1-09": "CB_CONCEPT_03",
+      "mock-2025-09-g1-10": "CB_CONCEPT_02",
+      "mock-2025-09-g1-11": "CB_CONCEPT_03",
+      "mock-2025-09-g1-12": "CB_CONCEPT_01",
+      "mock-2025-09-g1-13": "CB_CONCEPT_04",
+      "mock-2025-09-g1-14": "CB_CONCEPT_02",
+      "mock-2025-09-g1-15": "CB_DATA_01",
+      "mock-2025-09-g1-16": "CB_CONCEPT_04",
+      "mock-2025-09-g1-17": "CB_CONCEPT_02",
+      "mock-2025-09-g1-18": "CB_CONCEPT_03",
+      "mock-2025-09-g1-19": "CB_CONCEPT_04",
+      "mock-2025-09-g1-20": "CB_INQ_01",
+      "mock-2025-09-g1-21": "CB_CONCEPT_03",
+      "mock-2025-09-g1-22": "CB_DATA_03",
+      "mock-2025-09-g1-23": "CB_DATA_01",
+      "mock-2025-09-g1-24": "CB_CONCEPT_01",
+      "mock-2025-09-g1-25": "CB_DATA_03",
+      "mock-2025-10-g1-01": "CB_CONCEPT_01",
+      "mock-2025-10-g1-02": "CB_CONCEPT_03",
+      "mock-2025-10-g1-03": "CB_CONCEPT_01",
+      "mock-2025-10-g1-04": "CB_CONCEPT_06",
+      "mock-2025-10-g1-05": "CB_CONCEPT_01",
+      "mock-2025-10-g1-06": "CB_CONCEPT_01",
+      "mock-2025-10-g1-07": "CB_CONCEPT_02",
+      "mock-2025-10-g1-08": "CB_DATA_02",
+      "mock-2025-10-g1-09": "CB_CONCEPT_01",
+      "mock-2025-10-g1-10": "CB_CONCEPT_01",
+      "mock-2025-10-g1-11": "CB_CONCEPT_02",
+      "mock-2025-10-g1-12": "CB_CONCEPT_01",
+      "mock-2025-10-g1-13": "CB_CONCEPT_01",
+      "mock-2025-10-g1-14": "CB_CONCEPT_02",
+      "mock-2025-10-g1-15": "CB_DATA_01",
+      "mock-2025-10-g1-16": "CB_CONCEPT_04",
+      "mock-2025-10-g1-17": "CB_INQ_01",
+      "mock-2025-10-g1-18": "CB_CONCEPT_04",
+      "mock-2025-10-g1-19": "CB_CONCEPT_03",
+      "mock-2025-10-g1-20": "CB_DATA_02",
+      "mock-2025-10-g1-21": "CB_DATA_01",
+      "mock-2025-10-g1-22": "CB_CONCEPT_04",
+      "mock-2025-10-g1-23": "CB_DATA_03",
+      "mock-2025-10-g1-24": "CB_CONCEPT_02",
+      "mock-2025-10-g1-25": "CB_CALC_01",
+      "mock-2026-03-g2-01": "CB_CONCEPT_05",
+      "mock-2026-03-g2-02": "CB_CONCEPT_02",
+      "mock-2026-03-g2-03": "CB_CONCEPT_01",
+      "mock-2026-03-g2-04": "CB_CONCEPT_01",
+      "mock-2026-03-g2-05": "CB_CONCEPT_04",
+      "mock-2026-03-g2-06": "CB_CONCEPT_03",
+      "mock-2026-03-g2-07": "CB_CONCEPT_02",
+      "mock-2026-03-g2-08": "CB_CONCEPT_02",
+      "mock-2026-03-g2-09": "CB_INQ_01",
+      "mock-2026-03-g2-10": "CB_CONCEPT_06",
+      "mock-2026-03-g2-11": "CB_CONCEPT_01",
+      "mock-2026-03-g2-12": "CB_CONCEPT_03",
+      "mock-2026-03-g2-13": "CB_DATA_02",
+      "mock-2026-03-g2-14": "CB_DATA_01",
+      "mock-2026-03-g2-15": "CB_CALC_01",
+      "mock-2026-03-g2-16": "CB_INQ_01",
+      "mock-2026-03-g2-17": "CB_CONCEPT_02",
+      "mock-2026-03-g2-18": "CB_INQ_01",
+      "mock-2026-03-g2-19": "CB_CONCEPT_01",
+      "mock-2026-03-g2-20": "CB_CONCEPT_02",
+      "mock-2026-03-g2-21": "CB_CONCEPT_01",
+      "mock-2026-03-g2-22": "CB_DATA_01",
+      "mock-2026-03-g2-23": "CB_CALC_01",
+      "mock-2026-03-g2-24": "CB_CALC_02",
+      "mock-2026-03-g2-25": "CB_CALC_02",
+      "mock-2026-06-g1-01": "CB_CONCEPT_01",
+      "mock-2026-06-g1-02": "CB_DATA_03",
+      "mock-2026-06-g1-03": "CB_CALC_01",
+      "mock-2026-06-g1-04": "CB_CONCEPT_05",
+      "mock-2026-06-g1-05": "CB_CONCEPT_01",
+      "mock-2026-06-g1-06": "CB_CONCEPT_01",
+      "mock-2026-06-g1-07": "CB_CONCEPT_03",
+      "mock-2026-06-g1-08": "CB_CONCEPT_04",
+      "mock-2026-06-g1-09": "CB_CONCEPT_06",
+      "mock-2026-06-g1-10": "CB_DATA_03",
+      "mock-2026-06-g1-11": "CB_DATA_02",
+      "mock-2026-06-g1-12": "CB_CONCEPT_03",
+      "mock-2026-06-g1-13": "CB_CONCEPT_02",
+      "mock-2026-06-g1-14": "CB_CONCEPT_01",
+      "mock-2026-06-g1-15": "CB_CALC_02",
+      "mock-2026-06-g1-16": "CB_CONCEPT_03",
+      "mock-2026-06-g1-17": "CB_CONCEPT_02",
+      "mock-2026-06-g1-18": "CB_INQ_01",
+      "mock-2026-06-g1-19": "CB_CONCEPT_06",
+      "mock-2026-06-g1-20": "CB_CONCEPT_05",
+      "mock-2026-06-g1-21": "CB_CONCEPT_01",
+      "mock-2026-06-g1-22": "CB_DATA_02",
+      "mock-2026-06-g1-23": "CB_CONCEPT_02",
+      "mock-2026-06-g1-24": "CB_CONCEPT_02",
+      "mock-2026-06-g1-25": "CB_CONCEPT_03",
+      "mock-2026-06-g2-01": "CB_CONCEPT_04",
+      "mock-2026-06-g2-02": "CB_CONCEPT_02",
+      "mock-2026-06-g2-03": "CB_CONCEPT_04",
+      "mock-2026-06-g2-04": "CB_CONCEPT_01",
+      "mock-2026-06-g2-05": "CB_CONCEPT_05",
+      "mock-2026-06-g2-06": "CB_CONCEPT_01",
+      "mock-2026-06-g2-07": "CB_CONCEPT_06",
+      "mock-2026-06-g2-08": "CB_DATA_01",
+      "mock-2026-06-g2-09": "CB_CONCEPT_02",
+      "mock-2026-06-g2-10": "CB_CONCEPT_06",
+      "mock-2026-06-g2-11": "CB_CALC_01",
+      "mock-2026-06-g2-12": "CB_CONCEPT_03",
+      "mock-2026-06-g2-13": "CB_CONCEPT_06",
+      "mock-2026-06-g2-14": "CB_DATA_03",
+      "mock-2026-06-g2-15": "CB_CONCEPT_03",
+      "mock-2026-06-g2-16": "CB_CONCEPT_05",
+      "mock-2026-06-g2-17": "CB_CONCEPT_03",
+      "mock-2026-06-g2-18": "CB_DATA_01",
+      "mock-2026-06-g2-19": "CB_CALC_01",
+      "mock-2026-06-g2-20": "CB_CONCEPT_02",
+      "mock-2026-06-g2-21": "CB_CONCEPT_05",
+      "mock-2026-06-g2-22": "CB_CALC_01",
+      "mock-2026-06-g2-23": "CB_CALC_02",
+      "mock-2026-06-g2-24": "CB_CONCEPT_02",
+      "mock-2026-06-g2-25": "CB_DATA_01",
+      "mock-2026-09-g1-01": "CB_CONCEPT_01",
+      "mock-2026-09-g1-02": "CB_CONCEPT_01",
+      "mock-2026-09-g1-03": "CB_CONCEPT_04",
+      "mock-2026-09-g1-04": "CB_CONCEPT_04",
+      "mock-2026-09-g1-05": "CB_CONCEPT_06",
+      "mock-2026-09-g1-06": "CB_CONCEPT_04",
+      "mock-2026-09-g1-07": "CB_CONCEPT_03",
+      "mock-2026-09-g1-08": "CB_DATA_03",
+      "mock-2026-09-g1-09": "CB_CONCEPT_01",
+      "mock-2026-09-g1-10": "CB_CONCEPT_02",
+      "mock-2026-09-g1-11": "CB_CONCEPT_04",
+      "mock-2026-09-g1-12": "CB_CONCEPT_03",
+      "mock-2026-09-g1-13": "CB_CONCEPT_01",
+      "mock-2026-09-g1-14": "CB_CONCEPT_06",
+      "mock-2026-09-g1-15": "CB_CONCEPT_01",
+      "mock-2026-09-g1-16": "CB_CONCEPT_03",
+      "mock-2026-09-g1-17": "CB_CONCEPT_01",
+      "mock-2026-09-g1-18": "CB_CONCEPT_03",
+      "mock-2026-09-g1-19": "CB_CALC_01",
+      "mock-2026-09-g1-20": "CB_CONCEPT_01",
+      "mock-2026-09-g1-21": "CB_CONCEPT_02",
+      "mock-2026-09-g1-22": "CB_CONCEPT_03",
+      "mock-2026-09-g1-23": "CB_CONCEPT_05",
+      "mock-2026-09-g1-24": "CB_DATA_01",
+      "mock-2026-09-g1-25": "CB_CONCEPT_04",
+      "mock-2026-09-g2-01": "CB_CONCEPT_01",
+      "mock-2026-09-g2-02": "CB_CONCEPT_05",
+      "mock-2026-09-g2-03": "CB_CONCEPT_06",
+      "mock-2026-09-g2-04": "CB_CONCEPT_03",
+      "mock-2026-09-g2-05": "CB_CONCEPT_01",
+      "mock-2026-09-g2-06": "CB_CONCEPT_02",
+      "mock-2026-09-g2-07": "CB_DATA_03",
+      "mock-2026-09-g2-08": "CB_CONCEPT_03",
+      "mock-2026-09-g2-09": "CB_DATA_01",
+      "mock-2026-09-g2-10": "CB_CONCEPT_02",
+      "mock-2026-09-g2-11": "CB_INQ_01",
+      "mock-2026-09-g2-12": "CB_CONCEPT_01",
+      "mock-2026-09-g2-13": "CB_DATA_01",
+      "mock-2026-09-g2-14": "CB_CONCEPT_03",
+      "mock-2026-09-g2-15": "CB_DATA_03",
+      "mock-2026-09-g2-16": "CB_CALC_01",
+      "mock-2026-09-g2-17": "CB_CALC_01",
+      "mock-2026-09-g2-18": "CB_CONCEPT_02",
+      "mock-2026-09-g2-19": "CB_INQ_01",
+      "mock-2026-09-g2-20": "CB_CALC_02",
+      "mock-2026-09-g2-21": "CB_DATA_01",
+      "mock-2026-09-g2-22": "CB_CONCEPT_02",
+      "mock-2026-09-g2-23": "CB_DATA_01",
+      "mock-2026-09-g2-24": "CB_CONCEPT_03",
+      "mock-2026-09-g2-25": "CB_CALC_01",
+      "mock-2026-10-g1-01": "CB_CONCEPT_01",
+      "mock-2026-10-g1-02": "CB_CONCEPT_01",
+      "mock-2026-10-g1-03": "CB_CONCEPT_06",
+      "mock-2026-10-g1-04": "CB_CONCEPT_04",
+      "mock-2026-10-g1-05": "CB_CONCEPT_01",
+      "mock-2026-10-g1-06": "CB_DATA_02",
+      "mock-2026-10-g1-07": "CB_CONCEPT_06",
+      "mock-2026-10-g1-08": "CB_CONCEPT_03",
+      "mock-2026-10-g1-09": "CB_CONCEPT_03",
+      "mock-2026-10-g1-10": "CB_DATA_03",
+      "mock-2026-10-g1-11": "CB_CONCEPT_03",
+      "mock-2026-10-g1-12": "CB_CONCEPT_02",
+      "mock-2026-10-g1-13": "CB_CONCEPT_01",
+      "mock-2026-10-g1-14": "CB_CONCEPT_02",
+      "mock-2026-10-g1-15": "CB_CONCEPT_03",
+      "mock-2026-10-g1-16": "CB_CONCEPT_04",
+      "mock-2026-10-g1-17": "CB_INQ_01",
+      "mock-2026-10-g1-18": "CB_CONCEPT_02",
+      "mock-2026-10-g1-19": "CB_CONCEPT_05",
+      "mock-2026-10-g1-20": "CB_CONCEPT_01",
+      "mock-2026-10-g1-21": "CB_DATA_03",
+      "mock-2026-10-g1-22": "CB_DATA_03",
+      "mock-2026-10-g1-23": "CB_CALC_02",
+      "mock-2026-10-g1-24": "CB_DATA_02",
+      "mock-2026-10-g1-25": "CB_CALC_01",
+      "mock-2026-10-g2-01": "CB_CONCEPT_01",
+      "mock-2026-10-g2-02": "CB_CONCEPT_01",
+      "mock-2026-10-g2-03": "CB_CONCEPT_03",
+      "mock-2026-10-g2-04": "CB_CONCEPT_04",
+      "mock-2026-10-g2-05": "CB_CONCEPT_05",
+      "mock-2026-10-g2-06": "CB_CALC_01",
+      "mock-2026-10-g2-07": "CB_CONCEPT_02",
+      "mock-2026-10-g2-08": "CB_DATA_02",
+      "mock-2026-10-g2-09": "CB_CONCEPT_02",
+      "mock-2026-10-g2-10": "CB_DATA_02",
+      "mock-2026-10-g2-11": "CB_CONCEPT_02",
+      "mock-2026-10-g2-12": "CB_CONCEPT_04",
+      "mock-2026-10-g2-13": "CB_DATA_01",
+      "mock-2026-10-g2-14": "CB_CONCEPT_05",
+      "mock-2026-10-g2-15": "CB_DATA_02",
+      "mock-2026-10-g2-16": "CB_CONCEPT_01",
+      "mock-2026-10-g2-17": "CB_INQ_01",
+      "mock-2026-10-g2-18": "CB_CONCEPT_02",
+      "mock-2026-10-g2-19": "CB_CALC_02",
+      "mock-2026-10-g2-20": "CB_CONCEPT_03",
+      "mock-2026-10-g2-21": "CB_DATA_01",
+      "mock-2026-10-g2-22": "CB_DATA_01",
+      "mock-2026-10-g2-23": "CB_CALC_01",
+      "mock-2026-10-g2-24": "CB_CONCEPT_03",
+      "mock-2026-10-g2-25": "CB_CALC_02"
+    }
+  }
+}

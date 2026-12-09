@@ -1,0 +1,29 @@
+Duration: 39s
+Command exited with code 0.
+
+Command output:
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\rorop1\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Data
+plugins: anyio-4.16.0, flet-1.1.4
+collecting ... collected 14 items
+
+01_datasets/trends/tests/test_profile_schema.py::test_validate_profile_qualitative_passes_valid PASSED [  7%]
+01_datasets/trends/tests/test_profile_schema.py::test_validate_profile_rejects_hallucinated_item_id PASSED [ 14%]
+01_datasets/trends/tests/test_profile_schema.py::test_validate_profile_rejects_invalid_cluster_id PASSED [ 21%]
+01_datasets/trends/tests/test_profile_schema.py::test_zero_primary_standard_cannot_claim_tested_status PASSED [ 28%]
+01_datasets/trends/tests/test_profile_schema.py::test_validate_cluster_labels PASSED [ 35%]
+01_datasets/trends/tests/test_stats_and_clusters.py::test_stage1_invariants_and_determinism PASSED [ 42%]
+01_datasets/trends/tests/test_stats_and_clusters.py::test_candidate_b_2tier_has_100_percent_pattern_purity PASSED [ 50%]
+01_datasets/trends/tests/test_tier_presets.py::test_classify_exam_tier_all_287_items_in_db PASSED [ 57%]
+01_datasets/trends/tests/test_tier_presets.py::test_classify_exam_tier_unknown_raises PASSED [ 64%]
+01_datasets/trends/tests/test_tier_presets.py::test_presets_present_and_valid PASSED [ 71%]
+01_datasets/trends/tests/test_tier_presets.py::test_get_tier_weights_validation PASSED [ 78%]
+01_datasets/trends/tests/test_tier_presets.py::test_weighted_category_distribution_and_zero_weight_exclusion PASSED [ 85%]
+01_datasets/trends/tests/test_tier_presets.py::test_weighted_multi_label_rates_deduplicates_per_item PASSED [ 92%]
+01_datasets/trends/tests/test_tier_presets.py::test_weighted_mean_and_ess PASSED [100%]
+
+============================= 14 passed in 4.52s ==============================
+{'calls': 4, 'errors': 0, 'throttles': 0, 'concurrency': '4->4', 'duration_s': 31.044, 'usage': {'inputTokens': 49365, 'outputTokens': 18867, 'thoughtTokens': 4751, 'cachedReadTokens': 0, 'cachedWriteTokens': 0, 'totalTokens': 68232}}
+Wrote 4 profiles to C:\Data\01_datasets\trends\outputs\pilot_profiles.json

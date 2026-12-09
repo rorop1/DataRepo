@@ -1,0 +1,13 @@
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 537, in <module>
+    main()
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 526, in main
+    out = render_stage1_summary(args.outputs_dir, out_name=args.stage1_out_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Data\01_datasets\trends\src\render_overview_md.py", line 357, in render_stage1_summary
+    f"| 활성 클러스터링 | `{cm['meta']['method']}` (k={len(clusters)}, cosine sil=`{diag['cosine_silhouette']:.4f}`, min={diag['min_cluster_size']}, max={diag['max_cluster_size']} [{diag['max_cluster_share']*100:.1f}%], purity=`{diag['pattern_purity']*100:.1f}%`) |",
+                                                                                    ~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'cosine_silhouette'

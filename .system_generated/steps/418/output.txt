@@ -1,0 +1,7 @@
+Duration: 33s
+Command exited with code 0.
+
+Command output:
+{'calls': 5, 'errors': 0, 'throttles': 0, 'concurrency': '5->5', 'duration_s': 31.339, 'usage': {'inputTokens': 77413, 'outputTokens': 29252, 'thoughtTokens': 7755, 'cachedReadTokens': 0, 'cachedWriteTokens': 0, 'totalTokens': 106665}}
+Wrote 5 profiles to C:\Data\01_datasets\trends\outputs\pilot_profiles.json
+Wrote pilot review Markdown to C:\Data\01_datasets\trends\outputs\pilot_review_v4.md

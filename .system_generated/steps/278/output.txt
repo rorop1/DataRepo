@@ -1,0 +1,19 @@
+Command exited with code 0.
+
+Command output:
+Key signatures across 287 items:
+   11x ('answer', 'behavior_area', 'content_area', 'domain_ids', 'evaluation_elements', 'id', 'intent', 'item_type', 'question', 'score', 'secondary_standard_ids', 'source', 'source_type', 'standard_ids', 'standard_tagging', 'sub_source', 'type', 'verified')
+   26x ('bogi', 'choices', 'figure_description', 'figure_refs', 'has_figure', 'question_image', 'stem', 'stimuli', 'visual_grade')
+  226x ('bogi', 'choices', 'extraction_notes', 'figure_description', 'figure_refs', 'has_figure', 'question_image', 'stem', 'stimuli', 'visual_grade')
+   24x ('answer', 'behavior_area', 'content_area', 'domain_ids', 'evaluation_elements', 'explanation', 'id', 'intent', 'item_type', 'question', 'score', 'secondary_standard_ids', 'source', 'source_type', 'standard_ids', 'standard_tagging', 'sub_source', 'type', 'verified')
+
+Items with empty/missing top-level stem: 35
+
+--- Sample kice-2028-draft-01 (cat=single_5choice_other) ---
+{"id": "kice-2028-draft-01", "type": "assessment", "source_type": "csat_2028_draft", "sub_source": "draft_12", "domain_ids": ["10통과1-01"], "standard_ids": ["10통과1-01-01", "10통과1-01-02"], "secondary_standard_ids": [], "content_area": "기본량과 단위", "behavior_area": "- 교육과정에 제시된 주요 개념 이해하기 다양한 과학 분야에서 핵과 관련된 사례를 비교하여 규모, 기본량, 단위에 대한 개념을", "item_type": "선다형", "score": null, "question": {"stem": "다음은 지구, 동물 세포, 리튬(Li) 원자에 대한 자료와 이에 대한 학생들의 대화이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?", "stimuli": [{"kind": "table", "rows": [{"\"핵의 지름(m)\"": "x", "구분": "지구", "모형": "[fig1] 지구 내부 단면 모형(중심부 '핵' 표시)"}, {"\"핵의 지름(m)\"": "y", "구분": "동물 세포", "모형": "[fig2] 동물 세포 모형(내부 구형 '핵' 표시)"}, {"\"핵의 지름(m)\"": "z", "구분": "리튬(Li) 원자", "모형": "[fig3] 중심 +3 원자핵과 2개·1개 전자 껍질 모형"}], "title": "지구, 동물 세포, 리튬(Li) 원자의 핵 비교 자료"}, {"kind": "dialogue", "lines": [{"speaker": "학생 A", "text": "핵의 지름은 모두 길이에 해당하는 기본량으로 나타내."}, {"speaker": "학생
+
+--- Sample kice-2028-draft-02 (cat=single_5choice_other) ---
+{"id": "kice-2028-draft-02", "type": "assessment", "source_type": "csat_2028_draft", "sub_source": "draft_12", "domain_ids": ["10통과1-02"], "standard_ids": ["10통과1-02-01", "10통과1-02-02"], "secondary_standard_ids": [], "content_area": "원소 형성, 별의 진화", "behavior_area": "- 탐구 결과를 그림, 그래프, 표 등의 자료로 나타내고, 자료로부터 경향성, 규칙성 등을 파악하기 원소에 의한 스펙트럼과 별의 흡수 스펙트럼 자료를 분석 및 해석하여 경향성과", "item_type": "선다형", "score": null, "question": {"stem": "그림 (가)는 고온의 기체 방전관에서 관찰한 수소, 헬륨, 탄소의 스펙트럼을, (나)는 별 S의 흡수 스펙트럼을 나타낸 것이다. (가)와 (나)에서 관측한 스펙트럼의 파장 영역은 동일하다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?", "stimuli": [{"kind": "passage", "text": "(가) [fig1]\n(나) [fig2]"}], "bogi": ["ㄱ. (가)의 수소 스펙트럼에서는 방출선이 나타난다.", "ㄴ. S에는 탄소가 헬륨보다 풍부하게 포함되어 있다.", "ㄷ. S에 포함된 헬륨은 모두 별 내부의 핵융합 반응으로 생성되었다."], "choices": ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"], "question_image": "images/2028학년도_수능_예시문항_시안_Q02.png", "has_figure": true, "figure_
+
+--- Sample kice-2028-draft-04 (cat=single_5choice_other) ---
+{"id": "kice-2028-draft-04", "type": "assessment", "source_type": "csat_2028_draft", "sub_source": "draft_12", "domain_ids": ["10통과1-03", "10통과2-02"], "standard_ids": ["10통과1-03-03", "10통과2-02-05"], "secondary_standard_ids": [], "content_area": "중력장 내의 운동, 발전", "behavior_area": "- 탐구 결과에 근거하여 자료를 분석 및 평가하고 결론 도출하기 자석의 운동으로 인해 역학적 에너지가 전기 에너지로 전환되는 과정에 대한 탐구", "item_type": "선다형", "score": null, "question": {"stem": "다음은 자석이 코일을 통과하는 과정에서 유도되는 전류를 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?", "stimuli": [{"kind": "passage", "text": "[실험 과정]\n[fig1]\n(가) 그림과 같이 코일에 검류계를 연결한다.\n(나) 자석의 N극을 아래로 하고, 코일로부터 높이 h에서 코일의 중심축을 따라 자석을 가만히 놓는다. (p점은 코일 위쪽 진입 직전, q점은 코일 아래쪽 통과 직후 위치)\n(다) 자석의 N극이 p점을 지나는 순간 검류계 바늘이 움직이는 방향을 관찰한다.\n(라) 자석의 S극이 q점을 지나는 순간 검류계 바늘이 움직이는 방향을 관찰한다.\n[실험 결과]\n(다)의 결과: [fig2] (검류계 바늘이 (+) 방향으로 약 7~8눈금 움직임)"}], "bogi": ["ㄱ. 자석이 코일을 통과하는 과정에서 역학적 에너지 일부가 전기 에너지로 전환된다.", "ㄴ.

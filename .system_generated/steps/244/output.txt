@@ -1,0 +1,37 @@
+Command exited with code 0.
+
+Command output:
+schema/generated: None total_items: None
+std_id         prim solo fused  sec sparse
+10통과1-01-01       7    5     2    4  False
+10통과1-01-02      16    9     7    3  False
+10통과1-01-03      12    6     6    4  False
+10통과1-01-04      12    9     3    4  False
+10통과1-02-01      16   15     1    0  False
+10통과1-02-02      16   11     5    3  False
+10통과1-02-03      21   15     6    6  False
+10통과1-02-04      14   11     3    7  False
+10통과1-02-05      22   18     4    5  False
+10통과1-02-06      11    9     2    3  False
+10통과1-03-01      15   14     1    1  False
+10통과1-03-02      12   12     0    0  False
+10통과1-03-03      14   12     2    0  False
+10통과1-03-04      11   10     1    0  False
+10통과1-03-05      17   14     3    2  False
+10통과1-03-06      10    8     2    2  False
+10통과2-01-01       9    8     1    0  False
+10통과2-01-02      14   11     3    1  False
+10통과2-01-03       8    5     3    3  False
+10통과2-01-04      10   10     0    4  False
+10통과2-01-05       8    6     2    0  False
+10통과2-02-01       6    4     2    0  False
+10통과2-02-02       4    3     1    0  False
+10통과2-02-03      10    8     2    4  False
+10통과2-02-04       4    3     1    0  False
+10통과2-02-05       6    5     1    0  False
+10통과2-02-06       6    3     3    2  False
+10통과2-03-01       4    2     2    0  False
+10통과2-03-02       6    5     1    0  False
+10통과2-03-03       0    0     0    1   True
+10통과2-03-04       1    1     0    1   True
+Total sec occurrences: 60 | Standards with sec>0: 19 | Among non-sparse: 17

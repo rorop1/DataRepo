@@ -1,22 +1,29 @@
-"""Build v2 35D fair vectors (11D content + 10D format + 14D solving) and unified_v2_287.db.
+"""Build v2 67D fair vectors (42D content + 11D format + 14D solving) and unified_v2_287.db.
 
 Implements:
-  - Block A (11D): domain_fair_1..6, disc_fair_물/화/생/지, has_secondary_std (from v1 Read-Only).
-  - Block B (10D — Domain-Agnostic Visual Grammar + Multi-Panel, List-First v2):
+  - Block A (42D — 3-Tier Hierarchical Content Encoding, 50:25:25 energy):
+    * 31D official standards (`primary=1.0, secondary=0.5`, L2-normed, 50% energy)
+    * 6D domains `domain_fair_1..6` (`primary=1.0, secondary=0.5`, L2-normed, 25% energy)
+    * 5D disciplines `disc_fair_물/화/생/지/2-03` (`primary=1.0, secondary=0.5`, L2-normed, 25% energy;
+      `2-03` is set deterministically whenever any `10통과2-03-*` standard is present)
+    * `has_secondary_std` stored strictly as SQL metadata/filter column (no double-counting).
+  - Block B (11D — Domain-Agnostic Visual Grammar + Table/Graph Group-Norm + Multi-Panel, List-First v2):
     * Loaded from `format_tags_v2_287.jsonl` (`tag_format_v2.py`).
-    * 10 dims: `fmt_table`, `fmt_graph_grp`, `fmt_graph_complex_grp`, `fmt_exp_setup`,
-      `fmt_model_spatial`, `fmt_photo_illust`, `fmt_process_schema`, `fmt_passage_d`,
-      `fmt_dialogue`, `has_same_type_multi_panel_d`.
-    * Group-normalizes `(fmt_graph, fmt_graph_complex)` (1.0 energy total); damps
+    * 11 dims: `fmt_table_grp`, `fmt_table_numeric_grp`, `fmt_graph_grp`, `fmt_graph_complex_grp`,
+      `fmt_exp_setup`, `fmt_model_spatial`, `fmt_photo_illust`, `fmt_process_schema`,
+      `fmt_passage_d`, `fmt_dialogue`, `has_same_type_multi_panel_d`.
+    * Group-normalizes `(fmt_table, is_numeric_table)` (1.0 energy total: qual `(1.0, 0.0)`,
+      numeric `(sqrt(0.75), 0.5)`) and `(fmt_graph, fmt_graph_complex)` (1.0 energy total); damps
       `fmt_passage` and `has_same_type_multi_panel` by 1/sqrt(2).
     * Exposes `has_figure`, `visual_grade`, `figure_count`, `panel_count`, `is_multi_panel`,
       `has_same_type_multi_panel`, `is_numeric_table`, binary `fmt_*` flags,
       `materials_list_json`, and `format_reason` as SQL metadata/filter columns.
-  - Block C (14D — Pure Solving Mechanism + Reasoning Depth + Choice Demand + List-First Unknowns):
+  - Block C (14D — Pure Solving Mechanism, Balanced Independent Weights `BalInd`):
     * `is_bogi_gnd` and `is_students_choice` stored strictly as SQL metadata/filter columns.
-    * `reasoning_hops` encoded as 1/sqrt(2)-damped 3-way one-hot (`hops_1_d..3_d`).
-  - Stores independently L2-normalized `block_a_json` (11D), `block_b_json` (10D),
-    `block_c_json` (14D) alongside default 40:30:30 `vector_json` (35D),
+    * `pattern` (4D, `0.85`), `solve_multi_synthesis` (1D, `1/sqrt(2)`), `hops` (3D, `1/sqrt(2)`),
+      `demand` (2D, `0.60` each), `unk` (4D, `nonlinear_scale` `0 / 0.5 / 0.8 / 1.0`, no double shrinkage).
+  - Stores independently L2-normalized `block_a_json` (42D), `block_b_json` (11D),
+    `block_c_json` (14D) alongside default 40:30:30 `vector_json` (67D),
     plus `search_knn`, `search_by_spec`, and `ensure_kice_min` floor.
 
 Reads v1 files strictly Read-Only. Writes only under C:\\Data\\01_datasets\\vectors\\v2\\.
@@ -39,21 +46,70 @@ V2_FMT_TAGS_JSONL = V2_DIR / "format_tags_v2_287.jsonl"
 DAMP = 1.0 / math.sqrt(2.0)
 PATTERNS = ("concept", "data_trend", "quant_calc", "inquiry_control")
 
-BLOCK_A_NAMES = [
-    "domain_fair_1",
-    "domain_fair_2",
-    "domain_fair_3",
-    "domain_fair_4",
-    "domain_fair_5",
-    "domain_fair_6",
-    "disc_fair_물",
-    "disc_fair_화",
-    "disc_fair_생",
-    "disc_fair_지",
-    "has_secondary_std",
-]
+STD_CODES_31: tuple[str, ...] = (
+    "10통과1-01-01", "10통과1-01-02", "10통과1-01-03", "10통과1-01-04",
+    "10통과1-02-01", "10통과1-02-02", "10통과1-02-03", "10통과1-02-04", "10통과1-02-05", "10통과1-02-06",
+    "10통과1-03-01", "10통과1-03-02", "10통과1-03-03", "10통과1-03-04", "10통과1-03-05", "10통과1-03-06",
+    "10통과2-01-01", "10통과2-01-02", "10통과2-01-03", "10통과2-01-04", "10통과2-01-05",
+    "10통과2-02-01", "10통과2-02-02", "10통과2-02-03", "10통과2-02-04", "10통과2-02-05", "10통과2-02-06",
+    "10통과2-03-01", "10통과2-03-02", "10통과2-03-03", "10통과2-03-04",
+)
+STD_INDEX: dict[str, int] = {code: idx for idx, code in enumerate(STD_CODES_31)}
+DISCIPLINES: tuple[str, ...] = ("물", "화", "생", "지", "2-03")
+STD_TO_DISC: dict[str, tuple[str, ...]] = {
+    "10통과1-01-01": ("물",),
+    "10통과1-01-02": ("물",),
+    "10통과1-01-03": ("물",),
+    "10통과1-01-04": ("물",),
+    "10통과1-02-01": ("지",),
+    "10통과1-02-02": ("지",),
+    "10통과1-02-03": ("화",),
+    "10통과1-02-04": ("화",),
+    "10통과1-02-05": ("지", "생"),
+    "10통과1-02-06": ("물",),
+    "10통과1-03-01": ("지",),
+    "10통과1-03-02": ("지",),
+    "10통과1-03-03": ("물",),
+    "10통과1-03-04": ("물",),
+    "10통과1-03-05": ("생",),
+    "10통과1-03-06": ("생",),
+    "10통과2-01-01": ("지",),
+    "10통과2-01-02": ("생",),
+    "10통과2-01-03": ("화",),
+    "10통과2-01-04": ("화",),
+    "10통과2-01-05": ("화",),
+    "10통과2-02-01": ("생",),
+    "10통과2-02-02": ("생",),
+    "10통과2-02-03": ("지",),
+    "10통과2-02-04": ("물",),
+    "10통과2-02-05": ("물",),
+    "10통과2-02-06": ("물",),
+    "10통과2-03-01": ("생", "2-03"),
+    "10통과2-03-02": ("2-03",),
+    "10통과2-03-03": ("2-03",),
+    "10통과2-03-04": ("2-03",),
+}
+BLOCK_A_SUB_WEIGHTS: tuple[float, float, float] = (0.50, 0.25, 0.25)
+
+BLOCK_A_NAMES = (
+    [f"std_{c}" for c in STD_CODES_31]
+    + [
+        "domain_fair_1",
+        "domain_fair_2",
+        "domain_fair_3",
+        "domain_fair_4",
+        "domain_fair_5",
+        "domain_fair_6",
+        "disc_fair_물",
+        "disc_fair_화",
+        "disc_fair_생",
+        "disc_fair_지",
+        "disc_fair_2-03",
+    ]
+)
 BLOCK_B_NAMES = [
-    "fmt_table",
+    "fmt_table_grp",
+    "fmt_table_numeric_grp",
     "fmt_graph_grp",
     "fmt_graph_complex_grp",
     "fmt_exp_setup",
@@ -100,6 +156,17 @@ def nonlinear_scale(cnt: int) -> float:
     return 1.00
 
 
+def nonlinear_scale_energy(cnt: int) -> float:
+    """Energy-calibrated nonlinear scale for L2 space: squared energy = 0.50 / 0.80 / 1.00."""
+    if cnt <= 0:
+        return 0.0
+    if cnt == 1:
+        return math.sqrt(0.50)
+    if cnt == 2:
+        return math.sqrt(0.80)
+    return 1.00
+
+
 def standard_to_domain_num(std_id: str | None) -> int | None:
     """Map 2022 curriculum standard id (e.g. '10통과1-02-03') to domain_num 1..6."""
     if not std_id:
@@ -119,6 +186,47 @@ def standard_to_domain_num(std_id: str | None) -> int | None:
     return None
 
 
+def encode_block_a(
+    primary_standard: str | list[str] | tuple[str, ...] | None,
+    secondary_standards: list[str] | tuple[str, ...] | None,
+    domain_raw: list[float],
+    disc_raw: list[float],
+    sub_weights: tuple[float, float, float] = BLOCK_A_SUB_WEIGHTS,
+) -> list[float]:
+    """Encode Block A (42D) as 3-tier hierarchy: standards(50%) + domain(25%) + discipline(25%).
+
+    Option A-1 (symmetric co-primary): every primary standard in ``primary_standard``
+    (single string or sequence of co-primary codes) receives weight ``1.0``; every
+    secondary standard receives ``0.5`` (without lowering an existing primary ``1.0``).
+    """
+    std_raw = [0.0] * len(STD_CODES_31)
+    if isinstance(primary_standard, str):
+        p_list: list[str] = [primary_standard]
+    elif primary_standard:
+        p_list = [str(p) for p in primary_standard]
+    else:
+        p_list = []
+    for p in p_list:
+        p_code = p.strip().strip("[]")
+        if p_code in STD_INDEX:
+            std_raw[STD_INDEX[p_code]] = 1.0
+    for s in secondary_standards or ():
+        s_code = str(s).strip().strip("[]")
+        if s_code in STD_INDEX:
+            std_raw[STD_INDEX[s_code]] = max(std_raw[STD_INDEX[s_code]], 0.5)
+
+    u_std = l2_normalize(std_raw)
+    u_dom = l2_normalize(domain_raw)
+    u_disc = l2_normalize(disc_raw)
+    ws, wd, wc = (math.sqrt(w) for w in sub_weights)
+    combined = (
+        [x * ws for x in u_std]
+        + [x * wd for x in u_dom]
+        + [x * wc for x in u_disc]
+    )
+    return l2_normalize(combined)
+
+
 def encode_block_b(
     fmt_table: float,
     fmt_graph: float,
@@ -130,8 +238,20 @@ def encode_block_b(
     fmt_passage: float,
     fmt_dialogue: float,
     has_same_type_multi_panel: float = 0.0,
+    is_numeric_table: float = 0.0,
 ) -> list[float]:
-    """Encode Block B (10D) with graph group normalization and L2 normalization."""
+    """Encode Block B (11D) with table & graph group normalization and L2 normalization."""
+    has_t = fmt_table > 0.0
+    has_nt = is_numeric_table > 0.0
+    if has_t and has_nt:
+        t_val, nt_val = math.sqrt(0.75), 0.5
+    elif has_t:
+        t_val, nt_val = 1.0, 0.0
+    elif has_nt:
+        t_val, nt_val = math.sqrt(0.75), 0.5
+    else:
+        t_val, nt_val = 0.0, 0.0
+
     has_g = fmt_graph > 0.0
     has_cg = fmt_graph_complex > 0.0
     if has_g and has_cg:
@@ -144,7 +264,8 @@ def encode_block_b(
         g_val, cg_val = 0.0, 0.0
 
     raw_b = [
-        float(fmt_table),
+        t_val,
+        nt_val,
         g_val,
         cg_val,
         float(fmt_exp_setup),
@@ -158,32 +279,108 @@ def encode_block_b(
     return l2_normalize(raw_b)
 
 
+def encode_block_c(
+    primary_pattern_4way: str | None,
+    solve_multi_synthesis: float,
+    reasoning_hops: int | None,
+    demand_quant_compare: float,
+    demand_causal_predict: float,
+    unk_entity_cnt: int,
+    unk_value_cnt: int,
+    unk_axis_cond_cnt: int,
+    unk_relation_cnt: int,
+) -> list[float]:
+    """Encode Block C (14D) with Balanced Independent Weights (`BalInd`, C-Opt1).
+
+    Preserves 4-way pattern & multi-synthesis clustering while removing double shrinkage on unknowns:
+      - pattern (4D): 0.85
+      - solve_multi_synthesis (1D): 1/sqrt(2) (independent)
+      - hops (3D): 1/sqrt(2)
+      - demand (2D): 0.60 each (independent)
+      - unknowns (4D): nonlinear_scale (0 / 0.5 / 0.8 / 1.0, un-damped)
+    """
+    pat_vec = [0.85 if primary_pattern_4way == p else 0.0 for p in PATTERNS]
+    hops_vec = [DAMP if reasoning_hops == k else 0.0 for k in (1, 2, 3)]
+    s_val = float(solve_multi_synthesis) * DAMP
+    q_val = float(demand_quant_compare) * 0.60
+    c_val = float(demand_causal_predict) * 0.60
+    unk_vec = [
+        nonlinear_scale(int(unk_entity_cnt)),
+        nonlinear_scale(int(unk_value_cnt)),
+        nonlinear_scale(int(unk_axis_cond_cnt)),
+        nonlinear_scale(int(unk_relation_cnt)),
+    ]
+    raw_c = pat_vec + [s_val] + hops_vec + [q_val, c_val] + unk_vec
+    return l2_normalize(raw_c)
+
+
 def encode_spec_to_blocks(spec: dict) -> tuple[list[float], list[float], list[float]]:
     """Encode a target item design specification dict into L2-normalized (va, vb, vc).
 
     Allows query-time retrieval (`search_by_spec`) without needing an existing query_id.
     """
-    # Block A (11D): domain_fair_1..6, disc_fair_물/화/생/지, has_secondary_std
-    dom = spec.get("domain_num") or standard_to_domain_num(spec.get("primary_standard"))
-    sec_dom = spec.get("secondary_domain_num") or standard_to_domain_num(spec.get("secondary_standard"))
-    discs = set(spec.get("disciplines") or ())
-    sec_discs = set(spec.get("secondary_disciplines") or ())
-    has_sec = float(
-        spec.get("has_secondary_std", int(bool(sec_dom or spec.get("secondary_standard"))))
-    )
-    raw_a = [
-        (1.0 if dom == i else 0.0) + (0.5 if sec_dom == i else 0.0)
-        for i in range(1, 7)
-    ] + [
-        (1.0 if d in discs else 0.0) + (0.5 if d in sec_discs else 0.0)
-        for d in ("물", "화", "생", "지")
-    ] + [has_sec]
-    va = l2_normalize(raw_a)
+    # Block A (42D): 3-tier hierarchy (standards 50% : domain 25% : discipline 25%)
+    # Option A-1: supports both single `primary_standard` and multi `primary_standards`
+    p_stds_raw = spec.get("primary_standards")
+    if p_stds_raw is None:
+        p_stds_raw = [spec["primary_standard"]] if spec.get("primary_standard") else []
+    elif isinstance(p_stds_raw, str):
+        p_stds_raw = [p_stds_raw]
+    p_codes = [str(p).strip().strip("[]") for p in p_stds_raw if str(p).strip()]
 
-    # Block B (10D): supports both v2 English keys and Korean aliases in `formats`
+    sec_stds_raw = spec.get("secondary_standards")
+    if sec_stds_raw is None:
+        sec_stds_raw = [spec["secondary_standard"]] if spec.get("secondary_standard") else []
+    elif isinstance(sec_stds_raw, str):
+        sec_stds_raw = [sec_stds_raw]
+    sec_codes = [str(s).strip().strip("[]") for s in sec_stds_raw if str(s).strip()]
+
+    prim_doms: set[int] = set()
+    if spec.get("domain_num"):
+        prim_doms.add(int(spec["domain_num"]))
+    for p in p_codes:
+        pd = standard_to_domain_num(p)
+        if pd:
+            prim_doms.add(pd)
+    sec_doms: set[int] = set()
+    if spec.get("secondary_domain_num"):
+        sec_doms.add(int(spec["secondary_domain_num"]))
+    for s in sec_codes:
+        sd = standard_to_domain_num(s)
+        if sd:
+            sec_doms.add(sd)
+    if spec.get("disciplines") is not None:
+        discs = set(spec.get("disciplines") or ())
+    else:
+        discs = {d for p in p_codes for d in STD_TO_DISC.get(p, ())}
+    if any(p.startswith("10통과2-03") for p in p_codes):
+        discs.add("2-03")
+    if spec.get("secondary_disciplines") is not None:
+        sec_discs = set(spec.get("secondary_disciplines") or ())
+    else:
+        sec_discs = {d for s in sec_codes for d in STD_TO_DISC.get(s, ())}
+    if any(s.startswith("10통과2-03") for s in sec_codes):
+        sec_discs.add("2-03")
+    dom_raw = [
+        (1.0 if i in prim_doms else 0.0) + (0.5 if i in sec_doms else 0.0)
+        for i in range(1, 7)
+    ]
+    disc_raw = [
+        (1.0 if d in discs else 0.0) + (0.5 if d in sec_discs else 0.0)
+        for d in DISCIPLINES
+    ]
+    va = encode_block_a(p_codes, sec_codes, dom_raw, disc_raw)
+
+    # Block B (11D): supports both v2 English keys and Korean aliases in `formats`
     fmts = set(spec.get("formats") or ())
     vb = encode_block_b(
-        fmt_table=float(spec.get("fmt_table", spec.get("fmt_표", int(bool(fmts & {"table", "표"}))))),
+        fmt_table=float(spec.get("fmt_table", spec.get("fmt_표", int(bool(fmts & {"table", "표", "numeric_table", "수치표"}))))),
+        is_numeric_table=float(
+            spec.get(
+                "is_numeric_table",
+                spec.get("fmt_table_numeric", int(bool(fmts & {"numeric_table", "수치표"}))),
+            )
+        ),
         fmt_graph=float(spec.get("fmt_graph", spec.get("fmt_그래프", int(bool(fmts & {"graph", "그래프"}))))),
         fmt_graph_complex=float(
             spec.get(
@@ -211,24 +408,19 @@ def encode_spec_to_blocks(spec: dict) -> tuple[list[float], list[float], list[fl
         has_same_type_multi_panel=float(spec.get("has_same_type_multi_panel", 0)),
     )
 
-    # Block C (14D): primary_pattern_4way, syn, hops_1..3_d, demand_*_d, unk_*_nl_d
-    pat = spec.get("primary_pattern_4way")
+    # Block C (14D): Sub-Block Quota energy balancing (Option 1-2)
     hops = int(spec["reasoning_hops"]) if spec.get("reasoning_hops") is not None else None
-    hops_vec = [DAMP if hops == k else 0.0 for k in (1, 2, 3)]
-    raw_c = (
-        [1.0 if pat == p else 0.0 for p in PATTERNS]
-        + [float(spec.get("solve_multi_synthesis", 0))]
-        + hops_vec
-        + [
-            float(spec.get("demand_quant_compare", 0)) * DAMP,
-            float(spec.get("demand_causal_predict", 0)) * DAMP,
-        ]
-        + [
-            nonlinear_scale(int(spec.get(f"unk_{k}_cnt", 0))) * DAMP
-            for k in ("entity", "value", "axis_cond", "relation")
-        ]
+    vc = encode_block_c(
+        primary_pattern_4way=spec.get("primary_pattern_4way"),
+        solve_multi_synthesis=float(spec.get("solve_multi_synthesis", 0)),
+        reasoning_hops=hops,
+        demand_quant_compare=float(spec.get("demand_quant_compare", 0)),
+        demand_causal_predict=float(spec.get("demand_causal_predict", 0)),
+        unk_entity_cnt=int(spec.get("unk_entity_cnt", 0)),
+        unk_value_cnt=int(spec.get("unk_value_cnt", 0)),
+        unk_axis_cond_cnt=int(spec.get("unk_axis_cond_cnt", 0)),
+        unk_relation_cnt=int(spec.get("unk_relation_cnt", 0)),
     )
-    vc = l2_normalize(raw_c)
     return va, vb, vc
 
 
@@ -278,17 +470,32 @@ def combine_blocks(
     ]
 
 
+def unwrap_question_obj(raw_q: dict) -> dict:
+    """Unwrap nested item wrapper dicts so question_json always has top-level stem/bogi/choices."""
+    if (
+        isinstance(raw_q, dict)
+        and "question" in raw_q
+        and isinstance(raw_q["question"], dict)
+        and "stem" not in raw_q
+    ):
+        return raw_q["question"]
+    return raw_q
+
+
 def classify_choice_format(q: dict) -> tuple[int, int, str]:
+    q = unwrap_question_obj(q)
     stem = q.get("stem") or ""
     ch_str = " ".join(str(c) for c in (q.get("choices") or []))
     is_bogi = int(bool(q.get("bogi")))
     is_stu = int(
-        ("학생" in stem and ("옳은" in stem or "있는 대로" in stem))
-        or ("A, B, C" in ch_str and not is_bogi)
+        (not is_bogi)
+        and (
+            "옳은 학생" in stem
+            or "A, B, C" in ch_str
+            or "학생 A" in ch_str
+        )
     )
-    if is_bogi and is_stu:
-        cat = "both_bogi_and_students"
-    elif is_bogi:
+    if is_bogi:
         cat = "bogi_gnd_only"
     elif is_stu:
         cat = "students_choice_only"
@@ -343,29 +550,61 @@ def build_vectors_and_db(
     if missing_b:
         raise ValueError(f"Missing {len(missing_b)} items in {format_tags_jsonl}: {missing_b[:5]}")
 
+    db_std_ids = tuple(r["id"] for r in standards)
+    if db_std_ids != STD_CODES_31:
+        raise ValueError(f"STD_CODES_31 mismatch with standards table: {len(db_std_ids)} vs {len(STD_CODES_31)}")
+
     items_out: list[dict] = []
     for q_row in questions:
         qid = q_row["id"]
         rf = raw_map[qid]
         tg = tags_map[qid]
         tf = tg["features"]
-        q_obj = json.loads(q_row["question_json"])
+        q_obj = unwrap_question_obj(json.loads(q_row["question_json"]))
+        q_row["question_json"] = json.dumps(q_obj, ensure_ascii=False)
         is_bogi, is_stu, ch_cat = classify_choice_format(q_obj)
+        meta = v1_fv_meta[qid]
 
-        # Block A (11D)
-        raw_a = [
-            float(rf[f"domain_oh_{i}"]) + 0.5 * float(rf[f"sec_domain_oh_{i}"])
+        # Block A (42D — 3-tier hierarchy: standards 50% : domain 25% : discipline 25%)
+        # Option A-1 (symmetric co-primary): all standards in standard_ids_json receive 1.0
+        # across 31D standards, 6D domains, and 5D disciplines.
+        prim_stds: list[str] = []
+        if q_row.get("standard_ids_json"):
+            prim_stds = [
+                str(s).strip().strip("[]")
+                for s in json.loads(q_row["standard_ids_json"])
+                if str(s).strip()
+            ]
+        if not prim_stds and meta["primary_standard"]:
+            prim_stds = [meta["primary_standard"].strip().strip("[]")]
+
+        sec_stds: list[str] = []
+        if q_row.get("secondary_standard_ids_json"):
+            sec_stds = [
+                str(s).strip().strip("[]")
+                for s in json.loads(q_row["secondary_standard_ids_json"])
+                if str(s).strip()
+            ]
+        has_secondary_std = int(bool(sec_stds) or float(rf["has_secondary_std"]) > 0.0)
+        prim_doms = {d for p in prim_stds if (d := standard_to_domain_num(p)) is not None}
+        sec_doms = {d for s in sec_stds if (d := standard_to_domain_num(s)) is not None}
+        dom_raw = [
+            (1.0 if i in prim_doms else 0.0) + (0.5 if i in sec_doms else 0.0)
             for i in range(1, 7)
-        ] + [
+        ]
+        p_is_203 = 1.0 if any(p.startswith("10통과2-03") for p in prim_stds) else 0.0
+        s_is_203 = 1.0 if any(s.startswith("10통과2-03") for s in sec_stds) else 0.0
+        disc_raw = [
             float(rf[f"disc_{d}"]) + 0.5 * float(rf[f"sec_disc_{d}"])
             for d in ("물", "화", "생", "지")
-        ] + [float(rf["has_secondary_std"])]
-        va = l2_normalize(raw_a)
+        ] + [p_is_203 + 0.5 * s_is_203]
+        va = encode_block_a(prim_stds, sec_stds, dom_raw, disc_raw)
 
-        # Block B (10D — Domain-Agnostic Visual Grammar + Multi-Panel, List-First v2)
+        # Block B (11D — Domain-Agnostic Visual Grammar + Table/Graph Group-Norm + Multi-Panel, List-First v2)
         ft = fmt_tags_map[qid]
         vb = encode_block_b(
             fmt_table=float(ft["fmt_table"]),
+            is_numeric_table=float(ft["is_numeric_table"]),
             fmt_graph=float(ft["fmt_graph"]),
             fmt_graph_complex=float(ft["fmt_graph_complex"]),
             fmt_exp_setup=float(ft["fmt_exp_setup"]),
@@ -380,25 +619,20 @@ def build_vectors_and_db(
         visual_grade = str(q_obj.get("visual_grade") or "NONE")
         figure_count = len(q_obj.get("figure_refs") or [])
 
-        # Block C (14D — pure solving mechanism, 1/sqrt(2)-damped 3-way hops one-hot)
-        hops = int(tg["reasoning_hops"])
-        raw_c = (
-            [1.0 if tg["primary_pattern_4way"] == p else 0.0 for p in PATTERNS]
-            + [float(tg["solve_multi_synthesis"])]
-            + [DAMP if hops == k else 0.0 for k in (1, 2, 3)]
-            + [
-                float(tf["demand_quant_compare_damped"]),
-                float(tf["demand_causal_predict_damped"]),
-            ]
-            + [
-                float(tf[f"unk_{k}_nl_damped"])
-                for k in ("entity", "value", "axis_cond", "relation")
-            ]
+        # Block C (14D — Sub-Block Quota energy balancing, Option 1-2)
+        vc = encode_block_c(
+            primary_pattern_4way=tg["primary_pattern_4way"],
+            solve_multi_synthesis=float(tg["solve_multi_synthesis"]),
+            reasoning_hops=int(tg["reasoning_hops"]),
+            demand_quant_compare=float(tg["demand_quant_compare"]),
+            demand_causal_predict=float(tg["demand_causal_predict"]),
+            unk_entity_cnt=int(tg["unk_entity_cnt"]),
+            unk_value_cnt=int(tg["unk_value_cnt"]),
+            unk_axis_cond_cnt=int(tg["unk_axis_cond_cnt"]),
+            unk_relation_cnt=int(tg["unk_relation_cnt"]),
         )
-        vc = l2_normalize(raw_c)
         vec_default = combine_blocks(va, vb, vc, PRESETS["default"])
 
-        meta = v1_fv_meta[qid]
         dom_num = next((i for i in range(1, 7) if float(rf[f"domain_oh_{i}"]) > 0), None)
         items_out.append(
             {
@@ -406,7 +640,8 @@ def build_vectors_and_db(
                 "dataset": q_row["dataset"],
                 "primary_standard": meta["primary_standard"],
                 "domain_num": dom_num,
-                "vector_schema": "v2_35d",
+                "has_secondary_std": has_secondary_std,
+                "vector_schema": "v2_67d",
                 "vector": vec_default,
                 "block_a": va,
                 "block_b": vb,
@@ -453,10 +688,11 @@ def build_vectors_and_db(
     out_json.write_text(
         json.dumps(
             {
-                "schema": "v2_35d",
+                "schema": "v2_67d",
                 "default_weights": {"content": 0.40, "format": 0.30, "solving": 0.30},
+                "block_a_sub_weights": {"standard": 0.50, "domain": 0.25, "discipline": 0.25},
                 "presets": PRESETS,
-                "slices": {"block_a": [0, 11], "block_b": [11, 21], "block_c": [21, 35]},
+                "slices": {"block_a": [0, 42], "block_b": [42, 53], "block_c": [53, 67]},
                 "dim_names": ALL_DIM_NAMES,
                 "count": len(items_out),
                 "items": items_out,
@@ -499,6 +735,7 @@ def build_vectors_and_db(
             dataset TEXT NOT NULL,
             primary_standard TEXT REFERENCES standards(id),
             domain_num INTEGER,
+            has_secondary_std INTEGER NOT NULL,
             vector_schema TEXT NOT NULL,
             vector_json TEXT NOT NULL,
             block_a_json TEXT NOT NULL,
@@ -544,13 +781,14 @@ def build_vectors_and_db(
         """
     )
     con.executemany(
-        f"INSERT INTO fair_vectors VALUES ({','.join('?' * 45)})",
+        f"INSERT INTO fair_vectors VALUES ({','.join('?' * 46)})",
         [
             (
                 x["id"],
                 x["dataset"],
                 x["primary_standard"],
                 x["domain_num"],
+                x["has_secondary_std"],
                 x["vector_schema"],
                 json.dumps(x["vector"]),
                 json.dumps(x["block_a"]),
@@ -604,6 +842,7 @@ def build_vectors_and_db(
             q.*,
             fv.primary_standard,
             fv.domain_num,
+            fv.has_secondary_std,
             fv.vector_schema,
             fv.vector_json,
             fv.block_a_json,
@@ -740,7 +979,7 @@ def search_by_spec(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build v2 35D vectors and unified_v2_287.db")
+    parser = argparse.ArgumentParser(description="Build v2 66D vectors and unified_v2_287.db")
     parser.add_argument("--tags", default=str(V2_DIR / "solving_tags_v2_287.jsonl"))
     parser.add_argument("--format-tags", default=str(V2_FMT_TAGS_JSONL))
     parser.add_argument("--out-json", default=str(V2_DIR / "fair_vectors_v2_287.json"))
