@@ -1,0 +1,6041 @@
+{
+  "tags_file": "C:\\Data\\01_datasets\\vectors\\v2\\solving_tags_v2_287.jsonl",
+  "total_items": 287,
+  "flagged_items": 152,
+  "rule_counts": {
+    "R_V1_MULTI_MAT_CONFLICT": 34,
+    "KNN_BLOCKC_COS_DROP": 60,
+    "R_V1_INQUIRY_CONFLICT": 36,
+    "R_TEXT_COMPARE_NO_CUE": 6,
+    "KNN_PAT_DISAGREE": 35,
+    "P2_CMP_FLIP": 5,
+    "P2_TIER_FLIP": 3,
+    "P2_MODE_FLIP": 3,
+    "R_V1_CALC_CONFLICT": 16,
+    "R_V1_CALC_REVERSE": 15,
+    "R_TEXT_COMPARE_MISSED": 2,
+    "KNN_HOPS_OUTLIER": 15,
+    "R_FMT_DATA_CONCEPT_H1": 7,
+    "R_INTERNAL_TIER_HOPS_LOW": 16,
+    "P2_PAT_FLIP": 3,
+    "P2_CAU_FLIP": 5,
+    "P2_SYN_FLIP": 6,
+    "P2_HOPS_FLIP": 3
+  },
+  "knn_stats": {
+    "n_items": 287,
+    "k": 5,
+    "min_ab_cos": 0.75,
+    "eligible_items": 275,
+    "pat_disagree_cnt": 35,
+    "hops_outlier_cnt": 15,
+    "blockc_drop_cnt": 60,
+    "blockc_isolated_cnt": 0
+  },
+  "pass2_summary": {
+    "shared_n": 37,
+    "exact_match_all_core": 21,
+    "agreement_rates": {
+      "pattern": 0.9189,
+      "hops": 0.9189,
+      "solve_multi_synthesis": 0.8378,
+      "demand_quant_compare": 0.8649,
+      "demand_causal_predict": 0.8649,
+      "puzzle_tier": 0.9189,
+      "masking_mode": 0.9189
+    },
+    "unstable_ids": [
+      "kice-2028-draft-04",
+      "kice-2028-draft-09",
+      "kice-2028-draft-10",
+      "kice-2028-draft-12",
+      "kice-2028-sample-04",
+      "kice-2028-sample-06",
+      "kice-2028-sample-07",
+      "kice-2028-sample-09",
+      "kice-2028-sample-14",
+      "kice-2028-sample-15",
+      "kice-2028-sample-16",
+      "kice-2028-sample-17",
+      "kice-2028-sample-20",
+      "kice-2028-sample-21",
+      "kice-2028-sample-22",
+      "kice-2028-sample-23"
+    ]
+  },
+  "suspects": [
+    {
+      "id": "kice-2028-sample-14",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-04",
+      "score": 18,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [
+            "a"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "O의 비율로 미지수 a를 계산하고 전자 배치 규칙을 통합해 X~Z를 특정함.",
+      "stem_snippet": "다음은 전자껍질 모형을 이용한 원소의 전자 배치와 관련된 탐구 활동이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=quant_calc"
+        },
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.95) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2026-06-g2-20', 'mock-2026-09-g1-09', 'mock-2026-09-g1-10'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.95) 대비 Block C 평균 유사도 급락(0.23)"
+        },
+        {
+          "code": "P2_PAT_FLIP",
+          "severity": "HIGH",
+          "weight": 5,
+          "msg": "2-pass pattern 불일치: p1=quant_calc vs p2=data_trend"
+        },
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=1 vs p2=0"
+        },
+        {
+          "code": "P2_CAU_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_causal_predict 불일치: p1=1 vs p2=0"
+        },
+        {
+          "code": "P2_MODE_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass masking_mode 불일치: p1=open vs p2=hybrid"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-20",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-03",
+      "score": 13,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 결과 모눈종이 좌표를 해석해 중력 감소 시 변화된 운동 경로를 예측한다.",
+      "stem_snippet": "다음은 지구 표면에서 구슬의 운동에 대해 알아보는 실험이다.",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.25)"
+        },
+        {
+          "code": "P2_PAT_FLIP",
+          "severity": "HIGH",
+          "weight": 5,
+          "msg": "2-pass pattern 불일치: p1=data_trend vs p2=concept"
+        },
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=1 vs p2=0"
+        },
+        {
+          "code": "P2_CMP_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_quant_compare 불일치: p1=0 vs p2=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-02",
+      "score": 12,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "인체 구성 원소 질량비 개념으로 ㉠·㉡을 매칭하고 원자가 전자 수를 비교하는 문항",
+      "stem_snippet": "그림은 사람의 몸을 구성하는 원소의 질량비를 나타낸 것이다. ㉠과 ㉡은 수소와 산소를 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        },
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.77) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['mock-2026-03-g2-02', 'mock-2025-06-g1-11', 'kice-2028-sample-13'])"
+        },
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.77) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['mock-2026-03-g2-02', 'mock-2025-06-g1-11', 'kice-2028-sample-13'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.77) 대비 Block C 평균 유사도 급락(0.20)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-02",
+      "score": 10,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "판의 이동 속도 화살표 길이와 방향을 해석해 판 경계의 종류와 상대 이동을 추론하는 문항이다.",
+      "stem_snippet": "그림은 판 A, B, C와 판의 경계 ㉠과 ㉡을 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 중 5/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2025-06-g1-23', 'mock-2025-06-g1-24', 'mock-2025-09-g1-11'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.17)"
+        },
+        {
+          "code": "P2_CMP_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_quant_compare 불일치: p1=0 vs p2=1"
+        },
+        {
+          "code": "P2_TIER_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass puzzle_tier 불일치: p1=L0_공개 vs p2=L1_단일은닉"
+        },
+        {
+          "code": "P2_MODE_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass masking_mode 불일치: p1=none vs p2=open"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-10",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-02",
+      "score": 9,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "?"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "도식의 세균 수 변화를 해석해 자연선택과 비율 변화를 추론함",
+      "stem_snippet": "다음은 어떤 항생제 내성에 관한 자료이다. 이 자료에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.89) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2026-09-g1-25', 'mock-2026-10-g1-14', 'kice-2028-sample-08'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.89) 대비 Block C 평균 유사도 급락(0.22)"
+        },
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=0 vs p2=1"
+        },
+        {
+          "code": "P2_CAU_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_causal_predict 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-21",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-03",
+      "score": 8,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "W",
+            "X",
+            "Y",
+            "Z",
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "원소 자료와 인체 질량비 그래프를 통합해 W~Z 및 ㉠, ㉡ 정체를 다단계 추론",
+      "stem_snippet": "다음은 2, 3주기에서 원자 번호가 서로 다른 원소 W∼Z와 인체를 구성하는 원소의 질량비에 대한 자료이다.",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.82) 평균 hops=1.60 vs 본 문항 hops=3 (이웃=['mock-2025-06-g1-14', 'mock-2025-09-g1-08', 'mock-2026-06-g1-14'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.82) 대비 Block C 평균 유사도 급락(0.18)"
+        },
+        {
+          "code": "P2_TIER_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass puzzle_tier 불일치: p1=L3_복합연쇄 vs p2=L2_다중은닉"
+        },
+        {
+          "code": "P2_MODE_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass masking_mode 불일치: p1=hybrid vs p2=matching"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 8,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시문에 공개된 효소(아밀레이스)와 어림의 교과 개념을 직접 확인한다.",
+      "stem_snippet": "다음은 식혜에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 중 4/5개가 inquiry_control인데 본 문항은 concept (이웃=['kice-2028-sample-23', 'mock-2025-09-g1-20', 'mock-2026-03-g2-18'])"
+        },
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['kice-2028-sample-23', 'mock-2025-09-g1-20', 'mock-2026-03-g2-18'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.91) 대비 Block C 평균 유사도 급락(0.00)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-15",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-01",
+      "score": 7,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠",
+            "㉡",
+            "㉢",
+            "ⓐ"
+          ]
+        }
+      },
+      "reason": "순환도와 표를 연결해 권역 A~C를 매칭하고 탄소 이동 과정을 추론한다.",
+      "stem_snippet": "그림은 지구시스템을 구성하는 각 권역 사이의 탄소 순환 과정을, 표는 탄소의 이동 과정 ㉠, ㉡, ㉢의 예를 나타낸 것이다. A, B, C는 기권, 수권, 지권을 순서 없이 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "P2_PAT_FLIP",
+          "severity": "HIGH",
+          "weight": 5,
+          "msg": "2-pass pattern 불일치: p1=concept vs p2=data_trend"
+        },
+        {
+          "code": "P2_CAU_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_causal_predict 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-06",
+      "score": 6,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "D",
+            "C",
+            "E"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "미지 원소 D, C, E의 정체와 반도체 기본 개념을 확인하는 1단계 문항임",
+      "stem_snippet": "다음은 반도체에 대한 설명이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        },
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-10",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-01-02",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표의 단위 환산과 에너지 효율을 계산해 A, B, C의 발전량을 비교한다.",
+      "stem_snippet": "표는 전기 에너지를 생산하는 발전소 A, B, C에 대한 자료이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 중 4/5개가 concept인데 본 문항은 quant_calc (이웃=['kice-2028-sample-02', 'mock-2025-10-g1-03', 'mock-2026-06-g1-02'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.18)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-04",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-03",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전자기 유도 실험 장치와 결과 눈금을 연결해 에너지 전환과 조건 변화에 따른 전류 변화를 추론함",
+      "stem_snippet": "다음은 자석이 코일을 통과하는 과정에서 유도되는 전류를 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.80) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['kice-2028-draft-03', 'kice-2028-sample-20', 'mock-2025-09-g1-17'])"
+        },
+        {
+          "code": "P2_CMP_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_quant_compare 불일치: p1=0 vs p2=1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-05",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "△",
+            "□"
+          ],
+          "value": [
+            "ⓑ"
+          ],
+          "axis_cond": [],
+          "relation": [
+            "ⓐ"
+          ]
+        }
+      },
+      "reason": "코돈표와 돌연변이·실험 결과 표를 통합해 ⓑ를 추론하고 결론으로부터 가설 ⓐ를 역추론한다.",
+      "stem_snippet": "다음은 카탈레이스에 의한 과산화 수소 분해 반응을 활용한 실험이다.",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.96) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2025-09-g1-20', 'mock-2026-03-g2-18', 'mock-2026-09-g2-07'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.96) 대비 Block C 평균 유사도 급락(0.34)"
+        },
+        {
+          "code": "P2_HOPS_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass hops 불일치: p1=3 vs p2=2"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-03",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "(가)",
+            "(나)"
+          ]
+        }
+      },
+      "reason": "엘니뇨의 발생 원인과 대기·해양 현상 개념을 대화 빈칸에 직접 연결하는 문항이다.",
+      "stem_snippet": "다음은 태평양 적도 부근 해역의 대기 순환 자료를 보며 교사와 학생이 나눈 대화이다. (가)와 (나)에 들어갈 내용으로 가장 적절한 것은?",
+      "flags": [
+        {
+          "code": "R_TEXT_COMPARE_MISSED",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "demand_quant_compare=0인데 보기/선지에 '가장 적' 존재"
+        },
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.89) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['mock-2026-06-g2-19', 'mock-2026-10-g1-24', 'mock-2026-10-g2-10'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.89) 대비 Block C 평균 유사도 급락(0.13)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-15",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-01",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "탄소 순환과 권역 상호작용 개념을 지문 밑줄과 직접 대조하여 판단하는 1단계 문항.",
+      "stem_snippet": "다음은 대기 중 이산화 탄소 농도의 증가가 해양 환경과 해양 생물에 미치는 영향에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.75) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['mock-2026-09-g2-23', 'mock-2025-09-g1-15', 'kice-2028-draft-07'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.75) 대비 Block C 평균 유사도 급락(0.11)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-01",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시된 지질시대 환경 변화와 화석 개념을 직접 확인하는 1단계 문항이다.",
+      "stem_snippet": "다음은 지질시대에 대한 질문에 생성형 인공지능이 답변한 내용의 일부를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.80) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['kice-2028-sample-17', 'mock-2026-09-g1-24', 'mock-2026-10-g1-22'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.80) 대비 Block C 평균 유사도 급락(0.18)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-02",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 과정과 결과 표의 개체 수 변화 경향을 연결해 자연선택 원리를 해석한다.",
+      "stem_snippet": "다음은 자연선택 과정에 대한 모의실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.81) 중 5/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2026-06-g2-02', 'mock-2026-03-g2-08', 'mock-2026-09-g1-23'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.81) 대비 Block C 평균 유사도 급락(0.04)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-03",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "화학 반응식 빈칸 ㉠(CO2)을 추론하고 산화·환원과 결합 개념을 직접 확인하는 문항",
+      "stem_snippet": "다음은 산화·환원 반응과 관련된 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        },
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.99) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['mock-2025-10-g1-17', 'mock-2025-10-g1-23', 'mock-2026-03-g2-16'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.13)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-03",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-03",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "한 뼘 길이(20cm, 15cm)를 바탕으로 책상 너비 범위와 뼘 수를 수치 계산으로 판별한다.",
+      "stem_snippet": "다음은 신체를 이용하여 책상의 너비를 추정하는 활동을 하며 교사와 학생 A, B, C가 나눈 대화이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 중 5/5개가 concept인데 본 문항은 quant_calc (이웃=['mock-2026-03-g2-03', 'mock-2025-06-g1-06', 'mock-2025-10-g1-01'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.09)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-19",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-03-01",
+      "score": 6,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "PCR, 연구 윤리, 빅데이터 활용 등 교과 개념을 직접 확인하는 1단계 문항",
+      "stem_snippet": "다음은 사람의 감염병 X에 대한 자료이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.77) 중 5/5개가 data_trend인데 본 문항은 concept (이웃=['kice-2028-sample-09', 'mock-2026-10-g2-21', 'kice-2028-sample-06'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.77) 대비 Block C 평균 유사도 급락(0.12)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-12",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-03-02",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉡"
+          ],
+          "axis_cond": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "표의 기상 데이터와 그래프 A~D를 교차 매칭하고 변화 경향성을 도출한다.",
+      "stem_snippet": "다음은 디지털 센서를 활용하여 실시간 기상 데이터를 측정하는 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        },
+        {
+          "code": "P2_CMP_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_quant_compare 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-06",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-04",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "▲",
+            "●",
+            "■"
+          ],
+          "value": [
+            "㉠",
+            "t1",
+            "x",
+            "y",
+            "t2"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "이온 모형 매칭과 부피·이온 수 비례 계산을 결합해 미지수를 구한다.",
+      "stem_snippet": "다음은 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 같고, 혼합 용액의 부피는 혼합 전 각 수용액의 부피의 합과 같다.)",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=quant_calc"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.91) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-16",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-02-05",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전자기 유도 실험 과정에서 조작변인과 통제변인의 설정 목적을 판단한다.",
+      "stem_snippet": "다음은 전자기 유도 현상을 알아보기 위해 설계한 실험이다.",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "P2_CMP_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_quant_compare 불일치: p1=0 vs p2=1"
+        },
+        {
+          "code": "P2_CAU_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_causal_predict 불일치: p1=0 vs p2=1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-07",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-05",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "(가)",
+            "(나)"
+          ]
+        }
+      },
+      "reason": "실험의 온도 하강 원인과 반대 열 출입 사례 빈칸 (가), (나)를 추론하는 2단계 개념 문항",
+      "stem_snippet": "다음은 열 출입과 관련된 교사와 학생의 대화이다.",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "P2_HOPS_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass hops 불일치: p1=2 vs p2=1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-06",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-03-02",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "다중 축 그래프에서 A·B 시기 상대 습도 변화량을 비교하고 기온-기압 경향을 해석한다.",
+      "stem_snippet": "다음은 기상 요소의 월평균 변화 경향을 알아보기 위해 빅데이터를 활용한 탐구 활동이다.",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=0 vs p2=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "혼합 부피와 온도·색깔 결과로 액성(㉠) 및 물 분자 수·이온 수 대소를 추론하는 문항.",
+      "stem_snippet": "다음은 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 반응 전 모든 수용액의 온도는 같다.)",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.24)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-06",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-06",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "에너지 전환 도식에서 수치를 읽어 에너지 효율을 계산한다.",
+      "stem_snippet": "그림은 태양으로부터 에너지를 공급받아 움직이는 장난감 자동차 A에서의 에너지 전환을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.90) 중 4/5개가 concept인데 본 문항은 quant_calc (이웃=['mock-2026-03-g2-10', 'mock-2026-06-g2-10', 'mock-2026-09-g2-16'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.90) 대비 Block C 평균 유사도 급락(0.26)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전기 전도성 실험 결과로부터 빈칸 ㉠을 구하고 물질 A, B의 정체를 추론한다.",
+      "stem_snippet": "다음은 물질 A와 B의 전기 전도성을 알아보기 위한 실험이다. A는 설탕과 염화 나트륨 중 하나이고, B는 포도당과 염화 칼륨 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-12",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "x",
+            "(가)"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표의 전자 수 합 계산과 결합 모형 [fig2]를 교차해 빈칸을 찾음",
+      "stem_snippet": "표는 3가지 분자에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 중 4/5개가 concept인데 본 문항은 quant_calc (이웃=['mock-2026-06-g1-16', 'mock-2026-10-g2-04', 'mock-2026-10-g2-20'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.91) 대비 Block C 평균 유사도 급락(0.26)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 5,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "소금물 농도-밀도 탐구 표로 가설 ㉠을 추론하고 10%일 때 밀도 대소를 예측함",
+      "stem_snippet": "다음은 학생 A가 수행한 탐구 활동이다. 학생 A의 탐구 과정 및 결과와 결론이 타당할 때, 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 소금물의 온도는 T로 일정하다.)",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.90) 중 4/5개가 concept인데 본 문항은 inquiry_control (이웃=['mock-2026-09-g1-02', 'kice-2028-sample-10', 'kice-2028-sample-02'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.90) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-01",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-02-02",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)"
+          ],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "환경 변화 유형을 매칭하고 지구 온난화 사례를 연결한다.",
+      "stem_snippet": "표는 생태계평형에 영향을 미치는 환경 변화의 예를 나타낸 것이다. (가)와 (나)는 외래생물 유입과 환경 오염을 순서 없이 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L3_복합연쇄인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-01",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-01-01",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "x",
+            "y",
+            "z"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "지구·세포·원자핵의 지름 x, y, z 대소와 기본량·단위 개념을 직접 확인하는 1단계 문항이다.",
+      "stem_snippet": "다음은 지구, 동물 세포, 리튬(Li) 원자에 대한 자료와 이에 대한 학생들의 대화이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-04",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-04",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉢"
+          ],
+          "value": [
+            "㉠",
+            "㉡"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "자연 신호의 특성과 센서 개념의 빈칸 ㉠~㉢을 직접 채우는 1단계 개념 문항.",
+      "stem_snippet": "다음은 자연에서 발생하는 신호에 대한 설명이다. ㉠, ㉡, ㉢으로 가장 적절한 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L3_복합연쇄인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-21",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "식물 세포 모식도에서 세포 소기관 A~C를 후보군과 짝지어 확인함",
+      "stem_snippet": "그림은 식물 세포의 구조를 나타낸 것이다. A ~ C는 각각 핵, 엽록체, 라이보솜 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-12",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-02",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "별의 내부 층상 구조에서 수소와 철을 매칭하고 질량 비교 및 진화 판단",
+      "stem_snippet": "그림은 별 S의 중심부에서 핵융합 반응이 끝난 직후 별의 내부 구조와 각 영역에서 가장 큰 질량비를 차지하는 원소를 나타낸 것이다. ㉠과 ㉡은 수소와 철을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 ",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-16",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "도식 속 미지 원소·염기 정체와 기본 단위체 개념을 직접 확인하는 1단계 개념 문항",
+      "stem_snippet": "그림 (가)는 규산염 광물인 휘석의 결합 구조를, (나)는 생명체를 구성하는 RNA의 구조를 나타낸 것이다. ㉠은 규소와 산소 중 하나이고, ㉡은 타이민(T)과 유라실(U) 중 하나이다. 이에 대한 설명으로 옳은 것",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "X"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "스펙트럼 모식도에서 ㉠의 종류와 미지 기체 X의 구성 원소를 판별하는 1단계 자료 해석 문항",
+      "stem_snippet": "다음은 스펙트럼의 종류에 대한 자료와 이에 대한 세 학생의 대화이다. ㉠은 방출 스펙트럼과 흡수 스펙트럼 중 하나이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-02",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "세포 모식도의 A~C를 주어진 세 소기관과 1:1 매칭하여 기능을 확인함.",
+      "stem_snippet": "그림은 동물 세포의 구조를 나타낸 것이다. A, B, C는 각각 라이보솜, 세포막, 소포체 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-02",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)",
+            "(다)"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "순서 없이 제시된 태양계 형성 단계 (가)~(다)의 선후 순서를 매칭함.",
+      "stem_snippet": "그림 (가), (나), (다)는 태양계 형성 과정의 일부를 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-03-01",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "감염병 진단법의 검출 대상(㉠, ㉡)을 매칭해 개념을 확인하는 문항이다.",
+      "stem_snippet": "다음은 감염병을 진단하는 방법 (가)와 (나)에 대한 설명이다. ㉠과 ㉡은 핵산과 단백질을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-02",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시문 사례와 생물다양성 2종을 매칭하고 인과 진술을 확인하는 개념 문항",
+      "stem_snippet": "다음은 생물다양성에 대한 자료이다. ㉠과 ㉡은 생태계다양성과 유전적 다양성을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-07",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-04",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "(가)",
+            "(나)"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "그래프 개형으로 아날로그·디지털 신호를 매칭하고 기본 특성을 확인",
+      "stem_snippet": "그림 (가)는 자연에서 발생한 신호를, (나)는 (가)를 전기 신호로 변환한 것의 일부를 나타낸 것이다. (가)와 (나)는 각각 디지털 신호와 아날로그 신호 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-05",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "아미노산 결합 ㉠과 규산염 공유 원소 ㉡을 교과 개념으로 직접 확인",
+      "stem_snippet": "그림 (가)는 단백질 X에서 아미노산이 이루는 결합 구조를, (나)는 규산염 광물 Y에서 규산염 사면체가 이루는 결합 구조를 나타낸 것이다. ㉠은 아미노산 사이의 결합이고, ㉡은 규소(Si)와 산소(O) 중 하나이다",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L3_복합연쇄인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-06",
+      "score": 4,
+      "high_cnt": 1,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "구리와 고무를 도체와 부도체에 각각 매칭하고 성질을 비교한다.",
+      "stem_snippet": "표는 전기적 성질에 따라 몇 가지 물질을 구분한 것이다. ㉠과 ㉡은 고무와 구리를 순서 없이 나타낸 것이다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_INTERNAL_TIER_HOPS_LOW",
+          "severity": "HIGH",
+          "weight": 4,
+          "msg": "tier=L2_다중은닉인데 reasoning_hops=1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-12",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "○",
+            "■",
+            "▲",
+            "X",
+            "Y"
+          ],
+          "value": [
+            "a",
+            "b"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "이온 모형 개수 변화로 미지 이온을 매칭하고 전하량 보존으로 가수 비 a:b를 역추론하는 문항.",
+      "stem_snippet": "그림은 XCl_a 수용액에 금속 Y를 넣어 반응을 완결시켰을 때, 반응 전과 후 수용액에 존재하는 모든 이온을 모형으로 나타낸 것이다. ○, ■, ▲는 각각 Xᵃ⁺, Yᵇ⁺, Cl⁻ 중 하나이다.",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.85) 평균 hops=1.60 vs 본 문항 hops=3 (이웃=['mock-2026-10-g2-16', 'mock-2026-09-g2-12', 'mock-2026-10-g1-20'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.85) 대비 Block C 평균 유사도 급락(0.17)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-02",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "방출·흡수 스펙트럼 선 위치를 교차 대조해 원소 함량과 기원을 판단한다.",
+      "stem_snippet": "그림 (가)는 고온의 기체 방전관에서 관찰한 수소, 헬륨, 탄소의 스펙트럼을, (나)는 별 S의 흡수 스펙트럼을 나타낸 것이다. (가)와 (나)에서 관측한 스펙트럼의 파장 영역은 동일하다. 이에 대한 설명으로 옳은 ",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2025-06-g1-08', 'mock-2025-06-g1-16', 'mock-2025-09-g1-04'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.32)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-04",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-05",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "ⓐ",
+            "ⓑ",
+            "㉠",
+            "㉡",
+            "X"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "지문과 사면체 모형을 통합해 규산염 구성 원소와 반도체 소자를 추론",
+      "stem_snippet": "다음은 지구를 구성하는 물질에 대한 설명이다.",
+      "flags": [
+        {
+          "code": "P2_HOPS_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass hops 불일치: p1=2 vs p2=1"
+        },
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-03",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-01-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "기본량과 유도량 개념 및 부피 단위(mL와 cm³)의 동등성을 직접 확인함.",
+      "stem_snippet": "다음은 구리를 이용한 실험이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        },
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "물 순환 모식도의 이동량 수치를 합산해 비교하고 순환 원인을 확인한다.",
+      "stem_snippet": "그림은 지구 시스템에서 물의 순환과 물의 연간 이동량을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['kice-2028-sample-22', 'mock-2025-06-g1-23', 'mock-2025-06-g1-24'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.25)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-24",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "A",
+            "B"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "주요 사건 순서로 구간 A, B의 지질 시대를 매칭하고 생물 번성 시기를 확인한다.",
+      "stem_snippet": "그림은 지구 탄생 이후 지질 시대에 일어난 주요 사건을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['kice-2028-sample-17', 'mock-2026-10-g2-24', 'mock-2025-09-g1-23'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.33)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-06",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "이온 전자 배치 모형에서 미지 원소 A, B의 정체를 추론해 성질을 비교하는 2단계 문항.",
+      "stem_snippet": "그림은 화합물 AB의 전자 배치를 모형으로 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.99) 중 5/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2025-09-g1-10', 'mock-2026-03-g2-12', 'mock-2026-06-g1-08'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.34)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "?",
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "알칼리 금속 탐구 실험 과정과 결과 표의 빈칸을 개념으로 확인한다.",
+      "stem_snippet": "다음은 리튬(Li)과 나트륨(Na)의 성질을 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.99) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['mock-2026-06-g2-20', 'mock-2026-09-g1-10', 'mock-2026-10-g1-17'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.25)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "특징 표를 연쇄 역추론해 생물을 매칭하고 빈칸과 번성 순서를 판단한다.",
+      "stem_snippet": "표는 서로 다른 지질 시대에 살았던 생물 A, B, C에 대한 자료이다. A, B, C는 매머드, 삼엽충, 암모나이트를 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.76) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2025-10-g1-13', 'mock-2025-09-g1-14', 'mock-2026-03-g2-25'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.76) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-04",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "수소 핵융합 반응의 질량 결손과 태양 전지의 에너지 전환 개념을 묻는다.",
+      "stem_snippet": "그림 (가)는 태양에서 수소 원자핵 4개가 헬륨 원자핵 1개가 되는 수소 핵융합 반응을, (나)는 태양에서 방출된 빛에너지가 태양 전지에 도달하는 모습을 나타낸 것이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.92) 중 4/5개가 quant_calc인데 본 문항은 concept (이웃=['mock-2026-06-g2-10', 'mock-2026-09-g2-16', 'mock-2026-10-g2-06'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.92) 대비 Block C 평균 유사도 급락(0.32)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-12",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡",
+            "?"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "DNA 모형에서 상보적 결합을 이용해 ㉠, ㉡을 구아닌과 아데닌에 짝짓는다.",
+      "stem_snippet": "그림은 염기쌍이 5개인 DNA X의 구조를 나타낸 것이다. ㉠과 ㉡은 구아닌(G)과 아데닌(A)을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 돌연변이는 고려",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.94) 중 5/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2025-06-g1-20', 'mock-2026-06-g2-07', 'kice-2028-draft-11'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.18)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-03",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "기본량과 유도량, 측정 표준 개념 및 표의 등급 기준을 직접 확인한다.",
+      "stem_snippet": "그림은 어떤 지역의 초미세먼지 정보를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "㉠",
+            "㉡"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "표의 구간 거리 변화로 ㉠·㉡을 R·H에 매칭하고 수평 속력을 비교한다.",
+      "stem_snippet": "다음은 수평으로 던진 물체의 운동에 대한 실험이다. 이 실험 결과에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 쇠구슬의 크기와 공기 저항은 무시한다.)",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.79) 대비 Block C 평균 유사도 급락(0.34)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-04",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "단일 그림의 스펙트럼 선 위치 일치 여부를 직접 대조해 원소를 판별한다.",
+      "stem_snippet": "그림은 원소 A의 방출 스펙트럼, 원소 B의 흡수 스펙트럼, 별 S의 흡수 스펙트럼을 각각 나타낸 것이다. 관측한 스펙트럼의 파장 영역은 동일하다.",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['kice-2028-draft-02', 'mock-2025-06-g1-08', 'mock-2025-06-g1-16'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.27)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "t₁"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표와 그래프를 통합해 농도비를 구하고 온도 t₁과 이온 수 비를 계산한다.",
+      "stem_snippet": "다음은 HCl 수용액과 NaOH 수용액의 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 같고, 혼합 용액의 부피는 혼합 전 HCl 수용",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=quant_calc"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.29)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "탐구 자료와 조개 생장 결과를 연결해 해양 산성화 원인과 CO2 양을 비교한다.",
+      "stem_snippet": "다음은 대기 중 이산화 탄소(CO₂) 농도 증가가 해양 생물에 미치는 영향에 대한 탐구 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외는 고려하지 않는다.)",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.80) 중 4/5개가 concept인데 본 문항은 inquiry_control (이웃=['kice-2028-sample-22', 'mock-2025-06-g1-23', 'mock-2025-06-g1-24'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.80) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "알칼리 금속과 물의 반응에서 발생하는 기체 ㉠과 액성을 확인함",
+      "stem_snippet": "다음은 리튬(Li), 나트륨(Na), 칼륨(K)의 성질과 관련된 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.31)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-11",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "권역 상호작용 모식도와 해수 수온 분포를 교차 통합하여 미지 권역과 해수층을 매칭하고 영향을 판단함",
+      "stem_snippet": "그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['mock-2026-03-g2-17', 'kice-2028-sample-22', 'mock-2025-06-g1-23'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.30)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제한 속력과 거리로 기준 시간(10분)을 계산해 빈칸 ㉠의 대소를 판별하고 기본량 개념을 묻는 문항이다.",
+      "stem_snippet": "다음은 구간 단속 시스템에 대한 설명이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.90) 중 5/5개가 concept인데 본 문항은 quant_calc (이웃=['mock-2025-06-g1-03', 'mock-2026-06-g1-04', 'mock-2025-06-g1-05'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.90) 대비 Block C 평균 유사도 급락(0.12)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "X"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "수평 이동 거리 비교로부터 낙하 시간과 중력 가속도, 중력 크기 대소를 연쇄 추론하는 3단계 문항이다.",
+      "stem_snippet": "그림 (가)와 같이 지구의 수평면으로부터 동일한 높이 h에서 가만히 놓은 물체 A와 수평 방향으로 v₀의 속력으로 던진 물체 B가 각각 경로를 따라 운동한다. 그림 (나)와 같이 행성 X의 수평면으로부터 높이 h에서",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 평균 hops=1.40 vs 본 문항 hops=3 (이웃=['kice-2028-sample-20', 'mock-2025-09-g1-17', 'mock-2026-10-g1-08'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-02",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "빈칸 ㉠이 질량임을 파악하고 SI 기본 단위와 유도량 개념을 확인함.",
+      "stem_snippet": "다음은 정육면체 모양 물체 A와 용액 B의 밀도를 구하는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        },
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "W",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전자 배치 조건과 숫자 카드를 연쇄 조합해 미지 원소 W~Z를 역추론하는 문항",
+      "stem_snippet": "다음은 원자의 전자 배치에 대한 수업 활동의 일부이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, W~Z는 임의의 원소 기호이다.)",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2026-10-g2-04', 'mock-2026-10-g2-20', 'mock-2026-06-g2-12'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.91) 대비 Block C 평균 유사도 급락(0.24)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-06",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "기본량, 국제단위계 기본 단위, 측정 표준에 대한 교과 개념을 직접 확인한다.",
+      "stem_snippet": "다음은 전자 제품의 상세 정보와 이에 대한 학생 A, B, C가 나눈 대화를 나타낸 것이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "판 경계 이동 방향을 해석해 발산형·보존형 경계를 판별하고 화산 활동을 비교한다.",
+      "stem_snippet": "그림은 북아메리카 서해안 지역의 판 경계와 판의 상대적 이동 방향을 나타낸 것이다. 지점 A와 B에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=1.00) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['kice-2028-sample-22', 'mock-2025-06-g1-23', 'mock-2025-06-g1-24'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.31)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [],
+          "axis_cond": [
+            "㉠",
+            "㉡"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "항목 ㉠·㉡ 매칭 후 모순을 배제해 원소 X~Z와 양성자수를 다단계 추론함.",
+      "stem_snippet": "표는 원자 X, Y, Z에 대한 자료이다. ㉠과 ㉡은 원자가 전자 수와 전자가 들어 있는 전자 껍질 수를 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, X, Y",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.94) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2025-06-g1-12', 'mock-2025-09-g1-07', 'mock-2026-06-g2-20'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.29)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-19",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-03",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "복사 평형 원리로 열수지 모식도의 미지 수치 a~d의 값과 대소를 계산한다.",
+      "stem_snippet": "그림은 지구에 도달하는 태양 복사 에너지양을 100이라고 할 때, 복사 평형 상태에 있는 지구 열수지를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 중 4/5개가 data_trend인데 본 문항은 quant_calc (이웃=['mock-2026-10-g1-24', 'mock-2026-10-g2-10', 'mock-2025-10-g1-22'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.93) 대비 Block C 평균 유사도 급락(0.31)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "(가) 먹이사슬과 (나) 그래프를 통합해 ㉠·㉡을 여우·토끼로 매칭하고 시점별 비율 대소를 비교한다.",
+      "stem_snippet": "그림 (가)는 어떤 생태계에서 세 개체군 사이의 먹이사슬을, (나)는 이 생태계에서 ㉠에서만 전염되는 질병이 발생하기 전과 발생한 후의 ㉠과 ㉡의 개체수 변화를 나타낸 것이다. ㉠과 ㉡은 각각 여우와 토끼 중 하나이",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.76) 중 4/5개가 concept인데 본 문항은 data_trend (이웃=['kice-2028-sample-05', 'mock-2025-10-g1-11', 'mock-2025-10-g1-21'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.76) 대비 Block C 평균 유사도 급락(0.34)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "㉡"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 결과로 A·B를 매칭하고 빈칸 ㉠(색 변화)과 ㉡(기체 정체)을 추론하는 산·염기 개념 문항이다.",
+      "stem_snippet": "다음은 산과 염기의 성질을 알아보기 위한 실험이다. A와 B는 HCl 수용액과 KOH 수용액을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.30)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-04",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "태양의 수소 핵융합과 질량 결손, 지구 대기 순환 유발 인과를 직접 확인함.",
+      "stem_snippet": "그림은 태양의 중심부에서 일어나는 핵반응을 모식적으로 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.92) 중 4/5개가 quant_calc인데 본 문항은 concept (이웃=['mock-2026-03-g2-10', 'mock-2026-09-g2-16', 'mock-2026-10-g2-06'])"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.92) 대비 Block C 평균 유사도 급락(0.19)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉡",
+            "㉢"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "스펙트럼 선 위치를 직접 대조하여 원소 포함 여부와 탐구 결과 빈칸을 추론",
+      "stem_snippet": "다음은 서로 다른 원소 X와 Y의 스펙트럼을 관찰하고, 스펙트럼을 이용하여 별의 대기를 구성하는 원소를 알아보기 위한 탐구이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.28)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-16",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-02",
+      "score": 4,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "수렴형 경계의 맨틀 대류와 지형 특징을 교과 개념으로 직접 확인한다.",
+      "stem_snippet": "그림은 대륙판 A와 해양판 B 사이의 판의 경계를 나타낸 것이고, 표는 A, B의 평균 밀도와 이동 방향을 나타낸 것이다. 이 자료에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_FMT_DATA_CONCEPT_H1",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "표/그래프 포함 문항인데 concept+h1+cmp0+L0"
+        },
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-02",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-01-03",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "길이의 측정 표준 A~C의 정의를 보고 특성과 변천 순서를 직접 확인한다.",
+      "stem_snippet": "표는 길이의 측정 표준 A, B, C에 대한 내용이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        },
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-02",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-02",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)",
+            "(다)"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "순서 없이 제시된 생물다양성 3요소를 예시에 매칭하고 개념과 인과를 확인하는 문항이다.",
+      "stem_snippet": "표는 생물다양성의 예를 나타낸 것이다. (가), (나), (다)는 유전적 다양성, 종다양성, 생태계다양성을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.78) 대비 Block C 평균 유사도 급락(0.11)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-15",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "(가)",
+            "(나)"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "화학 결합 모형으로 분자 (가), (나)를 매칭한 뒤 전자 배치와 공유 전자쌍 수 같음을 비교하는 문항.",
+      "stem_snippet": "그림은 분자 (가)와 (나)를 화학 결합 모형으로 나타낸 것이다. (가)와 (나)는 각각 물(H₂O)과 이산화 탄소(CO₂) 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.98) 중 5/5개가 data_trend인데 본 문항은 concept (이웃=['mock-2026-06-g1-15', 'mock-2026-09-g1-07', 'mock-2026-09-g2-24'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-05",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "탐구 결과 표를 해석해 가설 결론과 열출입을 판단한다.",
+      "stem_snippet": "다음은 학생 A가 수행한 탐구이다. 학생 A의 탐구 과정 및 결과와 결론이 타당할 때, 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.25)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [
+            "ⓐ",
+            "?"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "염기 ㉠·㉡ 매칭과 숫자 합 ⓐ 및 염기 개수 계산을 연쇄 수행한다.",
+      "stem_snippet": "다음은 DNA를 구성하는 염기 사이의 결합 규칙성에 대한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=quant_calc"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠",
+            "㉡"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "적혈구 모양 변화 관찰 결과로부터 물의 이동 방향과 미지 수용액 ㉠, ㉡의 농도 대소를 추론함",
+      "stem_snippet": "다음은 사람 A의 혈액으로 수행한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-15",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "적혈구 모양 변화 표로 A·B 농도를 매칭하고 삼투에 따른 세포 안쪽 농도 대소를 비교한다.",
+      "stem_snippet": "다음은 세포막을 통한 물질의 이동에 대한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전기 전도성 표로 A·B를 매칭한 뒤 빈칸 ㉠의 결과와 물질 성질을 추론한다.",
+      "stem_snippet": "다음은 물질 A와 B의 전기 전도성을 알아보기 위한 실험이다. A와 B는 설탕(C₁₂H₂₂O₁₁)과 염화 나트륨(NaCl)을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 결과 표의 전기 전도성 유무로 A~C를 매칭한 뒤 물질의 결합 성질을 판단함.",
+      "stem_snippet": "다음은 물질 A, B, C의 전기 전도성을 알아보기 위한 실험이다. A, B, C는 구리, 설탕, 염화 나트륨을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-17",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-05",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠",
+            "㉡"
+          ]
+        }
+      },
+      "reason": "탐구 결과로 가설 기각 여부(㉡)를 판단하고 발열 반응의 에너지 대소 가짓수를 판별함.",
+      "stem_snippet": "다음은 열 출입과 관련하여 학생 A가 수행한 탐구이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.99) 대비 Block C 평균 유사도 급락(0.33)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-11",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 3,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "알칼리 금속과 물의 반응 탐구에서 지시약 색 변화를 통해 수용액의 액성 ㉠을 추론한다.",
+      "stem_snippet": "다음은 학생 A가 수행한 리튬(Li), 나트륨(Na), 칼륨(K)에 대한 탐구 활동이다. ㉠은 ‘산성’과 ‘염기성’ 중 하나이다. 학생 A의 결론이 타당할 때, 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        },
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.20)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-09",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "ⓐ"
+          ],
+          "value": [
+            "?"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 과정과 결과 표를 연결해 대조군 비교를 통한 가설 검증 타당성을 판단한다.",
+      "stem_snippet": "다음은 어떤 학생이 작성한 과산화 수소 활용 실험 보고서이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "P2_TIER_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass puzzle_tier 불일치: p1=L3_복합연쇄 vs p2=L1_단일은닉"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-03",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "Ⅰ",
+            "Ⅱ",
+            "Ⅲ"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "실험 과정과 그래프 Ⅰ~Ⅲ을 교차 연결해 A·B의 연직·수평 운동에 매칭하는 2단계 자료 해석 문항이다.",
+      "stem_snippet": "다음은 자유 낙하하는 물체와 수평으로 던져진 물체의 운동을 비교하는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-18",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "충돌 실험 그림과 힘-시간 그래프를 통합해 충격량, 평균 힘, 운동량 대소를 비교함",
+      "stem_snippet": "그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 ",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-17",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-01",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "수륙 분포 모식도로 두 시기를 매칭하고 지질 시대별 사건을 추론하는 문항이다.",
+      "stem_snippet": "그림 (가)와 (나)는 2억 6천만 년 전과 1억 년 전의 수륙 분포를 순서 없이 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "P2_SYN_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass solve_multi_synthesis 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-07",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-02-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "㉠",
+            "㉡"
+          ],
+          "relation": [
+            "㉮"
+          ]
+        }
+      },
+      "reason": "탐구 과정과 결과 그래프를 통합해 곡선 ㉠·㉡을 매칭하고 결론 ㉮를 추론",
+      "stem_snippet": "다음은 이산화 탄소가 지구 온난화에 미치는 영향을 알아보기 위한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.79) 중 5/5개가 data_trend인데 본 문항은 inquiry_control (이웃=['kice-2028-sample-25', 'mock-2026-09-g2-21', 'kice-2028-sample-06'])"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-09",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-03-01",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "㉠",
+            "㉡"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "과거 두 해의 기온·개체수 그래프로 ㉠을 찾고 예측 그래프로 ㉡을 추론한다.",
+      "stem_snippet": "다음은 말라리아 매개 모기 A의 발생 시기를 알아보기 위한 탐구 활동이다.",
+      "flags": [
+        {
+          "code": "P2_CAU_FLIP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "2-pass demand_causal_predict 불일치: p1=1 vs p2=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "그림의 측정기 원리와 표의 LED 점등 결과를 통합해 미지 물질 X, Y를 매칭하는 문항이다.",
+      "stem_snippet": "그림은 전기 전도성 측정기의 금속 전극을 어느 수용액에 넣어 발광 다이오드(LED)가 켜지는지 확인하는 모습을, 표는 X 수용액과 Y 수용액에 각각 금속 전극을 넣었을 때 LED가 켜지는지를 나타낸 것이다. X와 Y",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-01",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시된 두 길이 측정 도구의 원리와 최소 단위 정밀도를 직접 비교하는 1단계 개념 문항이다.",
+      "stem_snippet": "그림은 측정 도구 (가)와 (나)를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "규산염 사면체 모형을 통해 규소, 기본 단위체, 결합 구조 개념을 직접 확인한다.",
+      "stem_snippet": "다음은 모형을 이용하여 규산염 광물의 결합 구조를 알아보는 탐구이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-12",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "일상 사례에 관성과 운동량·충격량 원리를 직접 적용하여 결과를 예측한다.",
+      "stem_snippet": "그림은 사람이 매트의 틈새에 걸려 넘어지는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.31)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "알칼리 금속 실험 과정의 지시약 사용 목적과 보관 방법의 의미를 판단한다.",
+      "stem_snippet": "다음은 알칼리 금속 A의 성질을 알아보는 실험이다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.94) 대비 Block C 평균 유사도 급락(0.21)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠",
+            "x"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "중화 반응 표에서 빈칸 ㉠과 미지수 x를 이온 수 비례 계산으로 구하는 3단계 문항.",
+      "stem_snippet": "표는 묽은 염산(HCl)과 수산화 나트륨(NaOH) 수용액의 부피를 달리하여 혼합한 용액 (가)~(다)에 대한 자료이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은? (단, 혼합 전 수용액의 온도는 ",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-08",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "중력에 의한 포물선·원운동 원리와 초기 속력 대소를 확인하는 문항이다.",
+      "stem_snippet": "그림은 과학자가 물체 A와 B의 운동에 대해 설명하는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-21",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-03-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "두 그래프를 각각 직접 읽어 값의 대소와 경향성을 파악하는 1단계 자료 해석 문항이다.",
+      "stem_snippet": "다음은 지역 A에서의 태양광 발전량을 알아보기 위해 빅데이터를 활용한 탐구 활동이다.\n[탐구 과정 및 결과]\n(가) 최근 5년 동안 A의 월별 일사량과 A에 있는 태양광 발전소의 월별 태양광 발전량 데이터를 수집하여",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠",
+            "x"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "액성 추론 후 부피비와 물 분자 수로 단위 부피당 이온 수를 연립 계산하는 다단계 문항이다.",
+      "stem_snippet": "표는 HCl 수용액과 NaOH 수용액의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-05",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "마그네슘 연소 반응에서 산화·환원과 이온 결합 개념을 직접 확인하는 문항이다.",
+      "stem_snippet": "다음은 마그네슘(Mg)과 관련된 산화 환원 반응 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-05",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "단백질 단위체, 측정 표준, 유도량 단위 등 교과 개념을 지문과 직접 대조해 확인하는 문항.",
+      "stem_snippet": "다음은 당뇨병에 대한 설명이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-03",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "디지털 우량계 자료를 바탕으로 아날로그와 디지털 정보의 특성을 비교하는 문항.",
+      "stem_snippet": "그림은 물통에 모인 빗물의 무게를 깊이로 환산하여 1시간 간격으로 강우량을 측정하는 디지털 우량계를 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-21",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [
+            "A",
+            "B"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "효소 반응 모식도와 에너지 그래프를 통합해 생성물과 곡선을 추론한다.",
+      "stem_snippet": "그림 (가)는 카탈레이스에 의한 과산화 수소 분해 반응을, (나)는 과산화 수소 분해 반응에서 카탈레이스가 있을 때와 없을 때의 에너지 변화를 나타낸 것이다. ㉠은 생성물이고, A와 B는 카탈레이스가 있을 때와 없을",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.87) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['mock-2026-10-g2-22', 'mock-2025-09-g1-19', 'mock-2025-10-g1-24'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-05",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "측정값, SI 기본 단위, 유도량 개념을 직접 확인하는 문항이다.",
+      "stem_snippet": "그림은 실내에서 측정된 온도와 미세먼지 농도를 나타낸 것이다.",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-07",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡",
+            "㉢"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "스펙트럼 형태와 선 위치를 대조해 ㉠~㉢의 정체를 짝짓고 성분을 추론한다.",
+      "stem_snippet": "그림은 ㉠, ㉡, ㉢의 스펙트럼을 나타낸 것이다. ㉠, ㉡, ㉢은 백열등, 별 S, 수소 기체 방전관을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.31)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-15",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-06",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "표의 수치로 에너지 효율 비율을 계산하고 빈칸 ㉠의 보존 법칙을 판단한다.",
+      "stem_snippet": "다음은 자동차 A와 B에서 일어나는 에너지 전환에 대한 자료이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.88) 중 4/5개가 inquiry_control인데 본 문항은 quant_calc (이웃=['mock-2026-03-g2-09', 'mock-2026-09-g2-19', 'mock-2026-10-g2-17'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "□"
+          ],
+          "value": [
+            "ⓐ"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "상보적 결합과 연속 염기 개수 규칙을 연쇄 적용해 빈칸 서열과 ⓐ를 역추론하는 문항",
+      "stem_snippet": "다음은 DNA를 구성하는 염기 사이의 결합 규칙성에 대한 탐구 활동의 일부이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-16",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "중력에 의한 원운동과 자유 낙하 운동의 기본 개념을 직접 확인하는 문항이다.",
+      "stem_snippet": "그림 (가)는 인공위성 A가 지구 주위를 원운동하는 모습을, (나)는 물체 B가 지구 표면 근처에서 연직 방향으로 자유 낙하 운동하는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.28)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "수용액 전기 전도성 모형을 보고 이온·공유 결합 물질 A, B를 분류함",
+      "stem_snippet": "그림은 물질 A, B를 각각 물에 녹인 수용액의 전기적 성질을 설명하는 모형을 나타낸 것이다.\n다음 중 A, B의 예로 가장 적절한 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "reason": "CO2 농도 그래프와 열수지 모식도를 통합해 흡수·방출을 매칭하고 시기별 복사량 변화를 예측함",
+      "stem_snippet": "그림 (가)는 1984년~2023년의 전 지구 대기 중 이산화 탄소의 농도 변화를, (나)는 어느 시기 복사 평형 상태에 있는 지구의 열수지를 나타낸 것이다. A와 B는 각각 흡수와 방출 중 하나이다. 이에 대한 옳",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.90) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2026-09-g2-21', 'mock-2026-06-g2-19', 'mock-2026-10-g1-24'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-22",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "자유 낙하 조건과 F-t 그래프 곡선 P~R을 매칭한 뒤 운동량·충격량 비율로 질량과 평균 힘을 계산함",
+      "stem_snippet": "그림 (가)는 시간 t=0인 순간 가만히 놓은 물체 A, B, C가 자유 낙하 한 후 수평면과 충돌하여 정지한 모습을 나타낸 것이다. 질량이 각각 m, 3m인 A, B는 같은 높이에서 낙하한다. 그림 (나)의 P, ",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.93) 평균 hops=1.80 vs 본 문항 hops=3 (이웃=['mock-2026-09-g1-19', 'mock-2026-10-g2-23', 'mock-2026-03-g2-23'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-11",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전자 수 그래프로 원소 A·B를 역추론한 뒤 태양 중심부 핵융합과 족 개념을 연결하는 통합 문항이다.",
+      "stem_snippet": "그림 (가)는 중심부에서 수소 핵융합 반응이 일어나고 있는 태양의 내부 구조를, (나)는 수소(H) 원자와 원자 A, B의 첫 번째 전자 껍질과 두 번째 전자 껍질에 들어 있는 전자 수를 나타낸 것이다. 이에 대한 ",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 중 4/5개가 data_trend인데 본 문항은 concept (이웃=['kice-2028-sample-13', 'mock-2026-06-g2-17', 'mock-2025-10-g1-04'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-01",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "단위, 디지털 정보, 기본량·유도량 개념을 직접 확인하는 1단계 문항.",
+      "stem_snippet": "그림은 내비게이션의 화면을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-21",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "ⓐ"
+          ],
+          "value": [],
+          "axis_cond": [
+            "㉠",
+            "㉡"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "코돈 표와 염기서열 자료를 통합해 앞·뒷면(㉠, ㉡)과 아미노산(ⓐ)을 역추론하는 문항",
+      "stem_snippet": "다음은 세포 내 유전정보 흐름에 대한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-16",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "주기율표와 규산염 모형을 통합해 X~Z를 O, Si, F에 매칭하고 성질을 확인하는 문항",
+      "stem_snippet": "다음은 주기율표의 빗금 친 부분(▨)에 해당하는 3가지 원소 X, Y, Z에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, X, Y, Z는 임의의 원소 기호이다.)",
+      "flags": [
+        {
+          "code": "R_TEXT_COMPARE_MISSED",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "demand_quant_compare=0인데 보기/선지에 '같다.' 존재"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-01",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시된 정보에서 기본량과 유도량 개념을 직접 구분하는 1단계 개념 문항",
+      "stem_snippet": "다음은 어느 전기차의 상세 정보 중 일부를 나타낸 것이다. 제시된 정보 중, 기본량으로부터 유도된 물리량에 해당하는 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-06",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "반도체 개념과 전기 전도성 대소 비교를 직접 확인하는 1단계 문항",
+      "stem_snippet": "다음은 반도체에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-07",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "산의 공통 성질과 기체 ㉠의 정체를 확인하고 조건 변화 결과를 예측",
+      "stem_snippet": "다음은 아세트산(CH₃COOH) 수용액의 성질을 알아보기 위한 실험이다.\n이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=concept"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-04",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "디지털 정보, 측정값, 유도량 등 물리량과 정보의 기본 개념을 직접 확인함.",
+      "stem_snippet": "그림은 스마트폰을 통해 측정한 달리기 결과를 나타낸 것이다. 이 자료에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 has_calculation=1인데 concept+h1"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "도식에서 높이와 이동 거리를 비교해 운동 시간과 수평 속력을 2단계로 추론한다.",
+      "stem_snippet": "그림과 같이 서로 다른 높이에 있던 물체 A, B, C가 각각 경로를 따라 운동하여 수평면에 동시에 도달한다. A와 B는 수평 방향으로 던졌고 C는 가만히 놓았다. A의 수평 방향 이동 거리와 B의 수평 방향 이동 ",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.29)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "길이 측정 탐구 과정의 어림, 센서 신호 변환, 측정 방법별 정확도 비교를 확인한다.",
+      "stem_snippet": "다음은 학생 A, B, C가 교실의 점 p와 q 사이의 거리 L을 측정하는 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_PAT_DISAGREE",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.87) 중 5/5개가 concept인데 본 문항은 inquiry_control (이웃=['mock-2026-09-g1-01', 'mock-2026-10-g1-01', 'mock-2026-06-g1-06'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "스펙트럼 선 위치를 대조해 별의 구성 원소와 원소 B의 정체를 추론한다.",
+      "stem_snippet": "그림은 원소 A, B와 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.96) 대비 Block C 평균 유사도 급락(0.32)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-04",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "㉠"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "주기율표 위치로 2주기 15족 원소 ㉠의 전자 배치 모형을 찾는 1단계 문항",
+      "stem_snippet": "그림은 4가지 원자의 전자 배치 모형이 표시된 주기율표의 일부를 나타낸 것이다. ㉠에 해당하는 원자의 전자 배치 모형으로 가장 적절한 것은?",
+      "flags": [
+        {
+          "code": "KNN_HOPS_OUTLIER",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃 Top-5(cos=0.91) 평균 hops=2.20 vs 본 문항 hops=1 (이웃=['mock-2026-06-g2-12', 'mock-2026-09-g1-08', 'mock-2026-06-g1-16'])"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-03-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "ⓐ"
+          ]
+        }
+      },
+      "reason": "(나)에서 A·B 시기의 ㉠ 값을 찾고 (다) 산점도에서 ㉡의 대소와 경향성 ⓐ를 도출한다.",
+      "stem_snippet": "다음은 빅데이터를 활용한 탐구 활동이다. 이 자료에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "모식도에서 기질·효소를 매칭하고 대조군과 실험군의 활성화에너지를 비교",
+      "stem_snippet": "다음은 과산화 수소 분해 반응에 대한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=0.91) 대비 Block C 평균 유사도 급락(0.32)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-23",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)",
+            "(다)"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "혼합 후 최고 온도로 액성을 매칭한 뒤 부피비와 이온 수 대소를 연쇄 계산",
+      "stem_snippet": "표는 HCl 수용액 A와 NaOH 수용액 B의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다. (가), (나), (다)의 액성은 모두 다르며 각각 산성, 중성, 염기성 중 하나이다. 이에 대한",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        },
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-03-02",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "그래프에서 25μg/m³ 이상인 날의 수를 비교하고 빅데이터 개념을 확인한다.",
+      "stem_snippet": "다음은 대기질 정보 공개 시스템을 활용한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_INQUIRY_CONFLICT",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "v1 is_experiment_design=1인데 pat=data_trend"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-04",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "v₁",
+            "v₂"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "충격량과 운동량 변화량 관계식을 세워 속력 비 v₁/v₂를 계산한다.",
+      "stem_snippet": "그림과 같이 마찰이 없는 수평면에서 질량이 m인 물체 A가 일정한 속력 v₁로 운동하다가 장애물을 뚫고 일정한 속력 v₂로 운동하여 벽과 충돌 후 정지한다. A가 장애물로부터 수평 방향으로 받는 충격량의 크기는 A가",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.15)"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 2,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "X"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "지구와 행성 X에서의 낙하·수평 투사 위치 자료를 비교해 가속도와 속력을 추론한다.",
+      "stem_snippet": "그림 (가), (나)와 같이 지구와 미지의 행성 X에서 운동하는 물체 A와 B의 위치를 1초 간격으로 나타내었다. A는 가만히 놓았고, B는 수평 방향으로 던졌다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고",
+      "flags": [
+        {
+          "code": "KNN_BLOCKC_COS_DROP",
+          "severity": "MED",
+          "weight": 2,
+          "msg": "A+B 이웃(cos=1.00) 대비 Block C 평균 유사도 급락(0.23)"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "t₁",
+            "t₂",
+            "t₃",
+            "㉠",
+            "㉡"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표와 원그래프 비율을 통합해 농도 비를 구하고 최고 온도(㉠)와 액성(㉡)을 계산하는 3단계 문항.",
+      "stem_snippet": "표는 HCl 수용액, NaOH 수용액, KOH 수용액의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다.",
+      "flags": [
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "부품 개수 제한과 DNA 상보적 결합 조건을 연쇄 계산해 최대 개수를 구하는 문항",
+      "stem_snippet": "표는 이중나선구조 DNA의 모형을 만들기 위해 준비한 당, 인산, 염기, 결합선 부품 각각의 개수를, 그림은 완성된 DNA 모형 X를 나타낸 것이다. X는 표의 부품으로 만들 수 있는 정상적인 이중나선구조 DNA 모",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        }
+      ]
+    },
+    {
+      "id": "kice-2028-draft-08",
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-02-03",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "두 자동차의 에너지 전환 도식을 통합해 에너지 효율을 계산하고 비교하는 문항이다.",
+      "stem_snippet": "그림은 에너지 전환을 주제로 한 발표 자료에 대해 학생 A, B, C가 대화하는 모습을 나타낸 것이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-09",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠",
+            "㉡"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "변인 통제 실험 과정과 결과 표를 통합해 가려진 속력 ㉠과 전류 세기 ㉡의 대소를 추론한다.",
+      "stem_snippet": "다음은 전자기 유도에 대한 실험이다.\n이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-01",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 1,
+        "hops": 1,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "기온 변화 그래프와 삼엽충 화석 자료를 직접 확인해 지질 시대 특징을 판단하는 1단계 문항.",
+      "stem_snippet": "그림 (가)는 지질 시대의 지구 평균 기온 변화를, (나)는 삼엽충 화석을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_TEXT_COMPARE_NO_CUE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "demand_quant_compare=1인데 발문/보기/선지에 비교·수치 단서 없음"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-11",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-06",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [
+            "㉠",
+            "㉡"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "에너지 보존과 에너지 효율 공식을 적용해 미지수 비율을 계산한다.",
+      "stem_snippet": "그림은 태양 전지판에서의 에너지 전환을, 표는 태양 전지판 A와 B의 에너지 전환 과정에서 각각 공급받은 빛에너지와 생산한 전기 에너지, 열에너지 등 버려지는 에너지를 나타낸 것이다. 에너지 효율은 A와 B가 서로 ",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-20",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "㉠"
+          ]
+        }
+      },
+      "reason": "대조 실험 결과를 해석해 가설과 활성화 에너지를 판단한다.",
+      "stem_snippet": "다음은 감자즙의 카탈레이스가 과산화 수소 분해 반응에 미치는 영향을 알아보기 위한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-23",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "(가)의 충돌 정보와 (나)의 시간·속력 그래프를 통합해 충격량과 평균 힘을 계산·비교한다.",
+      "stem_snippet": "그림 (가)는 속력 v로 등속 운동하던 수레 A가 정지한 수레 B와 충돌 후, A는 정지하고 B는 속력 v로 운동하여 벽과 충돌 후 정지하는 과정을 나타낸 것이다. 그림 (나)는 시간에 따른 B의 속력을 나타낸 것이",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-19",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-02-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전자기 유도 실험 결과를 해석하고 자석 세기 변화에 따른 결과를 예측한다.",
+      "stem_snippet": "다음은 전자기 유도 현상에 대한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-25",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-03",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "수평 던지기 운동에서 질량과 낙하 높이 비를 이용해 힘, 시간, 속력 비를 계산하는 문항",
+      "stem_snippet": "그림 (가), (나)는 질량이 각각 m, 2m인 물체 A, B를 수평면으로부터 높이가 각각 2h, h인 점에서 수평 방향으로 던졌을 때, A, B의 운동 경로를 나타낸 것이다. 던진 순간, A의 속력은 v_A, B의",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-07",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "화학 결합 모형에서 미지 원소 X, Y, Z의 정체를 역추론하고 원자가 전자 수의 대소를 비교함",
+      "stem_snippet": "그림은 화합물 XY와 Z₂Y의 화학 결합을 모형으로 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, X, Y, Z는 임의의 원소 기호이다.)",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "(가)",
+            "(나)",
+            "(다)"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "구조 모형으로 세 물질을 매칭한 뒤 원자가 전자 수와 펩타이드결합 확인.",
+      "stem_snippet": "그림은 규산염 광물 (가)의 결합 구조와 사람을 구성하는 물질 (나)와 (다)의 구조를 나타낸 것이다. (가), (나), (다)는 각각 DNA, 각섬석, 헤모글로빈 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L0_공개",
+        "mode": "none",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "과산화 수소 분해 실험 결과를 해석하고 효소의 활성화에너지·재사용을 추론한다.",
+      "stem_snippet": "다음은 과산화 수소 분해 반응에서 효소의 작용을 알아보기 위한 실험이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-09-g1-14",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-01",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L2_다중은닉",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "(가)",
+            "(나)",
+            "(다)"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표의 자연 현상으로 순서 없는 에너지원 (가)~(다)를 매칭하고 양을 비교하는 2단계 문항",
+      "stem_snippet": "표는 지구 시스템의 에너지원 (가) ~ (다)에 의해 일어나는 자연 현상을 나타낸 것이다. (가) ~ (다)는 각각 태양 에너지, 조력 에너지, 지구 내부 에너지를 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-24",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "value": [],
+          "axis_cond": [
+            "(가)",
+            "(나)"
+          ],
+          "relation": []
+        }
+      },
+      "reason": "분류 기준 (가), (나)와 물질 X~Z를 짝짓고 구성 원소 수의 대소를 비교함",
+      "stem_snippet": "그림은 메테인(CH₄), 산화 마그네슘(MgO), 염화 나트륨(NaCl), 포도당(C₆H₁₂O₆)을 분류 기준 ㉠과 ㉡에 따라 분류한 것을 나타낸 것이다. (가)와 (나)는 ㉠과 ㉡을 순서 없이 나타낸 것이다. 이에",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g1-10",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "A"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "전기 전도성 실험 결과로 미지 물질 A의 정체와 고체 상태 결과 ㉠을 추론함",
+      "stem_snippet": "다음은 염화 나트륨, 포도당, 물질 A의 전기 전도성을 확인하는 실험이다. A는 이온 결합 물질과 공유 결합 물질 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-03",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [
+            "X"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "제시된 주기·반응성·이온 전하 조건으로 미지 원소 X(Na)를 추론해 전자 배치 모형을 고른다.",
+      "stem_snippet": "다음은 원소 X에 대한 자료이다. X의 전자 배치를 원자 모형으로 나타낸 것으로 가장 적절한 것은? (단, X는 임의의 원소 기호이다.)",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-10-g1-23",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "quant_calc",
+        "syn": 1,
+        "hops": 3,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "value": [
+            "V"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "표와 그래프를 통합해 이온 A~D 매칭, 미지수 V 계산, 혼합 액성을 연쇄 추론",
+      "stem_snippet": "표는 HCl 수용액과 NaOH 수용액의 부피를 달리하여 혼합한 용액 (가)와 (나)에 대한 자료이고, 그림은 각 혼합 용액에 존재하는 이온 수를 나타낸 것이다. A ~ D는 H⁺, Cl⁻, Na⁺, OH⁻을 순서 없",
+      "flags": [
+        {
+          "code": "R_V1_CALC_REVERSE",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 has_calculation=0인데 quant_calc로 태깅"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-05",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [
+            "?1",
+            "?2"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "실험 결과로 효소 A, B를 매칭한 뒤 표의 빈칸(?) 생성물 검출 여부를 추론",
+      "stem_snippet": "다음은 녹말 분해 과정에 관여하는 효소 (가)와 (나)의 작용을 알아보기 위한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-09-g2-06",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-04",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "concept",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 1,
+        "tier": "L1_단일은닉",
+        "mode": "open",
+        "unk_details": {
+          "entity": [],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "(가)",
+            "(나)"
+          ]
+        }
+      },
+      "reason": "동일한 충격량에서 충돌 시간과 평균 힘의 관계를 추론해 빈칸을 채운다.",
+      "stem_snippet": "다음은 충돌과 안전 장치에 대해 교사와 학생들이 나눈 대화이다. (가)와 (나)에 들어갈 내용으로 가장 적절한 것은? (단, A, B의 크기, 공기 저항은 무시한다.)",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g1-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-06",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "inquiry_control",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 1,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "hybrid",
+        "unk_details": {
+          "entity": [
+            "A",
+            "B"
+          ],
+          "value": [
+            "㉠"
+          ],
+          "axis_cond": [],
+          "relation": []
+        }
+      },
+      "reason": "동일 규격 물체 교체 실험 결과로 반도체를 구분하고 도체 결과를 예측한다.",
+      "stem_snippet": "다음은 크기와 모양이 동일한 물체 A, B, C의 전기적 성질을 알아보기 위한 실험이다. A와 B는 ‘순수한 반도체’와 ‘순수한 반도체에 불순물을 첨가한 반도체’를 순서 없이 나타낸 것이고, C는 ‘도체’이다.\n이에",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "score": 1,
+      "high_cnt": 0,
+      "tags": {
+        "pat": "data_trend",
+        "syn": 0,
+        "hops": 2,
+        "cmp": 0,
+        "cau": 0,
+        "tier": "L3_복합연쇄",
+        "mode": "matching",
+        "unk_details": {
+          "entity": [
+            "㉠",
+            "㉡",
+            "㉢"
+          ],
+          "value": [],
+          "axis_cond": [],
+          "relation": [
+            "(가)",
+            "(나)"
+          ]
+        }
+      },
+      "reason": "DNA와 RNA 염기 서열을 상보적으로 대조해 염기 ㉠~㉢과 전사·번역 과정을 매칭한다.",
+      "stem_snippet": "그림은 세포에서 일어나는 유전 정보의 흐름을 나타낸 것이다. Ⅰ과 Ⅱ는 하나의 DNA를 구성하는 각 가닥이며, (가)와 (나)는 각각 번역과 전사 중 하나이다. ㉠, ㉡, ㉢은 아데닌(A), 유라실(U), 타이민(T",
+      "flags": [
+        {
+          "code": "R_V1_MULTI_MAT_CONFLICT",
+          "severity": "LOW",
+          "weight": 1,
+          "msg": "v1 is_multi_material=1 & hops>=2인데 syn=0"
+        }
+      ]
+    }
+  ]
+}

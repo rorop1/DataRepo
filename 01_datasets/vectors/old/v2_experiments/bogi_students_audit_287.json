@@ -1,0 +1,2669 @@
+{
+  "total": 287,
+  "counts": {
+    "is_bogi_gnd": 250,
+    "is_students_choice": 22,
+    "fmt_대화": 18,
+    "bogi_or_students": 262,
+    "students_choice_and_fmt_대화": 14,
+    "bogi_gnd_and_fmt_대화": 3
+  },
+  "category_counts": {
+    "students_choice_only": 12,
+    "bogi_gnd_only": 240,
+    "both_bogi_and_students": 10,
+    "single_5choice_other": 25
+  },
+  "by_dataset": {
+    "kice2028_37": {
+      "students_choice_only": 2,
+      "bogi_gnd_only": 29,
+      "both_bogi_and_students": 2,
+      "single_5choice_other": 4
+    },
+    "mocks2022_250": {
+      "students_choice_only": 10,
+      "bogi_gnd_only": 211,
+      "single_5choice_other": 21,
+      "both_bogi_and_students": 8
+    }
+  },
+  "students_choice_only_ids": [
+    "kice-2028-draft-01",
+    "kice-2028-draft-08",
+    "mock-2025-06-g1-01",
+    "mock-2025-06-g1-09",
+    "mock-2025-09-g1-13",
+    "mock-2025-09-g1-24",
+    "mock-2026-06-g1-03",
+    "mock-2026-06-g1-05",
+    "mock-2026-06-g2-06",
+    "mock-2026-09-g1-17",
+    "mock-2026-09-g2-12",
+    "mock-2026-10-g2-12"
+  ],
+  "both_ids": [
+    "kice-2028-draft-05",
+    "kice-2028-draft-09",
+    "mock-2025-10-g1-17",
+    "mock-2026-03-g2-03",
+    "mock-2026-03-g2-16",
+    "mock-2026-06-g1-10",
+    "mock-2026-06-g1-21",
+    "mock-2026-09-g2-05",
+    "mock-2026-09-g2-11",
+    "mock-2026-10-g1-17"
+  ],
+  "single_5choice_other_ids": [
+    "kice-2028-sample-07",
+    "kice-2028-sample-10",
+    "kice-2028-sample-20",
+    "kice-2028-sample-24",
+    "mock-2025-06-g1-13",
+    "mock-2025-09-g1-01",
+    "mock-2025-09-g1-02",
+    "mock-2025-09-g1-10",
+    "mock-2025-09-g1-17",
+    "mock-2025-10-g1-07",
+    "mock-2025-10-g1-19",
+    "mock-2025-10-g1-22",
+    "mock-2026-06-g1-04",
+    "mock-2026-06-g2-01",
+    "mock-2026-06-g2-11",
+    "mock-2026-09-g2-01",
+    "mock-2026-09-g2-04",
+    "mock-2026-09-g2-06",
+    "mock-2026-10-g1-12",
+    "mock-2026-10-g1-15",
+    "mock-2026-10-g1-22",
+    "mock-2026-10-g1-25",
+    "mock-2026-10-g2-04",
+    "mock-2026-10-g2-05",
+    "mock-2026-10-g2-16"
+  ],
+  "items": [
+    {
+      "id": "kice-2028-draft-01",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "kice-2028-draft-02",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-03",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-04",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-05",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "kice-2028-draft-06",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-07",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-08",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "kice-2028-draft-09",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "kice-2028-draft-10",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-11",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-draft-12",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-01",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-02",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-03",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-04",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-05",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-06",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-07",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 1,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "kice-2028-sample-08",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-09",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-10",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "kice-2028-sample-11",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-12",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-13",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-14",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-15",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-16",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-17",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-18",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-20",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "kice-2028-sample-21",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "kice-2028-sample-25",
+      "dataset": "kice2028_37",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2025-06-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2025-06-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-06-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-06-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-09-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-09-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-09-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2025-09-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-09-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-09-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2025-09-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2025-10-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 1,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2025-10-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-03-g2-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-03-g2-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-03-g2-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-06-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-06-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-06-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-06-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-06-g2-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-06-g2-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-06-g2-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-09-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-09-g2-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 1,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-09-g2-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-09-g2-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g1-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g1-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 1,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "both_bogi_and_students"
+    },
+    {
+      "id": "mock-2026-10-g1-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g1-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g1-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g2-01",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-02",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-04",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g2-05",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g2-06",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-07",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-08",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-09",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-10",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-11",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-12",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 1,
+      "fmt_대화": 1,
+      "bogi_or_students": 1,
+      "category": "students_choice_only"
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-14",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-16",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 0,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 0,
+      "category": "single_5choice_other"
+    },
+    {
+      "id": "mock-2026-10-g2-17",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-19",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-20",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-21",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-22",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-23",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-24",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    },
+    {
+      "id": "mock-2026-10-g2-25",
+      "dataset": "mocks2022_250",
+      "is_bogi_gnd": 1,
+      "is_students_choice": 0,
+      "fmt_대화": 0,
+      "bogi_or_students": 1,
+      "category": "bogi_gnd_only"
+    }
+  ]
+}

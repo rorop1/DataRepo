@@ -1,0 +1,650 @@
+{
+  "n_items": 287,
+  "block_comparison": {
+    "block_a_11d": {
+      "uniq": 56,
+      "top1": 26,
+      "H_n": 0.5811,
+      "mean_cos": 0.2509,
+      "std_cos": 0.3069,
+      "coll_pct": 5.051,
+      "zeros": 0
+    },
+    "block_c_14d": {
+      "uniq": 133,
+      "top1": 34,
+      "H_n": 0.7597,
+      "mean_cos": 0.4346,
+      "std_cos": 0.3038,
+      "coll_pct": 2.641,
+      "zeros": 0
+    },
+    "block_b_old_7d": {
+      "uniq": 51,
+      "top1": 41,
+      "H_n": 0.5875,
+      "mean_cos": 0.2124,
+      "std_cos": 0.3328,
+      "coll_pct": 5.341,
+      "zeros": 0,
+      "r_with_a": 0.1139,
+      "r_with_c": 0.1025
+    },
+    "block_b_new_10d": {
+      "uniq": 51,
+      "top1": 41,
+      "H_n": 0.5875,
+      "mean_cos": 0.2124,
+      "std_cos": 0.3328,
+      "coll_pct": 5.341,
+      "zeros": 0,
+      "r_with_a": 0.1139,
+      "r_with_c": 0.1025
+    }
+  },
+  "lofo": [
+    {
+      "dim": "fmt_table",
+      "fire_cnt": 80,
+      "fire_pct": 27.9,
+      "delta_uniq": -11,
+      "delta_coll_pct": 0.882,
+      "delta_H_n": -0.0559,
+      "zero_after_drop": 28,
+      "max_abs_r": 0.225
+    },
+    {
+      "dim": "fmt_graph_grp",
+      "fire_cnt": 42,
+      "fire_pct": 14.6,
+      "delta_uniq": -5,
+      "delta_coll_pct": 0.931,
+      "delta_H_n": -0.0258,
+      "zero_after_drop": 3,
+      "max_abs_r": 0.552
+    },
+    {
+      "dim": "fmt_graph_complex_grp",
+      "fire_cnt": 22,
+      "fire_pct": 7.7,
+      "delta_uniq": -1,
+      "delta_coll_pct": 0.044,
+      "delta_H_n": -0.0035,
+      "zero_after_drop": 0,
+      "max_abs_r": 0.552
+    },
+    {
+      "dim": "fmt_exp_setup",
+      "fire_cnt": 26,
+      "fire_pct": 9.1,
+      "delta_uniq": -7,
+      "delta_coll_pct": 0.948,
+      "delta_H_n": -0.0273,
+      "zero_after_drop": 5,
+      "max_abs_r": 0.186
+    },
+    {
+      "dim": "fmt_model_spatial",
+      "fire_cnt": 103,
+      "fire_pct": 35.9,
+      "delta_uniq": -12,
+      "delta_coll_pct": -1.143,
+      "delta_H_n": -0.0412,
+      "zero_after_drop": 41,
+      "max_abs_r": 0.318
+    },
+    {
+      "dim": "fmt_photo_illust",
+      "fire_cnt": 43,
+      "fire_pct": 15.0,
+      "delta_uniq": -8,
+      "delta_coll_pct": 0.887,
+      "delta_H_n": -0.0332,
+      "zero_after_drop": 10,
+      "max_abs_r": 0.249
+    },
+    {
+      "dim": "fmt_process_schema",
+      "fire_cnt": 44,
+      "fire_pct": 15.3,
+      "delta_uniq": -5,
+      "delta_coll_pct": 0.39,
+      "delta_H_n": -0.0263,
+      "zero_after_drop": 20,
+      "max_abs_r": 0.318
+    },
+    {
+      "dim": "fmt_passage_d",
+      "fire_cnt": 45,
+      "fire_pct": 15.7,
+      "delta_uniq": -7,
+      "delta_coll_pct": 0.353,
+      "delta_H_n": -0.0296,
+      "zero_after_drop": 20,
+      "max_abs_r": 0.249
+    },
+    {
+      "dim": "fmt_dialogue",
+      "fire_cnt": 19,
+      "fire_pct": 6.6,
+      "delta_uniq": -6,
+      "delta_coll_pct": 0.47,
+      "delta_H_n": -0.0195,
+      "zero_after_drop": 7,
+      "max_abs_r": 0.124
+    },
+    {
+      "dim": "has_same_type_multi_panel_d",
+      "fire_cnt": 57,
+      "fire_pct": 19.9,
+      "delta_uniq": -14,
+      "delta_coll_pct": 3.034,
+      "delta_H_n": -0.0654,
+      "zero_after_drop": 0,
+      "max_abs_r": 0.247
+    }
+  ],
+  "deterministic_flags": {
+    "high_panel_count": [
+      {
+        "id": "kice-2028-draft-01",
+        "panel_count": 5,
+        "materials_list": [
+          {
+            "label": "비교 표",
+            "type": "table",
+            "is_complex_graph": 0,
+            "is_numeric_table": 1
+          },
+          {
+            "label": "지구 모형",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "동물 세포 모형",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "리튬 원자 모형",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "학생 대화",
+            "type": "dialogue",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          }
+        ],
+        "reason": "핵의 지름 비교 표, 지구·세포·원자 모형 3종, 학생 대화로 구성됨."
+      },
+      {
+        "id": "kice-2028-sample-20",
+        "panel_count": 7,
+        "materials_list": [
+          {
+            "label": "그림1",
+            "type": "exp_setup",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "그림2",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "선지1",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "선지2",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "선지3",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "선지4",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "선지5",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          }
+        ],
+        "reason": "실험 장치도 1개와 실험 결과 및 선지 궤적 모식도 6개로 구성됨."
+      },
+      {
+        "id": "mock-2025-06-g1-13",
+        "panel_count": 5,
+        "materials_list": [
+          {
+            "label": "[fig1]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig2]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig3]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig4]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig5]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          }
+        ],
+        "reason": "원소 X의 전자 배치를 고르기 위한 5개의 원자 모형이 제시됨."
+      },
+      {
+        "id": "mock-2025-09-g1-02",
+        "panel_count": 7,
+        "materials_list": [
+          {
+            "label": "지문",
+            "type": "passage",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig1]",
+            "type": "photo_illust",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig2]",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig3]",
+            "type": "photo_illust",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig4]",
+            "type": "photo_illust",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig5]",
+            "type": "photo_illust",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "[fig6]",
+            "type": "photo_illust",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          }
+        ],
+        "reason": "규모 개념 설명 지문과 적혈구·원자 모형·자연 대상 삽화들이 제시됨."
+      },
+      {
+        "id": "mock-2026-06-g2-15",
+        "panel_count": 7,
+        "materials_list": [
+          {
+            "label": "실험 결과 표",
+            "type": "table",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig1",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig2",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig3",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig4",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig5",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          },
+          {
+            "label": "fig6",
+            "type": "model_spatial",
+            "is_complex_graph": 0,
+            "is_numeric_table": 0
+          }
+        ],
+        "reason": "적혈구 모양 변화 그림 6개가 포함된 정성 실험 결과 표이다."
+      }
+    ],
+    "has_fig_dialogue_only": [
+      {
+        "id": "kice-2028-sample-07",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 교사와 학생이 번갈아 말하는 5개의 말풍선으로 구성되어 있다. 1) 교사: \"이번 실험에서 염화 암모늄이 물에 용해되는 반응이 일어날 때 수용액의 온도가 낮아지는 것을 확인했어요. 온도가 낮아지는 이유는 무엇일까요?\", 2) 학생: \"(가)\", 3) 교사: \"맞아요. 그렇다",
+        "reason": "열 출입에 관한 교사와 학생의 말풍선 대화 자료 1개이다."
+      },
+      {
+        "id": "mock-2025-06-g1-01",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 세 학생(학생 A, 학생 B, 학생 C)이 원탁에 둘러앉아 대화하고 있다. 말풍선 내용은 다음과 같다. 학생 A: '측정은 질량, 길이 등을 기준이 되는 양과 비교하여 수치와 단위로 나타내는 활동이야.', 학생 B: '측정을 할 때는 저울, 자 등의 도구를 사용할 수 있어.",
+        "reason": "측정과 어림에 관한 세 학생의 대화 자료 1개이다."
+      },
+      {
+        "id": "mock-2025-09-g1-24",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 온라인 수업 대화창 이미지에 선생님과 학생 A, B, C의 말풍선이 순서대로 배치되어 있다. 선생님: \"생물 다양성과 보전에 대해 이야기해 봅시다.\" 학생 A: \"생물 다양성에는 유전적 다양성, 종 다양성, 생태계 다양성이 있습니다.\" 학생 B: \"최근 인간 활동에 의한 기",
+        "reason": "온라인 수업 대화창 형식의 교사-학생 대화 자료가 제시됨."
+      },
+      {
+        "id": "mock-2026-06-g1-05",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 학생 A, B, C가 책상에 둘러앉아 대화하는 그림이다. 학생 A는 'DNA를 구성하는 당은 디옥시라이보스야.', 학생 B는 'DNA를 구성하는 염기의 종류는 4가지야.', 학생 C는 'DNA의 단위체는 인산, 당, 염기가 1:1:1로 결합한 물질이야.'라고 말풍선으로 말하",
+        "reason": "학생 세 명이 말풍선으로 의견을 나누는 대화 자료 1개로 구성됨."
+      },
+      {
+        "id": "mock-2026-06-g1-21",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 학생 A와 B가 대화하는 말풍선 그림이다. A가 먼저 '화산 활동은 인간 생활에 다양한 영향을 미칠 수 있어.'라고 말하고, B가 '맞아. ㉠화산 가스, 화산 쇄설물, 용암과 같은 화산 분출물이 항공기 운항에 지장을 주거나 인명 피해를 발생시키기도 해.'라고 답하며 '화산 ",
+        "reason": "화산 활동에 대해 학생 A, B가 나누는 말풍선 대화 자료 1개이다."
+      },
+      {
+        "id": "mock-2026-09-g1-17",
+        "types": [
+          "dialogue"
+        ],
+        "fd_head": "[fig1] 스마트폰 메신저 화면 형태의 대화창에 학생 A, 학생 B, 학생 C의 말풍선이 순서대로 배치되어 있다. 학생 A는 '지구를 중심으로 원운동하는 인공위성에는 중력이 작용하지 않아.', 학생 B는 '지표면의 사과나무에서 사과가 떨어지는 이유는 사과에 중력이 작용하기 때문이야.'",
+        "reason": "중력과 물체의 운동에 대해 학생 A, B, C가 메신저로 나눈 대화 1개로 구성됨."
+      }
+    ],
+    "spectrum_anchor_drift": [
+      {
+        "id": "kice-2028-sample-13",
+        "types": [
+          "graph",
+          "model_spatial"
+        ],
+        "fd_head": "[fig1] 그림 (가)는 원형 그래프로 ㉠ 74%, ㉡ 24%, 기타 2%로 구성되어 있다.\n[fig2] 그림 (나)는 가로축 '파장(nm)'이 400에서 700까지 표시된 스펙트럼 비교 그림으로, 위에서부터 '별 S', '㉠', '㉡'이 나란히 배치되어 있다. '별 S'는 밝은 회색",
+        "reason": "우주 원소 질량비 원그래프와 별·원소의 선 스펙트럼 비교 모식도로 구성됨."
+      },
+      {
+        "id": "mock-2026-06-g2-17",
+        "types": [
+          "graph",
+          "model_spatial"
+        ],
+        "fd_head": "[fig1] (가)는 세로축이 질량비(%)(0, 50, 100), 가로축이 ㉠, ㉡, 기타인 막대그래프로 ㉠은 약 74~75%, ㉡은 약 24~25%, 기타는 매우 작은 값으로 나타난다.\n[fig2] (나)는 파장(nm) 400~700 구간에서 ㉠과 ㉡의 방출 스펙트럼(검은 배경에 흰색",
+        "reason": "원소 질량비 막대그래프와 선 스펙트럼 모식도로 구성됨."
+      }
+    ],
+    "exp_proc_with_passage": [
+      {
+        "id": "mock-2025-09-g1-08",
+        "types": [
+          "passage"
+        ],
+        "stem": "다음은 알칼리 금속 A의 성질을 알아보는 실험이다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+        "reason": "실험 과정 외에 관찰된 실험 결과가 텍스트 문장으로만 제시됨"
+      }
+    ],
+    "has_fig_no_visual": [
+      {
+        "id": "mock-2025-10-g1-03",
+        "types": [
+          "table"
+        ],
+        "fd_head": "[fig1] 둥근 사각형 안내판 상단에 '16시 기준', '초미세먼지 농도 12 μg/m³'라고 적혀 있고, 그 아래에 농도 등급 표가 있다. 표의 '농도 등급' 행은 '좋음', '보통', '나쁨', '매우 나쁨'이고, '초미세먼지 농도(μg/m³)' 행은 각각 '0~15', '16~3",
+        "reason": "초미세먼지 농도 기준과 등급을 나타낸 수치 표 1개임."
+      },
+      {
+        "id": "mock-2026-09-g1-08",
+        "types": [
+          "table"
+        ],
+        "fd_head": "[fig1] <활동지> 표는 W, X, Y, Z 열과 '전자가 모두 채워진 전자껍질 수', '원자가 전자 수' 행으로 구성되어 있으며, W의 '전자가 모두 채워진 전자껍질 수' 칸과 Z의 '원자가 전자 수' 칸에 각각 숫자 카드 1이 놓여 있고 나머지 6칸은 비어 있다. 오른쪽 <숫자 ",
+        "reason": "원소별 전자껍질 수와 원자가 전자 수를 숫자 카드로 채우는 수치 표로 구성됨."
+      }
+    ]
+  },
+  "v1_v2_diff": {
+    "fmt_표_vs_fmt_table": {
+      "agree_pct": 98.6,
+      "both1": 78,
+      "only_v1": 2,
+      "only_v2": 2,
+      "only_v1_sample": [
+        "mock-2025-09-g1-07",
+        "mock-2026-10-g2-04"
+      ],
+      "only_v2_sample": [
+        "mock-2025-09-g1-01",
+        "mock-2026-09-g2-08"
+      ]
+    },
+    "fmt_그래프_vs_fmt_graph": {
+      "agree_pct": 100.0,
+      "both1": 42,
+      "only_v1": 0,
+      "only_v2": 0,
+      "only_v1_sample": [],
+      "only_v2_sample": []
+    },
+    "is_multi_axis_graph_vs_fmt_graph_complex": {
+      "agree_pct": 98.6,
+      "both1": 18,
+      "only_v1": 0,
+      "only_v2": 4,
+      "only_v1_sample": [],
+      "only_v2_sample": [
+        "kice-2028-draft-12",
+        "kice-2028-sample-08",
+        "mock-2025-06-g1-11",
+        "mock-2026-10-g1-23"
+      ]
+    },
+    "fmt_실험도_vs_fmt_exp_setup": {
+      "agree_pct": 99.0,
+      "both1": 25,
+      "only_v1": 2,
+      "only_v2": 1,
+      "only_v1_sample": [
+        "mock-2025-06-g1-09",
+        "mock-2026-10-g2-18"
+      ],
+      "only_v2_sample": [
+        "mock-2026-09-g2-22"
+      ]
+    },
+    "fmt_대화_vs_fmt_dialogue": {
+      "agree_pct": 99.7,
+      "both1": 18,
+      "only_v1": 0,
+      "only_v2": 1,
+      "only_v1_sample": [],
+      "only_v2_sample": [
+        "mock-2025-10-g1-13"
+      ]
+    },
+    "fmt_글_vs_fmt_passage": {
+      "agree_pct": 76.0,
+      "both1": 45,
+      "only_v1": 69,
+      "only_v2": 0,
+      "only_v1_sample": [
+        "kice-2028-draft-03",
+        "kice-2028-draft-04",
+        "kice-2028-draft-05",
+        "kice-2028-draft-06",
+        "kice-2028-draft-07",
+        "kice-2028-draft-09",
+        "kice-2028-draft-10",
+        "kice-2028-draft-12"
+      ],
+      "only_v2_sample": []
+    }
+  },
+  "top_patterns": [
+    {
+      "pattern": [
+        "model_spatial"
+      ],
+      "count": 41
+    },
+    {
+      "pattern": [
+        "table"
+      ],
+      "count": 28
+    },
+    {
+      "pattern": [
+        "model_spatial",
+        "has_same_type_multi_panel"
+      ],
+      "count": 23
+    },
+    {
+      "pattern": [
+        "process_schema"
+      ],
+      "count": 20
+    },
+    {
+      "pattern": [
+        "passage"
+      ],
+      "count": 20
+    },
+    {
+      "pattern": [
+        "photo_illust",
+        "passage"
+      ],
+      "count": 12
+    },
+    {
+      "pattern": [
+        "table",
+        "exp_setup"
+      ],
+      "count": 11
+    },
+    {
+      "pattern": [
+        "photo_illust"
+      ],
+      "count": 10
+    },
+    {
+      "pattern": [
+        "table",
+        "process_schema"
+      ],
+      "count": 9
+    },
+    {
+      "pattern": [
+        "table",
+        "model_spatial",
+        "has_same_type_multi_panel"
+      ],
+      "count": 7
+    },
+    {
+      "pattern": [
+        "dialogue"
+      ],
+      "count": 7
+    },
+    {
+      "pattern": [
+        "graph",
+        "graph_complex"
+      ],
+      "count": 6
+    },
+    {
+      "pattern": [
+        "graph",
+        "model_spatial"
+      ],
+      "count": 6
+    },
+    {
+      "pattern": [
+        "table",
+        "model_spatial"
+      ],
+      "count": 6
+    },
+    {
+      "pattern": [
+        "graph",
+        "graph_complex",
+        "model_spatial"
+      ],
+      "count": 5
+    }
+  ]
+}

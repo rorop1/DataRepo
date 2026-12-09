@@ -7,6 +7,7 @@ Inputs (Read-Only):
   - c:/Data/01_datasets/mocks2022_250/processed/json/v2_3_mocks_2022.json (250)
   - c:/Data/01_datasets/kice2028_37/processed/db/pilot_kice25.db (25)
   - c:/Data/01_datasets/mocks2022_250/processed/db/mocks250.db (250)
+  - c:/Data/02_curriculum/standards/standards_enriched.json (31)
 
 Outputs:
   - c:/Data/01_datasets/vectors/fair_vectors_287.json
@@ -29,12 +30,14 @@ from run_extraction_variants_p3 import (
 
 VECTORS_DIR = Path(__file__).resolve().parent
 DATASETS_DIR = VECTORS_DIR.parent
+ROOT_DIR = DATASETS_DIR.parent
 
 KICE_JSON = DATASETS_DIR / "kice2028_37" / "processed" / "json" / "v2_2_kice_2028_samples.json"
 MOCKS_JSON = DATASETS_DIR / "mocks2022_250" / "processed" / "json" / "v2_3_mocks_2022.json"
 KICE_DB = DATASETS_DIR / "kice2028_37" / "processed" / "db" / "pilot_kice25.db"
 MOCKS_DB = DATASETS_DIR / "mocks2022_250" / "processed" / "db" / "mocks250.db"
 TRACK_RESULTS_JSON = VECTORS_DIR / "track_vector_results.json"
+STANDARDS_JSON = ROOT_DIR / "02_curriculum" / "standards" / "standards_enriched.json"
 
 OUT_FAIR_JSON = VECTORS_DIR / "fair_vectors_287.json"
 OUT_UNIFIED_DB = VECTORS_DIR / "unified_287.db"
@@ -217,6 +220,67 @@ def build_unified_db(fair_payload: dict) -> None:
 
     con.execute(
         """
+        CREATE TABLE standards (
+            id TEXT PRIMARY KEY,
+            type TEXT,
+            parent_id TEXT,
+            curriculum TEXT,
+            subject TEXT,
+            domain_name TEXT,
+            standard_code TEXT UNIQUE NOT NULL,
+            standard_text TEXT NOT NULL,
+            explanation TEXT,
+            level_scale INTEGER,
+            inquiry_activities_json TEXT NOT NULL,
+            achievement_levels_json TEXT NOT NULL,
+            sources_json TEXT NOT NULL,
+            enrichment_meta_json TEXT NOT NULL,
+            core_indicators_json TEXT NOT NULL,
+            ring_concepts_json TEXT NOT NULL,
+            consensus_semi_verbs_json TEXT NOT NULL,
+            generation_scope_json TEXT NOT NULL,
+            audit_guards_json TEXT NOT NULL
+        );
+        """
+    )
+
+    standards_src = json.loads(STANDARDS_JSON.read_text(encoding="utf-8"))
+    for std in standards_src:
+        con.execute(
+            """
+            INSERT INTO standards (
+                id, type, parent_id, curriculum, subject, domain_name,
+                standard_code, standard_text, explanation, level_scale,
+                inquiry_activities_json, achievement_levels_json, sources_json,
+                enrichment_meta_json, core_indicators_json, ring_concepts_json,
+                consensus_semi_verbs_json, generation_scope_json, audit_guards_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                std["id"],
+                std.get("type"),
+                std.get("parent_id"),
+                std.get("curriculum"),
+                std.get("subject"),
+                std.get("domain_name"),
+                std["standard_code"],
+                std["standard_text"],
+                std.get("explanation"),
+                std.get("level_scale"),
+                json.dumps(std.get("inquiry_activities", []), ensure_ascii=False),
+                json.dumps(std.get("achievement_levels", {}), ensure_ascii=False),
+                json.dumps(std.get("sources", {}), ensure_ascii=False),
+                json.dumps(std.get("enrichment_meta", {}), ensure_ascii=False),
+                json.dumps(std.get("core_indicators", {}), ensure_ascii=False),
+                json.dumps(std.get("ring_concepts", []), ensure_ascii=False),
+                json.dumps(std.get("consensus_semi_verbs", []), ensure_ascii=False),
+                json.dumps(std.get("generation_scope", {}), ensure_ascii=False),
+                json.dumps(std.get("audit_guards", {}), ensure_ascii=False),
+            ),
+        )
+
+    con.execute(
+        """
         CREATE TABLE questions (
             id TEXT PRIMARY KEY,
             dataset TEXT NOT NULL,
@@ -252,7 +316,7 @@ def build_unified_db(fair_payload: dict) -> None:
             track TEXT NOT NULL,
             has_fig INTEGER NOT NULL,
             fig_count INTEGER NOT NULL,
-            primary_standard TEXT,
+            primary_standard TEXT REFERENCES standards(id),
             score_observed INTEGER NOT NULL,
             item_num_fullrange_observed INTEGER NOT NULL,
             raw_score REAL NOT NULL,
@@ -384,9 +448,15 @@ def build_unified_db(fair_payload: dict) -> None:
             fv.raw_score, fv.raw_item_num_fullrange, fv.raw_text_char_len,
             fv.blue_ocean_score,
             {vec_select},
-            fv.vector_json
+            fv.vector_json,
+            s.subject AS standard_subject,
+            s.domain_name AS standard_domain_name,
+            s.standard_text,
+            s.generation_scope_json,
+            s.audit_guards_json
         FROM questions q
-        JOIN fair_vectors fv ON q.id = fv.id;
+        JOIN fair_vectors fv ON q.id = fv.id
+        LEFT JOIN standards s ON fv.primary_standard = s.id;
         """
     )
 
