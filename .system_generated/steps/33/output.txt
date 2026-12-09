@@ -1,7 +1,0 @@
-Command exited with code 1.
-
-Command output:
-=== 1. ANY ITEM MENTIONING '빅데이터' NOT IN 10통과2-03-02 ===
-Traceback (most recent call last):
-  File "<stdin>", line 6, in <module>
-sqlite3.OperationalError: no such column: primary_standard

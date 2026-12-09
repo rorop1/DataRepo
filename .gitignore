@@ -7,6 +7,7 @@ Thumbs.db
 *.tmp
 *.log
 **/tmp_s033/
+.system_generated/
 
 # Read-only legacy archive
 Archive/

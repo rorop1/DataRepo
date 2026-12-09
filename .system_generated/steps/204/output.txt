@@ -1,4 +1,0 @@
-Command exited with code 0.
-
-Command output:
-Wrote pilot review Markdown to C:\Data\01_datasets\trends\outputs\pilot_review.md

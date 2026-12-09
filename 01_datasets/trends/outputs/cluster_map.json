@@ -72,7 +72,7 @@
   "clusters": [
     {
       "cluster_id": "CA_01",
-      "label_ko": null,
+      "label_ko": "모형 기반 다중 은닉 개념 추론형",
       "size": 40,
       "share": 0.1394,
       "tier_counts": {
@@ -212,11 +212,14 @@
         "mock-2026-10-g2-20",
         "mock-2026-10-g2-24"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "구조·배치 모형 속 미지 기호(X, Y, Z)를 개념적 단서로 해독하는 2단계 추론 문항을 만들 때 적합하다.",
+        "avoid_when": "정량적 수치 계산이나 시계열적 변화 경향성을 직접 측정·비교해야 하는 단원에는 피해야 한다."
+      }
     },
     {
       "cluster_id": "CA_02",
-      "label_ko": null,
+      "label_ko": "사진·삽화 기반 단일 개념 확인형",
       "size": 30,
       "share": 0.1045,
       "tier_counts": {
@@ -342,11 +345,14 @@
         "mock-2026-10-g2-02",
         "mock-2026-10-g2-16"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "일상 현상이나 실물 사진·측정 화면을 제시하고 핵심 개념을 1단계로 직관적으로 확인하는 도입 문항에 좋다.",
+        "avoid_when": "다단계 논리 연쇄나 미지 변인의 은닉 해독이 요구되는 고난도 변별 문항에는 적합하지 않다."
+      }
     },
     {
       "cluster_id": "CA_03",
-      "label_ko": null,
+      "label_ko": "모형·스펙트럼 기반 직접 개념 판별형",
       "size": 27,
       "share": 0.0941,
       "tier_counts": {
@@ -476,11 +482,14 @@
         "mock-2026-10-g2-04",
         "mock-2026-10-g2-12"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "스펙트럼이나 원자·분자 모형 등 시각적 기준 자료를 대조하여 구성 성분이나 성질을 바로 판별할 때 유용하다.",
+        "avoid_when": "복잡한 실험 변인 통제나 연속적인 데이터 추세 분석이 핵심인 탐구형 단원에는 피해야 한다."
+      }
     },
     {
       "cluster_id": "CA_04",
-      "label_ko": null,
+      "label_ko": "그래프 복합 경향성·종합 추론형",
       "size": 25,
       "share": 0.0871,
       "tier_counts": {
@@ -621,11 +630,14 @@
         "mock-2026-10-g2-13",
         "mock-2026-10-g2-21"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "실험 장치나 모식도와 연계된 그래프의 변화 경향을 해석해 다중 자료를 종합 판단하는 고난도 문항에 적합하다.",
+        "avoid_when": "단순 용어 정의나 정적인 구조 명칭을 묻는 개념 확인 위주의 단원에는 과도한 형식이 될 수 있다."
+      }
     },
     {
       "cluster_id": "CA_05",
-      "label_ko": null,
+      "label_ko": "과정 모식도 기반 다단계 개념 추론형",
       "size": 23,
       "share": 0.0801,
       "tier_counts": {
@@ -762,11 +774,14 @@
         "mock-2026-10-g2-07",
         "mock-2026-10-g2-11"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "생명 현상이나 화학 반응의 진행 모식도와 지문을 결합해 은닉된 물질·기작을 2단계로 추론할 때 좋다.",
+        "avoid_when": "시간적·인과적 흐름이 없는 단순 분류나 정량적 비례 계산이 중심인 단원에는 어울리지 않는다."
+      }
     },
     {
       "cluster_id": "CA_06",
-      "label_ko": null,
+      "label_ko": "표·대화 기반 공개 개념 분류형",
       "size": 21,
       "share": 0.0732,
       "tier_counts": {
@@ -895,11 +910,14 @@
         "mock-2026-09-g1-20",
         "mock-2026-09-g2-05"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "여러 대상의 특징을 표나 학생 대화로 정리해 제시하고, 공개된 조건에 따라 개념을 분류·비교할 때 적합하다.",
+        "avoid_when": "숨겨진 미지수를 역산하거나 3단계 이상의 복합 연쇄 추론을 요구하는 문항에는 적합하지 않다."
+      }
     },
     {
       "cluster_id": "CA_07",
-      "label_ko": null,
+      "label_ko": "공간 모형 기반 자료 경향성 추론형",
       "size": 19,
       "share": 0.0662,
       "tier_counts": {
@@ -1025,11 +1043,14 @@
         "mock-2026-10-g2-15",
         "mock-2026-10-g2-22"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "지질 구조·운동 궤적 등 공간 모형에 나타난 위치·비율 변화로부터 경향성과 미지 대상을 추론할 때 유용하다.",
+        "avoid_when": "시각적 공간 배치나 경향성 없이 순수 텍스트 지문만으로 개념을 묻는 단원에는 피해야 한다."
+      }
     },
     {
       "cluster_id": "CA_08",
-      "label_ko": null,
+      "label_ko": "실험 장치·결과표 기반 은닉 개념 추론형",
       "size": 18,
       "share": 0.0627,
       "tier_counts": {
@@ -1154,11 +1175,14 @@
         "mock-2026-10-g2-09",
         "mock-2026-10-g2-18"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "실험 장치 그림과 결과표를 함께 제시해 미지 물질(A, B, C)의 정체나 반응 원리를 2단계로 추론할 때 좋다.",
+        "avoid_when": "실험적 맥락 없이 이론적 모형이나 순수 수식 계산만으로 해결되는 단원에는 어울리지 않는다."
+      }
     },
     {
       "cluster_id": "CA_09",
-      "label_ko": null,
+      "label_ko": "모형·도식 기반 정량 비교·계산형",
       "size": 16,
       "share": 0.0557,
       "tier_counts": {
@@ -1285,11 +1309,14 @@
         "mock-2026-10-g2-06",
         "mock-2026-10-g2-23"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "에너지 전환 도식이나 운동 모형에 수치 조건을 결합해 물리량의 크기 비교 및 정량 계산을 유도할 때 적합하다.",
+        "avoid_when": "정성적인 현상 설명이나 분류가 주목적인 단원에 무리하게 정량 계산을 도입하는 것은 피해야 한다."
+      }
     },
     {
       "cluster_id": "CA_10",
-      "label_ko": null,
+      "label_ko": "실험·표 기반 탐구 설계·변인 통제형",
       "size": 15,
       "share": 0.0523,
       "tier_counts": {
@@ -1413,11 +1440,14 @@
         "mock-2026-10-g1-17",
         "mock-2026-10-g2-17"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "가설 설정, 대조군·실험군 비교, 변인 통제의 타당성을 실험 그림과 결과표로 검증하는 탐구 문항에 좋다.",
+        "avoid_when": "탐구 과정 없이 확정된 자연 현상이나 단순 개념 암기를 확인하는 단원에는 적합하지 않다."
+      }
     },
     {
       "cluster_id": "CA_11",
-      "label_ko": null,
+      "label_ko": "지문 제시 기반 단일 개념 확인형",
       "size": 15,
       "share": 0.0523,
       "tier_counts": {
@@ -1520,11 +1550,14 @@
         "mock-2026-10-g2-05",
         "mock-2026-10-g2-14"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "과학적 원리나 사례를 짧은 글 지문으로 제시하고 핵심 개념의 이해 여부를 1단계로 깔끔하게 확인할 때 유용하다.",
+        "avoid_when": "시각 자료 해석이나 데이터 간 상관관계 도출이 필수적인 단원에서는 변별력이 떨어질 수 있다."
+      }
     },
     {
       "cluster_id": "CA_12",
-      "label_ko": null,
+      "label_ko": "과정 도식 기반 순차 개념 이해형",
       "size": 14,
       "share": 0.0488,
       "tier_counts": {
@@ -1628,11 +1661,14 @@
         "mock-2026-10-g1-03",
         "mock-2026-10-g1-07"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "우주 진화나 반응 단계처럼 시간 순서가 뚜렷한 과정을 도식으로 보여주고 단계별 특징을 묻는 문항에 적합하다.",
+        "avoid_when": "순차적 흐름이 없거나 다중 변인을 통제해 미지수를 계산해야 하는 단원에는 피해야 한다."
+      }
     },
     {
       "cluster_id": "CA_13",
-      "label_ko": null,
+      "label_ko": "표 자료 기반 다중 은닉 경향성 추론형",
       "size": 13,
       "share": 0.0453,
       "tier_counts": {
@@ -1755,11 +1791,14 @@
         "mock-2026-10-g1-21",
         "mock-2026-10-g1-22"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "주기율·지질 시대 등 규칙성이 있는 자료를 표로 제시하고, 은닉된 기호 간 경향성을 다단계로 해독할 때 좋다.",
+        "avoid_when": "자료 간 규칙성이나 비교 기준이 명확하지 않은 단편적 개념 단원에는 어울리지 않는다."
+      }
     },
     {
       "cluster_id": "CA_14",
-      "label_ko": null,
+      "label_ko": "수치 표 기반 고차 연쇄 정량 계산형",
       "size": 11,
       "share": 0.0383,
       "tier_counts": {
@@ -1883,7 +1922,10 @@
         "mock-2026-10-g2-19",
         "mock-2026-10-g2-25"
       ],
-      "borrowing_notes": null
+      "borrowing_notes": {
+        "fits_when": "혼합 비율이나 농도 변화 등 수치 표를 바탕으로 3단계 이상의 연쇄 추론과 정량 계산을 요구하는 최고난도 문항에 적합하다.",
+        "avoid_when": "계산 부담을 줄여야 하는 기본 개념 확인 문항이나 정성적 해석 위주의 단원에는 절대 피해야 한다."
+      }
     }
   ],
   "item_to_cluster": {

@@ -1,4 +1,0 @@
-Command exited with code 0.
-
-Command output:
-signature_features: {'block_b': [{'dim': 'fmt_model_spatial', 'weight': 0.9717}, {'dim': 'has_same_type_multi_panel_d', 'weight': 0.1814}], 'block_c': [{'dim': 'pat_concept', 'weight': 0.6472}, {'dim': 'hops_2_d', 'weight': 0.5384}, {'dim': 'unk_entity_nl_d', 'weight': 0.4423}, {'dim': 'demand_quant_compare_d', 'weight': 0.2688}]}

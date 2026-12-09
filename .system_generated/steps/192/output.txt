@@ -1,1 +1,0 @@
-Applied 8 edits (8 replacements) in C:\Data\01_datasets\trends\src\synthesize_profiles.py (+37/-7 lines).

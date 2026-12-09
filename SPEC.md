@@ -211,4 +211,4 @@ def classify_exam_tier(dataset: str, sub_source: str) -> str:
 - *(Resolved)* Qualitative item input: `kice` + `g2` all + `g1` cluster representatives.
 - *(Resolved)* `generation_headroom`: default `conservative` + `--headroom-mode aggressive` switch.
 - *(Resolved)* Stage 1 inspection gate before Stage 2a pilot (`10통과1-02-03`, `10통과2-03-01`, `10통과2-03-02`, `10통과2-03-03`).
-- *(Open — quick discussion)* Whether to add a top-level `do_not_generate` list separate from `curriculum_gap_and_boundaries` + `blueprint_prompt_card`, and final clustering choice (A vs B + max-share constraint) to be decided after inspecting Stage 1 output.
+- *(Resolved — 2026-12-10 V1 Complete)* `do_not_generate_guardrails` kept inside `curriculum_gap_and_boundaries` (plus distilled in `blueprint_prompt_card`); `candidate_a_free` (`k=14`) selected for clustering; Stage 1, Stage 2b (31 standards + 14 cluster labels), and Stage 3 (`trend_overview.md` + 31 `standards_md/*.md`) completed with 0 errors and 18/18 pytest passing.

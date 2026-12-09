@@ -1,7 +1,0 @@
-Command exited with code 0.
-
-Command output:
-Stage 1 completed successfully.
-  [candidate_a_free] k=14, sil=0.3341, min=11, max=40 (13.9%), purity=99.0%, dom_ent=0.695
-  [candidate_a_capped] k=14, sil=0.3341, min=11, max=40 (13.9%), purity=99.0%, dom_ent=0.695
-  [candidate_b_2tier] k=12, sil=0.3081, min=13, max=51 (17.8%), purity=100.0%, dom_ent=0.689

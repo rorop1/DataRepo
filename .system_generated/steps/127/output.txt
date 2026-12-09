@@ -1,6 +1,0 @@
-Command exited with code 0.
-
-Command output:
-primary_standard samples: [('10통과1-01-01',), ('10통과1-02-01',), ('10통과1-03-03',), ('10통과2-02-05',), ('10통과2-01-03',)]
-secondary_standard_ids_json samples: [('["10통과1-01-02"]',), ('["10통과1-02-02"]',), ('["10통과1-03-03"]',), ('["10통과2-01-05"]',), ('["10통과2-02-03"]',)]
-materials_list_json samples: [('[{"label": "비교 표", "type": "table", "is_complex_graph": 0, "is_numeric_table": 1}, {"label": "지구 모형", "type": "model_spatial", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "동물 세포 모형", "type": "model_spatial", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "리튬 원자 모형", "type": "model_spatial", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "학생 대화", "type": "dialogue", "is_complex_graph": 0, "is_numeric_table": 0}]',), ('[{"label": "(가)", "type": "model_spatial", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "(나)", "type": "model_spatial", "is_complex_graph": 0, "is_numeric_table": 0}]',), ('[{"label": "실험 장치도", "type": "exp_setup", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "그래프 Ⅰ", "type": "graph", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "그래프 Ⅱ", "type": "graph", "is_complex_graph": 0, "is_numeric_table": 0}, {"label": "그래프 Ⅲ", "type": "graph", "is_complex_graph": 0, "is_numeric_table": 0}]',)]

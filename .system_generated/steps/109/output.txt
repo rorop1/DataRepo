@@ -1,1 +1,0 @@
-Applied 7 edits (7 replacements) in C:\Data\SPEC.md (+24/-18 lines).

@@ -1,5 +1,0 @@
-Command exited with code 0.
-
-Command output:
-generation_scope keys: ['quant_ceiling', 'allowed_material_depth', 'safe_A_facts', 'A_design_rules']
-audit_guards keys: ['depth_exceeds_boundaries', 'forbidden_depth', 'forbidden_single_subject_tools', 'textbook_exceeds_warnings']

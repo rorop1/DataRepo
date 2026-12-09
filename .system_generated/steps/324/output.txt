@@ -1,4 +1,0 @@
-Command was terminated by signal or canceled.
-
-Command output:
-

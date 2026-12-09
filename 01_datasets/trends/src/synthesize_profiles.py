@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -142,6 +143,84 @@ def load_item_texts_readonly(db_path: Path, item_ids: Sequence[str]) -> dict[str
     return result
 
 
+_PUB_PAGE_RE = re.compile(
+    r"(?:동아출판|미래엔|비상교육|지학사|천재교과서)\s*"
+    r"(?:\(?p\.\s*\d+(?:\s*[-–~·,]\s*\d+)*\)?)?\s*:?\s*"
+    r"|\(?p\.\s*\d+(?:\s*[-–~·,]\s*\d+)*\)?\s*:?\s*"
+)
+
+
+def _clean_visual_example(text: str) -> str:
+    """Strip textbook publisher names and page numbers while preserving the full visual description."""
+    cleaned = _PUB_PAGE_RE.sub("", str(text))
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" :;,·/")
+    return cleaned
+
+
+def _format_curriculum_rubric(std_enriched: Mapping[str, Any], standard_text: str) -> str:
+    """Format sections 1-4 of standards_enriched losslessly (no audit_guards, no truncation)."""
+    lines: list[str] = [f"- 성취기준 원문: {standard_text}"]
+    explanation = str(std_enriched.get("explanation") or "").strip()
+    if explanation:
+        lines.append(f"- 성취기준 해설: {explanation}")
+
+    # 1. Core indicators
+    ci = std_enriched.get("core_indicators") or {}
+    keywords = ci.get("curriculum_keywords") or []
+    verbs = ci.get("allowed_verbs") or []
+    props = [p for p in (ci.get("core_propositions") or []) if isinstance(p, dict) and p.get("proposition")]
+    lines.append("\n#### 1-1. 핵심 지표")
+    if keywords:
+        lines.append(f"- 핵심어: {', '.join(str(k) for k in keywords)}")
+    if verbs:
+        lines.append(f"- 허용 동사: {', '.join(str(v) for v in verbs)}")
+    lines.append(f"- 핵심 명제 ({len(props)}개):")
+    for p in props:
+        df_tag = f"({p.get('df')}/5) " if p.get("df") is not None else ""
+        lines.append(f"  - {df_tag}{p['proposition']}")
+
+    # 2. Ring concepts (all items, canonical_term + df + allowed_role, no publishers/aliases)
+    ring_items = [r for r in (std_enriched.get("ring_concepts") or []) if isinstance(r, dict)]
+    lines.append(f"\n#### 1-2. 주변 개념 ({len(ring_items)}개)")
+    for r in ring_items:
+        df_tag = f"({r.get('df')}/5)" if r.get("df") is not None else ""
+        lines.append(f"- {r.get('canonical_term', '')}{df_tag}: {r.get('allowed_role', '')}")
+
+    # 3. Consensus semi-verbs (all items + all cleaned example_visuals, no publisher/page/linked_terms)
+    sv_items = [s for s in (std_enriched.get("consensus_semi_verbs") or []) if isinstance(s, dict)]
+    lines.append(f"\n#### 1-3. 시각 자료 행위 ({len(sv_items)}개)")
+    for sv in sv_items:
+        kind = sv.get("visual_kind", "")
+        df_tag = f"|{sv.get('df')}/5" if sv.get("df") is not None else ""
+        exs = [_clean_visual_example(e) for e in (sv.get("example_visuals") or []) if str(e).strip()]
+        exs = [e for e in exs if e]
+        ex_part = f" | 예시: {' / '.join(exs)}" if exs else ""
+        lines.append(f"- [{kind}{df_tag}] {sv.get('canonical_semi_verb', '')}{ex_part}")
+
+    # 4. Generation scope (100% positive, no truncation)
+    gs = std_enriched.get("generation_scope") or {}
+    lines.append("\n#### 1-4. 허용 범위")
+    if gs.get("quant_ceiling"):
+        lines.append(f"- 정량 상한: {gs['quant_ceiling']}")
+    amd = [m for m in (gs.get("allowed_material_depth") or []) if isinstance(m, dict)]
+    if amd:
+        lines.append("- 소재별 허용 깊이:")
+        for m in amd:
+            lines.append(f"  - [{m.get('material', '')}] {m.get('allowed', '')}")
+    safe_a = [s for s in (gs.get("safe_A_facts") or []) if str(s).strip()]
+    if safe_a:
+        lines.append("- 원자료 예시:")
+        for s in safe_a:
+            lines.append(f"  - {s}")
+    rules_a = [r for r in (gs.get("A_design_rules") or []) if str(r).strip()]
+    if rules_a:
+        lines.append("- 설계 원칙:")
+        for r in rules_a:
+            lines.append(f"  - {r}")
+
+    return "\n".join(lines)
+
+
 def load_standards_enriched_map(standards_path: Path) -> dict[str, dict[str, Any]]:
     with standards_path.open("r", encoding="utf-8") as f:
         raw = json.load(f)
@@ -175,7 +254,7 @@ def _format_item_block(
         f"pat={item['primary_pattern_4way']} | hops={item['reasoning_hops']} | "
         f"puzzle={item['puzzle_tier']} | mask={item['masking_mode']} | mats={', '.join(item['materials'])})"
     ]
-    if item["stem"]:
+    if item["stem"] and not item["stimuli"].startswith(item["stem"][:40]):
         lines.append(f"발문: {item['stem']}")
     if item["stimuli"]:
         lines.append(f"제시자료: {item['stimuli'][:700]}")
@@ -218,13 +297,13 @@ def build_standard_prompt(
             p_stds = it.get("primary_standards") or [it["primary_standard"]]
             if len(p_stds) >= 2:
                 partners = [s for s in p_stds if s != sid]
-                role_tag = f"PRIMARY_FUSED (공동 주성취: {', '.join(partners)})"
+                role_tag = f"FUSED:{','.join(partners)}"
                 fused_blocks.append(
                     _format_item_block(it, item_to_cluster[iid], role_tag=role_tag)
                 )
             else:
                 solo_blocks.append(
-                    _format_item_block(it, item_to_cluster[iid], role_tag="PRIMARY_SOLO")
+                    _format_item_block(it, item_to_cluster[iid], role_tag="SOLO")
                 )
 
     # Include secondary items across ALL standards that have them:
@@ -247,7 +326,7 @@ def build_standard_prompt(
                 _format_item_block(
                     it,
                     item_to_cluster[iid],
-                    role_tag=f"SECONDARY_ONLY (실제 주성취: {host_prim} | 주성취 아님)",
+                    role_tag=f"SEC(host:{host_prim})",
                 )
             )
         else:
@@ -266,19 +345,17 @@ def build_standard_prompt(
         )
     if fused_blocks:
         section_parts.append(
-            f"#### [4-B. 타 단원 융합(공동 주성취) 출제 사례 ({len(fused_blocks)}개 — 타 성취기준과 공동 출제됨)]\n\n"
+            f"#### [4-B. 공동 주성취 문항 ({len(fused_blocks)}개)]\n\n"
             + "\n\n".join(fused_blocks)
         )
     if sec_blocks:
         section_parts.append(
-            f"#### [4-C. 부성취 참고 문항 — KICE/G2 전문 ({len(sec_blocks)}개 — 주성취 아님, "
-            "cross_standard_roles.secondary_borrowing 및 partial_or_secondary 판별 전용)]\n\n"
+            f"#### [4-C. 부성취 참고 — KICE/G2 ({len(sec_blocks)}개)]\n\n"
             + "\n\n".join(sec_blocks)
         )
     if sec_g1_index_lines:
         section_parts.append(
-            f"#### [4-C-부록. 부성취 참고 문항 — G1 1줄 인덱스 ({len(sec_g1_index_lines)}개 — 주성취 아님, "
-            "cross_standard_roles.secondary_borrowing 및 partial_or_secondary 판별 전용)]\n\n"
+            f"#### [4-C-부록. 부성취 참고 — G1 인덱스 ({len(sec_g1_index_lines)}개)]\n\n"
             + "\n".join(sec_g1_index_lines)
         )
     items_section = "\n\n".join(section_parts) if section_parts else "(주성취·부성취 기출 문항 없음)"
@@ -302,32 +379,20 @@ def build_standard_prompt(
                 f"hops={it['reasoning_hops']}) 발문: {it['stem'][:90]} / 의도: {intent_snip}"
             )
         g1_index_section = (
-            f"\n[4-부록. 커버리지 누락 방지용 G1 추가 인덱스 ({len(g1_extra_ids)}개 — "
-            "스타일·난이도 판단 가중치는 낮게 두고, proposition_coverage 출제 여부 확인용으로만 참고)]\n"
+            f"\n[4-부록. 주성취 G1 추가 인덱스 ({len(g1_extra_ids)}개, proposition_coverage 확인용)]\n"
             + "\n".join(idx_lines)
             + "\n"
         )
 
-    # Curriculum rubric extract
-    core_props = [
-        p.get("proposition", "")
-        for p in (std_enriched.get("core_indicators") or {}).get("core_propositions", [])
-        if isinstance(p, dict) and p.get("proposition")
-    ]
-    ring_terms = [
-        f"{r.get('canonical_term')}({r.get('allowed_role', '')[:60]})"
-        for r in (std_enriched.get("ring_concepts") or [])[:10]
-        if isinstance(r, dict)
-    ]
-    gen_scope = std_enriched.get("generation_scope") or {}
-    audit_guards = std_enriched.get("audit_guards") or {}
+    # Curriculum rubric extract (sections 1-4 lossless compact, no audit_guards)
+    rubric_block = _format_curriculum_rubric(std_enriched, std_stat["standard_text"])
 
     headroom_instruction = (
-        "headroom_mode='conservative': `standards_enriched`의 미출제 핵심 명제(untested_gap)와 "
+        "headroom_mode='conservative': 미출제 핵심 명제(untested_gap)와 "
         "기존 관측/인접 클러스터 조합 범위 안에서 실현 가능하고 안전한 신규 출제 여백을 제안하라."
         if headroom_mode == "conservative"
         else "headroom_mode='aggressive': 타 단원 고난도/킬러 클러스터의 구조 차용과 "
-        "새로운 실생활·공공데이터 소재를 포함한 과감한 신규 출제 여백을 제안하라 (단, audit_guards 초과 금지)."
+        "새로운 실생활·공공데이터 소재를 포함한 과감한 신규 출제 여백을 제안하라 (단, 1-4 허용 범위 초과 금지)."
     )
 
     sparse_rule = ""
@@ -336,7 +401,7 @@ def build_standard_prompt(
             "\n[중요: 주성취 0문항 희소 성취기준 규칙]\n"
             "- 이 성취기준은 주성취 기출 문항이 0개이다. 주성취 관측 통계나 가짜 기출 사례를 절대 지어내지 마라.\n"
             "- `proposition_coverage`에서 어떤 명제도 status='tested'로 표기하지 마라 ('partial_or_secondary' 또는 'untested_gap'만 허용).\n"
-            "- `evidence_ids`에는 아래 제공된 SECONDARY_ONLY 문항 ID만 인용하거나 빈 배열 `[]`을 사용하라.\n"
+            "- `evidence_ids`에는 아래 제공된 부성취(SEC) 문항 ID만 인용하거나 빈 배열 `[]`을 사용하라.\n"
         )
 
     allowed_ids_list = sorted(set(primary_sample_ids) | set(std_stat["primary_item_ids"]) | set(secondary_ids))
@@ -352,39 +417,39 @@ def build_standard_prompt(
     )
 
     single5_rule = (
-        "- `choice_and_statement_architecture.single_5choice`: 이 성취기준에는 `single_5choice_other` 기출이 존재하므로 "
-        "실제 해당 문항들의 `evidence_ids`를 근거로 질문 구조를 기술하라."
+        "- `choice_and_statement_architecture.single_5choice`: `single_5choice_other` 기출이 존재하므로 "
+        "해당 문항의 `evidence_ids`를 근거로 질문 구조를 기술하라."
         if has_single_5choice
-        else "- `choice_and_statement_architecture.single_5choice`: 이 성취기준에는 `single_5choice_other` 기출이 0개이므로 "
-        "**억지로 채우지 말고 반드시 `null`로 반환하라** (채우면 검증 실패)."
+        else "- `choice_and_statement_architecture.single_5choice`: `single_5choice_other` 기출이 0개이므로 "
+        "반드시 `null`로 반환하라."
     )
     fusion_rule = (
-        f"- `cross_standard_roles.co_primary_fusion`: 공동 주성취(fused) 문항이 {len(fused_ids_list)}개 존재하므로 "
+        f"- `cross_standard_roles.co_primary_fusion`: 공동 주성취 문항이 {len(fused_ids_list)}개 존재하므로 "
         f"[4-B] 문항 ID({json.dumps(fused_ids_list, ensure_ascii=False)})만 근거로 융합 출제 방식을 기술하라."
         if has_co_primary_fusion
-        else "- `cross_standard_roles.co_primary_fusion`: 공동 주성취(fused) 문항이 0개이므로 **반드시 `null`로 반환하라**."
+        else "- `cross_standard_roles.co_primary_fusion`: 공동 주성취 문항이 0개이므로 반드시 `null`로 반환하라."
     )
     secondary_rule = (
-        f"- `cross_standard_roles.secondary_borrowing`: 부성취(secondary) 문항이 {len(secondary_ids)}개 존재하므로 "
+        f"- `cross_standard_roles.secondary_borrowing`: 부성취 문항이 {len(secondary_ids)}개 존재하므로 "
         f"[4-C]/[4-C-부록] 문항 ID({json.dumps(list(secondary_ids), ensure_ascii=False)})만 근거로 타 단원 차용 역할을 기술하라. "
-        "**중요: 주성취 문항이 1개 이상 있을 때 부성취 ID는 절대 핵심 4축(`material_format_patterns`, `discrimination_and_masking`, "
-        "`choice_and_statement_architecture`, `distractor_mechanisms`)이나 `proposition_coverage`의 `status='tested'`에 인용하지 마라 (검증 실패).**"
+        "주성취 문항이 1개 이상일 때 부성취 ID는 핵심 4축(`material_format_patterns`, `discrimination_and_masking`, "
+        "`choice_and_statement_architecture`, `distractor_mechanisms`)과 `proposition_coverage`의 `status='tested'`에 인용하지 마라."
         if has_secondary_borrowing
-        else "- `cross_standard_roles.secondary_borrowing`: 부성취(secondary) 문항이 0개이므로 **반드시 `null`로 반환하라**."
+        else "- `cross_standard_roles.secondary_borrowing`: 부성취 문항이 0개이므로 반드시 `null`로 반환하라."
     )
 
     prompt = f"""당신은 2022 개정 교육과정·2028 통합과학 수능 출제 경향 분석가이다.
-아래의 [성취기준 루브릭], [결정론 통계], [Block B+C 클러스터 카탈로그], [실제 기출 문항 원문] 4가지를 근거로,
-성취기준 `{sid}` ({std_stat['subject']} / {std_stat['domain_name']})의 구조화된 출제 경향 프로파일을 **단일 JSON 객체**로 작성하라.
+아래의 [성취기준 루브릭], [결정론 통계], [클러스터 카탈로그], [기출 문항]을 근거로,
+성취기준 `{sid}` ({std_stat['subject']} / {std_stat['domain_name']})의 출제 경향 프로파일을 **단일 JSON 객체**로 작성하라.
 
 [언어 및 근거 원칙]
-- Language Policy: Default Korean, allow English (기본 한국어로 작성하되, 기술 용어·식별자·코드명·스키마 키·필요 시 영어 표현 허용).
-- 모든 `evidence_ids`는 반드시 아래 허용 ID 목록에 실제로 존재하는 ID만 사용하라 (없는 ID 생성 시 검증 실패).
+- 기본 한국어로 작성하라(기술 용어·식별자·스키마 키는 영어 허용).
+- 모든 `evidence_ids`는 아래 허용 ID 목록에 있는 ID만 사용하라.
   허용 ID 목록: {json.dumps(allowed_ids_list, ensure_ascii=False)}
-- 모든 `cluster_id` (`target_cluster_id`, `compatible_borrow_clusters`, `incompatible_clusters[].cluster_id`, `preferred_clusters`)는 반드시 아래 카탈로그의 ID(`CA_01`..`CA_14`)만 사용하라.
-- `proposition_coverage[].status` 정의 (엄격 준수):
-  - `tested`: 주성취 문항(PRIMARY 또는 G1 추가 인덱스)에서 핵심 개념·자료로 직접 출제됨
-  - `partial_or_secondary`: 주성취 문항에서 부수적·부분 언급에 그쳤거나, 부성취(SECONDARY_ONLY) 문항에만 등장함
+- 모든 `cluster_id` (`target_cluster_id`, `compatible_borrow_clusters`, `incompatible_clusters[].cluster_id`, `preferred_clusters`)는 아래 카탈로그의 ID(`CA_01`..`CA_14`)만 사용하라.
+- `proposition_coverage[].status` 정의:
+  - `tested`: 주성취 문항(SOLO/FUSED 또는 G1 추가 인덱스)에서 핵심 개념·자료로 직접 출제됨
+  - `partial_or_secondary`: 주성취 문항에서 부수적·부분 언급에 그쳤거나, 부성취(SEC) 문항에만 등장함
   - `untested_gap`: 제공된 기출 문항에서 다루어지지 않은 미출제 공백
 {single5_rule}
 {fusion_rule}
@@ -392,25 +457,20 @@ def build_standard_prompt(
 - `choice_and_statement_architecture.gnd_or_students`: ㄱ/ㄴ/ㄷ 또는 학생 A·B·C 문항을 특정 1가지 고정 역할에 가두지 말고, 슬롯별 유연 역할 풀(`giyeok_pool`, `nieun_pool`, `digeut_pool`, 각 1~3개)과 빈출 사고 전개 흐름(`typical_progressions`)으로 기술하라. (해당 형식 기출이 전혀 없으면 `null` 반환)
 - {headroom_instruction}
 {sparse_rule}
-[1. 성취기준 루브릭 (`standards_enriched.json`)]
-- 성취기준 원문: {std_stat['standard_text']}
-- 핵심 명제 ({len(core_props)}개):
-{json.dumps(core_props, ensure_ascii=False, indent=2)}
-- 주변 개념(ring_concepts 요약): {json.dumps(ring_terms, ensure_ascii=False)}
-- generation_scope: {json.dumps(gen_scope, ensure_ascii=False)[:1400]}
-- audit_guards: {json.dumps(audit_guards, ensure_ascii=False)[:1400]}
+[1. 성취기준 루브릭]
+{rubric_block}
 
-[2. 결정론 통계 요약 (기본 프리셋 `kice_anchor` = 3.0 : 1.5 : 0.5, 공동 주성취 B-2 전체 포함 + solo/fused 분리)]
+[2. 결정론 통계 (`kice_anchor` = 3.0 : 1.5 : 0.5)]
 - counts: {json.dumps(counts, ensure_ascii=False)}
 - co_primary_partners: {json.dumps(std_stat.get('co_primary_partners', {}), ensure_ascii=False)}
 - kice_anchor stats: {json.dumps(std_stat['stats_by_preset']['kice_anchor'], ensure_ascii=False)}
 - kice_only stats: {json.dumps(std_stat['stats_by_preset']['kice_only'], ensure_ascii=False)}
 - kice_vs_mock_divergence: {json.dumps(std_stat['kice_vs_mock_divergence'], ensure_ascii=False)}
 
-[3. Block B+C (30:70) 교차 단원 클러스터 카탈로그 (k=14)]
+[3. 클러스터 카탈로그 (k=14)]
 {format_cluster_catalog(cluster_map)}
 
-[4. 분석 대상 실제 기출 문항 (주성취 전문 {len(primary_sample_ids)}개, 부성취 전문 {len(sec_full_included)}개 + G1 부성취 인덱스 {len(sec_g1_index_lines)}개)]
+[4. 분석 대상 기출 문항 (주성취 전문 {len(primary_sample_ids)}개, 부성취 전문 {len(sec_full_included)}개 + G1 부성취 인덱스 {len(sec_g1_index_lines)}개)]
 {items_section}
 {g1_index_section}
 
@@ -448,8 +508,8 @@ def build_standard_prompt(
     "proposition_coverage": [
       {{"proposition": "위 핵심 명제 원문 또는 핵심 요약", "status": "tested|partial_or_secondary|untested_gap", "evidence_ids": ["..."]}}
     ],
-    "forbidden_depth_proximity": "기출 문항들이 audit_guards 금지 심화 경계에 얼마나 근접했는지 평가",
-    "do_not_generate_guardrails": ["절대 출제하면 안 되는 금지 심화·오개념·규정 위반 규칙 2~4개"]
+    "forbidden_depth_proximity": "기출 문항들이 1-4번 generation_scope(quant_ceiling·allowed_material_depth) 허용 상한 경계에 얼마나 근접했는지 평가",
+    "do_not_generate_guardrails": ["1-4번 generation_scope 허용 상한을 넘어 출제하면 안 되는 심화·오개념·규정 위반 가드레일 2~4개"]
   }},
   "distractor_mechanisms": [
     {{"pattern": "오답 선지 구성 패턴명", "example_summary": "구체적 변형·함정 방식", "evidence_ids": ["..."]}}

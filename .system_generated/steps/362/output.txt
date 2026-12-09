@@ -1,1 +1,0 @@
-Applied 2 edits (2 replacements) in C:\Data\01_datasets\trends\src\render_overview_md.py (+6/-4 lines).

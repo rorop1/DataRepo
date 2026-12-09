@@ -1,8 +1,0 @@
-Command exited with code 0.
-
-Command output:
-C:\Data\01_datasets\vectors\v2\build_fair_vectors_and_db_v2.py:499: cat = "both_bogi_and_students"
-C:\Data\01_datasets\vectors\v2\SPEC_v2.md:53: - **선지 형식 메타:** `is_bogi_gnd` (0/1), `is_students_choice` (0/1), `choice_format_cat` (`bogi_gnd_only | students_choice_only | both_bogi_and_students | single_5choice_other`)
-C:\Data\01_datasets\vectors\v2\UNIFIED_VECTOR_DB_GUIDE.md:165: #   both_bogi_and_students | bogi_gnd_only | students_choice_only | single_5choice_other
-C:\Data\01_datasets\trends\src\synthesize_profiles.py:320: for k in ("bogi_gnd_only", "students_choice_only", "both_bogi_and_students")
-C:\Data\01_datasets\trends\src\synthesize_profiles.py:759: for k in ("bogi_gnd_only", "students_choice_only", "both_bogi_and_students")

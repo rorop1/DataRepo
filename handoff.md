@@ -1,8 +1,8 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-09 21:10 (KST)  
-> **현재 단계:** `v2_67d` 공정 벡터([fair_vectors_v2_287.json](file:///C:/Data/01_datasets/vectors/v2/fair_vectors_v2_287.json)) 및 통합 DB([unified_v2_287.db](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db)) **Block A(42D: 공동 주성취 방안 A-1 대칭 인코딩 + 5D 교과 `물/화/생/지/2-03`) + Block B(11D) + Block C(14D, `BalInd`) 빌드·검증 및 Stage 1 (`trends`, 방안 B-2) 재실행·테스트 통과 완료**  
-> **다음 단계:** [SPEC.md](file:///C:/Data/SPEC.md) 확정 후 **31개 성취기준 출제경향성 프로파일 + Block B+C 횡단 클러스터 분석 파이프라인** 구현 → 이후 `ring_concepts`/`core_indicators` 정제 및 문항 생성 파이프라인 운용
+> **최종 업데이트:** 2026-12-10 06:55 (KST)  
+> **현재 단계:** `v2_67d` 공정 벡터·통합 DB([unified_v2_287.db](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db)) 확정 및 **31개 성취기준 출제경향성 프로파일 + Block B+C 횡단 클러스터(k=14) 분석 파이프라인(`01_datasets/trends/`, Stage 1·2b·3) 전체 실행·검증 완료**  
+> **다음 단계:** `standards_enriched.json`의 `ring_concepts`/`core_indicators` 정제 → 이후 `standard_profiles.json`·`cluster_map.json`·`unified_v2_287.db` 기반 2단계 문항 생성 파이프라인(Track 1-1/1-2/2) 운용
 
 ---
 
@@ -44,11 +44,23 @@ v1 핵심 참조 자산([unified_287.db](file:///C:/Data/01_datasets/vectors/uni
      - 3-Block 직교성: `r(A,B)=+0.1378`, `r(B,C)=+0.1154`, `r(A,C)=+0.1399`
      - 유니크 벡터(4dp): 전체 **272/287 (94.8%)**, `kice2028_37` **37/37 (100.0%)**, `mocks2022_250` **235/250 (94.0%)** *(Block A 90 / Block B 58 / Block C 133)*
 
+6. **성취기준·클러스터 출제경향성 분석 파이프라인 (`01_datasets/trends/`, Stage 1·2b·3) 완료 (2026-12-10)**
+   - **코드 & 테스트:** `src/tier_presets.py`, `src/compute_stats_and_clusters.py`, `src/synthesize_profiles.py`, `src/render_overview_md.py` (`pytest C:\Data\01_datasets\trends\tests -v` — **18 passed**).
+   - **Stage 2b 프롬프트 경량화:** `synthesize_profiles.py` 헤더·지시문 내부 메모/미사여구 제거(방안 1) + `제시자료`와 중복되는 `발문` 생략 및 역할 태그(`SOLO` / `FUSED:...` / `SEC(host:...)`) 단축(방안 2) 적용 (`10통과1-02-03` 기준 `38,045자 → 36,231자`, `-1,814자`).
+   - **Stage 2b (`--mode full --concurrency 5`) & Stage 3 (`--mode full`) 실행 결과:**
+     - 모델/설정: `gemini-4-hydrogen-low` (`headroom_mode=conservative`, `candidate_a_free` / `k=14`), 소요 `173.7초`, 총 `33회` 호출(31개 성취기준 + 14클러스터 라벨링 1회 + 검증기 자동 재시도 1회), 오류 `0` / 스로틀 `0`, 총 `810,925` 토큰(`input 606,286` / `output 204,639`).
+     - 정합성 검증: 공동 주성취 매칭 `31/31`, 부성취 매칭 `31/31`, `blueprint_prompt_card` 길이 검증 `31/31`, 14/14 클러스터 `label_ko`·`borrowing_notes` 라벨링 완료.
+   - **최종 산출물 (`01_datasets/trends/outputs/`):**
+     - [standard_profiles.json](file:///C:/Data/01_datasets/trends/outputs/standard_profiles.json) (31개 성취기준 프로파일, 806KB)
+     - [cluster_map.json](file:///C:/Data/01_datasets/trends/outputs/cluster_map.json) (Block B+C 30:70, `CA_01`~`CA_14` 14개 문항 원형 클러스터 + 한국어 라벨·차용 가이드)
+     - [trend_overview.md](file:///C:/Data/01_datasets/trends/outputs/trend_overview.md) (6대단원×14클러스터 매트릭스, 클러스터 카탈로그, 31개 성취기준 요약표)
+     - `standards_md/<성취기준ID>.md` (31개 개별 상세 리포트)
+
 ---
 
 ## 2. 다음 세션 로드맵
 
-전 3개 블록(`v2_66d`: Block A 41D + Block B 11D + Block C 14D)이 모두 통계 검증·리밸런싱·확정되었습니다. Track 운용에 들어가기 전, 성취기준 루브릭 정제를 중간 단계로 먼저 수행합니다.
+`v2_67d` 벡터·통합 DB(Block A 42D + Block B 11D + Block C 14D)와 31개 성취기준·14개 클러스터 출제경향성 분석 산출물(`01_datasets/trends/outputs/`)이 모두 완료되었습니다. Track 운용에 들어가기 전, 성취기준 루브릭 정제를 중간 단계로 먼저 수행합니다.
 
 ### [중간 단계 — 다음 세션 우선] 31개 성취기준별 `ring_concepts` / `core_indicators` 정리
 - **대상:** [standards_enriched.json](file:///C:/Data/02_curriculum/standards/standards_enriched.json) (31개 성취기준, 현재 성취기준당 중앙값 ~20KB / `ring_concepts` 총 1,160개·중앙값 34개 / `core_propositions` 256개 / `curriculum_keywords` 430개 / `allowed_verbs` 314개)
