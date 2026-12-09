@@ -1,0 +1,519 @@
+{
+  "meta": {
+    "mode": "pilot",
+    "headroom_mode": "conservative",
+    "model": "gemini-4-hydrogen-low",
+    "active_cluster_method": "candidate_a_free",
+    "n_profiles": 1,
+    "default_tier_preset": "kice_anchor"
+  },
+  "profiles": [
+    {
+      "standard_id": "10통과2-03-02",
+      "standard_code": "[10통과2-03-02]",
+      "subject": "통합과학2",
+      "domain_num": 6,
+      "domain_name": "과학과 미래 사회",
+      "standard_text": "빅데이터를 과학기술사회에서 사용하고 있는 사례를 조사하고, 빅데이터 활용의 장점과 문제점을 추론할 수 있다.",
+      "counts": {
+        "primary_total": 6,
+        "primary_solo": 5,
+        "primary_fused": 1,
+        "primary_kice": 2,
+        "primary_g2": 4,
+        "primary_g1": 0,
+        "primary_fused_kice": 0,
+        "primary_fused_g2": 1,
+        "primary_fused_g1": 0,
+        "secondary_total": 0,
+        "secondary_kice": 0,
+        "secondary_g2": 0,
+        "secondary_g1": 0
+      },
+      "is_sparse": false,
+      "has_kice": true,
+      "primary_item_ids": [
+        "kice-2028-draft-12",
+        "kice-2028-sample-06",
+        "mock-2026-03-g2-19",
+        "mock-2026-06-g2-25",
+        "mock-2026-09-g2-09",
+        "mock-2026-10-g2-21"
+      ],
+      "secondary_item_ids": [],
+      "qualitative_sample": {
+        "kice_ids": [
+          "kice-2028-draft-12",
+          "kice-2028-sample-06"
+        ],
+        "g2_ids": [
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g2-09",
+          "mock-2026-10-g2-21"
+        ],
+        "g1_cluster_rep_ids": [],
+        "selected_ids": [
+          "kice-2028-draft-12",
+          "kice-2028-sample-06",
+          "mock-2026-03-g2-19",
+          "mock-2026-06-g2-25",
+          "mock-2026-09-g2-09",
+          "mock-2026-10-g2-21"
+        ],
+        "total_selected": 6
+      },
+      "stats_by_preset": {
+        "kice_anchor": {
+          "tier_weights": {
+            "kice": 3.0,
+            "g2": 1.5,
+            "g1": 0.5
+          },
+          "ess": {
+            "active_items": 6,
+            "total_weight": 12.0,
+            "ess": 5.3333
+          },
+          "primary_pattern_4way": {
+            "data_trend": 0.875,
+            "concept": 0.125
+          },
+          "puzzle_tier": {
+            "L0_공개": 0.625,
+            "L3_복합연쇄": 0.25,
+            "L1_단일은닉": 0.125
+          },
+          "masking_mode": {
+            "none": 0.625,
+            "hybrid": 0.25,
+            "open": 0.125
+          },
+          "reasoning_hops": {
+            "dist": {
+              "2": 0.625,
+              "1": 0.375
+            },
+            "mean": 1.625
+          },
+          "solve_multi_synthesis_rate": 0.75,
+          "demand_quant_compare_rate": 0.875,
+          "demand_causal_predict_rate": 0.375,
+          "choice_format_cat": {
+            "bogi_gnd_only": 1.0
+          },
+          "materials": {
+            "graph": 1.0,
+            "table": 0.25
+          },
+          "secondary_cooccurrence": {
+            "10통과1-01-04": 0.25,
+            "10통과2-02-03": 0.125,
+            "10통과2-03-04": 0.125
+          },
+          "observed_clusters": {
+            "CA_04": 0.875,
+            "CA_06": 0.125
+          }
+        },
+        "fullrange_focus": {
+          "tier_weights": {
+            "kice": 2.0,
+            "g2": 1.0,
+            "g1": 0.0
+          },
+          "ess": {
+            "active_items": 6,
+            "total_weight": 8.0,
+            "ess": 5.3333
+          },
+          "primary_pattern_4way": {
+            "data_trend": 0.875,
+            "concept": 0.125
+          },
+          "puzzle_tier": {
+            "L0_공개": 0.625,
+            "L3_복합연쇄": 0.25,
+            "L1_단일은닉": 0.125
+          },
+          "masking_mode": {
+            "none": 0.625,
+            "hybrid": 0.25,
+            "open": 0.125
+          },
+          "reasoning_hops": {
+            "dist": {
+              "2": 0.625,
+              "1": 0.375
+            },
+            "mean": 1.625
+          },
+          "solve_multi_synthesis_rate": 0.75,
+          "demand_quant_compare_rate": 0.875,
+          "demand_causal_predict_rate": 0.375,
+          "choice_format_cat": {
+            "bogi_gnd_only": 1.0
+          },
+          "materials": {
+            "graph": 1.0,
+            "table": 0.25
+          },
+          "secondary_cooccurrence": {
+            "10통과1-01-04": 0.25,
+            "10통과2-02-03": 0.125,
+            "10통과2-03-04": 0.125
+          },
+          "observed_clusters": {
+            "CA_04": 0.875,
+            "CA_06": 0.125
+          }
+        },
+        "kice_only": {
+          "tier_weights": {
+            "kice": 1.0,
+            "g2": 0.0,
+            "g1": 0.0
+          },
+          "ess": {
+            "active_items": 2,
+            "total_weight": 2.0,
+            "ess": 2.0
+          },
+          "primary_pattern_4way": {
+            "data_trend": 1.0
+          },
+          "puzzle_tier": {
+            "L0_공개": 0.5,
+            "L3_복합연쇄": 0.5
+          },
+          "masking_mode": {
+            "hybrid": 0.5,
+            "none": 0.5
+          },
+          "reasoning_hops": {
+            "dist": {
+              "2": 1.0
+            },
+            "mean": 2.0
+          },
+          "solve_multi_synthesis_rate": 1.0,
+          "demand_quant_compare_rate": 1.0,
+          "demand_causal_predict_rate": 0.5,
+          "choice_format_cat": {
+            "bogi_gnd_only": 1.0
+          },
+          "materials": {
+            "graph": 1.0,
+            "table": 0.5
+          },
+          "secondary_cooccurrence": {
+            "10통과1-01-04": 0.5
+          },
+          "observed_clusters": {
+            "CA_04": 1.0
+          }
+        },
+        "equal": {
+          "tier_weights": {
+            "kice": 1.0,
+            "g2": 1.0,
+            "g1": 1.0
+          },
+          "ess": {
+            "active_items": 6,
+            "total_weight": 6.0,
+            "ess": 6.0
+          },
+          "primary_pattern_4way": {
+            "data_trend": 0.8333,
+            "concept": 0.1667
+          },
+          "puzzle_tier": {
+            "L0_공개": 0.6667,
+            "L1_단일은닉": 0.1667,
+            "L3_복합연쇄": 0.1667
+          },
+          "masking_mode": {
+            "none": 0.6667,
+            "hybrid": 0.1667,
+            "open": 0.1667
+          },
+          "reasoning_hops": {
+            "dist": {
+              "1": 0.5,
+              "2": 0.5
+            },
+            "mean": 1.5
+          },
+          "solve_multi_synthesis_rate": 0.6667,
+          "demand_quant_compare_rate": 0.8333,
+          "demand_causal_predict_rate": 0.3333,
+          "choice_format_cat": {
+            "bogi_gnd_only": 1.0
+          },
+          "materials": {
+            "graph": 1.0,
+            "table": 0.1667
+          },
+          "secondary_cooccurrence": {
+            "10통과1-01-04": 0.1667,
+            "10통과2-02-03": 0.1667,
+            "10통과2-03-04": 0.1667
+          },
+          "observed_clusters": {
+            "CA_04": 0.8333,
+            "CA_06": 0.1667
+          }
+        }
+      },
+      "kice_vs_mock_divergence": {
+        "comparable": true,
+        "n_kice": 2,
+        "n_mock": 4,
+        "kice_mean_hops": 2.0,
+        "mock_mean_hops": 1.25,
+        "hops_delta": 0.75,
+        "pattern_tvd": 0.25,
+        "puzzle_tier_tvd": 0.5,
+        "multi_synthesis_delta": 0.5,
+        "kice_dominant_pattern": "data_trend",
+        "mock_dominant_pattern": "data_trend",
+        "is_divergent": true
+      },
+      "qualitative": {
+        "material_format_patterns": {
+          "recurring_combos": [
+            {
+              "pattern": "탐구 과정(가~다) 텍스트 + 다계열·다축 시계열 꺾은선 그래프 또는 두 그래프(시계열 + 산점도) 조합",
+              "evidence_ids": [
+                "kice-2028-draft-12",
+                "kice-2028-sample-06",
+                "mock-2026-06-g2-25",
+                "mock-2026-09-g2-09",
+                "mock-2026-10-g2-21"
+              ]
+            },
+            {
+              "pattern": "과학기술사회 빅데이터 활용 설명 + 분기별/항목별 막대그래프 조합",
+              "evidence_ids": [
+                "mock-2026-03-g2-19"
+              ]
+            }
+          ],
+          "external_quantities_or_contexts": [
+            {
+              "quantity_or_context": "기온·기압·절대 습도·상대 습도·이슬점 등 기상 요소 및 디지털 센서(30초 간격)",
+              "role": "시계열 그래프의 좌·우 다축 매칭, 구간별 변화량 비교, 물리량 간 상관·경향성 판독 소재",
+              "evidence_ids": [
+                "kice-2028-draft-12",
+                "kice-2028-sample-06"
+              ]
+            },
+            {
+              "quantity_or_context": "동태평양 표층 수온 편차 및 해면 기압 편차",
+              "role": "시계열 그래프에서 극값 시기(A, B)를 찾은 뒤 산점도에서 두 변수의 상관 경향을 역추론하는 소재",
+              "evidence_ids": [
+                "mock-2026-06-g2-25"
+              ]
+            },
+            {
+              "quantity_or_context": "일평균 초미세먼지 농도(대기질 정보 공개 시스템), 월별 일사량·태양광 발전량, 감염병 X 발생 수",
+              "role": "기준값(25μg/m³) 초과 일수 비교, 계절별(봄/여름) 발전량 비교, 유행 시기 예측 등 실생활·사회 문제 맥락",
+              "evidence_ids": [
+                "mock-2026-09-g2-09",
+                "mock-2026-10-g2-21",
+                "mock-2026-03-g2-19"
+              ]
+            }
+          ],
+          "summary": "대부분의 문항(CA_04 중심)이 탐구 과정 텍스트와 시계열 꺾은선 그래프(또는 시계열+산점도 2개 그래프)를 결합하여 기상·환경·에너지 데이터를 판독·비교하게 하며, 융합 문항 1건(CA_06)만 막대그래프를 활용한다."
+        },
+        "discrimination_and_masking": {
+          "high_difficulty_mechanisms": [
+            {
+              "mechanism": "하이브리드 은닉(hybrid) 및 복합 연쇄 추론(L3_복합연쇄): 탐구 과정 빈칸(㉠, ㉡)과 4개의 꺾은선 그래프(A~D)를 제시해 수치 범위와 물리적 관계(절대 습도-이슬점)를 연결해 그래프를 특정하게 함",
+              "evidence_ids": [
+                "kice-2028-draft-12"
+              ]
+            },
+            {
+              "mechanism": "단일 은닉(L1_단일은닉) 및 2단계 그래프 연계: 첫 번째 시계열 그래프에서 최솟값(A)·최댓값(B) 시기를 찾고, 이를 두 번째 산점도에 대입해 다른 물리량(해면 기압 편차)의 대소를 비교함",
+              "evidence_ids": [
+                "mock-2026-06-g2-25"
+              ]
+            }
+          ],
+          "kice_vs_mock_contrast": "평가원(KICE) 문항은 평균 추론 홉(2.0)이 학평(1.25)보다 높고, 다중 종합(100%) 및 복합 연쇄(L3)나 다축·4계열 그래프 등 자료 해석 밀도가 높다. 반면 학평(G2)은 대부분 L0_공개 수준의 1~2홉 단순 경향·기준값 비교 위주이며, 2개 그래프 연계(mock-2026-06-g2-25)에서만 L1 은닉이 나타난다.",
+          "summary": "고난도 변별은 고급 통계 계산이 아니라 다계열 그래프 매칭(L3)이나 시계열-산점도 간 2단계 연계 추론(L1)을 통해 구현된다."
+        },
+        "choice_and_statement_architecture": {
+          "gnd_or_students": {
+            "flexible_slot_roles": {
+              "giyeok_pool": [
+                "탐구 과정 빈칸(㉠) 또는 데이터 전처리(오차·편향 처리)의 의의·개념 확인",
+                "제시된 자료(㉠)가 빅데이터에 해당하는지 또는 특정 시점·구간의 값 판독"
+              ],
+              "nieun_pool": [
+                "그래프 정체 매칭(A~D 중 특정 물리량 찾기) 또는 구간별 변화량·대소 비교",
+                "빅데이터 수집·관리·연구 시 필요한 기술(AI)이나 윤리적 원칙·기준 확인"
+              ],
+              "digeut_pool": [
+                "두 변수 간 상관·증감 경향성(비례/반비례, 추세선 기울기) 및 결론 빈칸(㉡, ⓐ) 추론",
+                "기준값 초과 빈도 비교 또는 빅데이터 분석 결과의 예측 활용 가능성 판단"
+              ]
+            },
+            "typical_progressions": [
+              "데이터 성격/전처리 의미 확인(ㄱ) → 그래프 특정 값·변화량 판독(ㄴ) → 두 변수 간 경향성 및 결론 도출(ㄷ)",
+              "자료 기반 개념·윤리 확인(ㄱ, ㄴ) → 빅데이터 분석 결과를 활용한 현상 예측·비교(ㄷ)"
+            ],
+            "evidence_ids": [
+              "kice-2028-draft-12",
+              "kice-2028-sample-06",
+              "mock-2026-03-g2-19",
+              "mock-2026-06-g2-25",
+              "mock-2026-09-g2-09",
+              "mock-2026-10-g2-21"
+            ]
+          },
+          "single_5choice": null
+        },
+        "curriculum_gap_and_boundaries": {
+          "proposition_coverage": [
+            {
+              "proposition": "현대 과학기술사회에서는 과학 실험, 기상 관측, 유전체 분석, 신약 개발 등 다양한 분야에서 많은 정보를 디지털 형태로 전환하여 대량의 데이터로 축적·분석하는 빅데이터가 형성되어 활용되고 있다.",
+              "status": "tested",
+              "evidence_ids": [
+                "kice-2028-sample-06",
+                "mock-2026-06-g2-25",
+                "mock-2026-09-g2-09"
+              ]
+            },
+            {
+              "proposition": "과학기술사회의 기상 관측, 과학 실험, 유전체 분석, 신약 개발뿐만 아니라 교통·의료·날씨 예보·쇼핑·생활 문제 개선 등 일상생활의 다양한 분야에서 빅데이터를 분석해 예측 정확도를 높이고 합리적인 의사 결정을 수행한다.",
+              "status": "tested",
+              "evidence_ids": [
+                "kice-2028-sample-06",
+                "mock-2026-03-g2-19",
+                "mock-2026-10-g2-21"
+              ]
+            },
+            {
+              "proposition": "빅데이터 활용은 빠른 문제 해결과 정확한 예측, 맞춤형 서비스 및 공동 연구 가능 등의 장점이 있는 반면, 부정확하거나 편향된 데이터·분석 방법으로 인한 잘못된 결론 도출, 개인 정보 유출 및 사생활 침해, 지나친 데이터 의존 등의 문제점이 발생할 수 있으므로 비판적으로 평가하고 올바르게 활용해야 한다.",
+              "status": "tested",
+              "evidence_ids": [
+                "kice-2028-sample-06",
+                "mock-2026-03-g2-19"
+              ]
+            },
+            {
+              "proposition": "센서·측정기·스마트 기기·피지컬 컴퓨팅 기기 등 디지털 탐구 도구를 활용해 미세 먼지 농도, 이산화 탄소 농도, 소리 크기 등 실시간 생활 데이터를 측정·수집하고 그래프로 시각화·분석하여 생활 주변의 문제를 해결하고 개선 방안을 도출할 수 있다.",
+              "status": "tested",
+              "evidence_ids": [
+                "kice-2028-draft-12"
+              ]
+            },
+            {
+              "proposition": "공공데이터포털이나 기상자료개방포털·지능형 과학실 등 공개·공유된 공공 빅데이터를 탐색하고 분석함으로써 사회 문제를 파악·예측하고 새로운 가치를 창출하거나 정책 수립에 활용할 수 있다.",
+              "status": "tested",
+              "evidence_ids": [
+                "mock-2026-09-g2-09"
+              ]
+            }
+          ],
+          "forbidden_depth_proximity": "모든 기출 문항이 단순 증감·변화량·기준값 초과 빈도·추세선 방향 판독 수준에 머물러 있으며, audit_guards의 금지 심화(상관계수·표준편차·회귀식 계산, MCU 회로·코딩 문법 디버깅, 기상 역학 공식)를 철저히 회피하고 있다.",
+          "do_not_generate_guardrails": [
+            "상관계수, 표준편차, 회귀직선 방정식 등 고급 통계량 산출 및 가설 검정 금지",
+            "마이크로컨트롤러(MCU) 단자·브레드보드 배선 해석 및 코딩 문법 오류 판별 금지",
+            "자료 판독 없이 배경지식만으로 푸는 단순 사례·장단점·개인정보 관련 법령 수치 암기 금지",
+            "기압 경도력·포화 수증기량 등 기상 역학 공식이나 유전체·신약 분야의 단과 전공 정량 계산 금지"
+          ]
+        },
+        "distractor_mechanisms": [
+          {
+            "pattern": "그래프 대소·방향 역전 함정",
+            "example_summary": "t₁과 t₂ 시점의 일사량 대소를 반대로 진술하여 그래프 축과 시점 판독 실수를 유도함",
+            "evidence_ids": [
+              "mock-2026-10-g2-21"
+            ]
+          },
+          {
+            "pattern": "다축·다계열 매칭 오류 유도",
+            "example_summary": "4개 그래프(A~D) 중 특정 물리량(이슬점)에 해당하는 그래프를 잘못 연결하거나 빈칸 결론(상승/하강)을 반대로 제시함",
+            "evidence_ids": [
+              "kice-2028-draft-12"
+            ]
+          }
+        ],
+        "cross_standard_roles": {
+          "co_primary_fusion": {
+            "fusion_patterns": [
+              {
+                "partner_standard": "10통과2-03-01",
+                "mechanism": "감염병 진단 기술(PCR, 핵산 증폭)과 국가 단위 발생 현황 빅데이터 분석(윤리적 원칙, 유행 시기 예측)을 하나의 감염병 X 자료로 결합함",
+                "evidence_ids": [
+                  "mock-2026-03-g2-19"
+                ]
+              }
+            ],
+            "summary": "감염병 진단·예방 기술(10통과2-03-01)의 발생 현황 데이터를 빅데이터 분석·윤리적 활용과 결합하는 공동 주성취 융합이 1건 출제되었다."
+          },
+          "secondary_borrowing": null
+        },
+        "generation_headroom": {
+          "mode": "conservative",
+          "untested_angles": [
+            {
+              "angle": "미세 먼지·이산화 탄소 농도 또는 소리 크기 센서를 활용한 실시간 생활 데이터 측정 설계(측정 간격·위치) 및 개선 방안 도출",
+              "target_cluster_id": "CA_04",
+              "rationale": "기출은 기상 데이터 센서(kice-2028-draft-12)만 다루었으므로, 실내 환경(CO₂, 소음) 측정 그래프와 개선 방안을 결합하면 교육과정 핵심 명제 4에 부합함."
+            },
+            {
+              "angle": "유전체 분석·신약 개발 또는 표본 편향성·개인 정보 보호 딜레마를 담은 데이터셋 표·그래프 기반 의사 결정",
+              "target_cluster_id": "CA_06",
+              "rationale": "기상·환경 외에 의료·신약 분야 사례와 데이터 편향성·개인 정보 유출 문제점을 표+질의/진술 형태로 출제할 여백이 큼."
+            }
+          ],
+          "compatible_borrow_clusters": [
+            "CA_06",
+            "CA_05",
+            "CA_10"
+          ],
+          "incompatible_clusters": [
+            {
+              "cluster_id": "CA_14",
+              "reason": "3홉 이상의 고난도 정량 계산(quant_calc) 클러스터로, 단순 사칙연산·비율 비교까지만 허용하는 본 성취기준의 quant_ceiling을 초과함."
+            },
+            {
+              "cluster_id": "CA_09",
+              "reason": "공간 모델 기반 정량 계산(quant_calc) 중심으로, 빅데이터 경향성·장단점 추론 성격과 맞지 않음."
+            }
+          ]
+        }
+      },
+      "blueprint_sampling_hints": {
+        "patterns": [
+          "data_trend",
+          "concept"
+        ],
+        "hops": [
+          1,
+          2
+        ],
+        "puzzle_tiers": [
+          "L0_공개",
+          "L1_단일은닉",
+          "L3_복합연쇄"
+        ],
+        "preferred_clusters": [
+          "CA_04",
+          "CA_06"
+        ],
+        "compatible_borrow_clusters": [
+          "CA_05",
+          "CA_10"
+        ]
+      },
+      "blueprint_prompt_card": "10통과2-03-02는 빅데이터 활용 사례와 장단점, 디지털 센서 기반 실시간 측정 및 공공 데이터 분석을 평가한다. 문항은 100% <보기> ㄱ/ㄴ/ㄷ 형식으로 출제되며, CA_04(탐구 과정 + 다계열·다축 시계열 그래프 또는 시계열+산점도) 비중이 압도적이다. ㄱ에는 데이터 성격·전처리 의의, ㄴ에는 그래프 매칭·구간별 변화량 비교, ㄷ에는 두 변수 간 경향성·예측·기준값 초과 빈도를 유연하게 배치한다. 고난도 변별은 통계 공식이 아니라 다계열 그래프 매칭(L3)이나 두 그래프 간 2단계 연계(L1)로 구현한다. 상관계수·표준편차 계산, MCU 회로·코딩 문법 디버깅, 배경지식 단순 암기는 절대 금지한다."
+    }
+  ]
+}
