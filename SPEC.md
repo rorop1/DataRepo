@@ -23,8 +23,7 @@
 
 ### Step 0. `Block A` 자연 내용 군집 및 다중 연결 2축 매트릭스 구축 *(완료 — 확정 산출물)*
 - **벡터 구성 (`Block A`, 820D):** TF-IDF V3.1(`0.60`, 784D) + `retagged_287_v23.json` 기반 `std`(`0.20`, 31D) + `discipline`(`0.20`, 5D) (`fair_vectors_v2_287.json` / `unified_v2_287.db` `v2_block_a_prime_845d` 반영).
-- **확정 Primary 군집 (`K=22`):** 16개 실험군 6-목적 MOO TOPSIS 1위 `E06_Spec_nn15_k22` + 4건 경계 이동(`H3_HITL_4`) 확정 (`block_a_prime_eval/block_a_clusters_k22_h3.json`, 신규 문항 자동 배정용 22×820D 중심 벡터 `block_a_centroids_k22_h3.json`).
-- **다중 연결(Secondary) 매핑:** 10개 병렬 기법 + 3세대 순차 진화 MOO로 도출한 2종 저장 — 종합 1위 `block_a_multiconnect_evo_gen2_g09.json`(56건, 정밀도 92.9%·F1 0.844) / 오탐 0건 `block_a_multiconnect_evo_gen2_g14.json`(50건, 정밀도 100%·F1 0.848).
+- **확정 Primary + 다중 연결 마스터 (`K=22`):** `block_a_prime_eval/block_a_final_clusters.json` (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary + 순차 진화 MOO TOPSIS 1위 **`Evo_Gen2_g09`** Secondary 56건 확정, 신규 문항 자동 배정용 22×820D 중심 벡터 `block_a_centroids_k22_h3.json`).
 - **2축 매트릭스 (`Block A × CA_01~CA_14`):**
   - **행(내용 축):** 확정 `Block A` 22개 자연 내용 군집 (`C00`~`C21`).
   - **열(구조 축):** 기존 `CA_01` ~ `CA_14` (25차원 `Block B+C` 자료·추론 구조 원형).

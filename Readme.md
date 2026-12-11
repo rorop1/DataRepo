@@ -30,11 +30,9 @@
 - [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A' × CA`) 및 기출 예시 기반 HITL 파이프라인 명세
 - [`handoff.md`](file:///C:/Data/handoff.md): 현재 상태 및 다음 세션 실행 계획
 
-### `Block A` 확정 클러스터 · 다중 연결 산출물 (`block_a_prime_eval/`)
-- [`block_a_prime_eval/block_a_clusters_k22_h3.json`](file:///C:/Data/block_a_prime_eval/block_a_clusters_k22_h3.json): 6-목적 MOO 확정 Primary 클러스터 (`E06_Spec_nn15_k22` + `H3_HITL_4`, `K=22`)
+### `Block A` 최종 확정 클러스터 산출물 (`block_a_prime_eval/`)
+- [`block_a_prime_eval/block_a_final_clusters.json`](file:///C:/Data/block_a_prime_eval/block_a_final_clusters.json): **최종 확정 마스터** (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary `K=22` + `Evo_Gen2_g09` 다중 연결 56건)
 - [`block_a_prime_eval/block_a_centroids_k22_h3.json`](file:///C:/Data/block_a_prime_eval/block_a_centroids_k22_h3.json): 신규 문항 자동 배정용 22×820D 동결 중심 벡터
-- [`block_a_prime_eval/block_a_multiconnect_evo_gen2_g09.json`](file:///C:/Data/block_a_prime_eval/block_a_multiconnect_evo_gen2_g09.json): 순차 진화 MOO 다중 연결 TOPSIS 1위 (56건, F1 0.844)
-- [`block_a_prime_eval/block_a_multiconnect_evo_gen2_g14.json`](file:///C:/Data/block_a_prime_eval/block_a_multiconnect_evo_gen2_g14.json): 순차 진화 MOO 다중 연결 오탐 0건 최적 (50건, 정밀도 100%)
 
 ### 287문항 재태깅 마스터 (`retag_pilot/`)
 - [`retag_pilot/RETAG_PIPELINE_ALGO.md`](file:///C:/Data/retag_pilot/RETAG_PIPELINE_ALGO.md): 287문항 재태깅 파이프라인 V3.0 명세 및 V2.3 전수 검수 이력
