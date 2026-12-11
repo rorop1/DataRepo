@@ -95,8 +95,8 @@
 - 확정 `Block A`(22행) × `CA'`(11열) 2축 매트릭스(`ca_prime_eval/block_a_x_ca_prime_matrix.json`) 기반 Stage A CLI(`machine_context.json` + `human_brief.md`)를 구현한다 (희소 셀 조회 시 `Block A` Secondary 56건 + `CA'` 복합 표상 참고 자동 노출).
 - 대표 군집 1건으로 `HITL #1 → Stage B1 → HITL #2 → Stage B2 → Human Gate`를 5~8회 호출 이내로 완주 검증한다.
 
-### [2순위] `Block A/B'/C'` 수동 활용 툴킷 (`vector_toolkit/`)
-- 검증된 5종 A:B':C' 프리셋, 서브가중치, 중심 벡터 투영 CLI(`abc_query.py`, `vector_recipes.json`, `vector_guide.md`) 패키징.
+### [2순위] `Block A/B'/C'` 수동 활용 툴킷 (`vector_toolkit/`) — 완료
+- `vector_toolkit/vector_recipes.json`, `vector_toolkit/abc_query.py`, `vector_toolkit/vector_guide.md` 패키징 및 검증 완료(`self-test` 287/287 `CA'` 재투영 일치 100%, 7종 프리셋 단위 벡터 검증 통과).
 
 ---
 
