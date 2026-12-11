@@ -124,7 +124,9 @@
 
 - **검증 설계:** `pilot_75_v3_master.json`에서 6대 추론 원형별 4문항씩 24문항을 블라인드 테스트셋(`bench_24`), 비중복 6문항을 6-Shot 프로토타입(`fewshot_6_anchors.json`)으로 분리하고, Parallel 6회(`P1~P6`) + 순차 진화 4세대 11회(`E1_A~C`, `E2_A~C`, `E3_A~C`, `E4_A~B`) 총 **17회** 실제 블라인드 LLM 실행을 6대 목적함수(`O1_Pat6_MacroF1`, `O2_BlockB_F1`, `O3_Hops_Acc`, `O4_Aux_Struct`, `O5_Inv_Clean`, `O6_Downstream_CA`)로 채점.
 - **세대별 TOPSIS 수렴:** `Parallel` 평균 `0.8116` → `Gen 1` `0.8572` → `Gen 2` `0.8825` → **`Gen 3` `0.9362`** → **`Gen 4` 최고 `0.9381`** (파레토 최전선 3종: `E3_B` `0.9382`, `E4_A` `0.9381`, `E4_B` `0.9261`).
-- **최종 확정 Phase 4 추출 규격 (`phase35_code_hints_v3.py` + `E4_A`/`E3_B` 6-Point Self-Critique):**
+- **최종 확정 Phase 4 추출 규격 (`v3_19d` 19차원 고정 + `E4_A` 프로덕션 기준선 확정):**
+  - Gold 채점 기준 태그 축소 예외 조건 해당 항목 0건 → **`v3_19d` 19차원 개수 그대로 고정**.
+  - **`E4_A_Champ_SelfCritique_PerFig_MaskV4`** 최종 채택 (`O1=1.000`, `O2=1.000`, `O3=1.000`, `O5=1.000`, 19D 완전일치 22/24, `mask_mae=0.0208`; 표 셀 내부 소형 그림의 `cross` 판정은 `E3_B` 보수적 체크 병합).
   1. **전처리(`extract_code_hints_v3`):** 표·대화 오탐 방지, `[... 규칙]`/`[... 원리]` 규칙 박스 분리(`rule_box_cue`), `visual_count` 및 미지 기호 단서 제공.
-  2. **프롬프트 경계 규칙:** 개별 `[figN]` 합집합 스캔(`Per-Figure Union Scan`), 규칙 박스+표 다중패널 인정, 반사실적 조건·단위 변화 예측 및 결합 법칙 도출의 `c_pat_causal_mech` 귀속, 정의 직매칭 `"순서 없이"` 문항의 `c_pat_direct_concept` 가드, 조작적 패널 결합(`cross=1`) vs 장식 삽화(`cross=0`) 구분, 2층 이상 은닉(`mask=1.0`) 기준 명시.
-  3. **후처리(`repair_prediction_v3`):** 8-Enum 별칭 정규화 및 `INV-1~5` 결정론적 검증·보정 (`O1=1.000`, `O2=0.991~1.000`, `O3=1.000`, `O5=1.000`).
+  2. **프롬프트 경계 규칙 (`E4_A` 6-Point Self-Critique):** 개별 `[figN]` 합집합 스캔(`Per-Figure Union Scan`), 규칙 박스+표 다중패널 인정, 반사실적 조건·단위 변화 예측 및 결합 법칙 도출의 `c_pat_causal_mech` 귀속, 정의 직매칭 `"순서 없이"` 문항의 `c_pat_direct_concept` 가드, 조작적 패널 결합(`cross=1`) vs 장식 삽화·셀 내부 아이콘(`cross=0`) 구분, 2층 이상 은닉(`mask=1.0`) 기준 명시.
+  3. **후처리(`repair_prediction_v3`):** 8-Enum 별칭 정규화 및 `INV-1~5` 결정론적 검증·보정.

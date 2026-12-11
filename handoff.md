@@ -13,14 +13,14 @@
 >   - **Phase 2 (`phase2_audit_report.md`):** 65문항(22.6%, v1 30 + Phase 1 연계 v2 35) 블라인드 독립 감사 완료 — 기존 `data_trend` 7/12(58.3%) 오분류, `solve_multi_synthesis`(κ=0.582)·`demand_quant_compare`(과태깅 +9/0) 편향 및 `pat_concept` 4유형 이질성 실증.
 >   - **Phase 3 (`phase3_schema_v3.md`, `phase3_pilot_gate_report.md`):** `v3_19d`(`Block B' 8D` + `Block C' 11D`, 6대 추론 원형 + 5대 하드 불변식 `INV-1~5`) 확정 및 20문항 파일럿 게이트 통과(일치도 98.9%, 불변식 위반 0건).
 >   - **Pre-Phase-4 MOO 검증 (`phase3_moo_validation_report.md`, `pilot_75_v3_master.json`):** 75문항(26.1%, `Block A` 22/22행·기존 `CA` 14/14개 100% 커버) 대상 6대 목적함수 × 49회 평가(병렬 13종 + 3세대 순차 진화 36회) 완료 — `v3_19d` 기본형(`TOPSIS=0.5390`, 순도 `0.960`) 및 진화 챔피언 `E_G1_12`(`TOPSIS=0.6969`, `O1=0.721`, `O2=0.482`, `O3=1.000`, `O6=0.874`)이 기존 `v2_25d`(`P00` `0.3400`, `P01` `0.3067`)를 압도적으로 상회하여 **Phase 4 진행 타당성 확정**.
-  - **Phase 3.5 `Code + LLM + Prompt` 블라인드 추출 MOO 검증 완료 (`phase35_algo_moo_report.md`, `phase35_code_hints_v3.py`, 17회 실행):** 24문항 층화 블라인드 벤치마크(`bench_24_gold.json`) 대상 Parallel 6회 + 순차 진화 4세대 11회(총 17회) 실행 완료 — 세대별 TOPSIS 단조 상승(`Parallel 0.8116 → Gen 1 0.8572 → Gen 2 0.8825 → Gen 3 0.9362 → Gen 4 0.9381`), 파레토 챔피언 **`E3_B`(`0.9382`)**·**`E4_A`(`0.9381`, `O1=1.000`, `O2=1.000`, `O3=1.000`, `O5=1.000`)** 및 경량 Zero-Few-Shot 대안 **`E4_B`(`0.9261`)** 확정. Phase 4(나머지 212문항) 자동 태깅 파이프라인 준비 완료.
+  - **Phase 3.5 `Code + LLM + Prompt` 블라인드 추출 MOO 검증 완료 (`phase35_algo_moo_report.md`, `phase35_code_hints_v3.py`, 17회 실행):** 24문항 층화 블라인드 벤치마크(`bench_24_gold.json`) 대상 Parallel 6회 + 순차 진화 4세대 11회(총 17회) 실행 완료 — 세대별 TOPSIS 단조 상승(`Parallel 0.8116 → Gen 1 0.8572 → Gen 2 0.8825 → Gen 3 0.9362 → Gen 4 0.9381`). Gold 채점 기준 태그 축소 예외 조건 해당 0건으로 **`v3_19d` 19차원 개수 고정** 및 **`E4_A` (`E4_A_Champ_SelfCritique_PerFig_MaskV4`, `TOPSIS=0.9381`, `O1=1.000`, `O2=1.000`, `O3=1.000`, `O5=1.000`, 19D 완전일치 22/24, `mask_mae=0.0208` + `E3_B` 보수적 `cross` 체크 병합)**를 Phase 4 공식 프로덕션 기준선으로 확정 *(경량 Zero-Few-Shot 대안 `E4_B` `0.9261` 보관)*.
 
 ---
 
 ## 1. 다음 세션 실행 계획
 
 ### [1순위] Phase 4: 287문항 `v3_19d` 전면 재태깅 및 하드 불변식 검증
-`block_bc_audit/phase3_schema_v3.md` 기준선과 `pilot_75_v3_master.json`(75문항 골드)을 앵커로 하여 나머지 212문항을 포함, 전체 287문항의 `v3_19d`(`Block B' 8D` + `Block C' 11D`) 확정 마스터를 구축하고 5대 하드 불변식(`INV-1~5`) 및 HITL 경계 검수를 완료한다.
+`block_bc_audit/phase3_schema_v3.md`(`v3_19d` 19차원 고정), `phase35_code_hints_v3.py`, **`E4_A` 확정 프롬프트**(6-Shot `fewshot_6_anchors.json` + 6-Point Self-Critique + `E3_B` 보수적 `cross` 체크) 및 `pilot_75_v3_master.json`(75문항 골드)을 앵커로 하여 나머지 212문항을 포함, 전체 287문항의 `v3_19d`(`Block B' 8D` + `Block C' 11D`) 확정 마스터를 구축하고 5대 하드 불변식(`INV-1~5`) 및 HITL 경계 검수를 완료한다.
 
 ### [2순위] Phase 5: `Block B'·C'` 벡터 갱신 및 열 축(`CA'`) 재클러스터링
 확정된 287문항 `v3_19d` 마스터로 `fair_vectors_v2_287.json`과 `unified_v2_287.db`의 `Block B·C` 구간을 제자리 갱신(기존 25D 구간 백업)하고, Pre-Phase-4 MOO에서 도출한 서브가중치 전략(`w_pat`/`w_hops` 강화, 보조 복잡도 3차원 `0.0~0.3` 억제)을 287문항 전체에 재최적화하여 최종 열 축(`CA'`) 클러스터를 확정한다.

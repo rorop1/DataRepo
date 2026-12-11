@@ -56,13 +56,19 @@
 
 ---
 
-## 4. Phase 4 전면 태깅(나머지 212문항) 최종 채택 아키텍처
+## 4. Phase 4 전면 태깅(나머지 212문항) 최종 확정 기준선 (`E4_A` 채택 · `v3_19d` 개수 고정)
 
+### 4.1 `v3_19d` 태그 개수 고정 확정
+- Gold 24문항 채점 결과, 축소·병합 예외 조건(특정 태그 F1 < 0.60 및 `O6_Downstream_CA` 순도 붕괴)에 해당하는 태그는 **0건**(`c_pat` 6종 F1 `1.0000`, `Block B'` 8종 F1 `1.0000`, `O3_Hop` `1.0000`, `O6_CA` `0.8188~0.8190`).
+- **결정:** `v3_19d`(19차원) 스키마를 그대로 고정하고 Phase 4에서 전 차원을 추출·보존하며, Phase 5 `CA'` 클러스터링 단계에서만 보조 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제한다.
+
+### 4.2 최종 채택 아키텍처: `E4_A` (`E4_A_Champ_SelfCritique_PerFig_MaskV4`)
+- **채택 사유 (`E4_A` vs `E3_B`):** TOPSIS는 사실상 동률(`0.9381` vs `0.9382`)이나, `E4_A`가 **19D 완전 일치 문항 수 우위(22/24 vs 21/24)**, Stage B1·Phase 5 핵심축 **4관왕 `1.0000` 달성(`O1_Pat`, `O2_B8` 192/192셀, `O3_Hop`, `O5_Inv`)**, `mask_mae` 절반(`0.0208` vs `0.0417`)을 기록. 유일한 `cross` 1건 오차는 표 셀 내부 소형 그림을 독립 패널에서 제외하는 `E3_B`의 보수적 `cross` 체크를 병합해 보완한다.
 1. **Deterministic Code Pre-Extractor & Post-Repair (`phase35_code_hints_v3.py`):**
-   - `extract_code_hints_v3`: 표(`kind=="table"` + 공백 마크다운 표), 대화 오탐 방지, `[... 규칙]`/`[... 원리]` 규칙 박스 분리, 시각 자료 수(`visual_count`) 및 미지 기호 단서 추출.
+   - `extract_code_hints_v3`: 표(`kind=="table"` + 공백 마크다운 표), 대화 오탐 방지, `[... 규칙]`/`[... 원리]` 규칙 박스 분리(`rule_box_cue`), 시각 자료 수(`visual_count`) 및 미지 기호 단서 추출.
    - `repair_prediction_v3`: 8-Enum 별칭 정규화 + `INV-1~5` 결정론적 검증·보정.
-2. **Primary Production Prompt (`E4_A` / `E3_B` 파레토 챔피언 계열):**
-   - 비중복 6-Shot 프로토타입(`fewshot_6_anchors.json`) + `v3` 코드 힌트 + **6-Point 인라인 자가검증(`chk`)**(`Per-Figure Union Scan`, `Rule-Box`, `Causal-Mech` 확장, `Verbatim-Direct` 가드, `cross` 조작적 결합, `Mask-2Layer`, `INV-1~5`).
-   - 24문항 블라인드 성능: **`O1_Pat=1.0000` (κ=1.000)**, **`O2_B8=0.9905~1.0000`**, **`O3_Hop=1.0000`**, **`O4_Aux=0.9688~0.9792`**, **`O5_Inv=1.0000`**, **`O6_CA=0.8188~0.8190`**.
+2. **Primary Production Prompt (`E4_A` 확정 기준선):**
+   - 비중복 6-Shot 프로토타입(`fewshot_6_anchors.json`) + `v3` 코드 힌트 + **6-Point 인라인 자가검증(`chk`)**(`Per-Figure Union Scan`, `Rule-Box`, `Causal-Mech` 확장, `Verbatim-Direct` 가드, 보수적 `cross` 조작적 결합, `Mask-2Layer`, `INV-1~5`).
+   - 24문항 블라인드 성능: **`O1_Pat=1.0000` (κ=1.000)**, **`O2_B8=1.0000`**, **`O3_Hop=1.0000`**, **`O4_Aux=0.9688`**, **`O5_Inv=1.0000`**, **`O6_CA=0.8188`**.
 3. **Lightweight Fallback (`E4_B_Lean_Prod_Phase4_ZeroFewShot`):**
-   - 6-Shot 컨텍스트 없이도 `TOPSIS 0.9261`(`O2_B8=1.0000`, `O4_Aux=0.9792`, `O5_Inv=1.0000`) 달성 — 대용량 배치에서 토큰 절감이 필요할 때의 파레토 대안으로 확보.
+   - 6-Shot 컨텍스트 없이도 `TOPSIS 0.9261`(`O2_B8=1.0000`, `O4_Aux=0.9792`, `O5_Inv=1.0000`) 달성 — 대용량 배치에서 토큰 절감이 필요할 때의 파레토 대안으로 보관.
