@@ -1,0 +1,2832 @@
+{
+  "total_valid_candidates": 84,
+  "experiments_run": 16,
+  "experiment_counts": {
+    "Exp01_Ward": 6,
+    "Exp04_SphKM": 4,
+    "Exp05_PAM": 3,
+    "Exp06_Spectral": 8,
+    "Exp07_SVD32_Ward": 5,
+    "Exp08_SVD64_SphKM": 5,
+    "Exp09_Louvain": 7,
+    "Exp10_Hybrid2S": 3,
+    "Exp11_Hybrid2S_Swap": 3,
+    "Exp12_SubWeight": 10,
+    "Exp13_InvFreq": 8,
+    "Exp14_OrthoBC": 8,
+    "Exp15_BalConsensus": 7,
+    "Exp16_BalCons_Swap": 7
+  },
+  "objectives": [
+    "o1_sil",
+    "o2_purity",
+    "o3_density",
+    "o4_clean",
+    "o5_fairness",
+    "o6_ortho_ca"
+  ],
+  "pareto_front_size": 74,
+  "top12_by_topsis": [
+    {
+      "name": "E06_Spec_nn15_k22",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 22,
+      "min_size": 6,
+      "max_size": 27,
+      "size_std": 4.48,
+      "o1_sil": 0.3029,
+      "o2_purity": 0.2237,
+      "o3_density": 0.6063,
+      "o4_clean": 0.9791,
+      "o5_fairness": 0.8199,
+      "o6_ortho_ca": 0.6222,
+      "o7_medoid_rep": 0.5932,
+      "v_meas_std": 0.9209,
+      "neg_sil_cnt": 6,
+      "active_cells": 123,
+      "cells_ge3": 37,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1781,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.2961,
+        "mock-2026-10-g2-18": 0.2714
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.992,
+      "topsis": 0.6304,
+      "cheb_regret": 0.6829,
+      "hv_contrib": 0.00104,
+      "stability_ari": 0.7869
+    },
+    {
+      "name": "E14_OrthoBC_Ward_k18",
+      "exp_id": "Exp14_OrthoBC",
+      "family": "OrthoBC",
+      "K": 18,
+      "min_size": 8,
+      "max_size": 31,
+      "size_std": 5.62,
+      "o1_sil": 0.2648,
+      "o2_purity": 0.2009,
+      "o3_density": 0.6516,
+      "o4_clean": 0.9652,
+      "o5_fairness": 0.8082,
+      "o6_ortho_ca": 0.6593,
+      "o7_medoid_rep": 0.5489,
+      "v_meas_std": 0.8993,
+      "neg_sil_cnt": 10,
+      "active_cells": 115,
+      "cells_ge3": 40,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0007,
+        "kice-2028-draft-12": 0.3872,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.9662,
+      "topsis": 0.6236,
+      "cheb_regret": 0.6474,
+      "hv_contrib": 0.00232,
+      "stability_ari": 0.7606
+    },
+    {
+      "name": "E06_Spec_nn15_k24",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 24,
+      "min_size": 6,
+      "max_size": 21,
+      "size_std": 3.6,
+      "o1_sil": 0.316,
+      "o2_purity": 0.2311,
+      "o3_density": 0.5645,
+      "o4_clean": 0.9895,
+      "o5_fairness": 0.8317,
+      "o6_ortho_ca": 0.6199,
+      "o7_medoid_rep": 0.6075,
+      "v_meas_std": 0.9398,
+      "neg_sil_cnt": 3,
+      "active_cells": 131,
+      "cells_ge3": 35,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1781,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.2961,
+        "mock-2026-10-g2-18": 0.2714
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0902,
+      "topsis": 0.6233,
+      "cheb_regret": 0.7546,
+      "hv_contrib": 0.005,
+      "stability_ari": 0.7725
+    },
+    {
+      "name": "E14_OrthoBC_Ward_k24",
+      "exp_id": "Exp14_OrthoBC",
+      "family": "OrthoBC",
+      "K": 24,
+      "min_size": 5,
+      "max_size": 20,
+      "size_std": 3.87,
+      "o1_sil": 0.3082,
+      "o2_purity": 0.2416,
+      "o3_density": 0.5854,
+      "o4_clean": 0.9582,
+      "o5_fairness": 0.8163,
+      "o6_ortho_ca": 0.6225,
+      "o7_medoid_rep": 0.6016,
+      "v_meas_std": 0.9389,
+      "neg_sil_cnt": 12,
+      "active_cells": 130,
+      "cells_ge3": 38,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0322,
+        "kice-2028-draft-12": 0.3743,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0173,
+      "topsis": 0.6224,
+      "cheb_regret": 0.6802,
+      "hv_contrib": 0.00376,
+      "stability_ari": 0.7565
+    },
+    {
+      "name": "E12_Ward_w50_k22",
+      "exp_id": "Exp12_SubWeight",
+      "family": "SubWeight",
+      "K": 22,
+      "min_size": 6,
+      "max_size": 23,
+      "size_std": 4.33,
+      "o1_sil": 0.3022,
+      "o2_purity": 0.2227,
+      "o3_density": 0.6098,
+      "o4_clean": 0.9721,
+      "o5_fairness": 0.813,
+      "o6_ortho_ca": 0.6231,
+      "o7_medoid_rep": 0.5885,
+      "v_meas_std": 0.9413,
+      "neg_sil_cnt": 8,
+      "active_cells": 124,
+      "cells_ge3": 37,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1228,
+        "kice-2028-draft-12": 0.3743,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.9995,
+      "topsis": 0.6213,
+      "cheb_regret": 0.6749,
+      "hv_contrib": 0.00024,
+      "stability_ari": 0.7923
+    },
+    {
+      "name": "E06_Spec_nn15_k20",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 20,
+      "min_size": 6,
+      "max_size": 27,
+      "size_std": 5.13,
+      "o1_sil": 0.2898,
+      "o2_purity": 0.2166,
+      "o3_density": 0.6237,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.8016,
+      "o6_ortho_ca": 0.6341,
+      "o7_medoid_rep": 0.5751,
+      "v_meas_std": 0.8996,
+      "neg_sil_cnt": 7,
+      "active_cells": 118,
+      "cells_ge3": 37,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0587,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.2987,
+        "mock-2026-10-g2-18": 0.2714
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.9783,
+      "topsis": 0.6191,
+      "cheb_regret": 0.5775,
+      "hv_contrib": 0.00032,
+      "stability_ari": 0.7761
+    },
+    {
+      "name": "E16_BalCons_Ward_Swap_k22",
+      "exp_id": "Exp16_BalCons_Swap",
+      "family": "BalCons+Swap",
+      "K": 22,
+      "min_size": 6,
+      "max_size": 28,
+      "size_std": 4.87,
+      "o1_sil": 0.3077,
+      "o2_purity": 0.226,
+      "o3_density": 0.5958,
+      "o4_clean": 0.9826,
+      "o5_fairness": 0.8009,
+      "o6_ortho_ca": 0.6281,
+      "o7_medoid_rep": 0.5922,
+      "v_meas_std": 0.9324,
+      "neg_sil_cnt": 5,
+      "active_cells": 126,
+      "cells_ge3": 36,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0488,
+        "kice-2028-draft-12": 0.3769,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0172,
+      "topsis": 0.6185,
+      "cheb_regret": 0.6306,
+      "hv_contrib": 0.0006,
+      "stability_ari": 0.8146
+    },
+    {
+      "name": "E06_Spec_nn15_k18",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 18,
+      "min_size": 6,
+      "max_size": 27,
+      "size_std": 5.67,
+      "o1_sil": 0.2652,
+      "o2_purity": 0.1974,
+      "o3_density": 0.6551,
+      "o4_clean": 0.9686,
+      "o5_fairness": 0.8035,
+      "o6_ortho_ca": 0.6592,
+      "o7_medoid_rep": 0.5503,
+      "v_meas_std": 0.8841,
+      "neg_sil_cnt": 9,
+      "active_cells": 115,
+      "cells_ge3": 40,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0659,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.301,
+        "mock-2026-10-g2-18": 0.2739
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.994,
+      "topsis": 0.6161,
+      "cheb_regret": 0.6836,
+      "hv_contrib": 0.00084,
+      "stability_ari": 0.7399
+    },
+    {
+      "name": "E13_InvFreq_Ward_k24",
+      "exp_id": "Exp13_InvFreq",
+      "family": "InvFreq",
+      "K": 24,
+      "min_size": 6,
+      "max_size": 22,
+      "size_std": 3.89,
+      "o1_sil": 0.3156,
+      "o2_purity": 0.2314,
+      "o3_density": 0.5819,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.8184,
+      "o6_ortho_ca": 0.6138,
+      "o7_medoid_rep": 0.6037,
+      "v_meas_std": 0.9563,
+      "neg_sil_cnt": 7,
+      "active_cells": 129,
+      "cells_ge3": 36,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.2232,
+        "kice-2028-draft-12": 0.3743,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0837,
+      "topsis": 0.6114,
+      "cheb_regret": 0.7573,
+      "hv_contrib": 4e-05,
+      "stability_ari": 0.7889
+    },
+    {
+      "name": "E16_BalCons_Ward_Swap_k26",
+      "exp_id": "Exp16_BalCons_Swap",
+      "family": "BalCons+Swap",
+      "K": 26,
+      "min_size": 6,
+      "max_size": 22,
+      "size_std": 3.81,
+      "o1_sil": 0.3279,
+      "o2_purity": 0.2542,
+      "o3_density": 0.5679,
+      "o4_clean": 0.9861,
+      "o5_fairness": 0.8139,
+      "o6_ortho_ca": 0.5997,
+      "o7_medoid_rep": 0.6216,
+      "v_meas_std": 0.93,
+      "neg_sil_cnt": 4,
+      "active_cells": 132,
+      "cells_ge3": 35,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1781,
+        "kice-2028-draft-12": 0.3769,
+        "mock-2026-09-g2-22": 0.2901,
+        "mock-2026-10-g2-18": 0.2721
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.1762,
+      "topsis": 0.6109,
+      "cheb_regret": 0.8822,
+      "hv_contrib": 0.00116,
+      "stability_ari": 0.7793
+    },
+    {
+      "name": "E16_BalCons_Ward_Swap_k24",
+      "exp_id": "Exp16_BalCons_Swap",
+      "family": "BalCons+Swap",
+      "K": 24,
+      "min_size": 6,
+      "max_size": 28,
+      "size_std": 4.61,
+      "o1_sil": 0.3197,
+      "o2_purity": 0.2389,
+      "o3_density": 0.5923,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.8062,
+      "o6_ortho_ca": 0.6077,
+      "o7_medoid_rep": 0.6075,
+      "v_meas_std": 0.9259,
+      "neg_sil_cnt": 7,
+      "active_cells": 127,
+      "cells_ge3": 36,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1781,
+        "kice-2028-draft-12": 0.3769,
+        "mock-2026-09-g2-22": 0.2901,
+        "mock-2026-10-g2-18": 0.2721
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0917,
+      "topsis": 0.6103,
+      "cheb_regret": 0.8113,
+      "hv_contrib": 0.00056,
+      "stability_ari": 0.8005
+    },
+    {
+      "name": "E08_SVD64_SphKM_k20",
+      "exp_id": "Exp08_SVD64_SphKM",
+      "family": "SVD+SphKM",
+      "K": 20,
+      "min_size": 8,
+      "max_size": 21,
+      "size_std": 4.05,
+      "o1_sil": 0.2593,
+      "o2_purity": 0.2077,
+      "o3_density": 0.6202,
+      "o4_clean": 0.9652,
+      "o5_fairness": 0.8392,
+      "o6_ortho_ca": 0.638,
+      "o7_medoid_rep": 0.5607,
+      "v_meas_std": 0.8787,
+      "neg_sil_cnt": 10,
+      "active_cells": 119,
+      "cells_ge3": 38,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1879,
+        "kice-2028-draft-12": 0.3949,
+        "mock-2026-09-g2-22": 0.3008,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0488,
+      "topsis": 0.6074,
+      "cheb_regret": 0.577,
+      "hv_contrib": 0.00796,
+      "stability_ari": 0.7023
+    }
+  ],
+  "top5_by_chebyshev": [
+    {
+      "name": "E14_OrthoBC_Ward_k20",
+      "exp_id": "Exp14_OrthoBC",
+      "family": "OrthoBC",
+      "K": 20,
+      "min_size": 8,
+      "max_size": 31,
+      "size_std": 5.6,
+      "o1_sil": 0.2844,
+      "o2_purity": 0.211,
+      "o3_density": 0.6063,
+      "o4_clean": 0.9686,
+      "o5_fairness": 0.7956,
+      "o6_ortho_ca": 0.6482,
+      "o7_medoid_rep": 0.5671,
+      "v_meas_std": 0.9162,
+      "neg_sil_cnt": 9,
+      "active_cells": 121,
+      "cells_ge3": 37,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0007,
+        "kice-2028-draft-12": 0.3872,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0256,
+      "topsis": 0.5963,
+      "cheb_regret": 0.5429,
+      "hv_contrib": 0.00092,
+      "stability_ari": 0.769
+    },
+    {
+      "name": "E08_SVD64_SphKM_k20",
+      "exp_id": "Exp08_SVD64_SphKM",
+      "family": "SVD+SphKM",
+      "K": 20,
+      "min_size": 8,
+      "max_size": 21,
+      "size_std": 4.05,
+      "o1_sil": 0.2593,
+      "o2_purity": 0.2077,
+      "o3_density": 0.6202,
+      "o4_clean": 0.9652,
+      "o5_fairness": 0.8392,
+      "o6_ortho_ca": 0.638,
+      "o7_medoid_rep": 0.5607,
+      "v_meas_std": 0.8787,
+      "neg_sil_cnt": 10,
+      "active_cells": 119,
+      "cells_ge3": 38,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1879,
+        "kice-2028-draft-12": 0.3949,
+        "mock-2026-09-g2-22": 0.3008,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0488,
+      "topsis": 0.6074,
+      "cheb_regret": 0.577,
+      "hv_contrib": 0.00796,
+      "stability_ari": 0.7023
+    },
+    {
+      "name": "E06_Spec_nn15_k20",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 20,
+      "min_size": 6,
+      "max_size": 27,
+      "size_std": 5.13,
+      "o1_sil": 0.2898,
+      "o2_purity": 0.2166,
+      "o3_density": 0.6237,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.8016,
+      "o6_ortho_ca": 0.6341,
+      "o7_medoid_rep": 0.5751,
+      "v_meas_std": 0.8996,
+      "neg_sil_cnt": 7,
+      "active_cells": 118,
+      "cells_ge3": 37,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0587,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.2987,
+        "mock-2026-10-g2-18": 0.2714
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.9783,
+      "topsis": 0.6191,
+      "cheb_regret": 0.5775,
+      "hv_contrib": 0.00032,
+      "stability_ari": 0.7761
+    },
+    {
+      "name": "E07_SVD32_Ward_k20",
+      "exp_id": "Exp07_SVD32_Ward",
+      "family": "SVD+Ward",
+      "K": 20,
+      "min_size": 8,
+      "max_size": 29,
+      "size_std": 5.4,
+      "o1_sil": 0.2829,
+      "o2_purity": 0.2075,
+      "o3_density": 0.6237,
+      "o4_clean": 0.9617,
+      "o5_fairness": 0.7956,
+      "o6_ortho_ca": 0.6408,
+      "o7_medoid_rep": 0.5692,
+      "v_meas_std": 0.9235,
+      "neg_sil_cnt": 11,
+      "active_cells": 119,
+      "cells_ge3": 37,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0469,
+        "kice-2028-draft-12": 0.4028,
+        "mock-2026-09-g2-22": 0.3038,
+        "mock-2026-10-g2-18": 0.2774
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0427,
+      "topsis": 0.5877,
+      "cheb_regret": 0.5791,
+      "hv_contrib": 4e-05,
+      "stability_ari": 0.7527
+    },
+    {
+      "name": "E06_Spec_nn10_k20",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 20,
+      "min_size": 6,
+      "max_size": 28,
+      "size_std": 5.56,
+      "o1_sil": 0.295,
+      "o2_purity": 0.2185,
+      "o3_density": 0.6307,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.7834,
+      "o6_ortho_ca": 0.6337,
+      "o7_medoid_rep": 0.5744,
+      "v_meas_std": 0.9136,
+      "neg_sil_cnt": 7,
+      "active_cells": 118,
+      "cells_ge3": 37,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0488,
+        "kice-2028-draft-12": 0.3769,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0153,
+      "topsis": 0.6068,
+      "cheb_regret": 0.581,
+      "hv_contrib": 0.0004,
+      "stability_ari": 0.805
+    }
+  ],
+  "top5_by_hypervolume": [
+    {
+      "name": "E08_SVD64_SphKM_k20",
+      "exp_id": "Exp08_SVD64_SphKM",
+      "family": "SVD+SphKM",
+      "K": 20,
+      "min_size": 8,
+      "max_size": 21,
+      "size_std": 4.05,
+      "o1_sil": 0.2593,
+      "o2_purity": 0.2077,
+      "o3_density": 0.6202,
+      "o4_clean": 0.9652,
+      "o5_fairness": 0.8392,
+      "o6_ortho_ca": 0.638,
+      "o7_medoid_rep": 0.5607,
+      "v_meas_std": 0.8787,
+      "neg_sil_cnt": 10,
+      "active_cells": 119,
+      "cells_ge3": 38,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1879,
+        "kice-2028-draft-12": 0.3949,
+        "mock-2026-09-g2-22": 0.3008,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0488,
+      "topsis": 0.6074,
+      "cheb_regret": 0.577,
+      "hv_contrib": 0.00796,
+      "stability_ari": 0.7023
+    },
+    {
+      "name": "E06_Spec_nn15_k24",
+      "exp_id": "Exp06_Spectral",
+      "family": "Spectral",
+      "K": 24,
+      "min_size": 6,
+      "max_size": 21,
+      "size_std": 3.6,
+      "o1_sil": 0.316,
+      "o2_purity": 0.2311,
+      "o3_density": 0.5645,
+      "o4_clean": 0.9895,
+      "o5_fairness": 0.8317,
+      "o6_ortho_ca": 0.6199,
+      "o7_medoid_rep": 0.6075,
+      "v_meas_std": 0.9398,
+      "neg_sil_cnt": 3,
+      "active_cells": 131,
+      "cells_ge3": 35,
+      "core_10205_sep": 2,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.1781,
+        "kice-2028-draft-12": 0.377,
+        "mock-2026-09-g2-22": 0.2961,
+        "mock-2026-10-g2-18": 0.2714
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0902,
+      "topsis": 0.6233,
+      "cheb_regret": 0.7546,
+      "hv_contrib": 0.005,
+      "stability_ari": 0.7725
+    },
+    {
+      "name": "E14_OrthoBC_Ward_k24",
+      "exp_id": "Exp14_OrthoBC",
+      "family": "OrthoBC",
+      "K": 24,
+      "min_size": 5,
+      "max_size": 20,
+      "size_std": 3.87,
+      "o1_sil": 0.3082,
+      "o2_purity": 0.2416,
+      "o3_density": 0.5854,
+      "o4_clean": 0.9582,
+      "o5_fairness": 0.8163,
+      "o6_ortho_ca": 0.6225,
+      "o7_medoid_rep": 0.6016,
+      "v_meas_std": 0.9389,
+      "neg_sil_cnt": 12,
+      "active_cells": 130,
+      "cells_ge3": 38,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0322,
+        "kice-2028-draft-12": 0.3743,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.0173,
+      "topsis": 0.6224,
+      "cheb_regret": 0.6802,
+      "hv_contrib": 0.00376,
+      "stability_ari": 0.7565
+    },
+    {
+      "name": "E14_OrthoBC_Ward_k18",
+      "exp_id": "Exp14_OrthoBC",
+      "family": "OrthoBC",
+      "K": 18,
+      "min_size": 8,
+      "max_size": 31,
+      "size_std": 5.62,
+      "o1_sil": 0.2648,
+      "o2_purity": 0.2009,
+      "o3_density": 0.6516,
+      "o4_clean": 0.9652,
+      "o5_fairness": 0.8082,
+      "o6_ortho_ca": 0.6593,
+      "o7_medoid_rep": 0.5489,
+      "v_meas_std": 0.8993,
+      "neg_sil_cnt": 10,
+      "active_cells": 115,
+      "cells_ge3": 40,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0007,
+        "kice-2028-draft-12": 0.3872,
+        "mock-2026-09-g2-22": 0.3022,
+        "mock-2026-10-g2-18": 0.2777
+      },
+      "retag4_neg": 0,
+      "knee_dist": 0.9662,
+      "topsis": 0.6236,
+      "cheb_regret": 0.6474,
+      "hv_contrib": 0.00232,
+      "stability_ari": 0.7606
+    },
+    {
+      "name": "E09_Louvain_nn12_r2.5",
+      "exp_id": "Exp09_Louvain",
+      "family": "Louvain",
+      "K": 18,
+      "min_size": 6,
+      "max_size": 28,
+      "size_std": 6.72,
+      "o1_sil": 0.2735,
+      "o2_purity": 0.1976,
+      "o3_density": 0.662,
+      "o4_clean": 0.9756,
+      "o5_fairness": 0.7617,
+      "o6_ortho_ca": 0.6637,
+      "o7_medoid_rep": 0.5441,
+      "v_meas_std": 0.8985,
+      "neg_sil_cnt": 7,
+      "active_cells": 115,
+      "cells_ge3": 40,
+      "core_10205_sep": 1,
+      "retag4_sil": {
+        "mock-2026-06-g2-10": 0.0561,
+        "kice-2028-draft-12": 0.3811,
+        "mock-2026-09-g2-22": 0.3051,
+        "mock-2026-10-g2-18": 0.2787
+      },
+      "retag4_neg": 0,
+      "knee_dist": 1.1248,
+      "topsis": 0.5809,
+      "cheb_regret": 0.6995,
+      "hv_contrib": 0.00172,
+      "stability_ari": 0.7578
+    }
+  ],
+  "best_topsis": {
+    "name": "E06_Spec_nn15_k22",
+    "exp_id": "Exp06_Spectral",
+    "family": "Spectral",
+    "K": 22,
+    "min_size": 6,
+    "max_size": 27,
+    "size_std": 4.48,
+    "o1_sil": 0.3029,
+    "o2_purity": 0.2237,
+    "o3_density": 0.6063,
+    "o4_clean": 0.9791,
+    "o5_fairness": 0.8199,
+    "o6_ortho_ca": 0.6222,
+    "o7_medoid_rep": 0.5932,
+    "v_meas_std": 0.9209,
+    "neg_sil_cnt": 6,
+    "active_cells": 123,
+    "cells_ge3": 37,
+    "core_10205_sep": 2,
+    "retag4_sil": {
+      "mock-2026-06-g2-10": 0.1781,
+      "kice-2028-draft-12": 0.377,
+      "mock-2026-09-g2-22": 0.2961,
+      "mock-2026-10-g2-18": 0.2714
+    },
+    "retag4_neg": 0,
+    "knee_dist": 0.992,
+    "topsis": 0.6304,
+    "cheb_regret": 0.6829,
+    "hv_contrib": 0.00104,
+    "stability_ari": 0.7869
+  },
+  "best_chebyshev": {
+    "name": "E14_OrthoBC_Ward_k20",
+    "exp_id": "Exp14_OrthoBC",
+    "family": "OrthoBC",
+    "K": 20,
+    "min_size": 8,
+    "max_size": 31,
+    "size_std": 5.6,
+    "o1_sil": 0.2844,
+    "o2_purity": 0.211,
+    "o3_density": 0.6063,
+    "o4_clean": 0.9686,
+    "o5_fairness": 0.7956,
+    "o6_ortho_ca": 0.6482,
+    "o7_medoid_rep": 0.5671,
+    "v_meas_std": 0.9162,
+    "neg_sil_cnt": 9,
+    "active_cells": 121,
+    "cells_ge3": 37,
+    "core_10205_sep": 1,
+    "retag4_sil": {
+      "mock-2026-06-g2-10": 0.0007,
+      "kice-2028-draft-12": 0.3872,
+      "mock-2026-09-g2-22": 0.3022,
+      "mock-2026-10-g2-18": 0.2777
+    },
+    "retag4_neg": 0,
+    "knee_dist": 1.0256,
+    "topsis": 0.5963,
+    "cheb_regret": 0.5429,
+    "hv_contrib": 0.00092,
+    "stability_ari": 0.769
+  },
+  "best_10205_3of3": {
+    "name": "E11_Hyb2S_Swap_k1=14_th0.14",
+    "exp_id": "Exp11_Hybrid2S_Swap",
+    "family": "Hybrid2S+Swap",
+    "K": 26,
+    "min_size": 5,
+    "max_size": 37,
+    "size_std": 6.2,
+    "o1_sil": 0.3016,
+    "o2_purity": 0.2635,
+    "o3_density": 0.5854,
+    "o4_clean": 0.9652,
+    "o5_fairness": 0.7498,
+    "o6_ortho_ca": 0.5877,
+    "o7_medoid_rep": 0.6127,
+    "v_meas_std": 0.8923,
+    "neg_sil_cnt": 10,
+    "active_cells": 126,
+    "cells_ge3": 34,
+    "core_10205_sep": 3,
+    "retag4_sil": {
+      "mock-2026-06-g2-10": 0.0488,
+      "kice-2028-draft-12": 0.4004,
+      "mock-2026-09-g2-22": 0.2449,
+      "mock-2026-10-g2-18": 0.2316
+    },
+    "retag4_neg": 0,
+    "knee_dist": 1.4507,
+    "topsis": 0.522,
+    "cheb_regret": 0.9885,
+    "hv_contrib": 0.0,
+    "stability_ari": 0.7443
+  },
+  "best_topsis_clusters": [
+    {
+      "cluster": "C00",
+      "n": 15,
+      "intra_tfidf": 0.159,
+      "mean_sil": 0.325,
+      "top_stds": [
+        [
+          "1-03-05",
+          15
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          15
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          7
+        ],
+        [
+          "CA_10",
+          2
+        ]
+      ],
+      "keywords": [
+        "세포막",
+        "분해",
+        "인지질 2중층",
+        "시험관",
+        "과산화 수소"
+      ],
+      "medoid": "mock-2026-10-g2-22"
+    },
+    {
+      "cluster": "C01",
+      "n": 15,
+      "intra_tfidf": 0.242,
+      "mean_sil": 0.379,
+      "top_stds": [
+        [
+          "1-03-01",
+          15
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          15
+        ],
+        [
+          "생",
+          1
+        ],
+        [
+          "화",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          6
+        ],
+        [
+          "CA_12",
+          3
+        ]
+      ],
+      "keywords": [
+        "기권",
+        "지구시스템",
+        "생물권",
+        "권역",
+        "대기"
+      ],
+      "medoid": "mock-2026-06-g1-17"
+    },
+    {
+      "cluster": "C02",
+      "n": 27,
+      "intra_tfidf": 0.094,
+      "mean_sil": 0.122,
+      "top_stds": [
+        [
+          "1-01-02",
+          12
+        ],
+        [
+          "1-01-03",
+          8
+        ],
+        [
+          "1-01-01",
+          6
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          27
+        ],
+        [
+          "생",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          11
+        ],
+        [
+          "CA_06",
+          6
+        ]
+      ],
+      "keywords": [
+        "길이",
+        "기본량",
+        "기본 단위",
+        "거리",
+        "물리량"
+      ],
+      "medoid": "mock-2026-10-g2-01"
+    },
+    {
+      "cluster": "C03",
+      "n": 10,
+      "intra_tfidf": 0.155,
+      "mean_sil": 0.347,
+      "top_stds": [
+        [
+          "2-03-02",
+          5
+        ],
+        [
+          "2-03-01",
+          4
+        ],
+        [
+          "2-03-03",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "2-03",
+          10
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          6
+        ],
+        [
+          "CA_06",
+          2
+        ]
+      ],
+      "keywords": [
+        "데이터",
+        "탐구",
+        "빅데이터",
+        "기온",
+        "눈금"
+      ],
+      "medoid": "kice-2028-sample-06"
+    },
+    {
+      "cluster": "C04",
+      "n": 15,
+      "intra_tfidf": 0.21,
+      "mean_sil": 0.231,
+      "top_stds": [
+        [
+          "1-02-03",
+          14
+        ],
+        [
+          "1-02-04",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          15
+        ],
+        [
+          "지",
+          2
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          4
+        ],
+        [
+          "CA_10",
+          2
+        ]
+      ],
+      "keywords": [
+        "원소 기호",
+        "전자",
+        "주기",
+        "전자 배치",
+        "원자"
+      ],
+      "medoid": "mock-2025-09-g1-06"
+    },
+    {
+      "cluster": "C05",
+      "n": 6,
+      "intra_tfidf": 0.624,
+      "mean_sil": 0.705,
+      "top_stds": [
+        [
+          "2-02-05",
+          6
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          6
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_10",
+          4
+        ],
+        [
+          "CA_08",
+          2
+        ]
+      ],
+      "keywords": [
+        "자석",
+        "코일",
+        "유도 전류",
+        "검류계",
+        "세기"
+      ],
+      "medoid": "mock-2026-03-g2-09"
+    },
+    {
+      "cluster": "C06",
+      "n": 8,
+      "intra_tfidf": 0.253,
+      "mean_sil": 0.305,
+      "top_stds": [
+        [
+          "2-02-06",
+          6
+        ],
+        [
+          "2-02-04",
+          2
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_09",
+          6
+        ],
+        [
+          "CA_12",
+          2
+        ]
+      ],
+      "keywords": [
+        "에너지",
+        "에너지 전환",
+        "태양",
+        "전기 에너지",
+        "태양 전지"
+      ],
+      "medoid": "mock-2026-10-g2-06"
+    },
+    {
+      "cluster": "C07",
+      "n": 14,
+      "intra_tfidf": 0.08,
+      "mean_sil": 0.093,
+      "top_stds": [
+        [
+          "2-01-03",
+          8
+        ],
+        [
+          "2-01-05",
+          6
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          14
+        ],
+        [
+          "물",
+          1
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          4
+        ],
+        [
+          "CA_10",
+          3
+        ]
+      ],
+      "keywords": [
+        "화학 반응",
+        "에너지",
+        "산소",
+        "산화",
+        "Fe"
+      ],
+      "medoid": "mock-2026-06-g2-16"
+    },
+    {
+      "cluster": "C08",
+      "n": 8,
+      "intra_tfidf": 0.221,
+      "mean_sil": 0.389,
+      "top_stds": [
+        [
+          "2-02-03",
+          8
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          4
+        ],
+        [
+          "CA_07",
+          2
+        ]
+      ],
+      "keywords": [
+        "적도",
+        "태평양",
+        "엘니뇨",
+        "대기",
+        "동태평양"
+      ],
+      "medoid": "mock-2025-10-g1-22"
+    },
+    {
+      "cluster": "C09",
+      "n": 20,
+      "intra_tfidf": 0.097,
+      "mean_sil": 0.172,
+      "top_stds": [
+        [
+          "2-01-02",
+          13
+        ],
+        [
+          "2-02-01",
+          4
+        ],
+        [
+          "2-02-02",
+          3
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          20
+        ],
+        [
+          "지",
+          1
+        ],
+        [
+          "화",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          5
+        ],
+        [
+          "CA_04",
+          4
+        ]
+      ],
+      "keywords": [
+        "생태계",
+        "생물다양성",
+        "생물 집단",
+        "유전적 다양성",
+        "개체"
+      ],
+      "medoid": "mock-2026-09-g2-18"
+    },
+    {
+      "cluster": "C10",
+      "n": 12,
+      "intra_tfidf": 0.19,
+      "mean_sil": 0.366,
+      "top_stds": [
+        [
+          "1-03-02",
+          12
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          12
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          6
+        ],
+        [
+          "CA_03",
+          2
+        ]
+      ],
+      "keywords": [
+        "판의 경계",
+        "태평양판",
+        "화산 활동",
+        "북아메리카판",
+        "해양판"
+      ],
+      "medoid": "mock-2025-06-g1-24"
+    },
+    {
+      "cluster": "C11",
+      "n": 15,
+      "intra_tfidf": 0.264,
+      "mean_sil": 0.293,
+      "top_stds": [
+        [
+          "1-02-02",
+          14
+        ],
+        [
+          "1-02-03",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          15
+        ],
+        [
+          "화",
+          6
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          8
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "원소",
+        "질량비",
+        "수소",
+        "핵융합 반응",
+        "헬륨"
+      ],
+      "medoid": "mock-2026-09-g1-06"
+    },
+    {
+      "cluster": "C12",
+      "n": 10,
+      "intra_tfidf": 0.184,
+      "mean_sil": 0.311,
+      "top_stds": [
+        [
+          "1-02-06",
+          9
+        ],
+        [
+          "1-02-05",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          10
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          4
+        ],
+        [
+          "CA_03",
+          3
+        ]
+      ],
+      "keywords": [
+        "반도체",
+        "불순물",
+        "고무",
+        "전기적 성질",
+        "반도체 소자"
+      ],
+      "medoid": "mock-2025-10-g1-09"
+    },
+    {
+      "cluster": "C13",
+      "n": 17,
+      "intra_tfidf": 0.293,
+      "mean_sil": 0.399,
+      "top_stds": [
+        [
+          "1-02-01",
+          16
+        ],
+        [
+          "2-02-04",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          17
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_07",
+          5
+        ],
+        [
+          "CA_03",
+          4
+        ]
+      ],
+      "keywords": [
+        "스펙트럼",
+        "우주",
+        "파장",
+        "위치",
+        "빅뱅"
+      ],
+      "medoid": "mock-2026-10-g1-06"
+    },
+    {
+      "cluster": "C14",
+      "n": 8,
+      "intra_tfidf": 0.289,
+      "mean_sil": 0.457,
+      "top_stds": [
+        [
+          "2-01-01",
+          8
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          3
+        ],
+        [
+          "CA_07",
+          2
+        ]
+      ],
+      "keywords": [
+        "중생대",
+        "지질 시대",
+        "대멸종",
+        "삼엽충",
+        "고생대"
+      ],
+      "medoid": "mock-2026-03-g2-14"
+    },
+    {
+      "cluster": "C15",
+      "n": 14,
+      "intra_tfidf": 0.165,
+      "mean_sil": 0.25,
+      "top_stds": [
+        [
+          "1-02-04",
+          14
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          14
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_08",
+          6
+        ],
+        [
+          "CA_01",
+          5
+        ]
+      ],
+      "keywords": [
+        "전기 전도성 측정기",
+        "수용액",
+        "설탕",
+        "전기 전도성",
+        "전자"
+      ],
+      "medoid": "mock-2025-06-g1-14"
+    },
+    {
+      "cluster": "C16",
+      "n": 11,
+      "intra_tfidf": 0.303,
+      "mean_sil": 0.403,
+      "top_stds": [
+        [
+          "1-03-04",
+          11
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          11
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_09",
+          6
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "힘의 크기",
+        "충격량",
+        "속력",
+        "충돌",
+        "물체"
+      ],
+      "medoid": "mock-2025-10-g1-25"
+    },
+    {
+      "cluster": "C17",
+      "n": 15,
+      "intra_tfidf": 0.377,
+      "mean_sil": 0.335,
+      "top_stds": [
+        [
+          "1-03-06",
+          10
+        ],
+        [
+          "1-02-05",
+          5
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          15
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          3
+        ],
+        [
+          "CA_14",
+          3
+        ]
+      ],
+      "keywords": [
+        "염기",
+        "DNA",
+        "가닥",
+        "아미노산",
+        "돌연변이"
+      ],
+      "medoid": "mock-2026-10-g2-19"
+    },
+    {
+      "cluster": "C18",
+      "n": 12,
+      "intra_tfidf": 0.379,
+      "mean_sil": 0.431,
+      "top_stds": [
+        [
+          "2-01-04",
+          10
+        ],
+        [
+          "1-03-05",
+          1
+        ],
+        [
+          "2-02-01",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          12
+        ],
+        [
+          "생",
+          2
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_14",
+          7
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "수용액",
+        "HCl",
+        "혼합 용액",
+        "NaOH",
+        "부피"
+      ],
+      "medoid": "kice-2028-draft-06"
+    },
+    {
+      "cluster": "C19",
+      "n": 10,
+      "intra_tfidf": 0.158,
+      "mean_sil": 0.257,
+      "top_stds": [
+        [
+          "1-01-04",
+          9
+        ],
+        [
+          "1-01-03",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          10
+        ],
+        [
+          "생",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          5
+        ],
+        [
+          "CA_06",
+          2
+        ]
+      ],
+      "keywords": [
+        "센서",
+        "전기 신호",
+        "신호",
+        "디지털 신호",
+        "아날로그 신호"
+      ],
+      "medoid": "mock-2025-06-g1-07"
+    },
+    {
+      "cluster": "C20",
+      "n": 12,
+      "intra_tfidf": 0.41,
+      "mean_sil": 0.5,
+      "top_stds": [
+        [
+          "1-03-03",
+          12
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          12
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          3
+        ],
+        [
+          "CA_07",
+          3
+        ]
+      ],
+      "keywords": [
+        "물체",
+        "수평 방향",
+        "중력",
+        "공기 저항",
+        "속력"
+      ],
+      "medoid": "mock-2025-09-g1-18"
+    },
+    {
+      "cluster": "C21",
+      "n": 13,
+      "intra_tfidf": 0.205,
+      "mean_sil": 0.2,
+      "top_stds": [
+        [
+          "1-02-05",
+          13
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          9
+        ],
+        [
+          "생",
+          8
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_03",
+          7
+        ],
+        [
+          "CA_01",
+          2
+        ]
+      ],
+      "keywords": [
+        "규산염 광물",
+        "결합 구조",
+        "단백질",
+        "산소",
+        "펩타이드결합"
+      ],
+      "medoid": "mock-2026-03-g2-05"
+    }
+  ],
+  "best_10205_clusters": [
+    {
+      "cluster": "C00",
+      "n": 37,
+      "intra_tfidf": 0.073,
+      "mean_sil": 0.101,
+      "top_stds": [
+        [
+          "1-01-02",
+          12
+        ],
+        [
+          "1-01-04",
+          10
+        ],
+        [
+          "1-01-03",
+          9
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          37
+        ],
+        [
+          "생",
+          2
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          16
+        ],
+        [
+          "CA_06",
+          8
+        ]
+      ],
+      "keywords": [
+        "길이",
+        "기본량",
+        "거리",
+        "정보",
+        "센서"
+      ],
+      "medoid": "mock-2026-06-g2-04"
+    },
+    {
+      "cluster": "C01",
+      "n": 6,
+      "intra_tfidf": 0.624,
+      "mean_sil": 0.709,
+      "top_stds": [
+        [
+          "2-02-05",
+          6
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          6
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_10",
+          4
+        ],
+        [
+          "CA_08",
+          2
+        ]
+      ],
+      "keywords": [
+        "자석",
+        "코일",
+        "유도 전류",
+        "검류계",
+        "세기"
+      ],
+      "medoid": "mock-2026-03-g2-09"
+    },
+    {
+      "cluster": "C02",
+      "n": 18,
+      "intra_tfidf": 0.116,
+      "mean_sil": 0.155,
+      "top_stds": [
+        [
+          "1-02-06",
+          9
+        ],
+        [
+          "2-02-06",
+          6
+        ],
+        [
+          "2-02-04",
+          2
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          18
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_09",
+          6
+        ],
+        [
+          "CA_02",
+          4
+        ]
+      ],
+      "keywords": [
+        "태양 전지",
+        "에너지",
+        "반도체",
+        "불순물",
+        "에너지 전환"
+      ],
+      "medoid": "mock-2026-10-g2-06"
+    },
+    {
+      "cluster": "C03",
+      "n": 12,
+      "intra_tfidf": 0.41,
+      "mean_sil": 0.5,
+      "top_stds": [
+        [
+          "1-03-03",
+          12
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          12
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          3
+        ],
+        [
+          "CA_07",
+          3
+        ]
+      ],
+      "keywords": [
+        "물체",
+        "수평 방향",
+        "중력",
+        "공기 저항",
+        "속력"
+      ],
+      "medoid": "mock-2025-09-g1-18"
+    },
+    {
+      "cluster": "C04",
+      "n": 11,
+      "intra_tfidf": 0.303,
+      "mean_sil": 0.403,
+      "top_stds": [
+        [
+          "1-03-04",
+          11
+        ]
+      ],
+      "discs": [
+        [
+          "물",
+          11
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_09",
+          6
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "힘의 크기",
+        "충격량",
+        "속력",
+        "충돌",
+        "물체"
+      ],
+      "medoid": "mock-2025-10-g1-25"
+    },
+    {
+      "cluster": "C05",
+      "n": 8,
+      "intra_tfidf": 0.522,
+      "mean_sil": 0.47,
+      "top_stds": [
+        [
+          "1-03-01",
+          8
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          5
+        ],
+        [
+          "CA_12",
+          1
+        ]
+      ],
+      "keywords": [
+        "지구시스템",
+        "생물권",
+        "기권",
+        "권역",
+        "탄소"
+      ],
+      "medoid": "mock-2026-10-g1-12"
+    },
+    {
+      "cluster": "C06",
+      "n": 7,
+      "intra_tfidf": 0.162,
+      "mean_sil": -0.002,
+      "top_stds": [
+        [
+          "1-03-01",
+          7
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          7
+        ],
+        [
+          "생",
+          1
+        ],
+        [
+          "화",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          2
+        ],
+        [
+          "CA_12",
+          2
+        ]
+      ],
+      "keywords": [
+        "대기",
+        "수온",
+        "해양",
+        "시스템",
+        "육지"
+      ],
+      "medoid": "mock-2026-03-g2-17"
+    },
+    {
+      "cluster": "C07",
+      "n": 12,
+      "intra_tfidf": 0.19,
+      "mean_sil": 0.363,
+      "top_stds": [
+        [
+          "1-03-02",
+          12
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          12
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          6
+        ],
+        [
+          "CA_03",
+          2
+        ]
+      ],
+      "keywords": [
+        "판의 경계",
+        "태평양판",
+        "화산 활동",
+        "북아메리카판",
+        "해양판"
+      ],
+      "medoid": "mock-2025-06-g1-24"
+    },
+    {
+      "cluster": "C08",
+      "n": 8,
+      "intra_tfidf": 0.289,
+      "mean_sil": 0.453,
+      "top_stds": [
+        [
+          "2-01-01",
+          8
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          3
+        ],
+        [
+          "CA_07",
+          2
+        ]
+      ],
+      "keywords": [
+        "중생대",
+        "지질 시대",
+        "대멸종",
+        "삼엽충",
+        "고생대"
+      ],
+      "medoid": "mock-2026-03-g2-14"
+    },
+    {
+      "cluster": "C09",
+      "n": 8,
+      "intra_tfidf": 0.221,
+      "mean_sil": 0.385,
+      "top_stds": [
+        [
+          "2-02-03",
+          8
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          8
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          4
+        ],
+        [
+          "CA_07",
+          2
+        ]
+      ],
+      "keywords": [
+        "적도",
+        "태평양",
+        "엘니뇨",
+        "대기",
+        "동태평양"
+      ],
+      "medoid": "mock-2025-10-g1-22"
+    },
+    {
+      "cluster": "C10",
+      "n": 16,
+      "intra_tfidf": 0.261,
+      "mean_sil": 0.273,
+      "top_stds": [
+        [
+          "1-02-02",
+          14
+        ],
+        [
+          "1-02-03",
+          2
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          16
+        ],
+        [
+          "화",
+          7
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          8
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "원소",
+        "질량비",
+        "수소",
+        "핵융합 반응",
+        "헬륨"
+      ],
+      "medoid": "mock-2026-09-g1-06"
+    },
+    {
+      "cluster": "C11",
+      "n": 6,
+      "intra_tfidf": 0.611,
+      "mean_sil": 0.509,
+      "top_stds": [
+        [
+          "1-02-01",
+          5
+        ],
+        [
+          "2-02-04",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          6
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_12",
+          4
+        ],
+        [
+          "CA_03",
+          1
+        ]
+      ],
+      "keywords": [
+        "중성자",
+        "우주",
+        "빅뱅",
+        "헬륨 원자핵",
+        "양성자"
+      ],
+      "medoid": "mock-2025-10-g1-04"
+    },
+    {
+      "cluster": "C12",
+      "n": 11,
+      "intra_tfidf": 0.457,
+      "mean_sil": 0.424,
+      "top_stds": [
+        [
+          "1-02-01",
+          11
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          11
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_07",
+          5
+        ],
+        [
+          "CA_03",
+          3
+        ]
+      ],
+      "keywords": [
+        "스펙트럼",
+        "파장",
+        "위치",
+        "nm",
+        "방출 스펙트럼"
+      ],
+      "medoid": "mock-2025-09-g1-04"
+    },
+    {
+      "cluster": "C13",
+      "n": 10,
+      "intra_tfidf": 0.521,
+      "mean_sil": 0.612,
+      "top_stds": [
+        [
+          "2-01-04",
+          10
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          10
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_14",
+          7
+        ],
+        [
+          "CA_13",
+          1
+        ]
+      ],
+      "keywords": [
+        "수용액",
+        "HCl",
+        "혼합 용액",
+        "NaOH",
+        "부피"
+      ],
+      "medoid": "kice-2028-draft-06"
+    },
+    {
+      "cluster": "C14",
+      "n": 17,
+      "intra_tfidf": 0.234,
+      "mean_sil": 0.23,
+      "top_stds": [
+        [
+          "1-02-03",
+          12
+        ],
+        [
+          "1-02-04",
+          5
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          17
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          7
+        ],
+        [
+          "CA_10",
+          2
+        ]
+      ],
+      "keywords": [
+        "전자",
+        "전자 배치",
+        "원자",
+        "원소 기호",
+        "껍질"
+      ],
+      "medoid": "mock-2026-09-g2-24"
+    },
+    {
+      "cluster": "C15",
+      "n": 10,
+      "intra_tfidf": 0.229,
+      "mean_sil": 0.319,
+      "top_stds": [
+        [
+          "1-02-04",
+          10
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          10
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_08",
+          6
+        ],
+        [
+          "CA_01",
+          1
+        ]
+      ],
+      "keywords": [
+        "전기 전도성 측정기",
+        "수용액",
+        "설탕",
+        "전기 전도성",
+        "염화 나트륨"
+      ],
+      "medoid": "mock-2025-06-g1-14"
+    },
+    {
+      "cluster": "C16",
+      "n": 14,
+      "intra_tfidf": 0.08,
+      "mean_sil": 0.087,
+      "top_stds": [
+        [
+          "2-01-03",
+          8
+        ],
+        [
+          "2-01-05",
+          6
+        ]
+      ],
+      "discs": [
+        [
+          "화",
+          14
+        ],
+        [
+          "물",
+          1
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          4
+        ],
+        [
+          "CA_10",
+          3
+        ]
+      ],
+      "keywords": [
+        "화학 반응",
+        "에너지",
+        "산소",
+        "산화",
+        "Fe"
+      ],
+      "medoid": "mock-2026-06-g2-16"
+    },
+    {
+      "cluster": "C17",
+      "n": 10,
+      "intra_tfidf": 0.155,
+      "mean_sil": 0.338,
+      "top_stds": [
+        [
+          "2-03-02",
+          5
+        ],
+        [
+          "2-03-01",
+          4
+        ],
+        [
+          "2-03-03",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "2-03",
+          10
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_04",
+          6
+        ],
+        [
+          "CA_06",
+          2
+        ]
+      ],
+      "keywords": [
+        "데이터",
+        "탐구",
+        "빅데이터",
+        "기온",
+        "눈금"
+      ],
+      "medoid": "kice-2028-sample-06"
+    },
+    {
+      "cluster": "C18",
+      "n": 9,
+      "intra_tfidf": 0.554,
+      "mean_sil": 0.563,
+      "top_stds": [
+        [
+          "1-03-06",
+          9
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          9
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          3
+        ],
+        [
+          "CA_13",
+          3
+        ]
+      ],
+      "keywords": [
+        "아미노산",
+        "염기",
+        "RNA",
+        "유전정보",
+        "가닥"
+      ],
+      "medoid": "mock-2026-09-g2-15"
+    },
+    {
+      "cluster": "C19",
+      "n": 9,
+      "intra_tfidf": 0.309,
+      "mean_sil": 0.232,
+      "top_stds": [
+        [
+          "1-02-05",
+          8
+        ],
+        [
+          "1-02-03",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "지",
+          9
+        ],
+        [
+          "생",
+          3
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_03",
+          6
+        ],
+        [
+          "CA_01",
+          3
+        ]
+      ],
+      "keywords": [
+        "결합 구조",
+        "규산염 광물",
+        "산소",
+        "규소",
+        "휘석"
+      ],
+      "medoid": "mock-2025-06-g1-16"
+    },
+    {
+      "cluster": "C20",
+      "n": 5,
+      "intra_tfidf": 0.454,
+      "mean_sil": 0.454,
+      "top_stds": [
+        [
+          "1-02-05",
+          5
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          5
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_07",
+          2
+        ],
+        [
+          "CA_14",
+          1
+        ]
+      ],
+      "keywords": [
+        "DNA",
+        "염기",
+        "인산",
+        "가닥",
+        "아데닌(A)"
+      ],
+      "medoid": "mock-2026-09-g1-12"
+    },
+    {
+      "cluster": "C21",
+      "n": 5,
+      "intra_tfidf": 0.369,
+      "mean_sil": 0.314,
+      "top_stds": [
+        [
+          "1-02-05",
+          5
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          5
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_13",
+          1
+        ],
+        [
+          "CA_03",
+          1
+        ]
+      ],
+      "keywords": [
+        "단백질",
+        "입체 구조",
+        "배열 순서",
+        "펩타이드결합",
+        "핵산"
+      ],
+      "medoid": "mock-2026-06-g2-07"
+    },
+    {
+      "cluster": "C22",
+      "n": 8,
+      "intra_tfidf": 0.379,
+      "mean_sil": 0.261,
+      "top_stds": [
+        [
+          "1-03-05",
+          7
+        ],
+        [
+          "1-03-06",
+          1
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          8
+        ],
+        [
+          "화",
+          1
+        ],
+        [
+          "물",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_10",
+          4
+        ],
+        [
+          "CA_04",
+          1
+        ]
+      ],
+      "keywords": [
+        "분해",
+        "과산화 수소",
+        "카탈레이스",
+        "시험관",
+        "녹말"
+      ],
+      "medoid": "mock-2026-10-g1-18"
+    },
+    {
+      "cluster": "C23",
+      "n": 9,
+      "intra_tfidf": 0.248,
+      "mean_sil": 0.261,
+      "top_stds": [
+        [
+          "1-03-05",
+          9
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          9
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_01",
+          7
+        ],
+        [
+          "CA_03",
+          1
+        ]
+      ],
+      "keywords": [
+        "세포막",
+        "인지질 2중층",
+        "세포",
+        "단백질",
+        "농도"
+      ],
+      "medoid": "mock-2026-10-g2-22"
+    },
+    {
+      "cluster": "C24",
+      "n": 13,
+      "intra_tfidf": 0.13,
+      "mean_sil": 0.295,
+      "top_stds": [
+        [
+          "2-01-02",
+          13
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          13
+        ],
+        [
+          "지",
+          1
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_05",
+          4
+        ],
+        [
+          "CA_04",
+          3
+        ]
+      ],
+      "keywords": [
+        "생물 집단",
+        "유전적 다양성",
+        "개체",
+        "생태계다양성",
+        "생물다양성"
+      ],
+      "medoid": "mock-2025-10-g1-15"
+    },
+    {
+      "cluster": "C25",
+      "n": 8,
+      "intra_tfidf": 0.168,
+      "mean_sil": 0.175,
+      "top_stds": [
+        [
+          "2-02-01",
+          5
+        ],
+        [
+          "2-02-02",
+          3
+        ]
+      ],
+      "discs": [
+        [
+          "생",
+          8
+        ],
+        [
+          "화",
+          2
+        ]
+      ],
+      "top_ca": [
+        [
+          "CA_02",
+          2
+        ],
+        [
+          "CA_05",
+          2
+        ]
+      ],
+      "keywords": [
+        "생물요소",
+        "비생물요소",
+        "생태계",
+        "토양",
+        "개체군"
+      ],
+      "medoid": "kice-2028-sample-05"
+    }
+  ]
+}
