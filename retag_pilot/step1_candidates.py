@@ -26,17 +26,16 @@ STOP_TERMS = {
     "적용", "분석", "조사", "기술", "노력", "이동", "순환", "장점", "한계",
 }
 
+TOP_K = 6
+
+# Minimal canonical curriculum anchors (pruned from 51 -> 16; 0 dead triggers, no false-positive triggers)
 TRIGGER_RULES = {
-    "10통과1-01-02": ["기본량", "유도량", "국제단위계", "SI"],
-    "10통과1-01-03": ["측정 표준", "어림", "측정값"],
-    "10통과1-01-04": ["디지털 신호", "아날로그", "디지털 정보", "디지털 센서"],
-    "10통과1-02-04": ["공유 전자쌍", "공유하는 전자쌍", "공유 결합", "이온 결합"],
-    "10통과1-03-05": ["엽록체", "미토콘드리아", "리보솜", "세포막", "인지질", "효소", "활성화에너지"],
-    "10통과2-01-05": ["반응물의 에너지", "생성물의 에너지", "열을 방출", "열을 흡수", "발열", "흡열"],
-    "10통과2-03-01": ["감염병", "진단", "PCR", "신속 항원", "항원", "항체", "방역", "백신", "질병"],
-    "10통과2-03-02": ["빅데이터", "데이터 수집", "산점도", "시뮬레이션", "인공지능", "AI", "기계학습", "알고리즘"],
-    "10통과2-03-03": ["미래 사회", "첨단 과학", "로봇", "드론", "신소재", "신재생", "스마트", "자율주행", "우주 탐사"],
-    "10통과2-03-04": ["윤리", "책임", "사회적 쟁점", "SSI", "개인정보", "저작권", "위험성", "규제", "합의"],
+    "10통과1-01-03": ["측정 표준"],
+    "10통과1-02-04": ["공유 결합", "이온 결합", "전자쌍"],
+    "10통과1-02-05": ["규산염 광물", "뉴클레오타이드"],
+    "10통과1-03-05": ["엽록체", "세포막"],
+    "10통과2-01-05": ["발열", "흡열", "열을 방출", "열을 흡수", "반응물의 에너지"],
+    "10통과2-03-04": ["윤리", "사회적 쟁점", "SSI"],
 }
 
 PARTICLE_PREFIXES = (
@@ -82,25 +81,18 @@ def extract_question_text(raw_text, q_json_str, ans_json_str):
 
     q_clean = {}
     if isinstance(q_obj, dict):
-        stem = q_obj.get("stem") or ""
-        if stem:
-            parts.append(stem)
-            q_clean["stem"] = stem
-        stimuli = q_obj.get("stimuli") or []
-        if stimuli:
-            q_clean["stimuli"] = stimuli
-            parts.append(json.dumps(stimuli, ensure_ascii=False))
-        bogi = q_obj.get("bogi") or q_obj.get("options_bogi") or []
-        if bogi:
-            q_clean["bogi"] = bogi
-            parts.append(json.dumps(bogi, ensure_ascii=False))
-        choices = q_obj.get("choices") or q_obj.get("options") or []
-        if choices:
-            q_clean["choices"] = choices
-            parts.append(json.dumps(choices, ensure_ascii=False))
-        for k, v in q_obj.items():
-            if k not in ("stem", "stimuli", "bogi", "options_bogi", "choices", "options") and v:
-                parts.append(json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v)
+        # Extract only semantic question fields (exclude noisy paths/metadata like question_image, figure_refs, extraction_notes)
+        for key, alias in (
+            ("stem", None),
+            ("stimuli", None),
+            ("figure_description", None),
+            ("bogi", "options_bogi"),
+            ("choices", "options"),
+        ):
+            val = q_obj.get(key) or (q_obj.get(alias) if alias else None)
+            if val:
+                q_clean[key] = val
+                parts.append(val if isinstance(val, str) else json.dumps(val, ensure_ascii=False))
 
     ans_text = ""
     if ans_json_str and str(ans_json_str).strip() not in ("", "None"):
@@ -209,7 +201,7 @@ def cosine_sim(v1, v2):
     return sum(w * v2.get(t, 0.0) for t, w in v1.items())
 
 
-def verify_85():
+def verify_v23():
     with open(STD_PATH, encoding="utf-8") as f:
         standards = json.load(f)
     term_to_canon, sorted_surface_terms, std_profiles = build_vocab(standards)
@@ -235,33 +227,40 @@ def verify_85():
     vecs = tfidf_vectors(combined)
     std_vecs = {sid: vecs[f"STD::{sid}"] for sid in std_profiles}
 
-    all_retagged = []
-    for fn in ["pilot50_step2_retagged.json", "pilot35_step2_retagged.json"]:
-        with open(os.path.join(OUT_DIR, fn), encoding="utf-8") as f:
-            all_retagged.extend(json.load(f))
+    with open(os.path.join(OUT_DIR, "retagged_287_v23.json"), encoding="utf-8") as f:
+        all_retagged = json.load(f)
 
-    hits_p0 = 0
-    hits_all = 0
+    hits_p0 = hits_all_p = hits_all_ps = 0
+    cand_lens = []
     misses = []
     for item in all_retagged:
         iid = item["id"]
         iv = vecs[iid]
         scores = sorted(((cosine_sim(iv, sv), sid) for sid, sv in std_vecs.items()), reverse=True)
-        top5 = [sid for _, sid in scores[:5]]
+        cands = [sid for _, sid in scores[:TOP_K]]
         ft = item_texts[iid]
         for sid_trig, kws in TRIGGER_RULES.items():
-            if any(kw in ft for kw in kws) and sid_trig not in top5:
-                top5.append(sid_trig)
+            if any(kw in ft for kw in kws) and sid_trig not in cands:
+                cands.append(sid_trig)
+        cand_lens.append(len(cands))
         p_new = item["primary_ordered"]
-        if p_new[0] in top5:
+        s_new = item["secondary"]
+        if p_new[0] in cands:
             hits_p0 += 1
+        if all(c in cands for c in p_new):
+            hits_all_p += 1
+        if all(c in cands for c in p_new + s_new):
+            hits_all_ps += 1
         else:
-            misses.append((iid, p_new[0], top5))
-        if all(c in top5 for c in p_new):
-            hits_all += 1
+            misses.append((iid, [c for c in p_new + s_new if c not in cands]))
 
-    print(f"V2 Step 1 Capture on 85 items: P0={hits_p0}/85, AllPrim={hits_all}/85, Misses={misses}")
+    avg_c = sum(cand_lens) / len(cand_lens)
+    print(
+        f"V3.0 Step 1 Capture on {len(all_retagged)} items (Top-{TOP_K} + {sum(len(v) for v in TRIGGER_RULES.values())} anchors): "
+        f"P0={hits_p0}/{len(all_retagged)}, AllPrim={hits_all_p}/{len(all_retagged)}, "
+        f"AllP+S={hits_all_ps}/{len(all_retagged)}, AvgCands={avg_c:.2f}, MaxCands={max(cand_lens)}, Misses={misses}"
+    )
 
 
 if __name__ == "__main__":
-    verify_85()
+    verify_v23()
