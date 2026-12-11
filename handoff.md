@@ -13,6 +13,7 @@
 >   - **Phase 2 (`phase2_audit_report.md`):** 65문항(22.6%, v1 30 + Phase 1 연계 v2 35) 블라인드 독립 감사 완료 — 기존 `data_trend` 7/12(58.3%) 오분류, `solve_multi_synthesis`(κ=0.582)·`demand_quant_compare`(과태깅 +9/0) 편향 및 `pat_concept` 4유형 이질성 실증.
 >   - **Phase 3 (`phase3_schema_v3.md`, `phase3_pilot_gate_report.md`):** `v3_19d`(`Block B' 8D` + `Block C' 11D`, 6대 추론 원형 + 5대 하드 불변식 `INV-1~5`) 확정 및 20문항 파일럿 게이트 통과(일치도 98.9%, 불변식 위반 0건).
 >   - **Pre-Phase-4 MOO 검증 (`phase3_moo_validation_report.md`, `pilot_75_v3_master.json`):** 75문항(26.1%, `Block A` 22/22행·기존 `CA` 14/14개 100% 커버) 대상 6대 목적함수 × 49회 평가(병렬 13종 + 3세대 순차 진화 36회) 완료 — `v3_19d` 기본형(`TOPSIS=0.5390`, 순도 `0.960`) 및 진화 챔피언 `E_G1_12`(`TOPSIS=0.6969`, `O1=0.721`, `O2=0.482`, `O3=1.000`, `O6=0.874`)이 기존 `v2_25d`(`P00` `0.3400`, `P01` `0.3067`)를 압도적으로 상회하여 **Phase 4 진행 타당성 확정**.
+  - **Phase 3.5 `Code + LLM + Prompt` 블라인드 추출 MOO 검증 완료 (`phase35_algo_moo_report.md`, `phase35_code_hints_v3.py`, 17회 실행):** 24문항 층화 블라인드 벤치마크(`bench_24_gold.json`) 대상 Parallel 6회 + 순차 진화 4세대 11회(총 17회) 실행 완료 — 세대별 TOPSIS 단조 상승(`Parallel 0.8116 → Gen 1 0.8572 → Gen 2 0.8825 → Gen 3 0.9362 → Gen 4 0.9381`), 파레토 챔피언 **`E3_B`(`0.9382`)**·**`E4_A`(`0.9381`, `O1=1.000`, `O2=1.000`, `O3=1.000`, `O5=1.000`)** 및 경량 Zero-Few-Shot 대안 **`E4_B`(`0.9261`)** 확정. Phase 4(나머지 212문항) 자동 태깅 파이프라인 준비 완료.
 
 ---
 

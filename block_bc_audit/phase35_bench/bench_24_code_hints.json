@@ -1,0 +1,421 @@
+{
+  "kice-2028-draft-01": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [],
+    "calc_signal_in_expl": false
+  },
+  "mock-2025-06-g1-05": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-01": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "ⓐⓑⓒ",
+      "순서없이_매칭단서"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-03": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-03": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": true,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "A/B/C",
+      "Ⅰ~Ⅲ"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "mock-2025-06-g1-17": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가"
+    ],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "A/B/C",
+      "순서없이_매칭단서"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-14": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-11": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "ⓐⓑⓒ",
+      "순서없이_매칭단서"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-10": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [],
+    "calc_signal_in_expl": false
+  },
+  "mock-2026-06-g1-03": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-07": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [
+      "가",
+      "나"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [],
+    "calc_signal_in_expl": false
+  },
+  "mock-2026-06-g2-12": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가"
+    ],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": true
+  },
+  "kice-2028-sample-06": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-09": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "mock-2025-09-g1-25": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-sample-25": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-06": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "Ⅰ~Ⅲ"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "mock-2026-09-g1-19": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": true
+  },
+  "kice-2028-sample-10": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": true,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-08": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [],
+    "multi_panel_hint": false,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-05": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": true,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "mock-2026-03-g2-09": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": true,
+    "graph_signal": true,
+    "exp_setup_signal": true,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": true
+  },
+  "mock-2026-06-g1-10": {
+    "has_figure": false,
+    "inv1_visual_allowed": false,
+    "table_signal": false,
+    "graph_signal": false,
+    "exp_setup_signal": false,
+    "dialogue_signal": true,
+    "panel_markers": [
+      "가",
+      "나"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": true,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢"
+    ],
+    "calc_signal_in_expl": false
+  },
+  "kice-2028-draft-07": {
+    "has_figure": true,
+    "inv1_visual_allowed": true,
+    "table_signal": false,
+    "graph_signal": true,
+    "exp_setup_signal": false,
+    "dialogue_signal": false,
+    "panel_markers": [
+      "가",
+      "나",
+      "다"
+    ],
+    "multi_panel_hint": true,
+    "hypothesis_inquiry_signal": false,
+    "unknown_symbol_signals": [
+      "㉠㉡㉢",
+      "A/B/C"
+    ],
+    "calc_signal_in_expl": false
+  }
+}

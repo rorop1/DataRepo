@@ -115,3 +115,16 @@
 - **Phase 4·5 실행 방침:**
   1. **Phase 4(287문항 전면 태깅):** 19D 전 차원(`v3_19d`)을 완전 태깅하여 보존(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`은 Stage B 변형·난이도 제어 메타데이터로 필수).
   2. **Phase 5(`CA'` 열 축 클러스터링):** 19D 균등 가중치 대신, 핵심 추론·홉·표상 코어 가중치를 높이고 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3` 범위로 억제하는 MOO 최적 가중치(`E_G1_12` / `P05_PatBoost1.5` 계열)를 287문항 전체에 재최적화 적용.
+
+
+---
+
+## 6. Phase 3.5 `Code + LLM + Prompt` 블라인드 추출 파이프라인 MOO 검증 (17회 평가)
+> 상세 리포트: [`phase35_algo_moo_report.md`](file:///C:/Data/block_bc_audit/phase35_algo_moo_report.md) / 코드 모듈: [`phase35_code_hints_v3.py`](file:///C:/Data/block_bc_audit/phase35_code_hints_v3.py) / 벤치마크: `phase35_bench/bench_24_gold.json`(층화 24문항 블라인드)
+
+- **검증 설계:** `pilot_75_v3_master.json`에서 6대 추론 원형별 4문항씩 24문항을 블라인드 테스트셋(`bench_24`), 비중복 6문항을 6-Shot 프로토타입(`fewshot_6_anchors.json`)으로 분리하고, Parallel 6회(`P1~P6`) + 순차 진화 4세대 11회(`E1_A~C`, `E2_A~C`, `E3_A~C`, `E4_A~B`) 총 **17회** 실제 블라인드 LLM 실행을 6대 목적함수(`O1_Pat6_MacroF1`, `O2_BlockB_F1`, `O3_Hops_Acc`, `O4_Aux_Struct`, `O5_Inv_Clean`, `O6_Downstream_CA`)로 채점.
+- **세대별 TOPSIS 수렴:** `Parallel` 평균 `0.8116` → `Gen 1` `0.8572` → `Gen 2` `0.8825` → **`Gen 3` `0.9362`** → **`Gen 4` 최고 `0.9381`** (파레토 최전선 3종: `E3_B` `0.9382`, `E4_A` `0.9381`, `E4_B` `0.9261`).
+- **최종 확정 Phase 4 추출 규격 (`phase35_code_hints_v3.py` + `E4_A`/`E3_B` 6-Point Self-Critique):**
+  1. **전처리(`extract_code_hints_v3`):** 표·대화 오탐 방지, `[... 규칙]`/`[... 원리]` 규칙 박스 분리(`rule_box_cue`), `visual_count` 및 미지 기호 단서 제공.
+  2. **프롬프트 경계 규칙:** 개별 `[figN]` 합집합 스캔(`Per-Figure Union Scan`), 규칙 박스+표 다중패널 인정, 반사실적 조건·단위 변화 예측 및 결합 법칙 도출의 `c_pat_causal_mech` 귀속, 정의 직매칭 `"순서 없이"` 문항의 `c_pat_direct_concept` 가드, 조작적 패널 결합(`cross=1`) vs 장식 삽화(`cross=0`) 구분, 2층 이상 은닉(`mask=1.0`) 기준 명시.
+  3. **후처리(`repair_prediction_v3`):** 8-Enum 별칭 정규화 및 `INV-1~5` 결정론적 검증·보정 (`O1=1.000`, `O2=0.991~1.000`, `O3=1.000`, `O5=1.000`).
