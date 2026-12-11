@@ -1,0 +1,72 @@
+[
+  {
+    "extra_no": 1,
+    "id": "kice-2028-sample-12",
+    "blind_b": {"fmt_table": 0, "is_numeric_table": 0, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 1, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 1},
+    "blind_c": {"pattern": "quant_calc", "concept_subtype": null, "hops": 2, "multi_synthesis": 0, "demand_quant_compare": 1, "demand_causal_predict": 0, "unk_entity": 1, "unk_value": 1, "unk_axis_cond": 0, "unk_relation": 0},
+    "note": "반응 전·후 이온 모형 2상자에서 구경꾼이온(Cl-) 특정 후 전하보존 비례식(3a=2b)으로 a:b=2:3 계산"
+  },
+  {
+    "extra_no": 2,
+    "id": "kice-2028-sample-25",
+    "blind_b": {"fmt_table": 0, "is_numeric_table": 0, "fmt_graph": 1, "fmt_graph_complex": 1, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "data_trend", "concept_subtype": null, "hops": 3, "multi_synthesis": 0, "demand_quant_compare": 1, "demand_causal_predict": 1, "unk_entity": 1, "unk_value": 0, "unk_axis_cond": 1, "unk_relation": 0},
+    "note": "20℃ 등수온선 깊이 시계열 복합그래프에서 ㉠(동태평양)·㉡(서태평양) 및 엘니뇨(A) 경향 판독 후 강수·해수면 편차 비교"
+  },
+  {
+    "extra_no": 3,
+    "id": "kice-2028-draft-07",
+    "blind_b": {"fmt_table": 0, "is_numeric_table": 0, "fmt_graph": 1, "fmt_graph_complex": 0, "fmt_exp_setup": 1, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "inquiry_control", "concept_subtype": null, "hops": 2, "multi_synthesis": 1, "demand_quant_compare": 1, "demand_causal_predict": 1, "unk_entity": 1, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 1},
+    "note": "CO2 온실효과 대조실험(장치도+시간-온도 그래프 결합)에서 ㉠=B 매칭, 결론 ㉮(강화) 도출 및 복사평형 예측"
+  },
+  {
+    "extra_no": 4,
+    "id": "kice-2028-draft-09",
+    "blind_b": {"fmt_table": 1, "is_numeric_table": 0, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 1, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "inquiry_control", "concept_subtype": null, "hops": 2, "multi_synthesis": 1, "demand_quant_compare": 0, "demand_causal_predict": 0, "unk_entity": 0, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 0},
+    "note": "과산화수소 분해·산성도 4홈판 실험장치+정성 결과표 결합하여 가설 1·2 검증 대조군(C vs D) 판별"
+  },
+  {
+    "extra_no": 5,
+    "id": "mock-2026-06-g1-10",
+    "blind_b": {"fmt_table": 1, "is_numeric_table": 1, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "inquiry_control", "concept_subtype": null, "hops": 2, "multi_synthesis": 0, "demand_quant_compare": 1, "demand_causal_predict": 0, "unk_entity": 0, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 1},
+    "note": "소금물 농도-밀도 탐구 가설·수치표·결론 구조에서 ㉠('크다') 도출 및 10% 밀도 대소 내삽 비교"
+  },
+  {
+    "extra_no": 6,
+    "id": "mock-2025-06-g1-17",
+    "blind_b": {"fmt_table": 1, "is_numeric_table": 0, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "concept", "concept_subtype": "concept_matching_puzzle", "hops": 2, "multi_synthesis": 0, "demand_quant_compare": 0, "demand_causal_predict": 0, "unk_entity": 1, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 1},
+    "note": "O/X/? 특징표에서 A(핵산)·B(단백질)·C(규산염 광물) 논리 매칭 후 빈칸 ㉠·(가) 판별"
+  },
+  {
+    "extra_no": 7,
+    "id": "mock-2026-06-g1-18",
+    "blind_b": {"fmt_table": 1, "is_numeric_table": 0, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 1, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "concept", "concept_subtype": "concept_entity_deduction", "hops": 2, "multi_synthesis": 1, "demand_quant_compare": 1, "demand_causal_predict": 0, "unk_entity": 1, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 1},
+    "note": "전기회로 실험장치+결과표 결합해 A(불순물 반도체)·B(순수 반도체) 특정 및 C(도체) 결과 ㉠ 예측"
+  },
+  {
+    "extra_no": 8,
+    "id": "mock-2025-09-g1-24",
+    "blind_b": {"fmt_table": 0, "is_numeric_table": 0, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 1, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "concept", "concept_subtype": "concept_direct_recall", "hops": 1, "multi_synthesis": 0, "demand_quant_compare": 0, "demand_causal_predict": 0, "unk_entity": 0, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 0},
+    "note": "온라인 수업 대화창 이미지(R6)에서 생물다양성 3요소·감소원인·보전 필요성 직접 확인"
+  },
+  {
+    "extra_no": 9,
+    "id": "mock-2025-09-g1-03",
+    "blind_b": {"fmt_table": 0, "is_numeric_table": 0, "fmt_graph": 1, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 1, "fmt_process_schema": 0, "fmt_passage": 0, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "concept", "concept_subtype": "concept_direct_recall", "hops": 1, "multi_synthesis": 0, "demand_quant_compare": 0, "demand_causal_predict": 0, "unk_entity": 0, "unk_value": 0, "unk_axis_cond": 0, "unk_relation": 0},
+    "note": "디지털 우량계 삽화+막대그래프(R5B)에서 불연속성·센서·디지털 정보 장단점 교과 개념 직접 확인"
+  },
+  {
+    "extra_no": 10,
+    "id": "kice-2028-sample-14",
+    "blind_b": {"fmt_table": 1, "is_numeric_table": 1, "fmt_graph": 0, "fmt_graph_complex": 0, "fmt_exp_setup": 0, "fmt_model_spatial": 0, "fmt_photo_illust": 0, "fmt_process_schema": 0, "fmt_passage": 1, "fmt_dialogue": 0, "has_same_type_multi_panel": 0},
+    "blind_c": {"pattern": "concept", "concept_subtype": "concept_matching_puzzle", "hops": 3, "multi_synthesis": 1, "demand_quant_compare": 0, "demand_causal_predict": 0, "unk_entity": 1, "unk_value": 1, "unk_axis_cond": 0, "unk_relation": 0},
+    "note": "전자배치 규칙 지문+비율표(9a,6a,3a,a)에서 O=6/2=3→a=1/3 역산 후 X(S)·Y(Al)·Z(Na) 연쇄 특정"
+  }
+]

@@ -1,0 +1,1442 @@
+{
+  "mock-2025-09-g1-06": {
+    "sample_no": 1,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_01"
+    ],
+    "ca": "CA_01",
+    "block_a": "C04",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2025-06-g1-06": {
+    "sample_no": 2,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_02"
+    ],
+    "ca": "CA_02",
+    "block_a": "C19",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 1,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "photo_illust",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "kice-2028-sample-03": {
+    "sample_no": 3,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_03"
+    ],
+    "ca": "CA_03",
+    "block_a": "C02",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "kice-2028-sample-06": {
+    "sample_no": 4,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_04"
+    ],
+    "ca": "CA_04",
+    "block_a": "C03",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 1,
+      "fmt_graph_complex": 1,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "탐구 결과 그래프",
+          "type": "graph",
+          "is_complex_graph": 1,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "data_trend",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 1,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "kice-2028-draft-11": {
+    "sample_no": 5,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_05"
+    ],
+    "ca": "CA_05",
+    "block_a": "C17",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 1,
+      "fmt_passage": 1,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "지문",
+          "type": "passage",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "그림",
+          "type": "process_schema",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "matching",
+      "puzzle_tier": "L2_다중은닉",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2025-10-g1-03": {
+    "sample_no": 6,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_06"
+    ],
+    "ca": "CA_06",
+    "block_a": "C02",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 1,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-03-g2-13": {
+    "sample_no": 7,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_07"
+    ],
+    "ca": "CA_07",
+    "block_a": "C20",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "data_trend",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 1,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-09-g2-10": {
+    "sample_no": 8,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_08"
+    ],
+    "ca": "CA_08",
+    "block_a": "C07",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 1,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림(실험 장치)",
+          "type": "exp_setup",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "실험 결과 표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 1,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-09-g1-19": {
+    "sample_no": 9,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_09"
+    ],
+    "ca": "CA_09",
+    "block_a": "C16",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 1,
+      "fmt_graph_complex": 1,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "graph",
+          "is_complex_graph": 1,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "quant_calc",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-10-g2-17": {
+    "sample_no": 10,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_10"
+    ],
+    "ca": "CA_10",
+    "block_a": "C05",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 1,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "exp_setup",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "inquiry_control",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 1,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 1
+    }
+  },
+  "mock-2025-06-g1-05": {
+    "sample_no": 11,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_11"
+    ],
+    "ca": "CA_11",
+    "block_a": "C02",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 1,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "지문",
+          "type": "passage",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2025-09-g1-05": {
+    "sample_no": 12,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_12"
+    ],
+    "ca": "CA_12",
+    "block_a": "C13",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 1,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "process_schema",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-10-g1-22": {
+    "sample_no": 13,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_13"
+    ],
+    "ca": "CA_13",
+    "block_a": "C14",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "data_trend",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 3,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "matching",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 3,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 1
+    }
+  },
+  "mock-2026-03-g2-25": {
+    "sample_no": 14,
+    "stratum_reasons": [
+      "CA_MEDOID:CA_14"
+    ],
+    "ca": "CA_14",
+    "block_a": "C18",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 1,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "quant_calc",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 3,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 1,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 1
+    }
+  },
+  "mock-2025-06-g1-07": {
+    "sample_no": 15,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C19(ent=-0.0,top=concept:100%)"
+    ],
+    "ca": "CA_06",
+    "block_a": "C19",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 1,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "graph",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "graph",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 1,
+      "masking_mode": "matching",
+      "puzzle_tier": "L2_다중은닉",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-10-g2-01": {
+    "sample_no": 16,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C02(ent=0.6988,top=concept:88%)"
+    ],
+    "ca": "CA_02",
+    "block_a": "C02",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 1,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "photo_illust",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2025-06-g1-14": {
+    "sample_no": 17,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C15(ent=0.7345,top=concept:86%)"
+    ],
+    "ca": "CA_08",
+    "block_a": "C15",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 1,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "exp_setup",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "exp_setup",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "hybrid",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 1,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-10-g2-06": {
+    "sample_no": 18,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C06(ent=0.7642,top=quant_calc:78%)"
+    ],
+    "ca": "CA_09",
+    "block_a": "C06",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 1,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "process_schema",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "quant_calc",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-03-g2-09": {
+    "sample_no": 19,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C05(ent=0.9183,top=inquiry_control:67%)"
+    ],
+    "ca": "CA_10",
+    "block_a": "C05",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 1,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 1,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 3,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "exp_setup",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "실험 조건 표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "실험 결과 표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "inquiry_control",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 2,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2025-10-g1-09": {
+    "sample_no": 20,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C12(ent=0.9219,top=concept:90%)"
+    ],
+    "ca": "CA_02",
+    "block_a": "C12",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 1,
+      "fmt_process_schema": 0,
+      "fmt_passage": 1,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "지문",
+          "type": "passage",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "그림",
+          "type": "photo_illust",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L2_다중은닉",
+      "unk_entity_cnt": 3,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-03-g2-05": {
+    "sample_no": 21,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C21(ent=1.1401,top=concept:92%)"
+    ],
+    "ca": "CA_03",
+    "block_a": "C21",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "hybrid",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "kice-2028-draft-06": {
+    "sample_no": 22,
+    "stratum_reasons": [
+      "LOW_ENTROPY_BLOCK_A:C18(ent=1.1568,top=quant_calc:70%)"
+    ],
+    "ca": "CA_14",
+    "block_a": "C18",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 1,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 3,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "표 1",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        },
+        {
+          "label": "표 2",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        },
+        {
+          "label": "그림",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "quant_calc",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 3,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 4,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 1
+    }
+  },
+  "mock-2026-06-g1-06": {
+    "sample_no": 23,
+    "stratum_reasons": [
+      "OVERSAT_PHOTO_CONCEPT_H1"
+    ],
+    "ca": "CA_02",
+    "block_a": "C19",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 1,
+      "fmt_process_schema": 0,
+      "fmt_passage": 1,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "지문",
+          "type": "passage",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "그림",
+          "type": "photo_illust",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-09-g1-03": {
+    "sample_no": 24,
+    "stratum_reasons": [
+      "OVERSAT_PASSAGE_CONCEPT_H1"
+    ],
+    "ca": "CA_03",
+    "block_a": "C19",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 1,
+      "fmt_process_schema": 0,
+      "fmt_passage": 1,
+      "fmt_dialogue": 0,
+      "panel_count": 3,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "지문",
+          "type": "passage",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "그림(왼쪽)",
+          "type": "photo_illust",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "그림(오른쪽)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-06-g2-12": {
+    "sample_no": 25,
+    "stratum_reasons": [
+      "OVERSAT_MODEL_CONCEPT_H2_DEMANDQC"
+    ],
+    "ca": "CA_01",
+    "block_a": "C15",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 1,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 1
+        },
+        {
+          "label": "F2 결합 모형",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "open",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 1,
+      "unk_value_cnt": 1,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-03-g2-17": {
+    "sample_no": 26,
+    "stratum_reasons": [
+      "OVERSAT_PROCESS_CONCEPT_H2"
+    ],
+    "ca": "CA_05",
+    "block_a": "C01",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 1,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 1,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "process_schema",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "graph",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 1,
+      "masking_mode": "hybrid",
+      "puzzle_tier": "L3_복합연쇄",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 2
+    }
+  },
+  "mock-2026-06-g2-15": {
+    "sample_no": 27,
+    "stratum_reasons": [
+      "OVERSAT_TABLE_CONCEPT_H2_UNK"
+    ],
+    "ca": "CA_01",
+    "block_a": "C00",
+    "existing_block_b": {
+      "fmt_table": 1,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 7,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "실험 결과 표",
+          "type": "table",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig1",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig2",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig3",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig4",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig5",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "fig6",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "matching",
+      "puzzle_tier": "L2_다중은닉",
+      "unk_entity_cnt": 2,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  },
+  "kice-2028-sample-07": {
+    "sample_no": 28,
+    "stratum_reasons": [
+      "OVERSAT_KICE_CONCEPT_H2"
+    ],
+    "ca": "CA_05",
+    "block_a": "C07",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 1,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "대화",
+          "type": "dialogue",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 1,
+      "masking_mode": "open",
+      "puzzle_tier": "L1_단일은닉",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 2
+    }
+  },
+  "kice-2028-sample-17": {
+    "sample_no": 29,
+    "stratum_reasons": [
+      "OVERSAT_KICE_DATATREND_H2"
+    ],
+    "ca": "CA_07",
+    "block_a": "C14",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 1,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 0,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 2,
+      "has_same_type_multi_panel": 1,
+      "materials_list": [
+        {
+          "label": "(가)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        },
+        {
+          "label": "(나)",
+          "type": "model_spatial",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "data_trend",
+      "solve_multi_synthesis": 1,
+      "reasoning_hops": 2,
+      "demand_quant_compare": 0,
+      "demand_causal_predict": 0,
+      "masking_mode": "matching",
+      "puzzle_tier": "L2_다중은닉",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 2,
+      "unk_relation_cnt": 0
+    }
+  },
+  "mock-2026-09-g2-03": {
+    "sample_no": 30,
+    "stratum_reasons": [
+      "OVERSAT_CONCEPT_HEAVY_CALC_RULE"
+    ],
+    "ca": "CA_12",
+    "block_a": "C11",
+    "existing_block_b": {
+      "fmt_table": 0,
+      "is_numeric_table": 0,
+      "fmt_graph": 0,
+      "fmt_graph_complex": 0,
+      "fmt_exp_setup": 0,
+      "fmt_model_spatial": 0,
+      "fmt_photo_illust": 0,
+      "fmt_process_schema": 1,
+      "fmt_passage": 0,
+      "fmt_dialogue": 0,
+      "panel_count": 1,
+      "has_same_type_multi_panel": 0,
+      "materials_list": [
+        {
+          "label": "그림",
+          "type": "process_schema",
+          "is_complex_graph": 0,
+          "is_numeric_table": 0
+        }
+      ]
+    },
+    "existing_block_c": {
+      "primary_pattern_4way": "concept",
+      "solve_multi_synthesis": 0,
+      "reasoning_hops": 1,
+      "demand_quant_compare": 1,
+      "demand_causal_predict": 0,
+      "masking_mode": "none",
+      "puzzle_tier": "L0_공개",
+      "unk_entity_cnt": 0,
+      "unk_value_cnt": 0,
+      "unk_axis_cond_cnt": 0,
+      "unk_relation_cnt": 0
+    }
+  }
+}

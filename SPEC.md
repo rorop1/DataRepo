@@ -2,8 +2,8 @@
 
 ## 1. 목적 및 구조
 
-- **핵심 원리:** 2022 개정 통합과학(1·2) 287문항 기출을 **`Block A'`(자연 내용 군집) × `CA_01~CA_14`(자료·추론 구조 군집)** 2축 매트릭스로 구조화하고, 좋은 기출 예시의 자료 형태·추론 구조 뼈대에서 새로운 맥락·변인으로 변형·응용 문항을 생성한다.
-- **운용 방식:** `Block A'` 클러스터링과 Stage A 예시·컨텍스트 패키징은 결정론적 Python CLI로 수행하고, 예시 선택·변형 방향 확정·자료 검증·발문/선지 조율·최종 검수는 **인간-LLM HITL 협업**(문항당 LLM 호출 **5~8회 이내**)으로 진행한다.
+- **핵심 원리:** 2022 개정 통합과학(1·2) 287문항 기출을 **`Block A`(자연 내용 군집) × `CA'`(자료·추론 구조 군집)** 2축 매트릭스로 구조화하고, 좋은 기출 예시의 자료 형태·추론 구조 뼈대에서 새로운 맥락·변인으로 변형·응용 문항을 생성한다.
+- **운용 방식:** `Block A`·`CA'` 클러스터링과 Stage A 예시·컨텍스트 패키징은 결정론적 Python CLI로 수행하고, 예시 선택·변형 방향 확정·자료 검증·발문/선지 조율·최종 검수는 **인간-LLM HITL 협업**(문항당 LLM 호출 **5~8회 이내**)으로 진행한다.
 
 ---
 
@@ -21,16 +21,20 @@
 
 ## 3. 파이프라인 명세
 
-### Step 0. `Block A` 자연 내용 군집 및 다중 연결 2축 매트릭스 구축 *(완료 — 확정 산출물)*
-- **벡터 구성 (`Block A`, 820D):** TF-IDF V3.1(`0.60`, 784D) + `retagged_287_v23.json` 기반 `std`(`0.20`, 31D) + `discipline`(`0.20`, 5D) (`fair_vectors_v2_287.json` / `unified_v2_287.db` `v2_block_a_prime_845d` 반영).
-- **확정 Primary + 다중 연결 마스터 (`K=22`):** `block_a_prime_eval/block_a_final_clusters.json` (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary + 순차 진화 MOO TOPSIS 1위 **`Evo_Gen2_g09`** Secondary 56건 확정, 신규 문항 자동 배정용 22×820D 중심 벡터 `block_a_centroids_k22_h3.json`).
-- **2축 매트릭스 (`Block A × CA_01~CA_14`):**
+### Step 0. 2축 매트릭스(`Block A × CA'`) 구축
+- **행 축 — `Block A` 자연 내용 군집 및 다중 연결 *(완료 — 확정 산출물)*:**
+  - **벡터 구성 (`Block A`, 820D):** TF-IDF V3.1(`0.60`, 784D) + `retagged_287_v23.json` 기반 `std`(`0.20`, 31D) + `discipline`(`0.20`, 5D) (`fair_vectors_v2_287.json` / `unified_v2_287.db` `v2_block_a_prime_845d` 반영).
+  - **확정 Primary + 다중 연결 마스터 (`K=22`):** `block_a_prime_eval/block_a_final_clusters.json` (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary + 순차 진화 MOO TOPSIS 1위 **`Evo_Gen2_g09`** Secondary 56건 확정, 신규 문항 자동 배정용 22×820D 중심 벡터 `block_a_centroids_k22_h3.json`).
+- **열 축 — `Block B·C` 재태깅 및 `CA'` 재구축 *(진행 예정 — 최우선 선행 단계)*:**
+  - **원천 감사 및 재태깅:** 287문항 `Block B`(11D, 자료·표상 형태)·`Block C`(14D, 풀이·추론 구조) 원천 오태깅 전수 감사 및 HITL 보정 마스터 구축.
+  - **벡터 갱신 및 `CA'` 확정:** 확정 `Block B·C` 마스터로 벡터 DB 제자리 갱신 후 다목적 최적화(MOO) + HITL 검수로 자료·추론 구조 원형 군집(`CA'`) 확정. *(기존 `cluster_map.json` `CA_01~CA_14`는 `CA'` 확정 전 임시 기준선으로 보관)*
+- **2축 매트릭스 (`Block A × CA'`):**
   - **행(내용 축):** 확정 `Block A` 22개 자연 내용 군집 (`C00`~`C21`).
-  - **열(구조 축):** 기존 `CA_01` ~ `CA_14` (25차원 `Block B+C` 자료·추론 구조 원형).
+  - **열(구조 축):** 재구축 확정 `CA'` (갱신 `Block B+C` 기반 자료·추론 구조 원형).
   - **셀(예시 단위):** 집계 통계는 Primary만 카운트하고, Stage A 기출 조회 시 Primary Medoid·목록과 함께 `[융합·교차 참고]` Secondary 기출을 노출한다.
 
 ### Step 1. Stage A — 예시·컨텍스트 패키저 (결정론적 CLI + HITL #1)
-- **CLI 입력:** 내용 군집(`--topic <block_a_cluster>`) 또는 성취기준(`--standard <std_id>`), 선택 필터(`--ca <CA_01..CA_14>`, `--hops <1|2|3>`).
+- **CLI 입력:** 내용 군집(`--topic <block_a_cluster>`) 또는 성취기준(`--standard <std_id>`), 선택 필터(`--ca <CA_id>`, `--hops <1|2|3>`).
 - **이중 출력 (Dual Output):**
   1. **`machine_context.json` (기계용):**
      - `meta`: 대상 내용 군집/성취기준 ID, 스키마 버전

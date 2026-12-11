@@ -1,0 +1,1043 @@
+{
+  "meta": {
+    "phase": "Phase 2 v2 (Phase 1 완전 반영 재감사 + 통합 65문항 편향 매트릭스)",
+    "v2_sample_n": 35,
+    "pooled_unique_n": 65,
+    "dataset_coverage_pct": 22.6
+  },
+  "quantitative_anomalies": {
+    "rule_contradictions_total": 104,
+    "rule_counts": {
+      "R5A_CONCEPT_HIGH_PUZZLE": 71,
+      "R3A_HOPS1_HIGH_PUZZLE": 12,
+      "R5B_CONCEPT_WITH_GRAPH": 10,
+      "R2_SINGLE_PANEL_MULTI_SYNTHESIS": 9,
+      "R9_QUANT_CALC_NO_MATH_MARKERS": 8,
+      "R6_HAS_FIGURE_NO_VISUAL_FMT": 8,
+      "R3B_HOPS1_MULTI_SYNTHESIS": 7,
+      "R8_EXP_SETUP_INQUIRY_KW_NOT_INQUIRY": 2,
+      "R10_CONCEPT_WITH_STRONG_CALC_EXP": 2
+    },
+    "knn_outliers_count": 25,
+    "meta_tag_gaps_count": 7
+  },
+  "v2_stratum_breakdown": {
+    "A_P1_ALARM_CORE": {
+      "n": 14,
+      "pattern_agree": 0.7857,
+      "hops_agree": 0.9286,
+      "any_block_b_diff_rate": 0.0714,
+      "pat_or_hop_diff_rate": 0.2857,
+      "multi_synth_agree": 0.7857,
+      "demand_qc_agree": 0.8571,
+      "demand_cp_agree": 1.0
+    },
+    "B_CA_CORE_OVERSAT": {
+      "n": 11,
+      "pattern_agree": 0.7273,
+      "hops_agree": 0.9091,
+      "any_block_b_diff_rate": 0.3636,
+      "pat_or_hop_diff_rate": 0.2727,
+      "multi_synth_agree": 0.8182,
+      "demand_qc_agree": 0.9091,
+      "demand_cp_agree": 0.9091
+    },
+    "C_OUTLIER_RULE": {
+      "n": 10,
+      "pattern_agree": 0.8,
+      "hops_agree": 1.0,
+      "any_block_b_diff_rate": 0.1,
+      "pat_or_hop_diff_rate": 0.2,
+      "multi_synth_agree": 0.9,
+      "demand_qc_agree": 0.7,
+      "demand_cp_agree": 0.7
+    }
+  },
+  "v2_eval_35": {
+    "n": 35,
+    "block_b": {
+      "fmt_table": {
+        "agreement": 0.9714,
+        "kappa": 0.9378,
+        "existing_pos": 13,
+        "blind_pos": 12,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "is_numeric_table": {
+        "agreement": 0.9429,
+        "kappa": 0.8223,
+        "existing_pos": 8,
+        "blind_pos": 6,
+        "existing_overtag": 2,
+        "existing_undertag": 0
+      },
+      "fmt_graph": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 7,
+        "blind_pos": 7,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_graph_complex": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 5,
+        "blind_pos": 5,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_exp_setup": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 3,
+        "blind_pos": 3,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_model_spatial": {
+        "agreement": 0.9714,
+        "kappa": 0.9278,
+        "existing_pos": 10,
+        "blind_pos": 9,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "fmt_photo_illust": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 5,
+        "blind_pos": 5,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_process_schema": {
+        "agreement": 0.9429,
+        "kappa": 0.8387,
+        "existing_pos": 7,
+        "blind_pos": 9,
+        "existing_overtag": 0,
+        "existing_undertag": 2
+      },
+      "fmt_passage": {
+        "agreement": 0.9429,
+        "kappa": 0.7682,
+        "existing_pos": 4,
+        "blind_pos": 6,
+        "existing_overtag": 0,
+        "existing_undertag": 2
+      },
+      "fmt_dialogue": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 6,
+        "blind_pos": 6,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "has_same_type_multi_panel": {
+        "agreement": 0.9429,
+        "kappa": 0.8223,
+        "existing_pos": 8,
+        "blind_pos": 6,
+        "existing_overtag": 2,
+        "existing_undertag": 0
+      }
+    },
+    "pattern": {
+      "agreement": 0.7714,
+      "kappa": 0.5942,
+      "confusion": {
+        "data_trend": {
+          "concept": 5,
+          "data_trend": 3
+        },
+        "concept": {
+          "concept": 19
+        },
+        "inquiry_control": {
+          "inquiry_control": 1,
+          "data_trend": 1
+        },
+        "quant_calc": {
+          "inquiry_control": 1,
+          "quant_calc": 4,
+          "concept": 1
+        }
+      }
+    },
+    "hops": {
+      "agreement": 0.9429,
+      "kappa": 0.8974,
+      "confusion": {
+        "3": {
+          "2": 1,
+          "3": 3
+        },
+        "1": {
+          "2": 1,
+          "1": 11
+        },
+        "2": {
+          "2": 19
+        }
+      }
+    },
+    "block_c_binary": {
+      "solve_multi_synthesis": {
+        "agreement": 0.8286,
+        "kappa": 0.6379,
+        "existing_pos": 15,
+        "blind_pos": 11,
+        "existing_overtag": 5,
+        "existing_undertag": 1
+      },
+      "demand_quant_compare": {
+        "agreement": 0.8286,
+        "kappa": 0.6667,
+        "existing_pos": 21,
+        "blind_pos": 15,
+        "existing_overtag": 6,
+        "existing_undertag": 0
+      },
+      "demand_causal_predict": {
+        "agreement": 0.8857,
+        "kappa": 0.6759,
+        "existing_pos": 8,
+        "blind_pos": 8,
+        "existing_overtag": 2,
+        "existing_undertag": 2
+      },
+      "unk_entity_cnt": {
+        "agreement": 0.9429,
+        "kappa": 0.8736,
+        "existing_pos": 11,
+        "blind_pos": 13,
+        "existing_overtag": 0,
+        "existing_undertag": 2
+      },
+      "unk_value_cnt": {
+        "agreement": 0.9714,
+        "kappa": 0.7853,
+        "existing_pos": 3,
+        "blind_pos": 2,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "unk_axis_cond_cnt": {
+        "agreement": 0.9429,
+        "kappa": 0.6392,
+        "existing_pos": 4,
+        "blind_pos": 2,
+        "existing_overtag": 2,
+        "existing_undertag": 0
+      },
+      "unk_relation_cnt": {
+        "agreement": 0.9429,
+        "kappa": 0.7989,
+        "existing_pos": 6,
+        "blind_pos": 6,
+        "existing_overtag": 1,
+        "existing_undertag": 1
+      }
+    },
+    "existing_concept_heterogeneity": {
+      "concept_direct_recall": 11,
+      "concept_entity_deduction": 7,
+      "concept_causal_mechanism": 1
+    }
+  },
+  "pooled_eval_65": {
+    "n": 65,
+    "block_b": {
+      "fmt_table": {
+        "agreement": 0.9846,
+        "kappa": 0.9653,
+        "existing_pos": 22,
+        "blind_pos": 21,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "is_numeric_table": {
+        "agreement": 0.9692,
+        "kappa": 0.898,
+        "existing_pos": 13,
+        "blind_pos": 11,
+        "existing_overtag": 2,
+        "existing_undertag": 0
+      },
+      "fmt_graph": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 11,
+        "blind_pos": 11,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_graph_complex": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 7,
+        "blind_pos": 7,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_exp_setup": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 7,
+        "blind_pos": 7,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_model_spatial": {
+        "agreement": 0.9846,
+        "kappa": 0.9634,
+        "existing_pos": 20,
+        "blind_pos": 19,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "fmt_photo_illust": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 10,
+        "blind_pos": 10,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "fmt_process_schema": {
+        "agreement": 0.9692,
+        "kappa": 0.904,
+        "existing_pos": 12,
+        "blind_pos": 14,
+        "existing_overtag": 0,
+        "existing_undertag": 2
+      },
+      "fmt_passage": {
+        "agreement": 0.9692,
+        "kappa": 0.882,
+        "existing_pos": 9,
+        "blind_pos": 11,
+        "existing_overtag": 0,
+        "existing_undertag": 2
+      },
+      "fmt_dialogue": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "existing_pos": 7,
+        "blind_pos": 7,
+        "existing_overtag": 0,
+        "existing_undertag": 0
+      },
+      "has_same_type_multi_panel": {
+        "agreement": 0.9538,
+        "kappa": 0.8673,
+        "existing_pos": 16,
+        "blind_pos": 13,
+        "existing_overtag": 3,
+        "existing_undertag": 0
+      }
+    },
+    "pattern": {
+      "agreement": 0.8308,
+      "kappa": 0.6734,
+      "confusion": {
+        "data_trend": {
+          "concept": 7,
+          "data_trend": 5
+        },
+        "concept": {
+          "concept": 39
+        },
+        "inquiry_control": {
+          "inquiry_control": 2,
+          "data_trend": 1,
+          "concept": 1
+        },
+        "quant_calc": {
+          "inquiry_control": 1,
+          "quant_calc": 8,
+          "concept": 1
+        }
+      }
+    },
+    "hops": {
+      "agreement": 0.9231,
+      "kappa": 0.8623,
+      "confusion": {
+        "3": {
+          "2": 2,
+          "3": 5
+        },
+        "1": {
+          "2": 3,
+          "1": 21
+        },
+        "2": {
+          "2": 34
+        }
+      }
+    },
+    "block_c_binary": {
+      "solve_multi_synthesis": {
+        "agreement": 0.8154,
+        "kappa": 0.582,
+        "existing_pos": 24,
+        "blind_pos": 18,
+        "existing_overtag": 9,
+        "existing_undertag": 3
+      },
+      "demand_quant_compare": {
+        "agreement": 0.8615,
+        "kappa": 0.728,
+        "existing_pos": 36,
+        "blind_pos": 27,
+        "existing_overtag": 9,
+        "existing_undertag": 0
+      },
+      "demand_causal_predict": {
+        "agreement": 0.8769,
+        "kappa": 0.6154,
+        "existing_pos": 13,
+        "blind_pos": 13,
+        "existing_overtag": 4,
+        "existing_undertag": 4
+      },
+      "unk_entity_cnt": {
+        "agreement": 0.9385,
+        "kappa": 0.8654,
+        "existing_pos": 23,
+        "blind_pos": 23,
+        "existing_overtag": 2,
+        "existing_undertag": 2
+      },
+      "unk_value_cnt": {
+        "agreement": 0.9846,
+        "kappa": 0.9247,
+        "existing_pos": 8,
+        "blind_pos": 7,
+        "existing_overtag": 1,
+        "existing_undertag": 0
+      },
+      "unk_axis_cond_cnt": {
+        "agreement": 0.9692,
+        "kappa": 0.7347,
+        "existing_pos": 5,
+        "blind_pos": 3,
+        "existing_overtag": 2,
+        "existing_undertag": 0
+      },
+      "unk_relation_cnt": {
+        "agreement": 0.9538,
+        "kappa": 0.8416,
+        "existing_pos": 12,
+        "blind_pos": 11,
+        "existing_overtag": 2,
+        "existing_undertag": 1
+      }
+    },
+    "existing_concept_heterogeneity": {
+      "concept_direct_recall": 21,
+      "concept_entity_deduction": 13,
+      "concept_causal_mechanism": 4,
+      "concept_matching_puzzle": 1
+    }
+  },
+  "v2_item_log": [
+    {
+      "sample_no": 1,
+      "id": "mock-2026-10-g1-10",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "CA_CORE:CA_13"
+      ],
+      "block_a": "C04",
+      "ca": "CA_13",
+      "existing": "data_trend+h3",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:data_trend->concept",
+        "hops:3->2",
+        "demand_quant_compare:1->0"
+      ],
+      "note": "수치표에서 귀류법으로 ㉠(원자가전자수)·㉡(껍질수) 매칭 후 X,Y,Z 원소 특정 및 양성자수·족 판별"
+    },
+    {
+      "sample_no": 2,
+      "id": "mock-2026-10-g2-21",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C03:data_trend+h2(30%)"
+      ],
+      "block_a": "C03",
+      "ca": "CA_04",
+      "existing": "data_trend+h1",
+      "blind": "data_trend+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "hops:1->2",
+        "solve_multi_synthesis:1->0"
+      ],
+      "note": "이중축 시계열(가)과 산점도 추세선(나)에서 시점·계절 비교 및 양의 상관 경향 판독(교차결합 없음)"
+    },
+    {
+      "sample_no": 3,
+      "id": "mock-2026-06-g2-20",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C15:concept+h2(86%)"
+      ],
+      "block_a": "C15",
+      "ca": "CA_08",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "전기전도성 실험결과 O/X 표에서 A(구리)·B(NaCl)·C(설탕) 특정 후 화학결합 성질 판별"
+    },
+    {
+      "sample_no": 4,
+      "id": "mock-2026-10-g1-15",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C10:concept+h2(50%)"
+      ],
+      "block_a": "C10",
+      "ca": "CA_01",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "판 경계 이동 화살표 지도에서 보존/발산/수렴형 판별 후 지형·화산활동 비교"
+    },
+    {
+      "sample_no": 5,
+      "id": "kice-2028-sample-01",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R3A_HOPS1_HIGH_PUZZLE"
+      ],
+      "block_a": "C09",
+      "ca": "CA_06",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [
+        "unk_relation_cnt:1->0"
+      ],
+      "note": "정성 표에서 환경오염·외래생물 유입·지구온난화 사례 직접 매칭"
+    },
+    {
+      "sample_no": 6,
+      "id": "mock-2025-06-g1-11",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R5B_CONCEPT_WITH_GRAPH"
+      ],
+      "block_a": "C11",
+      "ca": "CA_01",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "demand_quant_compare:1->0"
+      ],
+      "note": "태양 내부 모식도(가)+전자껍질 막대그래프(나)에서 A(He)·B(Be) 특정 후 수소핵융합·족 판별"
+    },
+    {
+      "sample_no": 7,
+      "id": "kice-2028-draft-05",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_MODEL_H2_MULTI"
+      ],
+      "block_a": "C07",
+      "ca": "CA_10",
+      "existing": "inquiry_control+h2",
+      "blind": "inquiry_control+h2",
+      "b_diffs": [
+        "fmt_model_spatial:1->0",
+        "fmt_process_schema:0->1",
+        "has_same_type_multi_panel:1->0"
+      ],
+      "c_diffs": [
+        "solve_multi_synthesis:1->0",
+        "demand_causal_predict:1->0"
+      ],
+      "note": "가설-결론('가설은 옳다') 탐구표에서 광합성(흡열) 반례로 가설 ㉠ 검증 및 산화환원 판별"
+    },
+    {
+      "sample_no": 8,
+      "id": "mock-2026-09-g2-17",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C06:quant_calc+h2(78%)"
+      ],
+      "block_a": "C06",
+      "ca": "CA_09",
+      "existing": "quant_calc+h2",
+      "blind": "inquiry_control+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:quant_calc->inquiry_control"
+      ],
+      "note": "핵융합 모식도(4H->He)+질량 수치표 결합해 질량결손 계산 후 가설 ㉠ 검증"
+    },
+    {
+      "sample_no": 9,
+      "id": "mock-2025-09-g1-01",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C02:concept+h1(88%)"
+      ],
+      "block_a": "C02",
+      "ca": "CA_06",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [
+        "fmt_table:1->0",
+        "is_numeric_table:1->0"
+      ],
+      "c_diffs": [],
+      "note": "전기차 제원 삽화에서 유도량(속력) 1단계 직접 개념 확인"
+    },
+    {
+      "sample_no": 10,
+      "id": "mock-2026-10-g2-23",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C16:quant_calc+h2(45%)"
+      ],
+      "block_a": "C16",
+      "ca": "CA_09",
+      "existing": "quant_calc+h2",
+      "blind": "quant_calc+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "solve_multi_synthesis:1->0"
+      ],
+      "note": "충돌 모식도+v-t 복합그래프에서 I=Ft=mv 비례식 역산으로 질량·충격량·평균힘 비교"
+    },
+    {
+      "sample_no": 11,
+      "id": "kice-2028-draft-10",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_PROCESS_CAUSAL"
+      ],
+      "block_a": "C09",
+      "ca": "CA_05",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [
+        "fmt_passage:0->1"
+      ],
+      "c_diffs": [
+        "solve_multi_synthesis:0->1"
+      ],
+      "note": "항생제 내성 지문 조건+과정도(가->나->다) 결합해 자연선택 및 미처리 후 (다) 비율 예측"
+    },
+    {
+      "sample_no": 12,
+      "id": "kice-2028-sample-10",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R9_QUANT_CALC_NO_MATH_MARKERS"
+      ],
+      "block_a": "C06",
+      "ca": "CA_09",
+      "existing": "quant_calc+h2",
+      "blind": "quant_calc+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "발전소 A,B,C 수치표에서 단위 환산 포함 에너지 효율 계산(80%, 20%, 40%) 및 대소 비교"
+    },
+    {
+      "sample_no": 13,
+      "id": "kice-2028-draft-01",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_DEMAND_QC_CONCEPT"
+      ],
+      "block_a": "C02",
+      "ca": "CA_03",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [
+        "is_numeric_table:1->0"
+      ],
+      "c_diffs": [
+        "unk_value_cnt:1->0"
+      ],
+      "note": "지구·세포·원자 모형표+학생 대화에서 기본량·크기 대소(x>y>z)·부피단위 직접 확인"
+    },
+    {
+      "sample_no": 14,
+      "id": "kice-2028-sample-15",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R5A_CONCEPT_HIGH_PUZZLE"
+      ],
+      "block_a": "C01",
+      "ca": "CA_05",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "demand_quant_compare:1->0",
+        "demand_causal_predict:0->1",
+        "unk_relation_cnt:0->1"
+      ],
+      "note": "탄소 순환도+예시표 교차 매칭으로 A(수권)·B(지권)·C(기권) 특정 후 탄소 이동 판별"
+    },
+    {
+      "sample_no": 15,
+      "id": "mock-2025-09-g1-25",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "P1_OUTLIER_OVERLAP:C09(z=2.03)"
+      ],
+      "block_a": "C09",
+      "ca": "CA_13",
+      "existing": "data_trend+h2",
+      "blind": "data_trend+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "solve_multi_synthesis:1->0",
+        "demand_causal_predict:0->1"
+      ],
+      "note": "자연선택 모의실험 수치표에서 시행별 감소 경향 판독 및 환경변화 의미 해석"
+    },
+    {
+      "sample_no": 16,
+      "id": "mock-2026-03-g2-21",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C19:concept+h1(100%)"
+      ],
+      "block_a": "C19",
+      "ca": "CA_02",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "스마트워치 지문+삽화에서 센서·신호변환·불순물 반도체 직접 개념 확인"
+    },
+    {
+      "sample_no": 17,
+      "id": "mock-2026-09-g2-19",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C05:inquiry_control+h2(67%)"
+      ],
+      "block_a": "C05",
+      "ca": "CA_10",
+      "existing": "inquiry_control+h2",
+      "blind": "data_trend+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:inquiry_control->data_trend"
+      ],
+      "note": "전자기 유도 장치+h별 전류 수치표에서 증가 경향 판독, 렌츠 법칙 및 자석 세기 변화 예측"
+    },
+    {
+      "sample_no": 18,
+      "id": "mock-2026-10-g1-16",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C21:concept+h1(69%)"
+      ],
+      "block_a": "C21",
+      "ca": "CA_03",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "휘석·RNA 구조 모형 2종에서 산소·유라실·단위체 개념 직접 확인"
+    },
+    {
+      "sample_no": 19,
+      "id": "mock-2026-06-g1-03",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "P1_OUTLIER_OVERLAP:C02(z=2.93)"
+      ],
+      "block_a": "C02",
+      "ca": "CA_09",
+      "existing": "quant_calc+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:quant_calc->concept"
+      ],
+      "note": "손뼘 측정 삽화+대화에서 간단한 곱셈/나눗셈 어림(60~80cm, 4뼘 이상) 및 측정 정밀도 판별"
+    },
+    {
+      "sample_no": 20,
+      "id": "kice-2028-sample-21",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R2_SINGLE_PANEL_MULTI_SYNTHESIS"
+      ],
+      "block_a": "C04",
+      "ca": "CA_04",
+      "existing": "data_trend+h3",
+      "blind": "concept+h3",
+      "b_diffs": [
+        "fmt_passage:0->1"
+      ],
+      "c_diffs": [
+        "pat:data_trend->concept"
+      ],
+      "note": "원자가전자수 비(2:2:3)+원자번호 조건+인체 질량비 띠그래프 교차 연쇄 추론으로 W~Z, ㉠㉡ 특정"
+    },
+    {
+      "sample_no": 21,
+      "id": "mock-2025-06-g1-22",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C01:concept+h2(53%)"
+      ],
+      "block_a": "C01",
+      "ca": "CA_05",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "지구시스템 상호작용도+예시표 교차 매칭으로 Ⅰ(수권)·Ⅱ(기권) 특정 후 광합성·해일 판별"
+    },
+    {
+      "sample_no": 22,
+      "id": "mock-2026-10-g2-05",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "CA_CORE:CA_11"
+      ],
+      "block_a": "C09",
+      "ca": "CA_11",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "순수 지문에서 생물다양성 3요소 정의 직접 매칭"
+    },
+    {
+      "sample_no": 23,
+      "id": "mock-2025-06-g1-01",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "RULE:R6_HAS_FIGURE_NO_VISUAL_FMT"
+      ],
+      "block_a": "C02",
+      "ca": "CA_06",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "학생 3인 대화에서 측정·어림 정의 직접 확인"
+    },
+    {
+      "sample_no": 24,
+      "id": "mock-2026-06-g1-05",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "P1_OUTLIER_OVERLAP:C17(z=2.75)"
+      ],
+      "block_a": "C17",
+      "ca": "CA_06",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "학생 3인 대화에서 DNA 당·염기·단위체 직접 확인"
+    },
+    {
+      "sample_no": 25,
+      "id": "mock-2026-10-g2-25",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C18:quant_calc+h3(70%)"
+      ],
+      "block_a": "C18",
+      "ca": "CA_14",
+      "existing": "quant_calc+h3",
+      "blind": "quant_calc+h3",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "중화반응 수치표에서 액성·물분자수 연립 역산으로 단위부피당 이온수 산출 및 x·양이온수 비교"
+    },
+    {
+      "sample_no": 26,
+      "id": "mock-2026-09-g1-13",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C12:concept+h1(80%)"
+      ],
+      "block_a": "C12",
+      "ca": "CA_02",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [
+        "demand_quant_compare:1->0"
+      ],
+      "note": "반도체 지문+기판삽화+격자모형에서 규소 원자가전자수·불순물 반도체 전도성 직접 확인"
+    },
+    {
+      "sample_no": 27,
+      "id": "kice-2028-draft-08",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_DIALOGUE_CORE"
+      ],
+      "block_a": "C06",
+      "ca": "CA_09",
+      "existing": "quant_calc+h2",
+      "blind": "quant_calc+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "내연기관·전기차 에너지전환 도식 2종+대화에서 효율 계산(20% vs 64%) 및 비교"
+    },
+    {
+      "sample_no": 28,
+      "id": "kice-2028-sample-04",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_CONCEPT_H2_UNK2"
+      ],
+      "block_a": "C12",
+      "ca": "CA_01",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "지문+사면체 모형 결합해 ⓑ(Si=X)·ⓐ(O)·규산염·반도체 매칭"
+    },
+    {
+      "sample_no": 29,
+      "id": "kice-2028-draft-03",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_MULTI_SYNTH_H2"
+      ],
+      "block_a": "C20",
+      "ca": "CA_04",
+      "existing": "data_trend+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:data_trend->concept",
+        "unk_entity_cnt:0->1",
+        "unk_axis_cond_cnt:1->0"
+      ],
+      "note": "자유낙하·수평발사 실험장치+그래프 3종(Ⅰ,Ⅱ,Ⅲ)에서 운동 유형별 그래프 매칭"
+    },
+    {
+      "sample_no": 30,
+      "id": "kice-2028-sample-11",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C11:concept+h2(67%)"
+      ],
+      "block_a": "C11",
+      "ca": "CA_01",
+      "existing": "concept+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "거대질량 별 6층 단면도에서 X(C)·Y(Si)·Z(Fe) 매칭 후 중심온도·족·지구질량비 비교"
+    },
+    {
+      "sample_no": 31,
+      "id": "mock-2026-09-g1-17",
+      "stratum": "C_OUTLIER_RULE",
+      "stratum_details": [
+        "P1_OUTLIER_OVERLAP:C20(z=2.03)"
+      ],
+      "block_a": "C20",
+      "ca": "CA_06",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [
+        "demand_quant_compare:1->0",
+        "demand_causal_predict:1->0"
+      ],
+      "note": "메신저 학생 대화에서 중력·자유낙하 가속도 개념 직접 확인"
+    },
+    {
+      "sample_no": 32,
+      "id": "kice-2028-sample-09",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "OVERSAT_KICE_H3_CORE"
+      ],
+      "block_a": "C03",
+      "ca": "CA_04",
+      "existing": "data_trend+h3",
+      "blind": "data_trend+h3",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "3개년 이중축 복합그래프(Y,Y+1,Y+2) 교차 분석으로 15℃ 임계변수(최저기온) 귀납 후 발생시기 예측"
+    },
+    {
+      "sample_no": 33,
+      "id": "mock-2025-10-g1-04",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "CA_CORE:CA_12"
+      ],
+      "block_a": "C13",
+      "ca": "CA_12",
+      "existing": "concept+h1",
+      "blind": "concept+h1",
+      "b_diffs": [],
+      "c_diffs": [],
+      "note": "빅뱅 초기 우주 타임라인에서 기본입자·온도하강·H:He 질량비(3:1) 직접 확인"
+    },
+    {
+      "sample_no": 34,
+      "id": "mock-2026-10-g1-06",
+      "stratum": "B_CA_CORE_OVERSAT",
+      "stratum_details": [
+        "CA_CORE:CA_07"
+      ],
+      "block_a": "C13",
+      "ca": "CA_07",
+      "existing": "data_trend+h2",
+      "blind": "concept+h2",
+      "b_diffs": [
+        "fmt_process_schema:0->1",
+        "has_same_type_multi_panel:1->0"
+      ],
+      "c_diffs": [
+        "pat:data_trend->concept"
+      ],
+      "note": "헬륨핵 생성 모식도(가)+스펙트럼 비교도(나) 교차 매칭으로 ㉠(He)=Y, X(H) 특정"
+    },
+    {
+      "sample_no": 35,
+      "id": "mock-2026-09-g2-21",
+      "stratum": "A_P1_ALARM_CORE",
+      "stratum_details": [
+        "C08:data_trend+h2(50%)"
+      ],
+      "block_a": "C08",
+      "ca": "CA_04",
+      "existing": "data_trend+h2",
+      "blind": "concept+h2",
+      "b_diffs": [],
+      "c_diffs": [
+        "pat:data_trend->concept",
+        "solve_multi_synthesis:1->0",
+        "demand_quant_compare:1->0",
+        "unk_entity_cnt:0->1",
+        "unk_axis_cond_cnt:1->0"
+      ],
+      "note": "열수지 흐름도(가)에서 복사평형 산술(A=50)·온실효과 인과 + 태양복사 스펙트럼(나) ㉠㉡ 판별"
+    }
+  ]
+}

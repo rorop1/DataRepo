@@ -1,13 +1,13 @@
 # 2028 통합과학 문항 생성기 (2축 매트릭스 HITL)
 
-2022 개정 통합과학(1·2) 교육과정과 287문항 기출 DB를 **`Block A'`(자연 내용 군집) × `CA_01~CA_14`(자료·추론 구조 군집)** 2축 매트릭스로 구조화하고, 좋은 기출 예시의 뼈대에서 변형·응용 문항을 **HITL(Human-in-the-Loop)** 협업으로 생성·검수하는 프로젝트입니다.
+2022 개정 통합과학(1·2) 교육과정과 287문항 기출 DB를 **`Block A`(자연 내용 군집) × `CA'`(자료·추론 구조 군집)** 2축 매트릭스로 구조화하고, 좋은 기출 예시의 뼈대에서 변형·응용 문항을 **HITL(Human-in-the-Loop)** 협업으로 생성·검수하는 프로젝트입니다.
 
 ---
 
 ## 핵심 파이프라인 (V2)
 
 ```text
-[Block A' × CA]      정제 TF-IDF + V2.3 재태깅 기반 자연 내용 군집(행) × CA_01~14(열) 매트릭스
+[Block A × CA']      확정 Block A 내용 군집(행, 완료) × 재정비 Block B·C 기반 CA'(열, 진행 예정)
       │
       ▼
 [Stage A 패키저]     결정론적 CLI → 기계용(machine_context.json) + 인간용(human_brief.md) 분리 생성
@@ -27,8 +27,8 @@
 ## 현행 문서 및 핵심 자산
 
 ### 루트 문서 (V2 기준선)
-- [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A' × CA`) 및 기출 예시 기반 HITL 파이프라인 명세
-- [`handoff.md`](file:///C:/Data/handoff.md): 현재 상태 및 다음 세션 실행 계획
+- [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A × CA'`) 및 기출 예시 기반 HITL 파이프라인 명세
+- [`handoff.md`](file:///C:/Data/handoff.md): 현재 상태(`Block A` 확정 완료, `Block B·C` 재태깅 및 `CA'` 재구축 최우선 전환) 및 다음 세션 실행 계획
 
 ### `Block A` 최종 확정 클러스터 산출물 (`block_a_prime_eval/`)
 - [`block_a_prime_eval/block_a_final_clusters.json`](file:///C:/Data/block_a_prime_eval/block_a_final_clusters.json): **최종 확정 마스터** (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary `K=22` + `Evo_Gen2_g09` 다중 연결 56건)
