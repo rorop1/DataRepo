@@ -1,0 +1,381 @@
+=== AUDIT [1/20] | mock-2026-10-g1-21 | TIER=Tier 1 | BATCH=batch_02 ===
+[AUDIT_TRIGGERS] ["CORE_VIS_DIFF:b_exp_setup(v2=1->v3=0)", "DATA_TREND_MIGR(->v3=entity_matching)", "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_process_schema", "b_photo_illust", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 3, "cross": 1, "mask": 1.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 3}
+### ITEM: mock-2026-10-g1-21 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "ⓐⓑⓒ", "A/B/C_or_X/Y/Z", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 세포 내 유전정보 흐름에 대한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 세포 내 유전정보 흐름에 대한 탐구 활동이다.\n[탐구 과정]\n(가) 그림과 같이 사이토신(C), 타이민(T) 스티커가 붙어 있는 동전을 준비한다.\n[fig1]\n(나) 동전을 6회 던져, 매회 위로 나온 면에 있는 2개의 염기를 DNA 염기서열의 빈칸에 기록한다.\n(다) (나)의 DNA 염기와 상보적인 RNA 염기를 RNA 염기서열의 빈칸에 기록한다.\n(라) (다)에서 기록한 RNA 염기서열의 각 코돈이 지정하는 아미노산 모형을 표에서 찾아 기록한다.\n| 코돈 | AAA, AAG | AGG | GGA, GGG |\n| --- | --- | --- | --- |\n| 아미노산 모형 | ● | ▲ | ■ |\n[탐구 결과]\n◦ ㉠과 ㉡은 ‘앞면’과 ‘뒷면’을 순서 없이 나타낸 것이다.\n[fig2]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] [탐구 과정] (가)에 <앞면>에 C, C가 적힌 동전과 <뒷면>에 T, T가 적힌 동전 그림이 있다.
+[fig2] [탐구 결과]에는 6회 던져 위로 나온 면이 순서대로 '뒷면', '㉠', '앞면', '앞면', '뒷면', '㉡'으로 표시되어 있고, 그 아래 DNA 염기서열 12칸(2칸씩 6쌍) 중 1~2번째 칸에 'T, T', 3~4번째 칸은 빈칸, 5~8번째 칸에 'C, C, C, C', 9~10번째 칸에 'T, T', 11~12번째 칸은 빈칸으로 되어 있다. 그 아래 RNA 염기서열 12칸은 모두 빈칸이며, 3칸씩 4개의 코돈으로 묶여 각각 아래의 아미노산 모형 '●', '▲', '■', 'ⓐ'에 화살표로 연결되어 있다.
+[보기] ["ㄱ. ㉠은 ‘앞면’이다.", "ㄴ. ⓐ는 ‘▲’이다.", "ㄷ. (라)는 세포 내 유전정보 흐름에서 전사에 해당하는 과정이다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄷ", "⑤ ㄴ, ㄷ"]
+[정답] ②
+[해설] 사이토신(C)은 구아닌(G)과, 타이민(T)은 아데닌
+(A)과 상보적으로 결합한다. ㄱ. 두 번째 아미노산
+모형이 ‘
+’이고, ‘
+’을 지정하는 코돈은 AGG이므로
+(나)의 DNA 염기서열은 ‘TTTTCCCCTTCC’이고,
+㉠은 ‘뒷면’, ㉡은 ‘앞면’이다. ㄴ. (다)의 RNA 염기
+서열은 ‘AAAAGGGGAAGG’이므로 ⓐ를 지정하는 코
+돈은 AGG이고, ⓐ는 ‘
+’이다. ㄷ. 전사는 DNA와 상
+보적인 염기서열을 가진 RNA가 합성되는 과정이므
+로, 코돈이 지정하는 아미노산 모형을 찾아 기록하는
+(라)는 전사에 해당하지 않는다.
+
+=== AUDIT [2/20] | kice-2028-sample-05 | TIER=Tier 1 | BATCH=batch_05 ===
+[AUDIT_TRIGGERS] ["KICE_PRIORITY(h=1->1,rep=1)", "POST_REPAIR:AUTO_MULTI_PANEL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_photo_illust", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": ["AUTO_MULTI_PANEL"]}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: kice-2028-sample-05 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 개미 종 A에 대한 자료이다.
+[제시자료] [{"kind": "passage", "text": "다음은 개미 종 A에 대한 자료이다.\n￮땅속에 굴을 파서 서식하는 A는 유충의\n먹이인 곰팡이를 굴에서 기른다. A가\n곰팡이를 기르는 데 필요한 잎을 잘라\n굴로 운반하면, ㉠곰팡이가 잎 조각을\n분해하여 주변 토양이 비옥해진다.\n[fig1]\n￮잎 조각을 굴로 운반하는 과정에서 ㉡A는 몸의 크기에 따라\n서로 다른 역할을 수행한다. 중간 크기의 A는 잎을 잘라 운반\n하고, 큰 A는 주변에서 지상의 포식자로부터, 작은 A는 잎\n조각에 매달려 공중의 포식자로부터 중간 크기의 A를 보호한다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른\n것은? [1.5점]"}]
+[그림묘사] [fig1] 잎 조각을 운반하는 개미와 그 위에 올라탄 작은 개미들의 삽화.
+[보기] ["ㄱ. A는 생태계를 구성하는 생물요소 중 생산자이다.", "ㄴ. ㉠은 생물요소가 비생물요소에 영향을 미치는 예에 해당한다.", "ㄷ. ㉡은 개체군 사이의 상호작용이다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 
+
+=== AUDIT [3/20] | mock-2025-09-g1-07 | TIER=Tier 1 | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["CORE_VIS_DIFF:b_table(v2=0->v3=1)", "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2025-09-g1-07 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 주기율표의 일부를 나타낸 것이다.
+[제시자료] [{"kind": "passage", "text": "그림은 주기율표의 일부를 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, A ~ D는 임의의 원소 기호이다.) [2.5점]"}]
+[그림묘사] [fig1] 1주기~3주기와 1족, 2족, 16족, 17족으로 구성된 주기율표의 일부이다. A는 1주기 1족, B는 2주기 16족, C는 3주기 2족, D는 3주기 17족 위치에 배치되어 있다.
+[보기] ["ㄱ. 원소 A ~ D 중 B와 공유 결합을 형성하는 원소는 1가지 이다.", "ㄴ. CD₂에서 음이온은 아르곤(Ar)과 같은 전자 배치를 갖는다.", "ㄷ. 공유하는 전자쌍의 수는 B₂가 D₂보다 작다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄷ", "⑤ ㄴ, ㄷ"]
+[정답] ②
+[해설] A는 수소(H), B는 산소(O), C는 마그네슘(Mg),
+D는 염소(Cl)이다. B와 공유 결합을 형성하는 원소는
+비금속 원소인 A, B, D가 있다. CD2에서 음이온인
+D -의 전자 배치는 3주기 18족인 아르곤(Ar)과
+같다. 공유하는 전자쌍의 수는 B2가 2, D2가 1이다.
+
+=== AUDIT [4/20] | mock-2025-09-g1-08 | TIER=Tier 1 | BATCH=batch_08 ===
+[AUDIT_TRIGGERS] ["PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_direct_concept)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_text_narrative"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "inquiry_control", "hops": 1}
+### ITEM: mock-2025-09-g1-08 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 알칼리 금속 A의 성질을 알아보는 실험이다.
+이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 알칼리 금속 A의 성질을 알아보는 실험이다.\n[실험 과정]\n(가) 석유 속에 보관된 A를 핀셋으로 꺼내어 유리판 위에 올려놓고 칼로 자르면서 단면을 관찰한다.\n(나) 물이 담긴 비커에 ㉠ [밑줄: 페놀프탈레인 용액을 2~3방울 떨어뜨린] 후, 쌀알 크기의 A 조각을 넣고 반응하는 모습을 관찰한다.\n[실험 결과]\n◦ (가)에서 A 단면의 은백색 광택이 금방 사라졌다.\n◦ (나)에서 A는 물과 격렬하게 반응하고, 수용액의 색이 붉게 변하였다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.0점]"}]
+[보기] ["ㄱ. (가)에서 A는 공기 중의 산소와 반응한다.", "ㄴ. ㉠은 수용액이 염기성인지 확인하기 위한 과정이다.", "ㄷ. A를 석유 속에 보관하면 A가 물, 산소와 접촉하는 것을 막을 수 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] 알칼리 금속은 공기 중에 노출되면 산소와 쉽게
+반응해 은백색 광택이 사라진다. 또한 알칼리
+금속은 물과 격렬하게 반응하여 용액을 염기성으로
+변화시키므로 페놀프탈레인 용액을 넣은 수용액이
+붉게 변한다. 알칼리 금속을 석유 속에 보관하면
+물과 산소로부터의 접촉을 막을 수 있다.
+
+=== AUDIT [5/20] | mock-2026-10-g2-19 | TIER=Tier 1 | BATCH=batch_02 ===
+[AUDIT_TRIGGERS] ["PAT_DROP_CALC(v2=quant_calc->v3=c_pat_entity_matching)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_process_schema", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 3, "cross": 1, "mask": 1.0, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "quant_calc", "hops": 3}
+### ITEM: mock-2026-10-g2-19 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 세포에서 일어나는 유전정보의 흐름을, 표는 일부 코돈이 지정하는 아미노산을 나타낸 것이다. 서로 상보적인 단일 가닥 Ⅰ과 Ⅱ로 구성된 DNA의 각 가닥은 12개의 염기로 구성되어 있다. Ⅱ에서 아데닌(A)의 개수는 3개이고, ㉠은 3개의 염기로 구성되어 있다. 과정 (가)는 번역과 전사 중 하나이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 코돈 이외의 코돈과 돌연변이는 고려하지 않는다.)
+[제시자료] [{"kind": "passage", "text": "그림은 세포에서 일어나는 유전정보의 흐름을, 표는 일부 코돈이 지정하는 아미노산을 나타낸 것이다. 서로 상보적인 단일 가닥 Ⅰ과 Ⅱ로 구성된 DNA의 각 가닥은 12개의 염기로 구성되어 있다. Ⅱ에서 아데닌(A)의 개수는 3개이고, ㉠은 3개의 염기로 구성되어 있다. 과정 (가)는 번역과 전사 중 하나이다.\n[fig1]\n| 코돈 | 아미노산 |\n| --- | --- |\n| UUU, UUC | ▲ |\n| AUG | ◆ |\n| AAA, AAG | □ |\n| GGC | ○ |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 코돈 이외의 코돈과 돌연변이는 고려하지 않는다.) [2.5점]"}]
+[그림묘사] [fig1] DNA는 서로 상보적인 두 가닥 Ⅰ과 Ⅱ로 이루어져 있으며 각 가닥의 염기 서열은 '?'로 가려져 있고 12개의 염기 결합선이 표시되어 있다. DNA에서 화살표가 아래로 이어져 RNA가 나타나며, RNA의 염기 서열은 왼쪽부터 차례대로 'A U G', '[ ㉠ ]', 'U U U', 'G G C'이다. RNA에서 과정 (가)의 화살표를 거쳐 단백질이 생성되며, 단백질은 왼쪽부터 차례대로 '◆ - □ - ▲ - ○'의 순서로 4개의 아미노산이 결합된 사슬로 나타나 있다.
+[보기] ["ㄱ. ㉠은 AAA이다.", "ㄴ. RNA 합성에 사용된 DNA 가닥은 Ⅱ이다.", "ㄷ. 라이보솜에서 (가)가 일어난다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] ㄱ, ㄴ. 서로 상보적인 단일 가닥 Ⅰ과 Ⅱ로 구성된
+DNA의 각 가닥은 12개의 염기로 구성되어 있고 Ⅱ
+에서 아데닌(A)의 개수가 3개이다. ㉠이 AAA이라
+면, Ⅰ과 Ⅱ에서 각각 A의 개수가 4개이다. ㉠이
+AAG이라면, 한 가닥에서는 A의 개수가 3개, 다른
+상보적인 가닥에서는 A의 개수가 4개이므로 A의 개
+수가 3개인 가닥이 Ⅱ, A의 개수가 4개인 다른 상보
+적 가닥이 Ⅰ이다. 따라서 ㉠은 AAG이고, RNA 합성
+에 사용된 DNA 가닥은 Ⅰ이다. Ⅰ과 Ⅱ의 염기서열
+은 다음과 같다.
+ㄷ. 과정 (가)는 RNA에서 단백질을 합성하는 번역이
+며 라이보솜에서 번역이 일어난다.
+
+=== AUDIT [6/20] | mock-2025-06-g1-08 | TIER=Tier 2 | BATCH=batch_09 ===
+[AUDIT_TRIGGERS] ["SEC_VIS_DIFF:b_process_schema(v2=0->v3=1)", "POST_REPAIR:AUTO_MULTI_PANEL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial", "b_process_schema", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": ["AUTO_MULTI_PANEL"]}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2025-06-g1-08 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 빅뱅 이후 초기 우주의 모습을 나타낸 것이다. A는 쿼크가 결합한 시기이고, B는 원자핵과 전자가 결합한 시기이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 빅뱅 이후 초기 우주의 모습을 나타낸 것이다. A는 쿼크가 결합한 시기이고, B는 원자핵과 전자가 결합한 시기이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] 왼쪽 '빅뱅'에서 오른쪽으로 팽창하는 우주 모식도이다. 오른쪽 범례에는 쿼크(어두운 작은 구), 전자(가장 작은 구), 양성자(흰색 구), 중성자(어두운 큰 구)가 표시되어 있다. 빅뱅 직후 영역에는 쿼크와 전자가 흩어져 있고, 시기 A에는 양성자, 중성자, 전자가 흩어져 있다. A와 B 사이 영역에는 양성자와 중성자가 4개씩 뭉친 입자(2개)와 흩어진 양성자, 전자가 있다. 시기 B에는 중심에 양성자 1개 또는 양성자 2개·중성자 2개가 있고 그 주위 궤도에 전자가 도는 원자 모형들이 나타나 있다.
+[보기] ["ㄱ. 우주의 온도는 B에서가 A에서보다 높다.", "ㄴ. A에서 헬륨 원자핵이 만들어졌다.", "ㄷ. B에서 수소 원자와 헬륨 원자가 만들어졌다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] ㄷ. B 에서 수소 원자핵과 헬륨 원자핵이 전자와
+결합하여 수소 원자와 헬륨 원자가 만들어졌다.
+[오답풀이] ㄱ. 우주는 빅뱅 이후 팽창하며 점차 온도가
+낮아졌으므로 우주의 온도는 A 에서가 B 에서보다 높다.
+ㄴ. A 에서 쿼크가 결합하여 수소 원자핵(양성자)과
+중성자가 생성된다.
+
+=== AUDIT [7/20] | mock-2025-10-g1-08 | TIER=Tier 2 | BATCH=batch_02 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)", "HINT_MISS:b_graph"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 0, "mask": 0.5, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2025-10-g1-08 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 원소 A, B와 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 원소 A, B와 별 S의 스펙트럼을 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] 가로축은 파장(nm)으로 400에서 700까지 표시되어 있다. 위에서부터 A, B는 검은 바탕에 밝은 선이 있는 스펙트럼이고, 별 S는 연속적인 회색조 바탕에 검은 선이 있는 스펙트럼이다. A의 밝은 선 4개와 B의 밝은 선 8개의 위치가 모두 별 S의 검은 선 위치와 점선으로 일치하여 대응된다.
+[보기] ["ㄱ. A의 스펙트럼은 흡수 스펙트럼이다.", "ㄴ. 별 S의 대기에 헬륨이 있다.", "ㄷ. 별 S의 중심부에서 수소 핵융합 반응이 일어나면 B의 원자핵이 생성된다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ④
+[해설] A는 수소(H), B는 헬륨(He)이다. ㄱ. A의 스펙
+트럼은 특정 파장의 빛을 방출하여 형성한 방출 스
+펙트럼이다. ㄴ. B의 모든 방출선 위치가 별 S의
+스펙트럼에 나타난 흡수선 위치와 일치하므로 별 S
+의 대기에 헬륨이 있다. ㄷ. 원시별은 중력 수축을
+하며 온도가 점점 높아지다가 중심부의 온도가 약
+1000만K 이상이 되면 수소 핵융합 반응이 일어나
+별로 진화한다. 별 S의 진화 과정 중 중심부에서 수
+소 핵융합 반응이 일어나면 헬륨 원자핵이 생성된다.
+
+=== AUDIT [8/20] | mock-2025-10-g1-23 | TIER=Tier 2 | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=quant_calc)", "HOPS_SHIFT_1(3->2)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table"], "pat": "c_pat_quant_calc", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 3}
+### ITEM: mock-2025-10-g1-23 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "Ⅰ~Ⅲ", "빈칸_물음표"], "calc_cue": true}
+[발문] 다음은 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 반응 전 모든 수용액의 온도는 같다.)
+[제시자료] [{"kind": "passage", "text": "다음은 중화 반응 실험이다.\n[실험 과정]\n(가) HCl 수용액과 NaOH 수용액을 준비한다.\n(나) HCl 수용액을 비커 Ⅰ에 50 mL, 비커 Ⅱ에 60 mL를 넣는다.\n(다) NaOH 수용액을 Ⅰ에 50 mL, Ⅱ에 40 mL를 넣고 혼합 용액의 최고 온도를 각각 측정한다.\n(라) (다)의 Ⅰ, Ⅱ에 BTB 용액을 2 ~ 3방울씩 각각 넣고 혼합 용액의 색을 관찰한다.\n[실험 결과]\n| 비커 | Ⅰ | Ⅱ |\n| --- | --- | --- |\n| (다)의 결과 | 27.7 ℃ | 28.3 ℃ |\n| (라)의 결과 | ㉠ | 파란색 |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 반응 전 모든 수용액의 온도는 같다.) [2.5점]"}]
+[보기] ["ㄱ. ㉠은 노란색이다.", "ㄴ. (다)에서 생성된 물 분자 수는 Ⅱ에서가 Ⅰ에서보다 크다.", "ㄷ. 단위 부피당 전체 이온 수는 HCl 수용액이 NaOH 수용액보다 크다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 산과 염기가 만나 중화 반응이 일어나면, 물이 생성
+되고 열이 발생한다. ㄱ. (라)의 결과 비커 Ⅱ에 들
+어 있는 혼합 용액이 파란색이므로 액성은 염기성이
+다. 비커 Ⅰ에 들어 있는 산과 염기의 양은 Ⅱ에서보
+다 산의 양은 적고, 염기의 양은 많으므로 Ⅰ에 들어
+있는 혼합 용액의 액성은 염기성이다. 따라서 ㉠은
+파란색이다. ㄴ. (다)의 결과 최고 온도가 Ⅱ에서가
+Ⅰ에서보다 높으므로 Ⅱ에서가 Ⅰ에서보다 더 많은
+산의 수소 이온(H +)과 염기의 수산화 이온(OH -)
+이 반응하고, 생성된 물 분자 수도 크다. ㄷ. Ⅰ에서
+같은 부피의 산과 염기가 중화 반응하였을 때, 혼합
+용액의 액성이 염기성이므로 단위 부피당 전체 이온
+수는 NaOH 수용액이 HCl 수용액보다 크다.
+
+=== AUDIT [9/20] | mock-2026-06-g2-18 | TIER=Tier 2 | BATCH=batch_01 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)", "HOPS_SHIFT_1(2->3)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_process_schema"], "pat": "c_pat_entity_matching", "hops": 3, "cross": 0, "mask": 1.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-06-g2-18 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "A/B/C_or_X/Y/Z", "Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 세포에서 일어나는 유전 정보의 흐름을 나타낸 것이다. Ⅰ과 Ⅱ는 하나의 DNA를 구성하는 각 가닥이며, (가)와 (나)는 각각 번역과 전사 중 하나이다. ㉠, ㉡, ㉢은 아데닌(A), 유라실(U), 타이민(T)을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 돌연변이는 고려하지 않는다.)
+[제시자료] [{"kind": "passage", "text": "그림은 세포에서 일어나는 유전 정보의 흐름을 나타낸 것이다. Ⅰ과 Ⅱ는 하나의 DNA를 구성하는 각 가닥이며, (가)와 (나)는 각각 번역과 전사 중 하나이다. ㉠, ㉡, ㉢은 아데닌(A), 유라실(U), 타이민(T)을 순서 없이 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 돌연변이는 고려하지 않는다.) [2.5점]"}]
+[그림묘사] [fig1] DNA 두 가닥 Ⅰ과 Ⅱ가 위아래로 마주 보며 각각 9개의 염기를 가진다. 왼쪽부터 Ⅰ의 염기는 ㉡, ㉠, ?, C, C, ?, ?, ㉠, ?이고, Ⅱ의 염기는 ?, ?, G, ?, G, C, ?, ?, ?이다. DNA에서 아래쪽 RNA로 향하는 화살표 (가)가 있고, RNA는 왼쪽부터 ㉠, ?, G, ?, ?, C, ㉢, ?, ㉠의 9개 염기를 가진다. RNA에서 아래쪽 단백질로 향하는 화살표 (나)가 있으며, 단백질은 마름모, 사각형, 원 모양의 도형이 선으로 연결된 형태로 나타난다.
+[보기] ["ㄱ. ㉠은 타이민(T)이다.", "ㄴ. (가)에 이용된 DNA 가닥은 Ⅱ이다.", "ㄷ. (나)는 라이보솜에서 일어난다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] (가)는 전사, (나)는 번역이다. ㉠은 아데닌(A), ㉡은
+타이민(T), ㉢은 유라실(U)이다.
+ㄷ. (나)는 라이보솜에서 일어난다.
+[오답풀이] ㄱ. ㉠은 아데닌(A)이다.
+ㄴ. (가)에 이용된 DNA 가닥은 Ⅰ이다.
+
+=== AUDIT [10/20] | mock-2026-09-g2-15 | TIER=Tier 2 | BATCH=batch_05 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)", "HOPS_SHIFT_1(2->3)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_process_schema", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 3, "cross": 1, "mask": 1.0, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-09-g2-15 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 유전정보의 흐름에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 돌연변이는 고려하지 않는다.)
+[제시자료] [{"kind": "passage", "text": "다음은 유전정보의 흐름에 대한 자료이다.\n\n◦ 그림은 세포에서 일어나는 단백질합성 과정을 나타낸 것이다. Ⅰ과 Ⅱ는 각각 번역과 전사 중 하나이다.\n[fig1]\n◦ 표는 (가)와 (나)를 구성하는 모든 아미노산의 종류를 순서 없이 나타낸 것이다.\n| 구분 | 아미노산의 종류 |\n| --- | --- |\n| (가) | △, □ |\n| (나) | ○, ☆, △ |\n\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 돌연변이는 고려하지 않는다.) [2.5점]"}]
+[그림묘사] [fig1] 위에서 아래로 DNA →(Ⅰ) RNA →(Ⅱ) 단백질로 이어지는 흐름도이다. DNA 가닥 위쪽 염기 서열은 왼쪽부터 'G ㉠ G ㉠ G ㉠ G ㉠ G ㉠ ㉠ G ㉠ G ㉠ G G ㉠' 순으로 18개 염기가 나열되어 있고, 아래쪽 상보적 가닥 전체는 '?'로 가려져 있다. RNA 가닥의 염기 서열은 왼쪽부터 3개씩 묶여 'CUC', 'UCU', 'CUC', 'UUC', 'UCU', 'CCU' 순으로 총 18개 염기가 나열되어 있다. 각 3염기 묶음에서 아래쪽 단백질의 아미노산('?')으로 화살표가 연결되어 총 6개의 아미노산이 결합되어 있으며, 왼쪽 3개의 아미노산은 (가), 오른쪽 3개의 아미노산은 (나)로 묶여 있다.
+[보기] ["ㄱ. ㉠에 해당하는 염기는 타이민(T)이다.", "ㄴ. Ⅱ는 라이보솜에서 일어난다.", "ㄷ. 코돈 CUC는 아미노산 ‘△’를 지정한다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 염기서열이 표시되어 있는 DNA 가닥이 주형
+가닥이므로, ㉠은 아데닌(A)이다. Ⅱ는 번역이고
+라이보솜에서 일어난다. CUC는 (가)에만 존재하
+므로 아미노산 ‘□’를 지정한다.
+
+=== AUDIT [11/20] | kice-2028-sample-13 | TIER=Tier 2 | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph", "b_model_spatial", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: kice-2028-sample-13 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 별 S와 원소 ㉠, ㉡의 스펙트럼을 나타낸 것이다.
+[제시자료] [{"kind": "passage", "text": "그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 별 S와\n원소 ㉠, ㉡의 스펙트럼을 나타낸 것이다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른\n것은? [1.5점]"}]
+[그림묘사] [fig1] 그림 (가)는 원형 그래프로 ㉠ 74%, ㉡ 24%, 기타 2%로 구성되어 있다.
+[fig2] 그림 (나)는 가로축 '파장(nm)'이 400에서 700까지 표시된 스펙트럼 비교 그림으로, 위에서부터 '별 S', '㉠', '㉡'이 나란히 배치되어 있다. '별 S'는 밝은 회색 배경에 여러 개의 검은색 흡수선이 있고, '㉠'은 검은색 배경에 4개의 흰색 방출선, '㉡'은 검은색 배경에 6개의 흰색 방출선이 있다. '별 S'의 흡수선 위치에는 '㉠'과 '㉡'의 방출선 위치와 일치하는 선들 외에 추가적인 검은 선들도 포함되어 있다.
+[보기] ["ㄱ. ㉠ 원자는 빅뱅 이후 약 38만 년이 지난 뒤 형성되었다.", "ㄴ. 우주를 구성하는 ㉡의 대부분은 별 내부의 핵융합 반응으로 만들어졌다.", "ㄷ. S의 대기는 ㉠과 ㉡으로만 구성되어 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄴ", "⑤ ㄱ, ㄷ"]
+[정답] ①
+[해설] 
+
+=== AUDIT [12/20] | mock-2025-06-g1-13 | TIER=Tier 2 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["CROSS_BATCH_EDGE(batch_04:v2_syn=0,v3_cross=1)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 1, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2025-06-g1-13 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 5, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 원소 X에 대한 자료이다. X의 전자 배치를 원자 모형으로 나타낸 것으로 가장 적절한 것은? (단, X는 임의의 원소 기호이다.)
+[제시자료] [{"kind": "passage", "text": "다음은 원소 X에 대한 자료이다.\n◦ X는 3주기 원소이다.\n◦ 고체 X는 물과 격렬히 반응한다.\n◦ 고체 XCl에서 X⁺과 Cl⁻은 정전기적 인력으로 결합하고 있다.\nX의 전자 배치를 원자 모형으로 나타낸 것으로 가장 적절한 것은? (단, X는 임의의 원소 기호이다.) [2점]"}]
+[그림묘사] [fig1] 중심의 원자핵을 둘러싼 2개의 동심원 궤도에 안쪽부터 2개, 1개의 검은 점(전자)이 배치된 원자 모형이다.
+[fig2] 중심의 원자핵을 둘러싼 3개의 동심원 궤도에 안쪽부터 2개, 8개, 1개의 검은 점(전자)이 배치된 원자 모형이다.
+[fig3] 중심의 원자핵을 둘러싼 3개의 동심원 궤도에 안쪽부터 2개, 8개, 2개의 검은 점(전자)이 배치된 원자 모형이다.
+[fig4] 중심의 원자핵을 둘러싼 3개의 동심원 궤도에 안쪽부터 2개, 8개, 7개의 검은 점(전자)이 배치된 원자 모형이다.
+[fig5] 중심의 원자핵을 둘러싼 4개의 동심원 궤도에 안쪽부터 2개, 8개, 8개, 1개의 검은 점(전자)이 배치된 원자 모형이다.
+[선지] ["① [fig1]", "② [fig2]", "③ [fig3]", "④ [fig4]", "⑤ [fig5]"]
+[정답] ②
+[해설] 원소 X 는 3주기 원소 중 고체 상태에서 물과 격렬히
+반응하며, 이온 결합 물질에서 X +으로 존재하는
+알칼리 금속인 나트륨(Na)이다.
+
+=== AUDIT [13/20] | mock-2026-03-g2-03 | TIER=Tier 2 | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["SEC_VIS_DIFF:b_photo_illust(v2=1->v3=0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_text_narrative"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2026-03-g2-03 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": false, "dialogue_cue": true, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 라면 봉지에 표시된 조리법과 라면을 끓이기 위해 사용하는 물의 양에 대한 학생 A와 B의 대화이다.
+이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 라면 봉지에 표시된 조리법과 라면을 끓이기 위해 사용하는 물의 양에 대한 학생 A와 B의 대화이다.\n[fig1]\n학생 A: 나는 싱겁게 먹고 싶어서 눈금이 있는 계량컵으로 물의 ㉠ [밑줄: 부피]를 측정하여 600 mL가 되게 하였어.\n조리법: 끓는 물 550 mL에 분말스프와 면을 넣은 후, ㉡ [밑줄: 4분] 동안 더 끓입니다.\n학생 B: 나는 조리법에 나온 대로 550 mL의 물을 넣기 위해 눈으로 물의 양을 가늠하였어.\n이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] 왼쪽에는 학생 A의 말풍선('나는 싱겁게 먹고 싶어서 눈금이 있는 계량컵으로 물의 ㉠ 부피를 측정하여 600 mL가 되게 하였어.'), 가운데에는 '조리법' 상자('끓는 물 550 mL에 분말스프와 면을 넣은 후, ㉡ 4분 동안 더 끓입니다.' 문구와 끓는 냄비에 면과 분말스프를 넣는 삽화), 오른쪽에는 학생 B의 말풍선('나는 조리법에 나온 대로 550 mL의 물을 넣기 위해 눈으로 물의 양을 가늠하였어.')이 배치되어 있다.
+[보기] ["ㄱ. ㉠은 기본량으로부터 유도된 양에 해당한다.", "ㄴ. ㉡에서 ‘분’은 시간의 국제단위계(SI) 기본 단위이다.", "ㄷ. B는 물의 양을 어림하였다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] ㄱ. 부피는 기본량인 길이로부터 유도된 물리량이다.
+ㄷ. B는 측정 도구를 사용하지 않고 물의 양을 대략
+가늠하였으므로 물의 양을 어림하였다.
+[오답풀이] ㄴ. 시간의 국제단위계(SI) 기본 단위는
+‘초(s)’이다.
+
+=== AUDIT [14/20] | mock-2026-09-g2-05 | TIER=Tier 2 | BATCH=batch_05 ===
+[AUDIT_TRIGGERS] ["CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_photo_illust", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2026-09-g2-05 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 학생 A, B, C가 교실의 점 p와 q 사이의 거리 L을 측정하는 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 학생 A, B, C가 교실의 점 p와 q 사이의 거리 L을 측정하는 탐구 활동이다.\n◦ 학생 A, B, C가 다음의 탐구 과정을 개별적으로 수행한다.\n[fig1]\n[탐구 과정]\n(가) 자신의 보폭을 cm 단위의 줄자로 측정한다.\n(나) 자신의 보폭과 비교하여 L을 추정한다.\n(다) 최대한 일정한 보폭으로 걸어서 L을 측정한다.\n(라) 측정값이 화면에 숫자로 표시되는 레이저 길이 측정기로 L을 측정한다.\n\n[탐구 결과]\n| 구분 | (가) | (나) | (다) | (라) |\n| --- | --- | --- | --- | --- |\n| 학생 A | 65.0cm | 7.2m | 780.0cm | 7502.1mm |\n| 학생 B | 70.0cm | 8.0m | 770.0cm | 7502.1mm |\n| 학생 C | 75.0cm | 6.5m | 750.0cm | 7502.1mm |\n\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] 교실 정면 칠판 아래 바닥의 왼쪽 점 p와 오른쪽 점 q 사이의 거리가 양방향 화살표와 함께 L로 표시되어 있다.
+[보기] ["ㄱ. 과정 (나)는 어림에 해당한다.", "ㄴ. 레이저 길이 측정기의 센서에서 아날로그 형태의 신호가 전기 신호로 변환된다.", "ㄷ. 과정 (라)는 과정 (다)보다 길이를 더 정확하게 측정하는 방법이다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] 측정 경험을 바탕으로 양을 추정하는 것은 어림
+이다. 레이저 길이 측정기는 빛 신호를 전기 신호로
+변환하여 디지털 정보로 나타내며, (라)는 (다)보다
+길이를 더 정확하게 측정하는 방법이다.
+
+=== AUDIT [15/20] | mock-2026-10-g2-15 | TIER=Tier 2 | BATCH=batch_08 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=causal_mech)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-10-g2-15 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": true}
+[발문] 그림과 같이 서로 다른 높이에 있던 물체 A, B, C가 각각 경로를 따라 운동하여 수평면에 동시에 도달한다. A와 B는 수평 방향으로 던졌고 C는 가만히 놓았다. A의 수평 방향 이동 거리와 B의 수평 방향 이동 거리는 같다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 물체의 크기와 공기 저항은 무시한다.)
+[제시자료] [{"kind": "passage", "text": "그림과 같이 서로 다른 높이에 있던 물체 A, B, C가 각각 경로를 따라 운동하여 수평면에 동시에 도달한다. A와 B는 수평 방향으로 던졌고 C는 가만히 놓았다. A의 수평 방향 이동 거리와 B의 수평 방향 이동 거리는 같다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 물체의 크기와 공기 저항은 무시한다.) [2.5점]"}]
+[그림묘사] [fig1] 같은 연직선 위 서로 다른 높이에 가장 위 A, 중간 B, 가장 아래 C가 놓여 있다. A는 왼쪽 수평 방향 화살표와 함께 포물선 점선 경로를 따라 왼쪽 수평면에 도달하고, B는 오른쪽 수평 방향 화살표와 함께 포물선 점선 경로를 따라 오른쪽 수평면에 도달하며, C는 아래쪽 화살표와 함께 연직선 점선을 따라 수직(직각 표시)으로 수평면에 도달한다. 수평면 아래에는 C가 도달한 지점을 기준으로 왼쪽 A의 도달 지점까지 'A의 수평 방향 이동 거리', 오른쪽 B의 도달 지점까지 'B의 수평 방향 이동 거리'가 표시되어 있다.
+[보기] ["ㄱ. A와 C에 작용하는 중력의 방향은 같다.", "ㄴ. C를 놓기 전에 B를 던졌다.", "ㄷ. 수평면에 도달하는 순간 수평 방향의 속력은 B가 A보다 크다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] ㄱ. 수평으로 던진 물체와 가만히 놓은 물체에는 연
+직 아래 방향으로 중력이 작용한다. 따라서 물체 A
+와 C에 작용하는 중력의 방향은 같다. ㄴ. 물체 B가
+C보다 높은 위치에서 운동을 시작하였으므로 수평면
+에 도달할 때까지 운동 시간은 B가 C보다 크다. B와
+C는 수평면에 동시에 도달하였으므로 C를 놓기 전에
+B를 던졌다. ㄷ. 물체에 수평 방향으로 작용하는 힘
+은 없으므로 물체의 수평 방향 속력은 운동하는 동
+안 일정하다. 따라서 수평 방향 이동 거리는 운동 시
+간과 수평 방향의 속력의 곱과 같다. A가 B보다 높
+은 위치에서 운동을 시작하였으므로 수평면에 도달
+할 때까지 운동 시간은 A가 B보다 크다. A의 수평
+방향 이동 거리와 B의 수평 방향 이동 거리는 같고,
+운동 시간은 A가 B보다 크므로 수평면에 도달하는
+순간 수평 방향의 속력은 B가 A보다 크다.
+
+=== AUDIT [16/20] | mock-2026-06-g2-01 | TIER=Tier 3 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["HINT_MISS:b_graph"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-3", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2026-06-g2-01 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["ⓐⓑⓒ", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 원소 ⓐ에 대한 자료이다. 원소 ⓐ는?
+[제시자료] [{"kind": "passage", "text": "다음은 원소 ⓐ에 대한 자료이다.\n◦ ⓐ는 3주기 원소로 산소와 결합하여 규산염 사면체를 형성한다.\n[fig1]\n원소 ⓐ는? [1.5점]"}]
+[그림묘사] [fig1] '규산염 사면체의 구조' 모형으로, 중심에 검은색 구 ⓐ가 있고 사면체의 네 꼭짓점 위치에 흰색 구 '산소' 4개가 각각 막대로 결합되어 있다.
+[선지] ["① 규소", "② 붕소", "③ 수소", "④ 염소", "⑤ 질소"]
+[정답] ①
+[해설] 규산염 사면체는 규소와 산소가 결합하여 형성된다.
+
+=== AUDIT [17/20] | mock-2025-09-g1-11 | TIER=Tier 3 | BATCH=batch_02 ===
+[AUDIT_TRIGGERS] ["MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2025-09-g1-11 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 판의 경계에 위치한 지역 A, B와 주변 판의 이동 방향을 나타낸 것이다.
+이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 판의 경계에 위치한 지역 A, B와 주변 판의 이동 방향을 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.0점]"}]
+[그림묘사] [fig1] 해양판과 맨틀의 단면 및 판의 이동 방향(흰색 화살표)을 나타낸 모식도이다. 그림 오른쪽 아래에는 '마그마의 상승'이 틈 사이로 솟아오르며 양쪽 판이 서로 반대 방향으로 갈라지고, 왼쪽 위 A는 양쪽 판이 서로 멀어지는 경계 위에 표시되어 있다. B는 서로 반대 방향으로 어긋나며 이동하는 두 판 사이의 경계 위에 표시되어 있다.
+[보기] ["ㄱ. A에서는 판의 소멸이 일어난다.", "ㄴ. B에서는 해령이 발달한다.", "ㄷ. 화산 활동은 A에서가 B에서보다 활발하다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] A는 발산형 경계로, 판이 생성되고 해령이 발달
+한다. B는 보존형 경계로, 변환 단층이 발달한다.
+화산 활동은 보존형 경계보다 발산형 경계에서
+더 활발하다.
+
+=== AUDIT [18/20] | mock-2025-09-g1-09 | TIER=Tier 3 | BATCH=batch_09 ===
+[AUDIT_TRIGGERS] ["HOPS_SHIFT_1(2->1)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2025-09-g1-09 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 중심부에서 핵융합 반응이 끝난 직후 별 (가)와 (나)의 내부 구조를 나타낸 것이다.
+이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 중심부에서 핵융합 반응이 끝난 직후 별 (가)와 (나)의 내부 구조를 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.0점]"}]
+[그림묘사] [fig1] 별 (가)와 (나)의 3차원 구형 단면도이다. (가)는 바깥쪽부터 수소, 헬륨, 중심부 탄소의 3개 층으로 이루어져 있고, (나)는 (가)보다 크기가 크며 바깥쪽부터 수소, 헬륨, 탄소, 산소, 규소, 중심부 철의 6개 층으로 이루어져 있다.
+[보기] ["ㄱ. 중심부의 온도는 (가)가 (나)보다 높다.", "ㄴ. (가)는 진화 과정에서 초신성 폭발을 거친다.", "ㄷ. (나)의 중심부로 갈수록 무거운 원소로 이루어진 층이 분포한다."]
+[선지] ["① ㄴ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄱ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 철은 탄소보다 높은 온도에서 핵융합 반응에 의해
+생성되므로, 별의 중심부 온도는 (나)가 (가)보다
+높다. 진화 과정에서 초신성 폭발을 거치는 것은
+질량이 큰 (나)이다. (나)의 중심부로 갈수록 무거
+운 원소로 이루어진 층이 분포한다.
+
+=== AUDIT [19/20] | kice-2028-draft-04 | TIER=Clean | BATCH=batch_02 ===
+[AUDIT_TRIGGERS] ["CLEAN_NEGATIVE_CONTROL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_exp_setup", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 1, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: kice-2028-draft-04 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": true, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": [], "calc_cue": false}
+[발문] 다음은 자석이 코일을 통과하는 과정에서 유도되는 전류를 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "[실험 과정]\n[fig1]\n(가) 그림과 같이 코일에 검류계를 연결한다.\n(나) 자석의 N극을 아래로 하고, 코일로부터 높이 h에서 코일의 중심축을 따라 자석을 가만히 놓는다. (p점은 코일 위쪽 진입 직전, q점은 코일 아래쪽 통과 직후 위치)\n(다) 자석의 N극이 p점을 지나는 순간 검류계 바늘이 움직이는 방향을 관찰한다.\n(라) 자석의 S극이 q점을 지나는 순간 검류계 바늘이 움직이는 방향을 관찰한다.\n[실험 결과]\n(다)의 결과: [fig2] (검류계 바늘이 (+) 방향으로 약 7~8눈금 움직임)"}]
+[그림묘사] [fig1] 실험 장치도: 스탠드 집게에 고정된 원통형 코일이 검류계와 도선으로 연결되어 있다. 코일 중심축을 따라 위에서 아래로 점선이 그어져 있으며, 코일 위쪽 높이 h 위치에 S극이 위, N극이 아래인 자석이 놓여 있다. 코일 입구 바로 위 중심축에 p점, 코일 아래쪽 중심축에 q점이 표시되어 있다.
+[fig2] (다)의 결과 검류계 눈금판: 중앙 0을 기준으로 왼쪽에 '-', 10, 20, 30 눈금, 오른쪽에 '+', 10, 20, 30 눈금이 있는 검류계 눈금판이며, 바늘이 0에서 오른쪽('+' 방향)으로 치우쳐 10 눈금 직전을 가리키고 있다.
+[보기] ["ㄱ. 자석이 코일을 통과하는 과정에서 역학적 에너지 일부가 전기 에너지로 전환된다.", "ㄴ. h가 클수록 (다)에서 검류계 바늘이 (+) 방향으로 더 많이 움직인다.", "ㄷ. (라)에서 검류계 바늘은 (+) 방향으로 움직인다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] 
+
+=== AUDIT [20/20] | kice-2028-sample-18 | TIER=Clean | BATCH=batch_09 ===
+[AUDIT_TRIGGERS] ["CLEAN_NEGATIVE_CONTROL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph", "b_exp_setup", "b_multi_panel"], "pat": "c_pat_data_trend", "hops": 2, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-4,CHK-5", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: kice-2028-sample-18 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": true}
+[발문] 그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 나타낸 것으로, 각각의 그래프와 시간 축이 이루는 면적은 서로 같다.
+[제시자료] [{"kind": "passage", "text": "그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 나타낸 것으로, 각각의 그래프와 시간 축이 이루는 면적은 서로 같다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] (가)는 '레일' 위에 놓인 '마네킹'(내부에 '힘 센서' 표시)이 오른쪽의 '벽'을 향해 속력 'v₀'으로 이동하는 장치도이다.
+[fig2] (나)는 가로축이 '시간'(원점 '0', 눈금 't₁' 표시), 세로축이 '힘의 크기'인 그래프이다. 원점 이후 구간에 세 곡선 A, B(점선), C가 모두 0에서 증가했다가 0으로 감소하는 종 모양으로 그려져 있다. 최댓값(높이)은 A가 가장 크고 B, C 순으로 작으며, B의 최댓값 위치가 시간 't₁'에 해당한다. 곡선이 시간축 위에서 차지하는 폭(시작부터 끝까지의 시간)은 A가 가장 좁고 B, C 순으로 넓다.
+[보기] ["ㄱ. (마네킹이 받은 충격량)/(충돌 시간)의 크기가 가장 작은 경우는 A를 이용한 충돌 실험이다.", "ㄴ. B를 이용한 충돌 실험에서, 마네킹의 운동량의 크기는 시간 t₁일 때 가장 크다.", "ㄷ. 머리에 가해지는 충격을 줄이는 데에는 C가 A보다 효과적이다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 

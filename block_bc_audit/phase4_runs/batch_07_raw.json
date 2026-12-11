@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "batch": "batch_07",
+    "prompt_id": "E4_A_Phase4",
+    "count": 23
+  },
+  "items": [
+    {
+      "id": "kice-2028-sample-13",
+      "chk": "OK",
+      "b_tags": [
+        "b_graph",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2025-06-g1-03",
+      "chk": "OK",
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "chk": "OK",
+      "b_tags": [
+        "b_table",
+        "b_model_spatial",
+        "b_text_narrative",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 3,
+      "cross": 1,
+      "mask": 1.0
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "chk": "OK",
+      "b_tags": [
+        "b_table"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2025-09-g1-16",
+      "chk": "OK",
+      "b_tags": [
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    },
+    {
+      "id": "mock-2025-10-g1-02",
+      "chk": "OK",
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "chk": "OK",
+      "b_tags": [
+        "b_table",
+        "b_exp_setup",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "chk": "OK",
+      "b_tags": [
+        "b_table"
+      ],
+      "pat": "c_pat_quant_calc",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-03-g2-08",
+      "chk": "OK",
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "pat": "c_pat_causal_mech",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-03-g2-20",
+      "chk": "FIXED:CHK-6(INV-3)",
+      "b_tags": [
+        "b_exp_setup",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-06-g1-09",
+      "chk": "OK",
+      "b_tags": [
+        "b_process_schema"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    },
+    {
+      "id": "mock-2026-06-g1-20",
+      "chk": "FIXED:CHK-6(INV-3)",
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-06-g2-04",
+      "chk": "OK",
+      "b_tags": [
+        "b_photo_illust"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    },
+    {
+      "id": "mock-2026-06-g2-14",
+      "chk": "OK",
+      "b_tags": [
+        "b_table",
+        "b_exp_setup",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_data_trend",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "chk": "OK",
+      "b_tags": [
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_data_trend",
+      "hops": 2,
+      "cross": 1,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-09-g1-10",
+      "chk": "OK",
+      "b_tags": [
+        "b_table",
+        "b_exp_setup",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 1.0
+    },
+    {
+      "id": "mock-2026-09-g1-22",
+      "chk": "OK",
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 1.0
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "chk": "OK",
+      "b_tags": [
+        "b_table",
+        "b_text_narrative",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 1,
+      "mask": 1.0
+    },
+    {
+      "id": "mock-2026-09-g2-18",
+      "chk": "OK",
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-10-g1-04",
+      "chk": "OK",
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    },
+    {
+      "id": "mock-2026-10-g1-17",
+      "chk": "OK",
+      "b_tags": [
+        "b_table"
+      ],
+      "pat": "c_pat_inquiry_design",
+      "hops": 2,
+      "cross": 0,
+      "mask": 1.0
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "chk": "OK",
+      "b_tags": [
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "pat": "c_pat_entity_matching",
+      "hops": 2,
+      "cross": 0,
+      "mask": 0.5
+    },
+    {
+      "id": "mock-2026-10-g2-14",
+      "chk": "OK",
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "pat": "c_pat_direct_concept",
+      "hops": 1,
+      "cross": 0,
+      "mask": 0.0
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "eval_batch": "eval_batch_02",
+    "count": 20
+  },
+  "items": [
+    {
+      "id": "mock-2026-10-g1-24",
+      "verdict": "ERROR",
+      "diff_dims": [
+        "b_tags",
+        "cross"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "제시된 (가)·(나)는 위도·경도 기반 태평양 표층 등수온선 분포 지도이므로 b_graph 없이 b_model_spatial로 분류해야 하며, 발문에서 (가)=평상시·(나)=엘니뇨를 순서대로 명시해 패널 간 조작적 연결(cross=1)이 불필요하다."
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "부품 표와 DNA 이중나선 모형(단순 예시)에서 상보적 염기쌍 제한 개수(A-T 15쌍, C-G 13쌍)로 최대 뉴클레오타이드 수(56개)를 산출하는 2홉 정량 계산 문항으로 모든 차원이 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "텍스트 지문에서 속력 공식과 시간 단위 환산(60km/h로 10km 통과=10분)을 적용해 단일 빈칸 ㉠의 과속 기준을 판정하는 2홉 정량 계산 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "실험 장치도와 결과표가 병렬 제시되나 가설 검증·변인 통제 선지 없이 효소의 활성화에너지 감소·산소 생성·재사용 메커니즘을 해석하는 2홉 인과 추론 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g1-24",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_process_schema"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "지질 시대 주요 사건이 표시된 단일 시간축 도식에서 각 생물 출현·번성 시기와 판게아 대멸종을 교과 개념과 1단계 직접 대조하는 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2025-06-g1-19",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_photo_illust"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "태양 전지판 외형 삽화에 ㉠ 태양 전지·㉡ 구리 도선·㉢ 전선 피복 명칭이 모두 공개되어 도체·반도체·부도체 성질을 1단계로 확인하는 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2025-10-g1-15",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_graph"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "단일 분포 곡선 그래프에서 털색 개체수 정점이 a₁에서 a₂로 이동한 변화를 자연선택에 의한 생존 유리성 메커니즘으로 해석하는 2홉 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_inquiry_design",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "실험 장치도와 탐구 결과표를 바탕으로 명시적 [가설]의 타당성(단일 빈칸 ㉠)을 검증하고 용해 열출입을 해석하는 2홉 탐구 설계 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g1-01",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_photo_illust"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "그네와 지구 그림([fig1]·[fig2])이 단일 표의 셀 내부에 삽입된 소형 삽화이므로 명세 기준상 단일 패널로 보아 b_multi_panel을 제외해야 한다."
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_graph",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 0.5
+      },
+      "reason": "엘니뇨→강수량 증가 조건 텍스트와 핀치 부리 크기 분포 그래프를 조작적으로 연결해 3단계 인과 연쇄로 ㉠/㉡ 씨앗을 판별하는 문항으로 모든 차원이 정확하다."
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "단일 판 경계 모형에서 화살표 속도 차로 경계 ㉠(발산형)·㉡(수렴형)을 판별하고 맨틀 상승·상대 운동·섭입 지형을 해석하는 2홉 인과 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "자료 조건(A=3개)·DNA 서열 모형·숫자 대응표·결합 규칙을 연결해 ㉠/㉡, ⓐ, 결과표 ?를 다층 연쇄 매칭하는 3홉 문항으로 모든 차원이 정확하다."
+    },
+    {
+      "id": "mock-2026-06-g1-02",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "달과 세슘 원자의 크기·주기 정의가 공개된 단일 표에서 공간 규모·관측 도구·시간 측정 정밀도를 1단계로 직접 확인하는 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "녹말 분해 경로 조건과 첨가 물질표·검출 결과표를 교차 연결해 A/B와 결과표 결측치(?)를 특정하는 2홉 개체 매칭 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-10-g2-22",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_graph",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "세포막 모식도(가)의 인지질 직접 확산 방향과 농도 막대그래프(나)를 연결해 단순 확산 메커니즘으로 A와 Ⅰ/Ⅱ를 동시 판별하는 2홉 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "[실험 과정]과 단일 [실험 결과] 표 셀 내부의 적혈구 모형([fig1]~[fig3]) 조합은 명세 기준상 단일 패널이므로 b_multi_panel을 제외해야 한다."
+    },
+    {
+      "id": "mock-2026-10-g1-08",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "단일 그림([fig1]) 안에 지구 궤적 모형과 과학자 말풍선 설명이 통합 제시된 경우이므로 독립 다중 패널(b_multi_panel)을 제외하는 것이 타당하다."
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "단일 분류표에서 순서 없이 숨겨진 ㉠/㉡을 도체(구리)·부도체(고무)로 1:1 매칭한 뒤 전기적 성질을 판정하는 2홉 문항으로 정확하다."
+    },
+    {
+      "id": "kice-2028-draft-12",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_graph",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "실시간 기상 수치표와 4개 꺾은선 그래프(A~D)를 연결해 이슬점·절대 습도 그래프를 특정하고 양의 상관 경향성(㉡=상승)을 판독하는 2홉 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2025-06-g1-03",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "길이 측정 사례 지문 (가)~(다)에서 빛의 속력 활용, 공간 규모 대소, 정밀 시간 측정 필요성을 교과 개념과 1단계 직접 대조하는 문항으로 정확하다."
+    }
+  ]
+}

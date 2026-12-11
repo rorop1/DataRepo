@@ -1,0 +1,372 @@
+=== AUDIT [1/20] | mock-2026-10-g1-24 | TIER=Tier 1 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["CORE_VIS_DIFF:b_graph(v2=0->v3=1)", "DATA_TREND_MIGR(->v3=causal_mech)", "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph", "b_model_spatial", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 1, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-10-g1-24 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 서로 다른 시기에 관측된 태평양 적도 부근 해역의 표층 수온을 나타낸 것이다. (가)와 (나)는 각각 평상시와 엘니뇨 시기이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 서로 다른 시기에 관측된 태평양 적도 부근 해역의 표층 수온을 나타낸 것이다. (가)와 (나)는 각각 평상시와 엘니뇨 시기이다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] 가로축 120°E~180°~120°W~60°W, 세로축 20°S~0°~20°N인 태평양 적도 부근의 표층 수온(°C) 등수온선 분포도 (가)이다. 오른쪽 범례는 18°C 미만(가장 밝은 색)부터 28°C 이상(가장 어두운 색)까지 2°C 간격의 명암으로 구분되며, 0°(적도) 선상의 서쪽에 지점 A, 동쪽에 지점 B가 표시되어 있다. A 부근이 28°C 이상으로 어둡고 B 부근은 22~24°C로 비교적 밝다.
+[fig2] (가)와 동일한 축과 범례, 지점 A·B가 표시된 태평양 적도 부근의 표층 수온(°C) 등수온선 분포도 (나)이다. 어두운 고수온역(26~28°C 이상)이 동쪽으로 넓게 확장되어 B 부근도 (가)보다 어둡다.
+[보기] ["ㄱ. (가)일 때 표층 수온은 A 해역이 B 해역보다 높다.", "ㄴ. 무역풍의 세기는 (가)일 때가 (나)일 때보다 약하다.", "ㄷ. 동태평양 적도 부근 해역에서 심층으로부터 표층으로 상승하는 차가운 해수의 양은 (가)일 때가 (나)일 때보다 적다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] ㄱ. 태평양 적도 부근 해역의 표층 수온 분포 자료로
+보아 평상시일 때 A 해역의 표층 수온값은 28℃보다
+높고, B 해역의 표층 수온값은 20℃와 22℃ 사잇값
+이다. 따라서 평상시일 때 표층 수온은 A 해역이 B
+해역보다 높다. ㄴ, ㄷ. 엘니뇨 시기일 때는 평상시일
+때보다 태평양 적도 부근 해역에서 부는 무역풍의
+세기가 약해져 동태평양 적도 부근 해역에서 서쪽으
+로 이동하는 따뜻한 표층 해수의 양이 감소한다. 따
+라서 동태평양 적도 부근 해역에서 심층으로부터 표
+층으로 상승하는 차가운 해수의 양은 평상시일 때가
+엘니뇨 시기일 때보다 많다.
+
+=== AUDIT [2/20] | kice-2028-sample-19 | TIER=Tier 1 | BATCH=batch_01 ===
+[AUDIT_TRIGGERS] ["KICE_PRIORITY(h=3->2,rep=0)", "HOPS_SHIFT_1(3->2)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_model_spatial", "b_multi_panel"], "pat": "c_pat_quant_calc", "hops": 2, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-5", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "quant_calc", "hops": 3}
+### ITEM: kice-2028-sample-19 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 표는 이중나선구조 DNA의 모형을 만들기 위해 준비한 당, 인산, 염기, 결합선 부품 각각의 개수를, 그림은 완성된 DNA 모형 X를 나타낸 것이다. X는 표의 부품으로 만들 수 있는 정상적인 이중나선구조 DNA 모형 중 뉴클레오타이드의 수가 가장 많은 모형이다.
+[제시자료] [{"kind": "passage", "text": "표는 이중나선구조 DNA의 모형을 만들기 위해 준비한 당,\n인산, 염기, 결합선 부품 각각의 개수를, 그림은 완성된 DNA\n모형 X를 나타낸 것이다. X는 표의 부품으로 만들 수 있는 정상적인\n이중나선구조 DNA 모형 중 뉴클레오타이드의 수가 가장 많은\n모형이다.\n[fig1]\n[fig2]\n부품 개수\n당 63\n인산 58\n아데닌(A) 15\n사이토신(C) 13\n염기\n구아닌(G) 25\n타이민(T) 20\n결합선 500\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른\n것은? [2점]"}]
+[그림묘사] [fig1] 왼쪽 표는 '부품'과 '개수' 열로 구성되어 있다. 오각형 모양의 '당'은 63개, 원 모양의 '인산'은 58개, '염기'는 '아데닌(A)' 15개, '사이토신(C)' 13개, '구아닌(G)' 25개, '타이민(T)' 20개(왼쪽에 4가지 상보적 도형 표시), 선분 모양의 '결합선'은 500개이다.
+[fig2] 오른쪽에는 '모형 X'가 그려져 있으며, 원(인산)과 오각형(당)이 번갈아 연결된 두 가닥 사이에 염기 도형이 쌍을 이루어 결합한 이중나선 구조의 일부(중간 물결선으로 생략 표시, 위쪽 2쌍과 아래쪽 2쌍)가 나타나 있다.
+[보기] ["ㄱ. 핵산의 기본 단위체는 염기이다.", "ㄴ. X에서 인산의 총개수는 56개이다.", "ㄷ. X에서 구아닌과 상보적으로 결합한 염기의 총개수는 13개이다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄷ", "⑤ ㄴ, ㄷ"]
+[정답] ⑤
+[해설] 
+
+=== AUDIT [3/20] | mock-2026-09-g2-02 | TIER=Tier 1 | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["PAT_SURPRISE_UPGRADE(v2=concept->v3=c_pat_quant_calc)", "HOPS_SHIFT_1(1->2)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_text_narrative"], "pat": "c_pat_quant_calc", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2026-09-g2-02 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": true}
+[발문] 다음은 구간 단속 시스템에 대한 설명이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 구간 단속 시스템에 대한 설명이다.\n구간 단속 시스템은 차량이 지정된 구간을 통과하는 데 걸린 시간을 측정하여 제한 속력을 초과하면 과속으로 판정한다. 예를 들어 제한 속력이 60km/h이고 길이가 10km인 구간을 ㉠분 만에 통과한 차량은 과속으로 판정된다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]"}]
+[보기] ["ㄱ. 구간 단속 시스템은 측정 표준을 활용한 예이다.", "ㄴ. 속력은 기본량이다.", "ㄷ. ㉠은 10보다 크다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] 구간 단속 시스템은 측정 방법, 물리량 및 단위
+등에 공통된 표준이 존재한다. 속력은 시간과
+길이로부터 유도된 양이다. 10km를 가는 데 걸린
+시간이 10분을 초과하면 속력은 60km/h 미만이다.
+
+=== AUDIT [4/20] | mock-2026-03-g2-18 | TIER=Tier 1 | BATCH=batch_05 ===
+[AUDIT_TRIGGERS] ["PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_causal_mech)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_exp_setup", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-5", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "inquiry_control", "hops": 2}
+### ITEM: mock-2026-03-g2-18 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": true, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 과산화 수소 분해 반응에서 효소의 작용을 알아보기 위한 실험이다. 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 과산화 수소 분해 반응에서 효소의 작용을 알아보기 위한 실험이다.\n[실험 과정]\n(가) 시험관 A와 B에 각각 3% 과산화 수소수 15 mL를 넣은 후 B에만 감자 조각을 넣고, A와 B에서 기포 발생 여부를 관찰한다.\n(나) 그림과 같이 불씨가 꺼져 가는 향을 A와 B에 각각 넣고 불씨의 변화를 관찰한다.\n[fig1]\n\n[실험 결과]\n| 과정 | 시험관 A | 시험관 B |\n| --- | --- | --- |\n| (가) | 기포가 발생하지 않음 | 기포가 발생함 |\n| (나) | 불씨가 꺼짐 | 불씨가 살아남 |\n\n이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?"}]
+[그림묘사] [fig1] 과산화 수소수가 담긴 시험관 입구 위에서 손으로 잡은 향을 시험관 내부로 넣고 있는 모습의 실험 장치 그림이다.
+[보기] ["ㄱ. B에서 발생한 기포에는 산소가 있다.", "ㄴ. 과산화 수소 분해 반응의 활성화에너지는 B에서가 A에서보다 크다.", "ㄷ. 기포 발생이 끝난 B에 3% 과산화 수소수 15 mL를 첨가하면 기포가 다시 발생한다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] 효소는 생명체 내 화학 반응의 활성화에너지를 낮추
+어 반응을 촉진한다. 감자에는 과산화 수소 분해 반
+응을 촉진하는 효소가 있다. (가)의 시험관 B에서 감
+자 속 효소에 의해 과산화 수소 분해 반응이 촉진되
+어 기포가 발생하였다. (나)의 B에서 꺼져 가는 불씨
+가 살아났으므로 B에서 발생한 기포에 산소가 있음을
+알 수 있다. 효소는 생성물과 분리되어 반응 전과 동
+일한 상태가 되므로 다음 반응에 다시 사용된다. 따
+라서 기포 발생이 끝난 B에 3% 과산화 수소수를 첨
+가하면 기포가 다시 발생한다.
+
+=== AUDIT [5/20] | mock-2026-09-g1-24 | TIER=Tier 2 | BATCH=batch_09 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=direct_concept)", "HOPS_SHIFT_1(2->1)", "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_process_schema"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-09-g1-24 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 지구 탄생 이후 지질 시대에 일어난 주요 사건을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 지구 탄생 이후 지질 시대에 일어난 주요 사건을 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] 왼쪽에서 오른쪽으로 흐르는 시간축 위에 4개의 주요 사건이 점으로 표시되어 있다. 순서대로 '최초의 광합성 생물 출현', '다세포 생물 출현', '판게아 형성', '암모나이트 멸종'이 배치되어 있다. '최초의 광합성 생물 출현'부터 '다세포 생물 출현'까지의 구간은 A, '다세포 생물 출현'부터 '판게아 형성'까지의 구간은 B로 표시되어 있다.
+[보기] ["ㄱ. 최초의 육상식물은 A 기간에 출현하였다.", "ㄴ. B 기간에 화폐석이 번성하였다.", "ㄷ. 판게아 형성으로 인한 환경 변화는 생물 종 수의 급격한 감소에 영향을 미쳤다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 최초의 육상식물은 고생대에 출현하므로 다세포
+생물의 출현 시기 이후이다. 화폐석은 신생대에
+번성하였다. 판게아 형성으로 인해 환경이 급격히
+변화하여 생물 종 수가 급격히 감소하였다.
+
+=== AUDIT [6/20] | mock-2025-06-g1-19 | TIER=Tier 2 | BATCH=batch_08 ===
+[AUDIT_TRIGGERS] ["SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)", "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_photo_illust"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2025-06-g1-19 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 태양 전지판을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 태양 전지판을 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]"}]
+[그림묘사] [fig1] 사각형 틀로 이루어진 태양 전지판의 모식도이다. 태양 전지판의 어두운 표면 부분은 ㉠ 태양 전지로, 전지판에 연결된 전선의 바깥쪽 피복은 ㉢ 전선 피복으로, 피복 끝에서 드러난 내부 금속 가닥은 ㉡ 구리 도선으로 각각 지시되어 있다.
+[보기] ["ㄱ. ㉠은 반도체를 이용하여 제작된다.", "ㄴ. ㉡은 ㉠보다 전기 저항이 크다.", "ㄷ. ㉢은 ㉡보다 자유 전자가 많다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] ㄱ. 태양 전지는 반도체를 이용하여 빛을 받으면 전류가
+흐르도록 제작된다.
+[오답풀이] ㄴ. 구리 도선은 도체이므로 태양 전지보다
+전기 저항이 작다.
+ㄷ. 구리 도선은 전선 피복보다 자유 전자가 많다.
+
+=== AUDIT [7/20] | mock-2025-10-g1-15 | TIER=Tier 2 | BATCH=batch_08 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=causal_mech)", "HOPS_SHIFT_1(1->2)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 1}
+### ITEM: mock-2025-10-g1-15 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 한 종으로 구성된 동물 집단 P가 환경 변화로 인한 자연선택으로 집단 P′이 되었을 때, P와 P′에서 털색에 따른 개체수를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 한 종으로 구성된 동물 집단 P가 환경 변화로 인한 자연선택으로 집단 P′이 되었을 때, P와 P′에서 털색에 따른 개체수를 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] 가로축이 '털색'(왼쪽 화살표 '흰색', 오른쪽 화살표 '검은색'), 세로축이 '개체수'인 그래프이다. 점선 곡선 P는 x축 값 a₁에서 정점을 이루고, 실선 곡선 P′은 x축 값 a₂(a₁보다 오른쪽)에서 정점을 이룬다.
+[보기] ["ㄱ. 자연선택은 진화의 요인에 해당한다.", "ㄴ. P에서 털색이 다양하게 나타나는 것은 유전적 다양성에 해당한다.", "ㄷ. P에서 P′이 되는 과정에서 털색이 a₂인 개체가 a₁인 개체보다 생존에 유리하였다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] ㄱ. 자연선택은 진화의 요인에 해당한다. ㄴ. 한 종으
+로 구성된 동물 집단 P에서 털색이 다양하게 나타나
+는 것은 유전적 다양성에 해당한다. ㄷ. P에서 P ′이
+되는 과정에서 털색이 a2인 개체가 a1인 개체보다
+생존에 유리하였다.
+
+=== AUDIT [8/20] | mock-2026-03-g2-16 | TIER=Tier 2 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["CROSS_BATCH_EDGE(batch_04:v2_syn=1,v3_cross=0)", "HINT_MISS:b_graph"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_exp_setup", "b_multi_panel"], "pat": "c_pat_inquiry_design", "hops": 2, "cross": 0, "mask": 0.5, "chk": "FIXED:CHK-5", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "inquiry_control", "hops": 2}
+### ITEM: mock-2026-03-g2-16 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": true, "b_exp_setup_hint": true, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": true, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 학생 A가 수행한 탐구이다. 학생 A의 탐구 과정 및 결과와 결론이 타당할 때, 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 학생 A가 수행한 탐구이다.\n[가설]\n◦ 염화 칼슘, 염화 나트륨, 염화 마그네슘을 각각 물에 녹이면 수용액의 온도가 모두 높아질 것이다.\n\n[탐구 과정]\n(가) 물 100 mL가 들어 있는 비커와 스마트 기기에 연결된 디지털 온도 센서를 그림과 같이 준비한다.\n(나) 비커에 염화 칼슘 5 g을 넣고, 모두 녹을 때까지 녹이면서 스마트 기기에 나타나는 그래프를 통해 수용액의 온도 변화를 관찰한다.\n[fig1]\n(다) 염화 칼슘 대신 염화 나트륨과 염화 마그네슘을 각각 이용하여 과정 (가)와 (나)를 반복한다.\n\n[탐구 결과]\n| 물질 | 염화 칼슘 | 염화 나트륨 | 염화 마그네슘 |\n| --- | --- | --- | --- |\n| 수용액의 온도 | 높아짐 | 낮아짐 | 높아짐 |\n\n[결론]\n◦ 가설은 [ ㉠ ].\n\n학생 A의 탐구 과정 및 결과와 결론이 타당할 때, 이에 대한 옳은 설명만을 <보기>에서 있는 대로 고른 것은?"}]
+[그림묘사] [fig1] 스탠드에 고정된 디지털 온도 센서가 비커 속 용액에 꽂혀 있고, 온도 센서는 그래프와 '온도: 20.0℃'가 표시된 스마트 기기와 연결되어 있는 실험 장치 그림이다.
+[보기] ["ㄱ. ‘옳지 않다’는 ㉠으로 적절하다.", "ㄴ. 염화 나트륨이 물에 녹을 때 주변으로 열을 방출한다.", "ㄷ. 휴대용 냉각팩은 염화 마그네슘이 물에 녹는 반응에서의 열출입을 이용하여 만들 수 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] 이해한다.
+ㄱ. 염화 나트륨(NaCl)이 물에 녹을 때 수용액의 온
+도가 낮아졌으므로 가설은 옳지 않다.
+[오답풀이] ㄴ. NaCl이 물에 녹을 때 주변의 열을
+흡수하므로 수용액의 온도는 낮아진다. ㄷ. 염화 마그
+네슘(MgCl2)이 물에 녹을 때 주변으로 열을 방출하
+므로 휴대용 냉각팩을 만들 수 없다.
+
+=== AUDIT [9/20] | mock-2026-09-g1-01 | TIER=Tier 2 | BATCH=batch_08 ===
+[AUDIT_TRIGGERS] ["SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)", "POST_REPAIR:AUTO_MULTI_PANEL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_photo_illust", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-5", "repairs": ["AUTO_MULTI_PANEL"]}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2026-09-g1-01 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": false}
+[발문] 표는 진동하는 그네와 자전하는 지구의 시간 규모와 공간 규모를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "표는 진동하는 그네와 자전하는 지구의 시간 규모와 공간 규모를 나타낸 것이다.\n| 구분 | (가) | (나) |\n| --- | --- | --- |\n| 대상 | [fig1] | [fig2] |\n| 시간 규모 | 초시계로 측정한 그네의 진동 주기 : t₁ | GPS의 원자시계로 측정한 지구의 자전 주기 : t₂ |\n| 공간 규모 | 줄의 길이 : L₁ | 지구 반지름 : L₂ |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]"}]
+[그림묘사] [fig1] 진동하는 그네를 타는 아이(가)를 나타낸 그림이다.
+[fig2] 자전축을 중심으로 회전하는 지구 및 인공위성(나)을 나타낸 그림이다.
+[보기] ["ㄱ. 시간 규모는 (가)에서의 주기가 (나)에서의 주기보다 크다.", "ㄴ. 공간 규모는 (가)에서의 줄의 길이가 (나)에서의 지구 반지름보다 작다.", "ㄷ. 초시계는 원자시계보다 시간을 더 정밀하게 측정할 수 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ②
+[해설] 자전하는 지구가 진동하는 그네보다 시간 규모
+와 공간 규모가 크다. 원자시계가 초시계보다 시간
+을 더 정밀하게 측정할 수 있다.
+
+=== AUDIT [10/20] | mock-2026-09-g2-23 | TIER=Tier 2 | BATCH=batch_01 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=causal_mech)", "HOPS_SHIFT_1(2->3)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 3, "cross": 1, "mask": 0.5, "chk": "FIXED:CHK-2", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-09-g2-23 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 섬 A에 서식하는 핀치 집단의 부리 크기 분포 변화에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외는 고려하지 않는다.)
+[제시자료] [{"kind": "passage", "text": "다음은 섬 A에 서식하는 핀치 집단의 부리 크기 분포 변화에 대한 자료이다.\n◦ A는 동태평양 적도 부근에 위치하고, 엘니뇨가 발생하면 A 주변 해역의 표층 수온이 평상시보다 상승한다.\n◦ 작은 부리를 가진 핀치는 작고 부드러운 씨앗을, 큰 부리를 가진 핀치는 크고 단단한 씨앗을 먹는 데 유리하다.\n◦ 강수량이 적은 환경에서는 ㉠이, 강수량이 많은 환경에서는 ㉡이 풍부해진다. ㉠과 ㉡은 크고 단단한 씨앗과 작고 부드러운 씨앗을 순서 없이 나타낸 것이다.\n◦ 그림은 A에 서식하는 핀치 집단 P가 엘니뇨에 의한 자연선택을 거쳐 P′이 되었을 때, P와 P′에서의 부리 크기에 따른 개체수를 나타낸 것이다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외는 고려하지 않는다.) [2.5점]"}]
+[그림묘사] [fig1] 가로축이 '부리 크기', 세로축이 '개체수'인 분포 그래프이다. 점선으로 표시된 집단 P의 분포 곡선에 비해 실선으로 표시된 집단 P′의 분포 곡선은 최빈값이 더 작은 부리 크기 쪽으로 이동해 있고 최대 개체수가 더 높다.
+[보기] ["ㄱ. 엘니뇨가 발생하면 A 주변 해역은 상승 기류가 평상시보다 강해진다.", "ㄴ. ㉠은 크고 단단한 씨앗이다.", "ㄷ. P에서 개체 사이에 부리 크기의 변이가 있었다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] 엘니뇨가 발생하면 동태평양 적도 부근은 상승
+기류가 강해져 강수량이 증가한다. 강수량이 증가하면
+작고 부드러운 씨앗이 많아져 작은 부리를 가진
+핀치가 생존에 유리해진다. 부리 크기는 다양하게
+나타나므로 P와 P′ 모두에서 변이가 있다.
+
+=== AUDIT [11/20] | kice-2028-sample-22 | TIER=Tier 2 | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=causal_mech)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 0, "mask": 0.5, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: kice-2028-sample-22 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림은 판 A, B, C와 판의 경계 ㉠과 ㉡을 나타낸 것이다.
+[제시자료] [{"kind": "passage", "text": "그림은 판 A, B, C와 판의 경계 ㉠과 ㉡을 나타낸 것이다.\n화살표(→)의 길이와 방향은 GPS로 측정한 판의 평균 이동\n속도의 크기와 방향을 각각 나타낸다.\n[fig1]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른\n것은? [2점]"}]
+[그림묘사] [fig1] 직사각형 영역이 세로 경계선 ㉠(왼쪽)과 ㉡(오른쪽)에 의해 왼쪽부터 '해양판 A', '해양판 B', '대륙판 C'의 세 구역으로 나뉘어 있다. 해양판 A의 왼쪽 위에는 위쪽(북쪽)을 가리키는 방위표가 있다. 각 구역에는 오른쪽을 가리키는 수평 화살표가 세로로 3개씩 그려져 있으며, 화살표의 길이는 해양판 B가 가장 길고, 해양판 A가 중간, 대륙판 C가 가장 짧다.
+[보기] ["ㄱ. ㉠ 하부에는 상승하는 맨틀 물질이 존재한다.", "ㄴ. B에 대한 C의 이동 방향은 서쪽이다.", "ㄷ. B에서는 호상 열도가 형성된다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] 
+
+=== AUDIT [12/20] | mock-2025-06-g1-18 | TIER=Tier 2 | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_model_spatial", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 3, "cross": 1, "mask": 1.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 3}
+### ITEM: mock-2025-06-g1-18 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "ⓐⓑⓒ", "Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 DNA를 구성하는 염기 사이의 결합 규칙성에 대한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 DNA를 구성하는 염기 사이의 결합 규칙성에 대한 탐구 활동이다.\n[자료]\n◦ 그림은 상보적인 단일 가닥 Ⅰ과 Ⅱ로 구성된 DNA X를 나타낸 것이다.\n◦ X는 7쌍의 염기로 구성되며, 아데닌(A)은 3개 존재한다.\n◦ ㉠과 ㉡은 사이토신(C)과 타이민(T)을 순서 없이 나타낸 것이다.\n[fig1]\n[탐구 과정]\n(가) 표를 이용하여 Ⅰ의 염기 배열을 숫자 1~4로 나타낸다.\n| 염기 | 아데닌(A) | 구아닌(G) | ㉠ | ㉡ |\n| --- | --- | --- | --- | --- |\n| 숫자 | 1 | 2 | 3 | 4 |\n(나) ‘마주 보는 염기는 숫자의 합이 ⓐ인 경우에만 결합한다.’라는 규칙에 따라 Ⅱ의 염기 배열을 표의 숫자로 나타낸다.\n[탐구 결과]\n| 과정 | 숫자로 나타낸 염기 배열 |\n| --- | --- |\n| (가) | 2 1 3 4 3 1 2 |\n| (나) | ? |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]"}]
+[그림묘사] [fig1] DNA X는 상보적인 두 단일 가닥 Ⅰ과 Ⅱ로 이루어져 있으며, 총 7쌍의 염기가 마주 보고 있다. 가닥 Ⅰ의 염기 서열은 왼쪽부터 차례로 G, A, ㉠, ㉡, ㉠, A, G이며, 가닥 Ⅱ에서 이와 마주 보는 7개의 염기 자리는 모두 빈 네모(□)로 표시되어 있다.
+[보기] ["ㄱ. ㉡은 사이토신(C)이다.", "ㄴ. ⓐ는 5이다.", "ㄷ. X에서 ㉠의 개수는 4개이다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ④
+[해설] ㉠은 사이토신(C)이고, ㉡은 타이민(T)이다.
+ㄴ. 아데닌(A)은 ㉡과, 구아닌(G)은 ㉠과 결합하므로
+ⓐ는 5이다.
+ㄷ. (나)의 결과는 ‘3421243’이므로 X 에서 ㉠의
+개수는 4개이다.
+[오답풀이] ㄱ. ㉡은 아데닌(A)과 결합하므로 타이민(T)
+이다.
+
+=== AUDIT [13/20] | mock-2026-06-g1-02 | TIER=Tier 2 | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=direct_concept)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 1}
+### ITEM: mock-2026-06-g1-02 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "빈칸_물음표"], "calc_cue": false}
+[발문] 표는 달과 세슘 원자에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "표는 달과 세슘 원자에 대한 자료이다.\n| 구분 | 특징 |\n| --- | --- |\n| 달 | ◦ 반지름은 약 1737 km이다. ◦ ㉠ [밑줄: 달의 위상이 망에서 다음 망까지 변하는 데 걸리는 시간]은 약 29.5일이다. |\n| 세슘 원자 | ◦ 반지름은 약 260 pm이다. ◦ ㉡ [밑줄: 세슘-133 원자에서 나오는 빛이 1회 진동하는 데 걸리는 시간]은 1/9192631770 초이다. |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]"}]
+[보기] ["ㄱ. 공간 규모는 달이 세슘 원자보다 크다.", "ㄴ. 망원경으로 관측하기에는 세슘 원자가 달보다 적합하다.", "ㄷ. ㉠을 이용한 시간 측정 방법이 ㉡을 이용한 시간 측정 방법보다 정밀하다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] ㄱ. 반지름을 통해 공간 규모는 달이 세슘 원자보다
+큼을 알 수 있다.
+[오답풀이] ㄴ. 망원경은 천문 현상을 관측하는 데
+적합한 도구이다.
+ㄷ. 세슘-133 원자에서 나오는 빛의 진동 주기가
+달의 공전 주기보다 짧고 정확하기 때문에 시간을
+더 정밀하게 측정할 수 있다.
+
+=== AUDIT [14/20] | mock-2026-09-g2-07 | TIER=Tier 2 | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=entity_matching)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 1, "mask": 1.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-09-g2-07 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": true}
+[발문] 다음은 녹말 분해 과정에 관여하는 효소 (가)와 (나)의 작용을 알아보기 위한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)
+[제시자료] [{"kind": "passage", "text": "다음은 녹말 분해 과정에 관여하는 효소 (가)와 (나)의 작용을 알아보기 위한 실험이다.\n◦ 녹말은 (가)에 의해 엿당으로 분해된 후 (나)에 의해 포도당으로 분해된다.\n[실험 과정 및 결과]\n◦ 물이 든 시험관 Ⅰ~Ⅳ에 녹말, 엿당, A, B를 다음과 같이 넣는다. A와 B는 (가)와 (나)를 순서 없이 나타낸 것이다.\n| 시험관 | Ⅰ | Ⅱ | Ⅲ | Ⅳ |\n| --- | --- | --- | --- | --- |\n| 첨가 물질 | 녹말 + A | 녹말 + B | 엿당 + A | 엿당 + B |\n◦ 충분한 시간이 흐른 후 각 시험관에서 엿당과 포도당의 검출 여부를 확인한 결과는 다음과 같다.\n| 시험관 | Ⅰ | Ⅱ | Ⅲ | Ⅳ |\n| --- | --- | --- | --- | --- |\n| 엿당 검출 여부 | × | ○ | ? | ○ |\n| 포도당 검출 여부 | × | ? | ○ | × |\n(○: 검출됨, ×: 검출 안 됨)\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.) [2.5점]"}]
+[보기] ["ㄱ. A는 (나)이다.", "ㄴ. 시험관 Ⅱ에서 포도당이 검출된다.", "ㄷ. B에 의해 활성화 에너지가 낮아지는 반응이 일어나는 시험관은 Ⅳ이다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ①
+[해설] A는 (나), B는 (가)이다. Ⅱ에서 B는 녹말은
+분해하고, 엿당은 분해하지 못하므로 포도당은
+검출되지 않는다. B가 들어 있는 Ⅱ와 Ⅳ 중
+반응은 Ⅱ에서만 일어난다.
+
+=== AUDIT [15/20] | mock-2026-10-g2-22 | TIER=Tier 2 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["DATA_TREND_MIGR(->v3=causal_mech)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_graph", "b_model_spatial", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 1, "mask": 1.0, "chk": "FIXED:CHK-4", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: mock-2026-10-g2-22 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 2, "inquiry_cue": false, "unknown_cues": ["Ⅰ~Ⅲ", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 그림 (가)는 물질 A가 세포막의 인지질을 통해 확산하는 방향을, (나)는 (가)의 세포 안과 세포 밖에서 A의 농도를 나타낸 것이다. A는 산소와 포도당 중 하나이고, Ⅰ과 Ⅱ는 세포 안과 세포 밖을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림 (가)는 물질 A가 세포막의 인지질을 통해 확산하는 방향을, (나)는 (가)의 세포 안과 세포 밖에서 A의 농도를 나타낸 것이다. A는 산소와 포도당 중 하나이고, Ⅰ과 Ⅱ는 세포 안과 세포 밖을 순서 없이 나타낸 것이다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] (가)는 왼쪽 '세포 안', 가운데 '세포막', 오른쪽 '세포 밖' 영역을 나타낸 모식도이다. 세포막은 인지질 2중층과 그 사이에 끼어 있는 '단백질'로 구성되어 있다. 작은 사각형으로 표시된 물질 A가 '세포 밖'에서 인지질 2중층을 직접 통과하여 '세포 안'으로 이동하는 화살표가 그려져 있다.
+[fig2] (나)는 세로축이 'A의 농도(상댓값)', 가로축이 Ⅰ과 Ⅱ인 막대그래프로, Ⅰ의 막대가 Ⅱ의 막대보다 훨씬 높다.
+[보기] ["ㄱ. A는 산소이다.", "ㄴ. Ⅰ은 세포 안이다.", "ㄷ. 세포막의 인지질은 2중층으로 배열되어 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] ㄱ, ㄴ. 세포막을 통해 물질이 이동할 때 물질의 종
+류에 따라 물질의 이동 방식이 다르게 나타난다. 이
+러한 세포막의 특성을 선택적 투과성이라고 한다. 산
+소는 세포막의 인지질을 통해 확산하므로 물질 A는
+산소이다. 산소, 이산화 탄소 등과 같은 크기가 작은
+기체 분자는 인지질을 통해 용질의 농도가 높은 곳
+에서 낮은 곳으로 확산하므로 A의 농도가 높은 Ⅰ은
+세포 밖이고, A의 농도가 낮은 Ⅱ는 세포 안이다.
+ㄷ. 세포막의 인지질은 2중층으로 배열되어 있다.
+
+=== AUDIT [16/20] | mock-2026-09-g2-14 | TIER=Tier 3 | BATCH=batch_04 ===
+[AUDIT_TRIGGERS] ["HINT_MISS:b_exp_setup"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_model_spatial", "b_multi_panel"], "pat": "c_pat_causal_mech", "hops": 2, "cross": 0, "mask": 0.5, "chk": "FIXED:CHK-5", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2026-09-g2-14 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": true, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 3, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "Ⅰ~Ⅲ", "빈칸_물음표"], "calc_cue": false}
+[발문] 다음은 사람 A의 혈액으로 수행한 실험이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.)
+[제시자료] [{"kind": "passage", "text": "다음은 사람 A의 혈액으로 수행한 실험이다.\n\n[실험 과정]\n(가) 시험관 Ⅰ~Ⅲ을 준비하여 Ⅰ에 적혈구 내부와 농도가 같은 NaCl 수용액을, Ⅱ에 ㉠을, Ⅲ에 ㉡을 각각 3mL씩 넣는다. ㉠과 ㉡은 서로 다른 농도의 NaCl 수용액이다.\n(나) Ⅰ~Ⅲ에 혈액을 각각 한 방울씩 떨어뜨린다.\n(다) 일정 시간이 지난 후, Ⅰ~Ⅲ의 적혈구를 현미경으로 관찰한다.\n\n[실험 결과]\n| 시험관 | Ⅰ | Ⅱ | Ⅲ |\n| --- | --- | --- | --- |\n| 관찰 결과 | [fig1] 변화가 거의 없었다. | [fig2] 부풀어 올랐다. | [fig3] 쭈그러들었다. |\n\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 다른 조건은 동일하다.) [2점]"}]
+[그림묘사] [fig1] 시험관 Ⅰ의 관찰 결과로, 가운데가 오목한 원반 모양의 적혈구 그림이다.
+[fig2] 시험관 Ⅱ의 관찰 결과로, 둥글고 팽팽하게 커진 적혈구 그림이다.
+[fig3] 시험관 Ⅲ의 관찰 결과로, 표면이 뾰족하게 오그라든 적혈구 그림이다.
+[보기] ["ㄱ. 농도는 ㉠이 ㉡보다 높다.", "ㄴ. Ⅱ에서 적혈구 세포 안으로 들어온 물의 양이 밖으로 빠져나간 물의 양보다 많다.", "ㄷ. 적혈구 모양 변화의 원리는 삼투이다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ④
+[해설] 삼투는 세포막을 경계로 저농도에서 고농도로
+물이 이동하는 현상이다. Ⅱ에서는 적혈구 세포
+안으로 들어온 물의 양이 밖으로 빠져나간 물의
+양보다 많다. Ⅲ에서는 적혈구 세포 안으로 들어온
+물의 양보다 밖으로 빠져나간 물의 양이 많다.
+따라서 ㉠은 적혈구 내부보다 농도가 낮고 ㉡은
+높다.
+
+=== AUDIT [17/20] | mock-2026-10-g1-08 | TIER=Tier 3 | BATCH=batch_01 ===
+[AUDIT_TRIGGERS] ["POST_REPAIR:AUTO_MULTI_PANEL", "HOPS_SHIFT_1(2->1)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_model_spatial", "b_text_narrative", "b_multi_panel"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "FIXED:CHK-4", "repairs": ["AUTO_MULTI_PANEL"]}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 2}
+### ITEM: mock-2026-10-g1-08 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": true, "b_multi_panel_hint": false, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["A/B/C_or_X/Y/Z", "빈칸_물음표"], "calc_cue": true}
+[발문] 그림은 과학자가 물체 A와 B의 운동에 대해 설명하는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "그림은 과학자가 물체 A와 B의 운동에 대해 설명하는 모습을 나타낸 것이다.\n[fig1]\n[말풍선] 높은 산 정상에서 물체 A, B를 수평 방향으로 속력을 달리하여 던지는 사고 실험을 해 봅시다. 공기 저항을 무시할 때, A는 지표면에 도달하지만, B는 지표면에 도달하지 않고 지구 주위를 원운동합니다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[그림묘사] [fig1] 지구 모형의 높은 산 정상(A, B)에서 수평 방향으로 던져진 물체 A는 포물선 궤적을 그리며 지표면에 도달하고, 물체 B는 지구 주위를 도는 원형 궤도를 따라 운동하는 그림과 함께 과학자의 말풍선 대사가 제시되어 있다.
+[보기] ["ㄱ. 운동하는 동안 B는 가속도 운동을 한다.", "ㄴ. 물체를 던지는 순간의 속력은 A가 B보다 작다.", "ㄷ. A와 B의 운동은 모두 중력으로 설명할 수 있다."]
+[선지] ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ⑤
+[해설] ㄱ. 물체가 원을 그리며 움직이는 원운동은 운동 방
+향이 계속 바뀌므로 가속도 운동이다. 따라서 원운동
+하는 B는 가속도 운동을 한다. ㄴ. 높은 산 정상에서
+물체를 수평 방향으로 빠르게 던질수록 물체는 던진
+곳으로부터 더 먼 곳에 도달한다. 물체를 수평 방향
+으로 충분히 빠르게 던진다면 물체는 계속 떨어지기
+는 하지만 지구가 둥글기 때문에 지표면에 도달하지
+않고 지구 주위를 원운동한다. 따라서 물체를 던지는
+순간의 속력은 A가 B보다 작다. ㄷ. A와 B를 던진
+순간부터 A와 B는 모두 중력에 의해 떨어지므로, A
+와 B의 운동은 모두 중력으로 설명할 수 있다.
+
+=== AUDIT [18/20] | mock-2025-09-g1-12 | TIER=Tier 3 | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["HOPS_SHIFT_1(1->2)"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table"], "pat": "c_pat_entity_matching", "hops": 2, "cross": 0, "mask": 0.5, "chk": "FIXED:CHK-1", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2025-09-g1-12 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": true, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "순서없이_단서", "빈칸_물음표"], "calc_cue": false}
+[발문] 표는 전기적 성질에 따라 몇 가지 물질을 구분한 것이다. ㉠과 ㉡은 고무와 구리를 순서 없이 나타낸 것이다.
+이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "표는 전기적 성질에 따라 몇 가지 물질을 구분한 것이다. ㉠과 ㉡은 고무와 구리를 순서 없이 나타낸 것이다.\n| 구분 | 물질 |\n| --- | --- |\n| 도체 | 철, 은, ㉠ |\n| 반도체 | 저마늄 |\n| 부도체 | 유리, ㉡ |\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]"}]
+[보기] ["ㄱ. ㉠은 고무이다.", "ㄴ. ㉠은 ㉡보다 전류가 잘 흐르는 물질이다.", "ㄷ. 저마늄에 불순물을 추가하여 전기적 성질을 변화시킬 수 있다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ④
+[해설] 구리(㉠)는 도체에 해당하고, 고무(㉡)는 부도체
+에 해당한다. 도체는 부도체보다 전류가 잘 흐르는
+물질이고, 반도체에 불순물을 추가하면 전기적 성질
+을 제어할 수 있다.
+
+=== AUDIT [19/20] | kice-2028-draft-12 | TIER=Clean | BATCH=batch_03 ===
+[AUDIT_TRIGGERS] ["CLEAN_NEGATIVE_CONTROL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_table", "b_graph", "b_multi_panel"], "pat": "c_pat_data_trend", "hops": 2, "cross": 1, "mask": 1.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "data_trend", "hops": 2}
+### ITEM: kice-2028-draft-12 | has_figure=True
+[CODE_HINTS] {"has_figure": true, "inv1_visual_allowed": true, "b_table_hint": true, "b_graph_hint": true, "b_exp_setup_hint": false, "b_text_narrative_hint": false, "rule_box_cue": false, "dialogue_cue": false, "b_multi_panel_hint": true, "visual_count": 1, "inquiry_cue": false, "unknown_cues": ["㉠㉡㉢", "A/B/C_or_X/Y/Z"], "calc_cue": false}
+[발문] 다음은 디지털 센서를 활용하여 실시간 기상 데이터를 측정하는 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "[탐구 과정 및 결과]\n(가) 어느 날 오후, 교실 내의 기온, 기압, 절대 습도, 이슬점을 측정하는 디지털 센서를 설치한다.\n(나) 디지털 센서와 스마트 기기를 근거리 무선 통신으로 연결한 후, 스마트 기기가 기상 데이터를 30초 간격으로 수신하도록 설정한다.\n(다) 스마트 기기에 기록된 <자료 1>의 기상 데이터를 이용하여 <자료 2>와 같이 ( ㉠ )하고, <자료 2>의 경향성을 해석한다.\n[결론] 공기 중 단위 부피당 수증기량(절대 습도)이 많을수록 이슬점은 대체로 ( ㉡ )한다."}, {"kind": "table", "rows": [{"기압(hPa)": "997.5", "기온(℃)": "27.7", "연번": "1", "이슬점(℃)": "12.8", "절대 습도(g/m3)": "11.2"}, {"기압(hPa)": "997.5", "기온(℃)": "26.9", "연번": "110", "이슬점(℃)": "14.2", "절대 습도(g/m3)": "12.3"}, {"기압(hPa)": "997.5", "기온(℃)": "27.1", "연번": "111", "이슬점(℃)": "14.8", "절대 습도(g/m3)": "12.8"}, {"기압(hPa)": "997.5", "기온(℃)": "27.2", "연번": "112", "이슬점(℃)": "15.1", "절대 습도(g/m3)": "13.1"}, {"기압(hPa)": "997.5", "기온(℃)": "27.2", "연번": "113", "이슬점(℃)": "15.0", "절대 습도(g/m3)": "13.0"}, {"기압(hPa)": "997.5", "기온(℃)": "27.2", "연번": "114", "이슬점(℃)": "14.8", "절대 습도(g/m3)": "12.8"}, {"기압
+[그림묘사] [fig1] <자료 2>는 가로축 '연번'(1, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200)을 공유하는 4개의 꺾은선 그래프 A~D가 위에서 아래로 배치되어 있다. A는 세로축 눈금이 27.0, 27.2, 27.4, 27.6, 27.8, 28.0이며 연번 1~40 부근에서 27.7~28.0 부근을 유지하다가 이후 감소해 연번 110 부근에서 27.0~27.3 부근까지 내려간 뒤 연번 140 이후 27.6~27.8 부근으로 상승한다. B는 세로축 눈금이 997.3, 997.5, 997.7이며 전 구간에서 997.3~997.6 범위 내에서 미세하게 변동한다. C는 세로축 눈금이 11.5, 12.0, 12.5, 13.0이며 연번 1~50 부근에서 11.2~11.5 부근에 머물다가 연번 55~130 구간에서 상승해 연번 112 부근에서 13.0을 넘는 최댓값을 보인 뒤 연번 140 이후 11.3~11.5 부근으로 내려간다. D는 세로축 눈금이 13.0, 13.5, 14.0, 14.5, 15.0이며 연번 1~50 부근에서 12.8~13.1 부근에 머물다가 연번 55~130 구간에서 C와 유사한 형태로 상승해 연번 112 부근에서 15.0을 넘는 최댓값을 보인 뒤 연번 140 이후 12.9~13.1 부근으로 내려간다.
+[보기] ["ㄱ. ‘그래프로 변환’은 ㉠에 해당한다.", "ㄴ. A∼D 중 이슬점 그래프는 C이다.", "ㄷ. ‘상승’은 ㉡에 해당한다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] 
+
+=== AUDIT [20/20] | mock-2025-06-g1-03 | TIER=Clean | BATCH=batch_07 ===
+[AUDIT_TRIGGERS] ["CLEAN_NEGATIVE_CONTROL"]
+[PHASE4_PRED_V3] {"b_tags": ["b_text_narrative"], "pat": "c_pat_direct_concept", "hops": 1, "cross": 0, "mask": 0.0, "chk": "OK", "repairs": []}
+[OLD_V2_REF] {"pat_4way": "concept", "hops": 1}
+### ITEM: mock-2025-06-g1-03 | has_figure=False
+[CODE_HINTS] {"has_figure": false, "inv1_visual_allowed": false, "b_table_hint": false, "b_graph_hint": false, "b_exp_setup_hint": false, "b_text_narrative_hint": true, "rule_box_cue": true, "dialogue_cue": false, "b_multi_panel_hint": false, "visual_count": 0, "inquiry_cue": false, "unknown_cues": ["빈칸_물음표"], "calc_cue": true}
+[발문] 다음은 길이를 측정하는 다양한 사례를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+[제시자료] [{"kind": "passage", "text": "다음은 길이를 측정하는 다양한 사례를 나타낸 것이다.\n(가) 지구에서 레이저(LASER)로 빛을 쏘아 빛이 달의 표면에서 반사되어 다시 돌아오는 데 걸리는 시간을 이용하여 지구에서 달까지의 거리를 측정한다.\n(나) 원자 힘 현미경(AFM)을 사용하여 흑연 표면에 있는 탄소 원자의 크기를 측정한다.\n(다) 위성 위치 확인 시스템(GPS)은 여러 개의 위성에서 오는 신호의 시간 차이를 이용해 수신기의 위치를 파악하여 이동 거리를 측정한다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]"}]
+[보기] ["ㄱ. (가)에서 빛의 속력을 이용한다.", "ㄴ. (가)에서가 (나)에서보다 작은 규모의 길이를 측정한다.", "ㄷ. (다)에서 이동 거리의 정밀한 측정을 위해 정확한 시간 측정이 필요하다."]
+[선지] ["① ㄱ", "② ㄴ", "③ ㄱ, ㄷ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+[정답] ③
+[해설] ㄱ. (가)에서 빛의 속력을 이용하여 거리를 측정한다.
+ㄷ. (다)에서 이동 거리의 정밀한 측정을 위해서
+정확한 시간 측정이 필요하다.
+[오답풀이] ㄴ. (가)에서가 (나)에서보다 큰 규모의
+길이를 측정한다.

@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "eval_batch": "eval_batch_01",
+    "count": 20
+  },
+  "items": [
+    {
+      "id": "mock-2026-10-g1-21",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_table", "b_process_schema", "b_photo_illust", "b_multi_panel"],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "동전 삽화·코돈표·유전정보 흐름도를 교차 연결해 아미노산 모형(▲)에서 ㉠·㉡을 역추론하고 ⓐ까지 3단계로 특정하는 다층 매칭 문항으로 Phase 4 판정이 정확함."
+    },
+    {
+      "id": "kice-2028-sample-05",
+      "verdict": "MINOR",
+      "diff_dims": ["b_tags"],
+      "corrected": {
+        "b_tags": ["b_photo_illust", "b_text_narrative"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "개미 종 A 사례 지문에 대한 1홉 직접 개념 확인 문항이나, [fig1]은 단일 지문 내부의 장식용 삽화일 뿐 독립 병렬 패널이 아니므로 AUTO_MULTI_PANEL로 추가된 b_multi_panel을 제거함."
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_table"],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "주기율표 일부(표 구조)에서 임의의 원소 A~D(H, O, Mg, Cl)를 특정한 뒤 공유결합·전자배치 성질을 적용하는 2홉 단층 매칭 문항으로 정확함."
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_text_narrative"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "가설·변인 통제 없이 알칼리 금속 A의 산소·물 반응과 석유 보관 이유 등 교과 기본 개념을 1단계로 직접 확인하는 텍스트 기반 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-10-g2-19",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_table", "b_process_schema", "b_multi_panel"],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "유전정보 흐름도와 코돈표를 연결해 ㉠ 후보(AAA/AAG)를 좁히고 DNA 가닥 Ⅱ의 A 개수(3개) 조건으로 소거해 ㉠=AAG와 주형 가닥 Ⅰ을 3단계로 추론하는 다층 매칭 문항으로 정확함."
+    },
+    {
+      "id": "mock-2025-06-g1-08",
+      "verdict": "MINOR",
+      "diff_dims": ["b_tags"],
+      "corrected": {
+        "b_tags": ["b_model_spatial", "b_process_schema"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "빅뱅 초기 우주 팽창 과정과 입자 모형이 명시된 단일 그림 [fig1]에서 교과 개념을 직접 확인하는 문항으로, 단일 그림에 AUTO_MULTI_PANEL로 부여된 b_multi_panel을 제거함."
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_model_spatial"],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "선 스펙트럼(b_model_spatial)에서 원소 A(수소)·B(헬륨)를 특정하고 별 S 흡수선과의 일치 및 핵융합 생성 원소를 판별하는 2홉 매칭 문항으로 정확함."
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "verdict": "ERROR",
+      "diff_dims": ["pat"],
+      "corrected": {
+        "b_tags": ["b_table"],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "비커 Ⅰ·Ⅱ의 중화 반응 표에서 공식 대입이나 연립·비례 계산 없이 염기성 유지(㉠=파란색)·최고 온도와 물 분자 수 관계·동부피 액성 기반 농도 대소 등 정성적 중화 메커니즘을 추론하므로 c_pat_causal_mech가 타당함."
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_process_schema"],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 0,
+        "mask": 1.0
+      },
+      "reason": "단일 유전정보 흐름도에서 DNA·RNA 공통·고유 염기 단서로 ㉠(A)·㉡(T)·㉢(U)을 특정하고 상보적 염기 서열 비교로 주형 가닥 Ⅰ과 과정 (가)·(나)를 3단계로 소거 추론하는 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-09-g2-15",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_table", "b_process_schema", "b_multi_panel"],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "단백질 합성 흐름도와 (가)·(나) 아미노산 종류 표를 교차 연결해 주형 가닥·㉠(A)과 공통 코돈(UCU=△→CUC=□)을 3단계로 특정하는 다층 매칭 문항으로 정확함."
+    },
+    {
+      "id": "kice-2028-sample-13",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_graph", "b_model_spatial", "b_multi_panel"],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "원형 그래프(가)로 ㉠(H)·㉡(He)을 특정해 ㄱ·ㄴ을 풀고 스펙트럼(나)에서 추가 흡수선으로 ㄷ을 독립 판별하므로 cross=0 및 2홉 매칭 판정이 정확함."
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_model_spatial", "b_text_narrative", "b_multi_panel"],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.5
+      },
+      "reason": "텍스트 단서 3가지로 미지 원소 X(Na)를 특정한 뒤 선지의 원자 모형([fig1]~[fig5])에 조작적으로 대응시키는 2홉 교차 매칭 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_text_narrative"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "학생 A·B의 말풍선 대화와 조리법 텍스트로 구성된 그림(b_text_narrative)에서 유도량·SI 기본 단위·어림 개념을 1단계로 직접 판별하는 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_table", "b_photo_illust", "b_multi_panel"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "교실 상황 삽화와 측정 결과표가 제시되나 [fig1]은 단순 상황 삽화(cross=0)이며 어림·센서 신호 변환·측정 정확도 개념을 1단계로 직접 확인하는 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_model_spatial"],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "수치 눈금 없는 포물선·연직 낙하 궤적 모형에서 높이 차이에 따른 낙하 시간 대소와 동시 도달·동일 수평 거리 조건의 역학적 인과 관계를 2단계로 추론하는 문항으로 정확함."
+    },
+    {
+      "id": "mock-2026-06-g2-01",
+      "verdict": "MINOR",
+      "diff_dims": ["mask"],
+      "corrected": {
+        "b_tags": ["b_model_spatial", "b_text_narrative", "b_multi_panel"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "규산염 사면체 정의와 모형으로 1단계 직접 개념 확인이 가능하나 발문과 그림 모두에서 원소명이 ⓐ로 단일 은닉되어 있으므로 mask를 0.5로 보정함."
+    },
+    {
+      "id": "mock-2025-09-g1-11",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_model_spatial"],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "판 경계 모식도의 화살표 방향에서 A(발산형 경계)·B(보존형 경계)를 특정한 뒤 판의 소멸·해령·화산 활동을 판별하는 2홉 매칭 문항으로 정확함."
+    },
+    {
+      "id": "mock-2025-09-g1-09",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_model_spatial"],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "별 (가)·(나)의 내부 원소 층(탄소·철 중심부)이 모두 명시된 단면 모형에서 중심부 온도·초신성 폭발·원소 분포의 교과 개념을 1단계로 확인하는 문항으로 정확함."
+    },
+    {
+      "id": "kice-2028-draft-04",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_exp_setup", "b_multi_panel"],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0
+      },
+      "reason": "코일·자석 실험 장치도([fig1])와 검류계 눈금 결과([fig2])를 교차 연결해 높이 h 증가 및 q점 통과 시 유도 전류 크기·방향 반전을 예측하는 2홉 인과 메커니즘 문항으로 정확함."
+    },
+    {
+      "id": "kice-2028-sample-18",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": ["b_graph", "b_exp_setup", "b_multi_panel"],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "충돌 장치도(가)와 힘-시간 그래프(나)가 병렬 제시되며, 동일 면적 조건하에 그래프의 충돌 시간 폭과 최대 힘 대소 경향을 판독해 평균 힘과 충격 완화 효과를 추론하는 2홉 문항으로 정확함."
+    }
+  ]
+}

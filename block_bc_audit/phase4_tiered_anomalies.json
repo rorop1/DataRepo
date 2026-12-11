@@ -1,0 +1,3315 @@
+{
+  "summary": {
+    "total_phase4": 212,
+    "tier1_count": 17,
+    "tier2_count": 41,
+    "tier3_count": 42,
+    "total_anomalies": 100,
+    "clean_count": 112,
+    "batch_cross_rates": {
+      "batch_01": {
+        "n": 24,
+        "cross1": 5,
+        "pct": 20.8
+      },
+      "batch_02": {
+        "n": 24,
+        "cross1": 7,
+        "pct": 29.2
+      },
+      "batch_03": {
+        "n": 24,
+        "cross1": 6,
+        "pct": 25.0
+      },
+      "batch_04": {
+        "n": 24,
+        "cross1": 11,
+        "pct": 45.8
+      },
+      "batch_05": {
+        "n": 24,
+        "cross1": 2,
+        "pct": 8.3
+      },
+      "batch_06": {
+        "n": 23,
+        "cross1": 5,
+        "pct": 21.7
+      },
+      "batch_07": {
+        "n": 23,
+        "cross1": 3,
+        "pct": 13.0
+      },
+      "batch_08": {
+        "n": 23,
+        "cross1": 3,
+        "pct": 13.0
+      },
+      "batch_09": {
+        "n": 23,
+        "cross1": 3,
+        "pct": 13.0
+      }
+    }
+  },
+  "tier1": [
+    {
+      "id": "mock-2026-10-g1-21",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_exp_setup(v2=1->v3=0)"
+      ],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_exp_setup(v2=1->v3=0)",
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-10-g1-24",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_graph(v2=0->v3=1)"
+      ],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_graph(v2=0->v3=1)",
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-10-g2-04",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=0->v3=1)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=0->v3=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "kice-2028-draft-02",
+      "batch": "batch_01",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "KICE_PRIORITY(h=1->2,rep=0)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "KICE_PRIORITY(h=1->2,rep=0)",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "kice-2028-sample-05",
+      "batch": "batch_05",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "KICE_PRIORITY(h=1->1,rep=1)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "KICE_PRIORITY(h=1->1,rep=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "batch": "batch_01",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "quant_calc",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [
+        "KICE_PRIORITY(h=3->2,rep=0)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "all_reasons": [
+        "KICE_PRIORITY(h=3->2,rep=0)",
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "batch": "batch_04",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "inquiry_control",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_inquiry_design",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "KICE_PRIORITY(h=2->3,rep=0)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "KICE_PRIORITY(h=2->3,rep=0)",
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "batch": "batch_05",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "quant_calc",
+        "hops": 3,
+        "multi_syn": 0,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_graph",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 3,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-1,CHK-5"
+      },
+      "t1_reasons": [
+        "KICE_PRIORITY(h=3->3,rep=1)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "KICE_PRIORITY(h=3->3,rep=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=0->v3=1)"
+      ],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "PAT_SURPRISE_UPGRADE(v2=concept->v3=c_pat_quant_calc)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "PAT_SURPRISE_UPGRADE(v2=concept->v3=c_pat_quant_calc)",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_exp_setup(v2=1->v3=0)"
+      ],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_exp_setup(v2=1->v3=0)",
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-10-g2-20",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=1->v3=0)",
+        "HINT_MISS:b_table"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CORE_VIS_DIFF:b_table(v2=1->v3=0)",
+        "HINT_MISS:b_table"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "inquiry_control",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [
+        "PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_direct_concept)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_direct_concept)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "inquiry_control",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [
+        "PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_causal_mech)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "PAT_DROP_INQ(v2=inquiry_control->v3=c_pat_causal_mech)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "quant_calc",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 5
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_entity_matching)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_entity_matching)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-06-g2-19",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "quant_calc",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-2"
+      },
+      "t1_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_causal_mech)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_causal_mech)"
+      ],
+      "tier": "Tier 1"
+    },
+    {
+      "id": "mock-2026-10-g2-19",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "quant_calc",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_entity_matching)"
+      ],
+      "t2_reasons": [],
+      "t3_reasons": [],
+      "all_reasons": [
+        "PAT_DROP_CALC(v2=quant_calc->v3=c_pat_entity_matching)"
+      ],
+      "tier": "Tier 1"
+    }
+  ],
+  "tier2": [
+    {
+      "id": "mock-2026-09-g1-24",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)",
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)",
+        "HOPS_SHIFT_1(2->1)",
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g2-12",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "kice-2028-sample-08",
+      "batch": "batch_06",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-08",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_process_schema(v2=0->v3=1)"
+      ],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_process_schema(v2=0->v3=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-19",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 1,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-07",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-15",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-21",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_quant_calc",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=quant_calc)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=quant_calc)",
+        "HOPS_SHIFT_1(3->2)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "inquiry_control",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_inquiry_design",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "CROSS_BATCH_EDGE(batch_04:v2_syn=1,v3_cross=0)"
+      ],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "CROSS_BATCH_EDGE(batch_04:v2_syn=1,v3_cross=0)",
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-06-g2-08",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 5
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g1-01",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)"
+      ],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_model_spatial(v2=1->v3=0)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 0,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-2,CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=0,v3_cross=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=0,v3_cross=1)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g2-15",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 7
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)",
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-2"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)",
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g1-03",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g1-07",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)",
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "kice-2028-sample-13",
+      "batch": "batch_07",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "batch": "batch_03",
+      "dataset": "kice2028_37",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=0->v3=1)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-09",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "CROSS_BATCH_EDGE(batch_04:v2_syn=0,v3_cross=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CROSS_BATCH_EDGE(batch_04:v2_syn=0,v3_cross=1)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_exp_setup",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_model_spatial(v2=0->v3=1)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_model_spatial(v2=0->v3=1)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2025-09-g1-22",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=1->v3=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "SEC_VIS_DIFF:b_photo_illust(v2=1->v3=0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-06-g1-02",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-06-g1-22",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 3,
+        "multi_syn": 1,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-1,CHK-2"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "CROSS_BATCH_EDGE(batch_05:v2_syn=1,v3_cross=0)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=entity_matching)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g2-08",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=direct_concept)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g2-10",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "tier": "Tier 2"
+    },
+    {
+      "id": "mock-2026-10-g2-22",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "t3_reasons": [],
+      "all_reasons": [
+        "DATA_TREND_MIGR(->v3=causal_mech)"
+      ],
+      "tier": "Tier 2"
+    }
+  ],
+  "tier3": [
+    {
+      "id": "mock-2026-10-g1-08",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL",
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL",
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)",
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->1)",
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-06-g1-02",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-06-g1-24",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-02",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1,CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-09",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-11",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-13",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-17",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-09-g1-19",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1,CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-06",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-12",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-2,CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-18",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-22",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2025-10-g1-24",
+      "batch": "batch_08",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-03-g2-04",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g1-01",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g1-04",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=3,v3_mask=0.0)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=3,v3_mask=0.0)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g1-08",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g1-24",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 5
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-1"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g1-25",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-06-g2-01",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g1-04",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g1-05",
+      "batch": "batch_02",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=2,v3_mask=0.0)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g1-16",
+      "batch": "batch_03",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g1-21",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 4
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-2"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g2-04",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->1)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g2-06",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g2-09",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-5"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_exp_setup"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_exp_setup"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g1-12",
+      "batch": "batch_04",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "all_reasons": [
+        "MASK_V2_GAP(v2_unk=0,v3_mask=0.5)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g1-13",
+      "batch": "batch_05",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g1-14",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g1-19",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(1->2)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g1-20",
+      "batch": "batch_01",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 0
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "batch": "batch_07",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 3
+      },
+      "v3": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "all_reasons": [
+        "HINT_MISS:b_graph"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g2-07",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 2,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5,
+        "chk": "OK"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "batch": "batch_06",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "data_trend",
+        "hops": 2,
+        "multi_syn": 1,
+        "unk_sum": 2
+      },
+      "v3": {
+        "b_tags": [
+          "b_graph",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 3,
+        "cross": 1,
+        "mask": 0.5,
+        "chk": "FIXED:CHK-4"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "all_reasons": [
+        "HOPS_SHIFT_1(2->3)"
+      ],
+      "tier": "Tier 3"
+    },
+    {
+      "id": "mock-2026-10-g2-16",
+      "batch": "batch_09",
+      "dataset": "mocks2022_250",
+      "v2": {
+        "pat_4way": "concept",
+        "hops": 1,
+        "multi_syn": 0,
+        "unk_sum": 1
+      },
+      "v3": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0,
+        "chk": "FIXED:CHK-3"
+      },
+      "t1_reasons": [],
+      "t2_reasons": [],
+      "t3_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "all_reasons": [
+        "POST_REPAIR:AUTO_MULTI_PANEL"
+      ],
+      "tier": "Tier 3"
+    }
+  ]
+}

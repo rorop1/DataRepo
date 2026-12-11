@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "eval_batch": "eval_batch_03",
+    "count": 20
+  },
+  "items": [
+    {
+      "id": "mock-2026-10-g2-04",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "제시자료는 단일 주기율표 셀 내부에 전자 배치 모형이 삽입된 형태이며 fig2~fig6은 선지 그림이므로 b_multi_panel을 제거해야 하고, 주기·족 규칙으로 결측치 ㉠을 도출하는 나머지 태그는 타당하다."
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_inquiry_design",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "코돈표·돌연변이표·실험결과표 3개 표를 연쇄 연결하여 ⓑ와 가설 ⓐ의 타당성을 3단계로 검증하는 탐구 설계 문항으로 Phase 4 예측이 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "진단법 설명 지문과 단순 예시 삽화 2개로 구성되며, 순서 없이 제시된 ㉠(단백질)·㉡(핵산)을 특정한 뒤 기본 단위를 묻는 2홉 개체 매칭 문항으로 모든 태그가 정확하다."
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "유전정보 흐름 도식과 코돈표를 조작적으로 연결해 C+G 합 조건으로 ㉠·㉡·㉢ 및 아미노산 (가)·(나)를 연쇄 소거·특정하는 3홉 개체 매칭 문항으로 Phase 4 예측이 정확하다."
+    },
+    {
+      "id": "mock-2026-10-g2-12",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "단일 장면 그림(fig1) 안에 충전 중인 휴대 전화·전선 확대 삽화와 세 학생의 대화가 통합되어 있어 독립 다중 패널이 아니므로 b_multi_panel을 제거하고, 1홉 직접 개념 확인 태그는 유지한다."
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_graph",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_data_trend",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "지질 시대 평균 기온 꺾은선 그래프(가)의 기온 변화·진동 경향 판독과 독립된 삼엽충 화석 삽화(나)로 구성되어 cross=0, data_trend, 2홉 예측이 타당하다."
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0
+      },
+      "reason": "수치 눈금 없이 두 포물선 궤적(가, 나)을 비교해 수평 이동 거리 차이로부터 낙하 시간과 중력 크기 대소 및 원운동 조건을 인과 추론하는 문항으로 Phase 4 예측이 정확하다."
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_graph",
+          "b_process_schema",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_causal_mech",
+        "hops": 3,
+        "cross": 1,
+        "mask": 0.5
+      },
+      "reason": "CO₂ 농도 그래프(가)와 열수지 화살표 도식(나)을 연결해 A(흡수)·B(방출)를 매칭하고 온실 효과 강화에 따른 지표 방출 증가를 3단계로 인과 추론하는 문항으로 예측이 정확하다."
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "verdict": "ERROR",
+      "diff_dims": [
+        "pat"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 3,
+        "cross": 1,
+        "mask": 1.0
+      },
+      "reason": "활동 조건과 숫자 카드 6장 소거를 통해 임의의 미지 원소 W~Z(He, Li, Ne, Na)를 특정한 뒤 비금속·같은 족·같은 주기 성질을 판별하는 전형적 퍼즐형 문항이므로 pat을 c_pat_entity_matching으로 수정해야 한다."
+    },
+    {
+      "id": "mock-2026-10-g1-03",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "b_tags"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_process_schema",
+          "b_photo_illust"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "밥을 짓는 3단계가 화살표로 이어진 단일 그림(fig1)이므로 독립 패널이 아니어서 b_multi_panel을 제거해야 하며, ㉠~㉢ 개념을 직접 확인하는 나머지 태그는 타당하다."
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "태양 이동·심장 박동 삽화와 세슘 원자 파동 모형 3개 독립 그림의 합집합 태그 및 시간 측정 표준에 대한 1홉 직접 개념 확인 예측이 모두 정확하다."
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_exp_setup",
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "전원·전구·비커 장치도와 내부 이온/분자 모형이 A·B 병렬 패널로 제시되어 있으며, A(이온 결합)·B(공유 결합)를 특정한 뒤 해당 물질 예시를 고르는 2홉 개체 매칭 문항으로 정확하다."
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "각 단계 명칭이 명시된 태양계 형성 모형 3개에서 교과 지식만으로 형성 순서와 성운 수축·원시 지구 냉각 개념을 1단계로 확인하는 문항으로 Phase 4 예측이 정확하다."
+    },
+    {
+      "id": "mock-2026-10-g2-08",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 2,
+        "cross": 1,
+        "mask": 0.0
+      },
+      "reason": "성운 설명 지문과 두 선 스펙트럼(가, 나)을 대조해 수소 포함 여부와 방출 스펙트럼 개념을 확인하는 2홉 cross=1 문항으로 Phase 4 예측이 타당하다."
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "막대자와 레이저 길이 측정기 삽화 2개에서 측정 원리와 정밀도 개념을 1단계로 확인하는 문항으로, 눈금 표현에 오탐 없이 b_photo_illust와 direct_concept를 정확히 부여했다."
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "verdict": "MINOR",
+      "diff_dims": [
+        "mask"
+      ],
+      "corrected": {
+        "b_tags": [
+          "b_table",
+          "b_photo_illust",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "각 선지가 교과 정의와 1단계로 직접 확인되므로 direct_concept·1홉은 타당하나, (가)와 (나)가 신속 항원 검사와 유전자 증폭 검사를 순서 없이 나타낸 단층 1:1 짝짓기 표적이므로 mask=0.5로 수정해야 한다."
+    },
+    {
+      "id": "mock-2025-06-g1-02",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "제임스웹 우주 망원경 읽기 지문과 단순 예시 사진으로 구성되며, 밑줄 친 지름·면적의 기본량/유도량 구분을 1단계로 직접 확인하는 문항으로 예측이 정확하다."
+    },
+    {
+      "id": "mock-2025-09-g1-19",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 1.0
+      },
+      "reason": "단일 세포막 구조 모형에서 다중 은닉 표적(A/B, ㉠/㉡, Ⅰ/Ⅱ)을 특정한 뒤 친수성 부위와 포도당 이동 경로 성질을 적용하는 2홉 개체 매칭 문항으로 Phase 4 예측이 정확하다."
+    },
+    {
+      "id": "kice-2028-sample-02",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_table"
+        ],
+        "pat": "c_pat_direct_concept",
+        "hops": 1,
+        "cross": 0,
+        "mask": 0.0
+      },
+      "reason": "그림 없는 단일 표에 길이 측정 표준 A~C의 정의가 그대로 공개되어 있어 교과 지식과 1단계로 대조하는 direct_concept 문항으로 모든 태그가 정확하다."
+    },
+    {
+      "id": "mock-2025-06-g1-15",
+      "verdict": "OK",
+      "diff_dims": [],
+      "corrected": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ],
+        "pat": "c_pat_entity_matching",
+        "hops": 2,
+        "cross": 0,
+        "mask": 0.5
+      },
+      "reason": "두 분자 결합 모형(가, 나)을 CO₂·H₂O와 1:1 매칭한 뒤 네온 전자 배치 및 공유 전자쌍 수를 판별하는 2홉 개체 매칭 문항으로 Phase 4 예측이 정확하다."
+    }
+  ]
+}
