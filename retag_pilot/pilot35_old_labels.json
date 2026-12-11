@@ -1,0 +1,359 @@
+{
+  "mock-2025-06-g1-04": {
+    "primary_old": [
+      "10통과1-01-03"
+    ],
+    "secondary_old": [
+      "10통과1-01-01"
+    ],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 1
+  },
+  "mock-2026-06-g1-10": {
+    "primary_old": [
+      "10통과1-01-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 1
+  },
+  "mock-2026-09-g1-01": {
+    "primary_old": [
+      "10통과1-01-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 1
+  },
+  "mock-2026-10-g1-03": {
+    "primary_old": [
+      "10통과1-01-03",
+      "10통과1-01-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 1
+  },
+  "mock-2025-06-g1-09": {
+    "primary_old": [
+      "10통과1-02-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2025-06-g1-10": {
+    "primary_old": [
+      "10통과1-02-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2025-10-g1-09": {
+    "primary_old": [
+      "10통과1-02-06"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2025-10-g1-18": {
+    "primary_old": [
+      "10통과1-02-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-06-g1-07": {
+    "primary_old": [
+      "10통과1-02-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-06-g1-11": {
+    "primary_old": [
+      "10통과1-02-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-06-g1-14": {
+    "primary_old": [
+      "10통과1-02-03"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-06-g1-24": {
+    "primary_old": [
+      "10통과1-02-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-09-g1-08": {
+    "primary_old": [
+      "10통과1-02-03"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2026-10-g2-08": {
+    "primary_old": [
+      "10통과1-02-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 2
+  },
+  "mock-2025-09-g1-11": {
+    "primary_old": [
+      "10통과1-03-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2025-09-g1-15": {
+    "primary_old": [
+      "10통과1-03-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2025-10-g1-20": {
+    "primary_old": [
+      "10통과1-03-03"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-03-g2-23": {
+    "primary_old": [
+      "10통과1-03-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-09-g1-19": {
+    "primary_old": [
+      "10통과1-03-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-09-g2-15": {
+    "primary_old": [
+      "10통과1-03-06"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "생"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-10-g1-18": {
+    "primary_old": [
+      "10통과1-03-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "생"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-10-g1-25": {
+    "primary_old": [
+      "10통과1-03-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-10-g2-22": {
+    "primary_old": [
+      "10통과1-03-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "생"
+    ],
+    "domain_num_old": 3
+  },
+  "mock-2026-10-g2-23": {
+    "primary_old": [
+      "10통과1-03-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 3
+  },
+  "kice-2028-sample-24": {
+    "primary_old": [
+      "10통과2-01-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2025-10-g1-17": {
+    "primary_old": [
+      "10통과2-01-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2025-10-g1-23": {
+    "primary_old": [
+      "10통과2-01-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2026-03-g2-14": {
+    "primary_old": [
+      "10통과2-01-01"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "지"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2026-09-g2-20": {
+    "primary_old": [
+      "10통과2-01-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "화"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2026-10-g1-14": {
+    "primary_old": [
+      "10통과2-01-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "생"
+    ],
+    "domain_num_old": 4
+  },
+  "mock-2026-03-g2-10": {
+    "primary_old": [
+      "10통과2-02-04"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 5
+  },
+  "mock-2026-06-g2-24": {
+    "primary_old": [
+      "10통과2-02-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 5
+  },
+  "mock-2026-09-g2-19": {
+    "primary_old": [
+      "10통과2-02-05"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "물"
+    ],
+    "domain_num_old": 5
+  },
+  "mock-2026-10-g2-13": {
+    "primary_old": [
+      "10통과2-02-02"
+    ],
+    "secondary_old": [],
+    "discipline_old": [
+      "생"
+    ],
+    "domain_num_old": 5
+  },
+  "kice-2028-draft-12": {
+    "primary_old": [
+      "10통과2-03-02"
+    ],
+    "secondary_old": [
+      "10통과1-01-04"
+    ],
+    "discipline_old": [
+      "물",
+      "지",
+      "2-03"
+    ],
+    "domain_num_old": 6
+  }
+}

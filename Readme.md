@@ -35,3 +35,7 @@
 - [`01_datasets/trends/outputs/standard_profiles.json`](file:///C:/Data/01_datasets/trends/outputs/standard_profiles.json): 31개 성취기준 출제경향성 프로파일
 - [`01_datasets/trends/outputs/cluster_map.json`](file:///C:/Data/01_datasets/trends/outputs/cluster_map.json): 14개 문항 원형 클러스터 (`CA_01` ~ `CA_14`)
 - [`01_datasets/vectors/v2/unified_v2_287.db`](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db): 287문항 통합 SQLite DB (`v_items_full`, `search_by_spec`, `search_knn`)
+
+### 287문항 재태깅 자산 (`retag_pilot/`)
+- [`retag_pilot/RETAG_PIPELINE_ALGO.md`](file:///C:/Data/retag_pilot/RETAG_PIPELINE_ALGO.md): 287문항 성취기준·교과 재태깅 파이프라인 명세 및 V2.3 전수 재검수 결과
+- [`retag_pilot/retagged_287_v23.json`](file:///C:/Data/retag_pilot/retagged_287_v23.json): 287문항 V2.3 최종 재태깅 마스터본 (원천 DB 미수정, 격리 저장)

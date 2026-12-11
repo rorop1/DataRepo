@@ -1,0 +1,8749 @@
+{
+  "total_reviewed": 287,
+  "unique_ids": 287,
+  "summary": {
+    "OK": 253,
+    "MINOR": 17,
+    "ERROR": 17,
+    "issue_type_counts": {
+      "missing_secondary": 7,
+      "primary_secondary_split": 5,
+      "primary_secondary_boundary": 5,
+      "discipline_borrowing": 4,
+      "excess_secondary": 4,
+      "wrong_primary": 4,
+      "missing_discipline": 3,
+      "wrong_discipline": 2,
+      "excess_primary": 2,
+      "debatable_secondary": 1,
+      "primary_order": 1,
+      "wrong_secondary": 1,
+      "boundary_pair": 1,
+      "primary_secondary_swap": 1,
+      "wrong_standard": 1,
+      "figure_missed": 1,
+      "context_as_target": 1,
+      "primary_secondary_weight": 1,
+      "primary_secondary_misclassification": 1,
+      "borderline_primary_secondary": 1,
+      "wrong_primary_order": 1
+    }
+  },
+  "errors": [
+    {
+      "id": "kice-2028-sample-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "기온·기압·상대 습도 데이터는 빅데이터 오차·편향 처리(ㄱ)와 fig1 그래프 단순 경향 판독(ㄴ·ㄷ)의 소재로만 차용되었고 지구과학 고유 원리를 평가하지 않으므로 discipline에서 '지'를 제외해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-09",
+      "verdict": "ERROR",
+      "issue_types": [
+        "excess_secondary",
+        "wrong_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과2-02-02"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "fig1~fig3의 기온·모기 개체수 그래프를 분석해 감염병 매개 모기 발생 시기를 예측하는 문항으로 먹이 관계나 생태계평형(10통과2-02-02)을 전혀 평가하지 않으며, <보기> ㄱ도 10통과2-03-01 범위이므로 secondary 10통과2-02-02와 discipline '생'을 제거해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-21",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_discipline",
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "fig1의 인체 구성 원소 질량비(<보기> ㄴ)는 10통과1-02-02(지구과학 영역)의 고유 명제이고 <보기> ㄷ의 광합성은 CO₂와 SiO₂ 구분을 위한 단순 소재이므로, discipline을 ['화', '생']이 아닌 ['화', '지']로 수정해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "mock-2025-06-g1-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_secondary",
+        "boundary_pair"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "<보기> ㄷ('dB(데시벨)은 소리의 세기를 나타낼 때 사용하는 단위이다.')은 어림이나 측정 표준의 필요성(10통과1-01-03)이 아니라 물리량을 기술하는 단위의 의미와 적용 사례(10통과1-01-02)를 평가하므로 secondary를 10통과1-01-02로 수정해야 합니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "figure_description의 막대자(가)와 레이저 길이 측정기(나)를 비교하며 ㄱ(원자 크기 측정 가능 여부), ㄴ(빛의 속력을 이용한 길이 측정), ㄷ(현대적 도구의 정밀도)을 모두 묻고 있어 어림·측정 표준(10통과1-01-03)이 아닌 규모별·현대적 길이 측정 방법(10통과1-01-01)이 주 성취기준이다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "화",
+          "물"
+        ]
+      },
+      "reason": "figure_description에서 ㉠이 '금속 전극'으로 제시되고 <보기> ㄱ이 '㉠에는 자유 전자가 있다'를 직접 평가하므로, 도체의 자유 전자(10통과1-02-06)를 secondary에 추가하고 교과에 '물'을 병기해야 한다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2026-03-g2-10",
+      "verdict": "ERROR",
+      "issue_types": [
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "그림 (가)·(나)와 <보기> ㄱ·ㄴ·ㄷ은 태양의 수소 핵융합 질량 결손과 태양 전지의 빛에너지→전기 에너지 전환이라는 물리 원리(10통과2-02-04)만 평가하며 지구시스템 순환이나 천문 진화 등 지구과학 고유 원리를 묻지 않으므로 '지'를 제외하고 ['물']만 부여해야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-11",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_swap"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-04"
+        ],
+        "secondary": [
+          "10통과2-03-03"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-03"
+        ],
+        "secondary": [
+          "10통과2-03-04"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "발문과 제시문 전체가 사물 인터넷에 해당하는 자율주행 자동차의 장점(유용성)과 한계점(10통과2-03-03)을 다루고 있으며 ㄱ(센서·통신 기능)과 ㄴ(자율주행의 한계점 ㉡)이 2-03-03을 평가하는 반면, 2-03-04(SSI)는 ㄷ 1개 보기에서만 직접 평가되므로 주·부 성취기준을 바꿔야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_standard",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04",
+          "10통과1-01-02",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-02",
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "reason": "<보기> ㄴ('㉡[효소]을 구성하는 원소에 탄소가 포함된다')은 효소의 촉매 작용·활성화에너지(10통과1-03-05)가 아니라 단백질(효소)이 탄소 화합물임을 묻는 10통과1-02-05의 명제이다(고1 6월 학평 범위도 1·2단원). 또한 제시문과 [fig1]의 중심은 혈당 측정기의 전기 신호·디지털 정보 변환(10통과1-01-04)이고 ㄱ(1-01-02)과 ㄴ(1-02-05)은 각각 1개 보기 비중이므로 secondary로 분리해야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-23",
+      "verdict": "ERROR",
+      "issue_types": [
+        "excess_primary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "표 (나)와 ㄱ·ㄴ·ㄷ은 단백질·핵산의 탄소 화합물 여부, 핵산의 유전 정보 저장·전달 기능, RNA의 핵산 포함 여부만 묻는데 이는 모두 1-02-05 핵심 명제이며 전사·번역·코돈 등 1-03-06 명제는 평가하지 않으므로 1-03-06을 제거해야 합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-22",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary",
+        "figure_missed"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [
+          "10통과1-03-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "[fig1]에서 같은 높이에서 낙하하는 A(m)·B(3m)와 더 낮은 높이에서 낙하하는 C, [fig2]에서 P가 Q·R보다 먼저 충돌하고 Q·R이 동시에 충돌하는 그래프를 해석해 ㄱ(Q=A 판별)과 ㄴ(C의 도달 속력이 작아 질량이 m보다 큼)을 풀려면 자유 낙하 시 질량과 무관한 동시 도달 및 낙하 높이에 따른 속력 비교(10통과1-03-03)가 필수적으로 평가되므로 secondary에 추가해야 함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "verdict": "ERROR",
+      "issue_types": [
+        "context_as_target",
+        "excess_primary",
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02",
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "발문과 <보기> ㄱ·ㄴ·ㄷ 모두 [fig1] 시계열 그래프의 최솟값·최댓값 판독과 [fig2] 산점도 추세선 경향성 해석(10통과2-03-02)만 평가하며, 엘니뇨·무역풍 등 10통과2-02-03의 고유 원리는 묻지 않음. 동태평양 표층 수온·해면 기압 편차는 기상 빅데이터 차용 소재이므로 10통과2-02-03과 '지'를 제거해야 함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-08",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과2-02-03"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "<보기> ㄷ('YX₄는 지구 대기에서 온실 효과를 일으킨다.')은 메테인(CH₄)이 온실 기체로서 지구 대기의 온실 효과를 일으킴을 직접 평가하므로 10통과2-02-03을 secondary에 추가해야 한다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_misclassification"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과2-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "reason": "발문과 제시문 (가)·(나) 및 <보기> ㄱ·ㄴ·ㄷ 전체가 신속항원검사(단백질 검출)와 PCR(핵산 증폭)의 감염병 진단 기술(10통과2-03-01)을 평가하며, 10통과1-02-05는 <보기> ㄱ('기본 단위는 뉴클레오타이드') 1개에서만 다루므로 10통과2-03-01을 단독 primary, 10통과1-02-05를 secondary로 배치해야 한다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g2-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary_order",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04",
+          "10통과2-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [
+          "10통과2-02-04",
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "reason": "발문과 [fig1] 도식 전체(공급 20E0→손실 17E0+유용 3E0) 및 보기 ㄷ이 에너지 전환·효율(2-02-06)을 평가하며, 2-02-04는 보기 ㄱ(1/3 비중)에서만 다루므로 2-02-06을 단독 primary로 두고 2-02-04는 secondary로 내려야 합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-07",
+      "verdict": "ERROR",
+      "issue_types": [
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-01-04",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "reason": "제시 자료는 토양 성질과 꽃색 변화(2-02-01) 및 산성 토양의 석회 중화(2-01-04)를 융합하고 있으며, 10통과1-03-05(세포벽)는 자료에 언급 없이 보기 ㄷ(1/3 비중)에서만 단독 평가되므로 secondary로 분리해야 합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "기존 태그는 보기 ㄴ(영양단계 간 에너지 전달)을 2-02-01로 오분류했으나 이는 2-02-02(먹이사슬·생태피라미드)의 핵심 명제이며, (가)·(나) 그래프와 ㄴ·ㄷ 모두 2-02-02이고 2-02-01은 보기 ㄱ(생산자) 1/3 비중뿐이므로 2-02-02를 단독 primary, 2-02-01을 secondary로 수정해야 합니다.",
+      "_batch": 8
+    }
+  ],
+  "minors": [
+    {
+      "id": "kice-2028-draft-09",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05",
+          "10통과2-01-04",
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05",
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "reason": "가설 1·2와 4홈판 실험 결과 전체는 감자즙 효소(10통과1-03-05)와 BTB 산성 검증(10통과2-01-04)을 융합 평가하지만, 10통과1-02-04는 <보기> ㄴ(O₂의 공유 결합 여부) 1개만 다루므로 primary_ordered가 아닌 secondary로 내려야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "debatable_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "<보기> ㄱ('ⓐ는 효소의 구성 성분이다')은 효소의 촉매 작용이나 활성화에너지(10통과1-03-05)를 직접 평가하기보다 10통과1-03-06의 핵심 명제(단백질이 효소 등으로 생명활동을 조절) 범위에서 해결 가능하므로 10통과1-03-05의 secondary 부여는 과도함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-14",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04",
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "제시문과 표 전체가 2·3주기 원소의 전자껍질·원자가 전자 수 규칙으로 X·Y·Z를 추론(10통과1-02-03)하도록 구성되어 있고 <보기> ㄱ도 이를 직접 평가하므로, 10통과1-02-03은 secondary가 아니라 10통과1-02-04(ㄴ·ㄷ)와 함께 primary_ordered에 공동 편입하는 것이 적절함.",
+      "_batch": 1
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_order"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "<보기> ㄱ(태양 위치 변화와 해시계)과 ㄷ(거시적 자연 현상 vs 세슘 원자 진동의 시간 측정 정확도 비교)이 10통과1-01-01의 과거·현대 시간 측정 방법 핵심 명제에 직접 해당하고 ㄴ만 '국제 공통의 시간 측정 표준'(10통과1-01-03)을 명시적으로 묻므로 10통과1-01-01을 주 성취기준으로 두는 것이 자연스럽습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02",
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "자료 (가)(태양 내부 구조)와 (나)(전자 껍질별 전자 수 막대그래프)가 두 성취기준을 대등하게 융합하고 있으며, <보기> ㄱ에서도 (나)의 전자 배치로 A가 헬륨임을 먼저 판별해야 하고 ㄴ이 같은 족 여부를 직접 평가하므로 10통과1-02-03을 primary_ordered에 공동 편입할 수 있습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-25",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "<보기> ㄴ(화산재에 의한 지표 도달 태양 복사 에너지 감소)은 10통과1-03-02의 핵심 명제('화산 분출이 기권의 햇빛 차단 등 지구시스템에 미치는 영향')에 이미 직접 포함되므로 10통과1-03-01을 secondary로 중복 부여할 필요가 없습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "물",
+          "화"
+        ]
+      },
+      "reason": "전반적 평가 목표는 순수 반도체·불순물 첨가·트랜지스터(10통과1-02-06)이나, <보기> ㄱ(D는 탄소인지 판별)과 ㄴ(C·E의 불순물 적합성 판별)에서 주기율표상 원소와 원자가 전자 수 확인(10통과1-02-03)이 연계되어 secondary 포함 여부가 경계선상에 있다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2026-03-g2-19",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01",
+          "10통과2-03-02",
+          "10통과2-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01",
+          "10통과2-03-02"
+        ],
+        "secondary": [
+          "10통과2-03-04"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "제시문과 [fig1](분기별 발생 수 그래프) 및 ㄱ·ㄷ은 감염병 진단(2-03-01)과 빅데이터 분석·예측(2-03-02)을 융합 평가하지만, 과학 윤리(2-03-04)는 제시문 언급 없이 ㄴ 1개 보기(1/3 비중)에서만 다루므로 secondary로 분리하는 것이 V2.2 기준에 더 부합한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-16",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-05",
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "자료(주기율표·규산염 복사슬 모형 [fig1])와 ㄱ·ㄴ은 1-02-03과 1-02-05를 융합 평가하는 반면, 1-02-04는 ㄷ(Z₂ 공유 전자쌍 수) 1개 보기에서만 단독 평가되므로 1-02-04는 secondary로 내리는 것이 V2.2 기준에 부합합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-21",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02",
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "대화([fig1])와 ㄴ(화산재의 태양 에너지 차단·기온 하강)·ㄷ(지구 내부 에너지 방출)은 모두 1-03-02 고유 명제에 해당하며, 1-03-01(탄소 순환의 지권→기권 이동)은 ㄱ 1개 보기에서만 직접 평가되므로 1-03-01은 secondary로 배치해야 합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-03",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "ㄴ(화산재 ㉠에 의한 지표 도달 태양 복사 에너지 감소)은 1-03-01 고유 명제가 아니라 1-03-02(화산 분출이 기권 등 지구시스템에 미치는 영향)의 핵심 명제에 직접 포함되므로 secondary 1-03-01은 과잉 부여입니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_weight"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "구간 단속 시스템(측정 표준 활용)을 묻는 ㄱ(10통과1-01-03)은 1개 보기인 반면, ㄴ(속력의 기본량 여부)과 ㄷ(60 km/h·10 km·㉠분 단위 관계 정량 해석) 2개 보기가 10통과1-01-02를 직접 평가하므로 10통과1-01-02를 주 성취기준으로, 10통과1-01-03을 보조 성취기준으로 배치하는 것이 비중에 더 부합함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "알칼리 금속의 같은 족 유사성(10통과1-02-03)이 핵심이나, <보기> ㄷ('K이 물과 반응하여 생성된 수용액은 전기 전도성이 있다.')은 페놀프탈레인 염기성 판별(ㄱ)과 연계해 염기성 수용액의 전기 전도성(10통과2-01-04)을 직접 묻고 있어 secondary로 포함할 여지가 크다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "verdict": "MINOR",
+      "issue_types": [
+        "borderline_primary_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [
+          "10통과2-02-03"
+        ],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02",
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "reason": "제시문 전체가 동태평양 엘니뇨와 핀치 자연선택을 융합 제시하고 <보기> ㄱ(상승 기류)뿐 아니라 ㄴ(엘니뇨 시 강수량 증가→씨앗 종류 추론)에서도 10통과2-02-03의 핵심 원리가 필수적이므로, 10통과2-02-03을 primary_ordered[1]에 공동 편입하는 편이 비중상 더 적합하다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g2-02",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "보기 ㄴ(화산재의 태양 복사 차단)과 ㄷ(판 이동·화산 폭발의 에너지원=지구 내부 에너지) 모두 10통과1-03-02의 고유 명제에 직접 포함되므로 10통과1-03-01의 secondary 부여는 중복·과잉입니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "생",
+          "화"
+        ]
+      },
+      "reason": "보기 ㄱ('(가)는 원자가 전자 수가 4인 원소를 포함한다')은 각섬석의 규소 포함(1-02-05)뿐 아니라 규소의 원자가 전자 수(1-02-03, 화)를 함께 묻고 있어 secondary로 10통과1-02-03과 '화' 추가가 타당합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "2-03",
+          "생",
+          "물"
+        ]
+      },
+      "reason": "[fig1]의 '설정 온도 55℃' 표시와 연계된 보기 ㄷ('PCR 장치에는 온도 센서가 있다')은 2-03-01 고유 명제라기보다 10통과1-01-04(온도 측정 센서) 연계 문항에 가까우므로 10통과1-01-04(물)의 secondary 추가를 고려할 수 있습니다.",
+      "_batch": 8
+    }
+  ],
+  "all_items": [
+    {
+      "id": "kice-2028-draft-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-05"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-05"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-09",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05",
+          "10통과2-01-04",
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05",
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "reason": "가설 1·2와 4홈판 실험 결과 전체는 감자즙 효소(10통과1-03-05)와 BTB 산성 검증(10통과2-01-04)을 융합 평가하지만, 10통과1-02-04는 <보기> ㄴ(O₂의 공유 결합 여부) 1개만 다루므로 primary_ordered가 아닌 secondary로 내려야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "debatable_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "<보기> ㄱ('ⓐ는 효소의 구성 성분이다')은 효소의 촉매 작용이나 활성화에너지(10통과1-03-05)를 직접 평가하기보다 10통과1-03-06의 핵심 명제(단백질이 효소 등으로 생명활동을 조절) 범위에서 해결 가능하므로 10통과1-03-05의 secondary 부여는 과도함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-draft-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과2-03-02"
+        ],
+        "discipline": [
+          "물",
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과2-03-02"
+        ],
+        "discipline": [
+          "물",
+          "2-03"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "기온·기압·상대 습도 데이터는 빅데이터 오차·편향 처리(ㄱ)와 fig1 그래프 단순 경향 판독(ㄴ·ㄷ)의 소재로만 차용되었고 지구과학 고유 원리를 평가하지 않으므로 discipline에서 '지'를 제외해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-09",
+      "verdict": "ERROR",
+      "issue_types": [
+        "excess_secondary",
+        "wrong_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과2-02-02"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "fig1~fig3의 기온·모기 개체수 그래프를 분석해 감염병 매개 모기 발생 시기를 예측하는 문항으로 먹이 관계나 생태계평형(10통과2-02-02)을 전혀 평가하지 않으며, <보기> ㄱ도 10통과2-03-01 범위이므로 secondary 10통과2-02-02와 discipline '생'을 제거해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-14",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04",
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "제시문과 표 전체가 2·3주기 원소의 전자껍질·원자가 전자 수 규칙으로 X·Y·Z를 추론(10통과1-02-03)하도록 구성되어 있고 <보기> ㄱ도 이를 직접 평가하므로, 10통과1-02-03은 secondary가 아니라 10통과1-02-04(ㄴ·ㄷ)와 함께 primary_ordered에 공동 편입하는 것이 적절함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-21",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_discipline",
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "fig1의 인체 구성 원소 질량비(<보기> ㄴ)는 10통과1-02-02(지구과학 영역)의 고유 명제이고 <보기> ㄷ의 광합성은 CO₂와 SiO₂ 구분을 위한 단순 소재이므로, discipline을 ['화', '생']이 아닌 ['화', '지']로 수정해야 함.",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 1
+    },
+    {
+      "id": "kice-2028-sample-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_order"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-01"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "<보기> ㄱ(태양 위치 변화와 해시계)과 ㄷ(거시적 자연 현상 vs 세슘 원자 진동의 시간 측정 정확도 비교)이 10통과1-01-01의 과거·현대 시간 측정 방법 핵심 명제에 직접 해당하고 ㄴ만 '국제 공통의 시간 측정 표준'(10통과1-01-03)을 명시적으로 묻므로 10통과1-01-01을 주 성취기준으로 두는 것이 자연스럽습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03",
+          "10통과1-01-02",
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03",
+          "10통과1-01-02",
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_secondary",
+        "boundary_pair"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "<보기> ㄷ('dB(데시벨)은 소리의 세기를 나타낼 때 사용하는 단위이다.')은 어림이나 측정 표준의 필요성(10통과1-01-03)이 아니라 물리량을 기술하는 단위의 의미와 적용 사례(10통과1-01-02)를 평가하므로 secondary를 10통과1-01-02로 수정해야 합니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02",
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "자료 (가)(태양 내부 구조)와 (나)(전자 껍질별 전자 수 막대그래프)가 두 성취기준을 대등하게 융합하고 있으며, <보기> ㄱ에서도 (나)의 전자 배치로 A가 헬륨임을 먼저 판별해야 하고 ㄴ이 같은 족 여부를 직접 평가하므로 10통과1-02-03을 primary_ordered에 공동 편입할 수 있습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04",
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04",
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-06-g1-25",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "<보기> ㄴ(화산재에 의한 지표 도달 태양 복사 에너지 감소)은 10통과1-03-02의 핵심 명제('화산 분출이 기권의 햇빛 차단 등 지구시스템에 미치는 영향')에 이미 직접 포함되므로 10통과1-03-01을 secondary로 중복 부여할 필요가 없습니다.",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 2
+    },
+    {
+      "id": "mock-2025-09-g1-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "지",
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "지",
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-09-g1-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "figure_description의 막대자(가)와 레이저 길이 측정기(나)를 비교하며 ㄱ(원자 크기 측정 가능 여부), ㄴ(빛의 속력을 이용한 길이 측정), ㄷ(현대적 도구의 정밀도)을 모두 묻고 있어 어림·측정 표준(10통과1-01-03)이 아닌 규모별·현대적 길이 측정 방법(10통과1-01-01)이 주 성취기준이다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02",
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02",
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [
+          "10통과1-02-02"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "물",
+          "화"
+        ]
+      },
+      "reason": "전반적 평가 목표는 순수 반도체·불순물 첨가·트랜지스터(10통과1-02-06)이나, <보기> ㄱ(D는 탄소인지 판별)과 ㄴ(C·E의 불순물 적합성 판별)에서 주기율표상 원소와 원자가 전자 수 확인(10통과1-02-03)이 연계되어 secondary 포함 여부가 경계선상에 있다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03",
+          "10통과1-01-04",
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03",
+          "10통과1-01-04",
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "화",
+          "물"
+        ]
+      },
+      "reason": "figure_description에서 ㉠이 '금속 전극'으로 제시되고 <보기> ㄱ이 '㉠에는 자유 전자가 있다'를 직접 평가하므로, 도체의 자유 전자(10통과1-02-06)를 secondary에 추가하고 교과에 '물'을 병기해야 한다.",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02",
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02",
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 3
+    },
+    {
+      "id": "mock-2025-10-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2025-10-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2025-10-g1-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-02-06"
+        ],
+        "discipline": [
+          "화",
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-02-06"
+        ],
+        "discipline": [
+          "화",
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과2-01-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과2-01-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-10",
+      "verdict": "ERROR",
+      "issue_types": [
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "그림 (가)·(나)와 <보기> ㄱ·ㄴ·ㄷ은 태양의 수소 핵융합 질량 결손과 태양 전지의 빛에너지→전기 에너지 전환이라는 물리 원리(10통과2-02-04)만 평가하며 지구시스템 순환이나 천문 진화 등 지구과학 고유 원리를 묻지 않으므로 '지'를 제외하고 ['물']만 부여해야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-11",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_swap"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-04"
+        ],
+        "secondary": [
+          "10통과2-03-03"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-03"
+        ],
+        "secondary": [
+          "10통과2-03-04"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "발문과 제시문 전체가 사물 인터넷에 해당하는 자율주행 자동차의 장점(유용성)과 한계점(10통과2-03-03)을 다루고 있으며 ㄱ(센서·통신 기능)과 ㄴ(자율주행의 한계점 ㉡)이 2-03-03을 평가하는 반면, 2-03-04(SSI)는 ㄷ 1개 보기에서만 직접 평가되므로 주·부 성취기준을 바꿔야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-19",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01",
+          "10통과2-03-02",
+          "10통과2-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01",
+          "10통과2-03-02"
+        ],
+        "secondary": [
+          "10통과2-03-04"
+        ],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "제시문과 [fig1](분기별 발생 수 그래프) 및 ㄱ·ㄷ은 감염병 진단(2-03-01)과 빅데이터 분석·예측(2-03-02)을 융합 평가하지만, 과학 윤리(2-03-04)는 제시문 언급 없이 ㄴ 1개 보기(1/3 비중)에서만 다루므로 secondary로 분리하는 것이 V2.2 기준에 더 부합한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-03-g2-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_standard",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04",
+          "10통과1-01-02",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [
+          "10통과1-01-02",
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "물",
+          "생"
+        ]
+      },
+      "reason": "<보기> ㄴ('㉡[효소]을 구성하는 원소에 탄소가 포함된다')은 효소의 촉매 작용·활성화에너지(10통과1-03-05)가 아니라 단백질(효소)이 탄소 화합물임을 묻는 10통과1-02-05의 명제이다(고1 6월 학평 범위도 1·2단원). 또한 제시문과 [fig1]의 중심은 혈당 측정기의 전기 신호·디지털 정보 변환(10통과1-01-04)이고 ㄱ(1-01-02)과 ㄴ(1-02-05)은 각각 1개 보기 비중이므로 secondary로 분리해야 한다.",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 4
+    },
+    {
+      "id": "mock-2026-06-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-16",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-05",
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "자료(주기율표·규산염 복사슬 모형 [fig1])와 ㄱ·ㄴ은 1-02-03과 1-02-05를 융합 평가하는 반면, 1-02-04는 ㄷ(Z₂ 공유 전자쌍 수) 1개 보기에서만 단독 평가되므로 1-02-04는 secondary로 내리는 것이 V2.2 기준에 부합합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-21",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_split"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02",
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "대화([fig1])와 ㄴ(화산재의 태양 에너지 차단·기온 하강)·ㄷ(지구 내부 에너지 방출)은 모두 1-03-02 고유 명제에 해당하며, 1-03-01(탄소 순환의 지권→기권 이동)은 ㄱ 1개 보기에서만 직접 평가되므로 1-03-01은 secondary로 배치해야 합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-23",
+      "verdict": "ERROR",
+      "issue_types": [
+        "excess_primary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "표 (나)와 ㄱ·ㄴ·ㄷ은 단백질·핵산의 탄소 화합물 여부, 핵산의 유전 정보 저장·전달 기능, RNA의 핵산 포함 여부만 묻는데 이는 모두 1-02-05 핵심 명제이며 전사·번역·코돈 등 1-03-06 명제는 평가하지 않으므로 1-03-06을 제거해야 합니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g1-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-03",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "ㄴ(화산재 ㉠에 의한 지표 도달 태양 복사 에너지 감소)은 1-03-01 고유 명제가 아니라 1-03-02(화산 분출이 기권 등 지구시스템에 미치는 영향)의 핵심 명제에 직접 포함되므로 secondary 1-03-01은 과잉 부여입니다.",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04",
+          "10통과1-01-03",
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04",
+          "10통과1-01-03",
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-05"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-05"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 5
+    },
+    {
+      "id": "mock-2026-06-g2-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [
+          "10통과2-01-02"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [
+          "10통과2-01-02"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-22",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary",
+        "figure_missed"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [
+          "10통과1-03-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "[fig1]에서 같은 높이에서 낙하하는 A(m)·B(3m)와 더 낮은 높이에서 낙하하는 C, [fig2]에서 P가 Q·R보다 먼저 충돌하고 Q·R이 동시에 충돌하는 그래프를 해석해 ㄱ(Q=A 판별)과 ㄴ(C의 도달 속력이 작아 질량이 m보다 큼)을 풀려면 자유 낙하 시 질량과 무관한 동시 도달 및 낙하 높이에 따른 속력 비교(10통과1-03-03)가 필수적으로 평가되므로 secondary에 추가해야 함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "verdict": "ERROR",
+      "issue_types": [
+        "context_as_target",
+        "excess_primary",
+        "discipline_borrowing"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02",
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "발문과 <보기> ㄱ·ㄴ·ㄷ 모두 [fig1] 시계열 그래프의 최솟값·최댓값 판독과 [fig2] 산점도 추세선 경향성 해석(10통과2-03-02)만 평가하며, 엘니뇨·무역풍 등 10통과2-02-03의 고유 원리는 묻지 않음. 동태평양 표층 수온·해면 기압 편차는 기상 빅데이터 차용 소재이므로 10통과2-02-03과 '지'를 제거해야 함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [
+          "10통과2-01-02"
+        ],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [
+          "10통과2-01-02"
+        ],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "생",
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "생",
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g1-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "verdict": "MINOR",
+      "issue_types": [
+        "primary_secondary_weight"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "구간 단속 시스템(측정 표준 활용)을 묻는 ㄱ(10통과1-01-03)은 1개 보기인 반면, ㄴ(속력의 기본량 여부)과 ㄷ(60 km/h·10 km·㉠분 단위 관계 정량 해석) 2개 보기가 10통과1-01-02를 직접 평가하므로 10통과1-01-02를 주 성취기준으로, 10통과1-01-03을 보조 성취기준으로 배치하는 것이 비중에 더 부합함.",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 6
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-08",
+      "verdict": "ERROR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03",
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과2-02-03"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "<보기> ㄷ('YX₄는 지구 대기에서 온실 효과를 일으킨다.')은 메테인(CH₄)이 온실 기체로서 지구 대기의 온실 효과를 일으킴을 직접 평가하므로 10통과2-02-03을 secondary에 추가해야 한다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-11",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "알칼리 금속의 같은 족 유사성(10통과1-02-03)이 핵심이나, <보기> ㄷ('K이 물과 반응하여 생성된 수용액은 전기 전도성이 있다.')은 페놀프탈레인 염기성 판별(ㄱ)과 연계해 염기성 수용액의 전기 전도성(10통과2-01-04)을 직접 묻고 있어 secondary로 포함할 여지가 크다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [
+          "10통과2-01-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-01"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-04"
+        ],
+        "secondary": [
+          "10통과1-02-01"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_misclassification"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05",
+          "10통과2-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "reason": "발문과 제시문 (가)·(나) 및 <보기> ㄱ·ㄴ·ㄷ 전체가 신속항원검사(단백질 검출)와 PCR(핵산 증폭)의 감염병 진단 기술(10통과2-03-01)을 평가하며, 10통과1-02-05는 <보기> ㄱ('기본 단위는 뉴클레오타이드') 1개에서만 다루므로 10통과2-03-01을 단독 primary, 10통과1-02-05를 secondary로 배치해야 한다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "verdict": "MINOR",
+      "issue_types": [
+        "borderline_primary_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [
+          "10통과2-02-03"
+        ],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02",
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "지"
+        ]
+      },
+      "reason": "제시문 전체가 동태평양 엘니뇨와 핀치 자연선택을 융합 제시하고 <보기> ㄱ(상승 기류)뿐 아니라 ㄴ(엘니뇨 시 강수량 증가→씨앗 종류 추론)에서도 10통과2-02-03의 핵심 원리가 필수적이므로, 10통과2-02-03을 primary_ordered[1]에 공동 편입하는 편이 비중상 더 적합하다.",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-09-g2-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-02"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-02",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [
+          "10통과2-01-03",
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01"
+        ],
+        "secondary": [
+          "10통과2-01-03",
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-03",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-03"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-03"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-06",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-07",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-13",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 7
+    },
+    {
+      "id": "mock-2026-10-g1-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-18",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g1-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-01",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-01-02"
+        ],
+        "secondary": [
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-02",
+      "verdict": "MINOR",
+      "issue_types": [
+        "excess_secondary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [
+          "10통과1-03-01"
+        ],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "보기 ㄴ(화산재의 태양 복사 차단)과 ㄷ(판 이동·화산 폭발의 에너지원=지구 내부 에너지) 모두 10통과1-03-02의 고유 명제에 직접 포함되므로 10통과1-03-01의 secondary 부여는 중복·과잉입니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-05"
+        ],
+        "secondary": [
+          "10통과1-02-03"
+        ],
+        "discipline": [
+          "지",
+          "생",
+          "화"
+        ]
+      },
+      "reason": "보기 ㄱ('(가)는 원자가 전자 수가 4인 원소를 포함한다')은 각섬석의 규소 포함(1-02-05)뿐 아니라 규소의 원자가 전자 수(1-02-03, 화)를 함께 묻고 있어 secondary로 10통과1-02-03과 '화' 추가가 타당합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-04",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-05",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-06",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary_order",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-04",
+          "10통과2-02-06"
+        ],
+        "secondary": [
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-06"
+        ],
+        "secondary": [
+          "10통과2-02-04",
+          "10통과1-02-06"
+        ],
+        "discipline": [
+          "물",
+          "지"
+        ]
+      },
+      "reason": "발문과 [fig1] 도식 전체(공급 20E0→손실 17E0+유용 3E0) 및 보기 ㄷ이 에너지 전환·효율(2-02-06)을 평가하며, 2-02-04는 보기 ㄱ(1/3 비중)에서만 다루므로 2-02-06을 단독 primary로 두고 2-02-04는 secondary로 내려야 합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-07",
+      "verdict": "ERROR",
+      "issue_types": [
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-01-04",
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-01-04"
+        ],
+        "secondary": [
+          "10통과1-03-05"
+        ],
+        "discipline": [
+          "생",
+          "화"
+        ]
+      },
+      "reason": "제시 자료는 토양 성질과 꽃색 변화(2-02-01) 및 산성 토양의 석회 중화(2-01-04)를 융합하고 있으며, 10통과1-03-05(세포벽)는 자료에 언급 없이 보기 ㄷ(1/3 비중)에서만 단독 평가되므로 secondary로 분리해야 합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-08",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-09",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-10",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-11",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-12",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과2-02-06"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-06"
+        ],
+        "secondary": [
+          "10통과2-02-06"
+        ],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "verdict": "ERROR",
+      "issue_types": [
+        "wrong_primary",
+        "primary_secondary_boundary"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-01",
+          "10통과2-02-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-02"
+        ],
+        "secondary": [
+          "10통과2-02-01"
+        ],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "기존 태그는 보기 ㄴ(영양단계 간 에너지 전달)을 2-02-01로 오분류했으나 이는 2-02-02(먹이사슬·생태피라미드)의 핵심 명제이며, (가)·(나) 그래프와 ㄴ·ㄷ 모두 2-02-02이고 2-02-01은 보기 ㄱ(생산자) 1/3 비중뿐이므로 2-02-02를 단독 primary, 2-02-01을 secondary로 수정해야 합니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-14",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-01"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-03"
+        ],
+        "secondary": [
+          "10통과2-01-01"
+        ],
+        "discipline": [
+          "화",
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-03"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-16",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-17",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-02-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "verdict": "MINOR",
+      "issue_types": [
+        "missing_secondary",
+        "missing_discipline"
+      ],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05"
+        ],
+        "discipline": [
+          "2-03",
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-01"
+        ],
+        "secondary": [
+          "10통과1-02-05",
+          "10통과1-01-04"
+        ],
+        "discipline": [
+          "2-03",
+          "생",
+          "물"
+        ]
+      },
+      "reason": "[fig1]의 '설정 온도 55℃' 표시와 연계된 보기 ㄷ('PCR 장치에는 온도 센서가 있다')은 2-03-01 고유 명제라기보다 10통과1-01-04(온도 측정 센서) 연계 문항에 가까우므로 10통과1-01-04(물)의 secondary 추가를 고려할 수 있습니다.",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-19",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-06"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-20",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-02-02"
+        ],
+        "secondary": [
+          "10통과1-02-04"
+        ],
+        "discipline": [
+          "지",
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-21",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-03-02"
+        ],
+        "secondary": [],
+        "discipline": [
+          "2-03"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-22",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-05"
+        ],
+        "secondary": [],
+        "discipline": [
+          "생"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-23",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과1-03-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "물"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-24",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-01"
+        ],
+        "secondary": [],
+        "discipline": [
+          "지"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    },
+    {
+      "id": "mock-2026-10-g2-25",
+      "verdict": "OK",
+      "issue_types": [],
+      "current_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "recommended_tag": {
+        "primary_ordered": [
+          "10통과2-01-04"
+        ],
+        "secondary": [],
+        "discipline": [
+          "화"
+        ]
+      },
+      "reason": "OK",
+      "_batch": 8
+    }
+  ]
+}

@@ -1,0 +1,3348 @@
+[
+  {
+    "id": "kice-2028-draft-01",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-01"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "학생 A·C는 길이 기본량과 부피 유도량·단위(1-01-02), 학생 B는 지구>세포>원자핵 크기 비교(1-01-01)를 평가"
+  },
+  {
+    "id": "kice-2028-draft-02",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [
+      "10통과1-02-02"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ 방출/흡수 스펙트럼 원소 판별(01), ㄷ 헬륨 핵융합(02)"
+  },
+  {
+    "id": "kice-2028-draft-03",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 자유 낙하와 수평 던진 쇠구슬의 연직·수평 방향 거리·속력 그래프(1-03-03)"
+  },
+  {
+    "id": "kice-2028-draft-04",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 자석과 코일의 전자기 유도 및 에너지 전환(2-02-05)을 평가"
+  },
+  {
+    "id": "kice-2028-draft-05",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과2-01-05"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ 호상철광층·산화 헤모글로빈 전자 이동 산화·환원(2-01-03), ㄱ 주위 열 방출 여부(2-01-05)"
+  },
+  {
+    "id": "kice-2028-draft-06",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 HCl+NaOH 중화 반응의 BTB 색, 최고 온도, 모든 이온 수(2-01-04)"
+  },
+  {
+    "id": "kice-2028-draft-07",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "이산화 탄소 온실효과 강화 및 지구 복사 평형 모의실험"
+  },
+  {
+    "id": "kice-2028-draft-08",
+    "primary_ordered": [
+      "10통과2-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "학생 A·B·C 내연 기관 vs 전기 자동차 에너지 전환·열손실·에너지 효율 비교(2-02-06)"
+  },
+  {
+    "id": "kice-2028-draft-09",
+    "primary_ordered": [
+      "10통과1-03-05",
+      "10통과2-01-04",
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생",
+      "화"
+    ],
+    "evidence": "ㄱ 감자즙 효소 활성화 에너지(1-03-05), ㄴ O2 공유 결합(1-02-04), ㄷ BTB 산성 검증(2-01-04)"
+  },
+  {
+    "id": "kice-2028-draft-10",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 돌연변이에 의한 항생제 내성 세균의 자연선택과 비율 변화(2-01-02)를 평가"
+  },
+  {
+    "id": "kice-2028-draft-11",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [
+      "10통과1-02-05",
+      "10통과1-03-05"
+    ],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄷ·제시문은 3염기 유전부호와 전사·번역(1-03-06), ㄴ은 DNA 단위체(1-02-05), ㄱ은 효소 성분(1-03-05)을 평가"
+  },
+  {
+    "id": "kice-2028-draft-12",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [
+      "10통과2-03-02"
+    ],
+    "discipline": [
+      "물",
+      "2-03"
+    ],
+    "evidence": "디지털 센서·스마트 기기로 기상 데이터 측정 및 그래프 변환 해석"
+  },
+  {
+    "id": "kice-2028-sample-01",
+    "primary_ordered": [
+      "10통과2-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "환경 오염, 외래생물 유입, 지구 온난화와 생태계 평형"
+  },
+  {
+    "id": "kice-2028-sample-02",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 1m 길이 측정 표준의 정의와 한계 및 변천 과정(1-01-03)을 평가"
+  },
+  {
+    "id": "kice-2028-sample-03",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ 온도 기본량, ㄴ 밀도 유도량, ㄷ 1mL=1cm³ 부피 단위(1-01-02)"
+  },
+  {
+    "id": "kice-2028-sample-04",
+    "primary_ordered": [
+      "10통과1-02-05",
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지",
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ은 규산염 사면체 기본 단위체(1-02-05), ㄷ·제시문은 규소 불순물 반도체 소자(1-02-06)를 평가"
+  },
+  {
+    "id": "kice-2028-sample-05",
+    "primary_ordered": [
+      "10통과2-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 생태계 생물요소(생산자), 생물→비생물(토양) 영향, 개체군 내/간 상호작용(2-02-01)"
+  },
+  {
+    "id": "kice-2028-sample-06",
+    "primary_ordered": [
+      "10통과2-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "2-03",
+      "지"
+    ],
+    "evidence": "빅데이터 편향·오차 처리 및 월평균 기상 요소 경향 탐구"
+  },
+  {
+    "id": "kice-2028-sample-07",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "염화 암모늄 용해 흡열 반응의 에너지 관계와 반대 열 출입 사례(세포호흡 발열) 구분(2-01-05)"
+  },
+  {
+    "id": "kice-2028-sample-08",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 큰가시고기 표현형 변이(유전적 다양성), 해수·담수 자연선택과 진화(2-01-02)"
+  },
+  {
+    "id": "kice-2028-sample-09",
+    "primary_ordered": [
+      "10통과2-03-01"
+    ],
+    "secondary": [
+      "10통과2-02-02"
+    ],
+    "discipline": [
+      "2-03",
+      "생"
+    ],
+    "evidence": "말라리아 감염병 병원체 전파 및 기온 데이터 기반 발생 예측"
+  },
+  {
+    "id": "kice-2028-sample-10",
+    "primary_ordered": [
+      "10통과2-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "수력·태양광·화력 발전소 공급 에너지 대비 전기 에너지 생산량과 에너지 효율 비교(2-02-06)"
+  },
+  {
+    "id": "kice-2028-sample-11",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "ㄱ·ㄷ은 별 내부 원소 생성과 지구 원소 질량비(1-02-02), ㄴ은 탄소·규소 같은 족 여부(1-02-03)를 평가"
+  },
+  {
+    "id": "kice-2028-sample-12",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "수용액 금속 치환 이온 모형, 산화·환원 및 전하량 보존"
+  },
+  {
+    "id": "kice-2028-sample-13",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ 빅뱅 38만 년, ㄴ 빅뱅 헬륨 비율, ㄷ 별 스펙트럼 성분"
+  },
+  {
+    "id": "kice-2028-sample-14",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ은 공유/이온 결합 화합물과 전기 전도성(1-02-04), ㄱ은 전자 배치·옥텟(1-02-03)을 평가"
+  },
+  {
+    "id": "kice-2028-sample-15",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 권역(기권·수권·지권·생물권) 간 탄소 순환(1-03-01)을 평가"
+  },
+  {
+    "id": "kice-2028-sample-16",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자석 세기/극/높이 변인 통제 전자기 유도 실험"
+  },
+  {
+    "id": "kice-2028-sample-17",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "수륙 분포(판게아), 삼엽충 화석, 대멸종, 빙하기/간빙기"
+  },
+  {
+    "id": "kice-2028-sample-18",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "안전모 충돌 실험 힘-시간 그래프 면적·충돌 시간·평균 힘"
+  },
+  {
+    "id": "kice-2028-sample-19",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 DNA 기본 단위체(뉴클레오타이드)와 염기 상보적 결합 규칙성(1-02-05)을 평가"
+  },
+  {
+    "id": "kice-2028-sample-20",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자유 낙하 A와 수평 발사 B의 운동 및 중력이 작은 행성에서의 궤적 비교"
+  },
+  {
+    "id": "kice-2028-sample-21",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [
+      "10통과1-02-02"
+    ],
+    "discipline": [
+      "화",
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ은 2·3주기 금속 원소 및 원자가 전자 수 추론(1-02-03), ㄴ은 인체 구성 원소 질량비(1-02-02)를 함께 평가"
+  },
+  {
+    "id": "kice-2028-sample-22",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "판 경계 맨틀 상승, GPS 이동 속도/상대 방향, 호상 열도"
+  },
+  {
+    "id": "kice-2028-sample-23",
+    "primary_ordered": [
+      "10통과1-03-06",
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "코돈 염기 돌연변이에 따른 아미노산 변화(1-03-06)와 카탈레이스 효소 촉매 기능(1-03-05) 융합"
+  },
+  {
+    "id": "kice-2028-sample-24",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "HCl·NaOH·KOH 혼합 용액 중화 반응 온도·이온 수·액성"
+  },
+  {
+    "id": "kice-2028-sample-25",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 태평양 20℃ 등수온선 깊이, 강수량·해수면 높이 편차로 엘니뇨(2-02-03)를 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-01",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "측정의 정의(기준량 비교·수치·단위), 측정 도구(저울·자), 어림 추정"
+  },
+  {
+    "id": "mock-2025-06-g1-02",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-01"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ 기본량/유도량(02), ㄷ 우주망원경 거시세계(01)"
+  },
+  {
+    "id": "mock-2025-06-g1-03",
+    "primary_ordered": [
+      "10통과1-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "달 거리(레이저)·탄소 원자(AFM)·GPS 등 거시~미시 시공간 규모와 측정"
+  },
+  {
+    "id": "mock-2025-06-g1-04",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [
+      "10통과1-01-01"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "해시계·심장박동·세슘원자 시간 측정 표준 비교"
+  },
+  {
+    "id": "mock-2025-06-g1-05",
+    "primary_ordered": [
+      "10통과1-01-03",
+      "10통과1-01-02",
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물",
+      "생"
+    ],
+    "evidence": "ㄱ 인슐린 단위체 아미노산(1-02-05), ㄴ 진단기준 측정 표준(1-01-03), ㄷ mg/dL 기본량 여부(1-01-02)"
+  },
+  {
+    "id": "mock-2025-06-g1-06",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [
+      "10통과1-01-03"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ 도로 소리 아날로그 신호·센서 변환(1-01-04), ㄷ dB 측정 단위 의미(1-01-03)"
+  },
+  {
+    "id": "mock-2025-06-g1-07",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 아날로그 신호와 디지털 신호의 연속성 및 전송 손상 비교(1-01-04)를 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-08",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 빅뱅 초기 우주 온도, 쿼크→양성자·중성자, 헬륨 원자핵·원자 생성(1-02-01)"
+  },
+  {
+    "id": "mock-2025-06-g1-09",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "흡수/방출 스펙트럼 구분 및 별빛 스펙트럼 원소 판별"
+  },
+  {
+    "id": "mock-2025-06-g1-10",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "태양계 성운 수축, 초신성 원소, 미행성체 충돌 원시 지구 형성"
+  },
+  {
+    "id": "mock-2025-06-g1-11",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "ㄱ·ㄷ은 태양 중심부 핵융합과 생성 원소 한계(1-02-02), ㄴ은 전자 껍질·같은 족(1-02-03)을 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-12",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [
+      "10통과1-02-04",
+      "10통과1-02-02"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ 결합비(04), ㄴ 17족 성질(03), ㄷ 지각·생명체 주요 원소(02)"
+  },
+  {
+    "id": "mock-2025-06-g1-13",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "3주기 알칼리 금속 물 반응성·전자 배치 모형 추론(1-02-03), XCl 정전기적 인력 이온 결합 조건(1-02-04)"
+  },
+  {
+    "id": "mock-2025-06-g1-14",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "설탕·NaCl·포도당·KCl 고체/수용액 전기 전도성으로 이온·공유 결합 구분"
+  },
+  {
+    "id": "mock-2025-06-g1-15",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 물·이산화 탄소의 공유 결합 모형과 공유 전자쌍 수(1-02-04)를 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-16",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "규산염 사면체 구성 원소와 휘석 단사슬 결합 구조"
+  },
+  {
+    "id": "mock-2025-06-g1-17",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지",
+      "생"
+    ],
+    "evidence": "규산염 광물·단백질·핵산의 원자가 전자 4(Si/C) 규칙성과 지각·생명체 구성 특징(1-02-05)"
+  },
+  {
+    "id": "mock-2025-06-g1-18",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 DNA 상보적 염기쌍 결합 규칙성과 염기 개수 계산(1-02-05)"
+  },
+  {
+    "id": "mock-2025-06-g1-19",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "태양 전지(반도체)·구리 도선(도체)·전선 피복(부도체) 전기 저항과 자유 전자"
+  },
+  {
+    "id": "mock-2025-06-g1-20",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "단백질 모형, 펩타이드 결합, 아미노산 배열 순서와 입체 구조"
+  },
+  {
+    "id": "mock-2025-06-g1-21",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [
+      "10통과1-02-05"
+    ],
+    "discipline": [
+      "물",
+      "지"
+    ],
+    "evidence": "ㄴ·ㄷ은 규산염에서 규소 추출 및 반도체 재료 활용(1-02-06), ㄱ은 규소·규산염 공유 결합(1-02-05)을 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-22",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 기권·수권·지권·생물권 상호작용과 탄소 순환(1-03-01)"
+  },
+  {
+    "id": "mock-2025-06-g1-23",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지구시스템 권역 간 탄소 순환(광합성·호흡·연소·용해)과 에너지 흐름"
+  },
+  {
+    "id": "mock-2025-06-g1-24",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 수렴형·보존형·발산형 판 경계의 맨틀 대류와 지각 변동(1-03-02)을 평가"
+  },
+  {
+    "id": "mock-2025-06-g1-25",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [
+      "10통과1-03-01"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄷ 화산 폭발의 일상생활 영향과 지구 내부 에너지 방출(1-03-02), ㄴ 화산재-태양 복사 에너지 상호작용(1-03-01)"
+  },
+  {
+    "id": "mock-2025-09-g1-01",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "전기차 길이·너비·시간·거리 중 기본량으로부터 유도된 물리량(속력) 판별(1-01-02)"
+  },
+  {
+    "id": "mock-2025-09-g1-02",
+    "primary_ordered": [
+      "10통과1-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "적혈구 지름 기준 미시/거시 규모 비교"
+  },
+  {
+    "id": "mock-2025-09-g1-03",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 디지털 우량계의 센서 신호 변환 및 디지털 정보 특성(1-01-04)을 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-04",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "방출/흡수 스펙트럼 파장 비교를 통한 별 S 대기 원소 판별"
+  },
+  {
+    "id": "mock-2025-09-g1-05",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 빅뱅 이후 초기 우주의 기본 입자·원자핵·원자 생성 과정(1-02-01)을 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-06",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "이온 전자 배치 모형으로부터 원자가 전자 수, 원자 번호, 주기(1-02-03)를 직접 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-07",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ 공유 결합 원소, ㄴ 이온 전자 배치, ㄷ 공유 전자쌍 수 모두 결합(04)"
+  },
+  {
+    "id": "mock-2025-09-g1-08",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 알칼리 금속 A의 산소·물 반응성과 염기성 확인·석유 보관(1-02-03)"
+  },
+  {
+    "id": "mock-2025-09-g1-09",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 질량이 다른 별의 핵융합 반응, 초신성 폭발, 내부 무거운 원소 분포(1-02-02)를 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-10",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "수용액 전기 전도성 모형으로 이온 결합(염화 나트륨) vs 공유 결합(설탕) 구분(1-02-04)"
+  },
+  {
+    "id": "mock-2025-09-g1-11",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "발산형·보존형 판 경계 지형(해령) 및 화산 활동"
+  },
+  {
+    "id": "mock-2025-09-g1-12",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 도체·반도체·부도체 구분 및 저마늄 불순물 첨가 전기적 성질 변화(1-02-06)"
+  },
+  {
+    "id": "mock-2025-09-g1-13",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [
+      "10통과1-02-06"
+    ],
+    "discipline": [
+      "지",
+      "물"
+    ],
+    "evidence": "학생 A·B는 휘석의 규소-산소 공유 결합과 사면체 구조(1-02-05), 학생 C는 규소 반도체 재료(1-02-06)를 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-14",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 3대 에너지원(태양·조력·지구 내부)과 권역 간 상호작용(1-03-01)"
+  },
+  {
+    "id": "mock-2025-09-g1-15",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "해수 수온 연직 분포(혼합층·심해층) 및 기권-수권 상호작용"
+  },
+  {
+    "id": "mock-2025-09-g1-16",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "인공위성 원운동과 자유 낙하 운동에서 중력 및 가속도"
+  },
+  {
+    "id": "mock-2025-09-g1-17",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "높이뛰기 푹신한 매트 착지 시 충돌 시간 증가와 평균 힘 감소 원리(1-03-04)"
+  },
+  {
+    "id": "mock-2025-09-g1-18",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "수평 방향 투사 물체 A·B의 중력 크기, 초기 속력, 낙하 시간 비교"
+  },
+  {
+    "id": "mock-2025-09-g1-19",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 세포막의 인지질 이중층·막단백질 구조와 선택적 물질 이동(1-03-05)을 평가"
+  },
+  {
+    "id": "mock-2025-09-g1-20",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 감자즙 카탈레이스 효소의 주성분, 과산화 수소 분해, 활성화에너지(1-03-05)"
+  },
+  {
+    "id": "mock-2025-09-g1-21",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "식물 세포 소기관(엽록체·라이보솜·핵)의 구조와 기능"
+  },
+  {
+    "id": "mock-2025-09-g1-22",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 DNA 주형 가닥 전사, RNA 염기서열, 3염기 유전부호 아미노산 번역(1-03-06)"
+  },
+  {
+    "id": "mock-2025-09-g1-23",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지질 시대 평균 기온 변화, 고생대 삼엽충 화석, 신생대 빙하기·간빙기"
+  },
+  {
+    "id": "mock-2025-09-g1-24",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "생물 다양성 3요소, 감소 요인, 보전 필요성"
+  },
+  {
+    "id": "mock-2025-09-g1-25",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 바둑돌 자연선택 모의실험에서 환경 변화와 적합 형질 생존(2-01-02)"
+  },
+  {
+    "id": "mock-2025-10-g1-01",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "1cm 막대자와 0.1mm 레이저 측정기의 측정 정밀도 및 측정 원리 비교"
+  },
+  {
+    "id": "mock-2025-10-g1-02",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 동물 세포 소포체·라이보솜·세포막(인지질) 구조와 기능(1-03-05)"
+  },
+  {
+    "id": "mock-2025-10-g1-03",
+    "primary_ordered": [
+      "10통과1-01-02",
+      "10통과1-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ은 농도 유도량(1-01-02), ㄷ은 측정 표준 활용(1-01-03)을 1:1 비중으로 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-04",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 빅뱅 이후 기본 입자·원자핵·원자 생성, 우주 온도, 수소:헬륨 질량비(1-02-01)"
+  },
+  {
+    "id": "mock-2025-10-g1-05",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ Mg 연소 산화환원(03), ㄷ MgO 결합 종류(04)"
+  },
+  {
+    "id": "mock-2025-10-g1-06",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 과속경보시스템의 센서·아날로그/디지털 신호 변환 및 생활 기여(1-01-04)를 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-07",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지구시스템 각 권역 간 탄소 이동 방향과 광합성·화산·호흡 사례 매칭(1-03-01)을 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-08",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [
+      "10통과1-02-02"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ은 흡수 스펙트럼과 별 대기 원소 분석(1-02-01), ㄷ은 별 중심부 수소 핵융합(1-02-02)을 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-09",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "순수 반도체 공유결합, 불순물 첨가, 트랜지스터 반도체 소자"
+  },
+  {
+    "id": "mock-2025-10-g1-10",
+    "primary_ordered": [
+      "10통과1-01-03",
+      "10통과1-01-04",
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ 손으로 어림(1-01-03), ㄴ 디지털 온도계 신호 변환(1-01-04), ㄷ 온도 기본 단위 K(1-01-02) 1:1:1 균등 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-11",
+    "primary_ordered": [
+      "10통과2-02-02"
+    ],
+    "secondary": [
+      "10통과2-02-01"
+    ],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄴ·ㄷ은 먹이사슬 기반 생태계평형 회복과 영양단계 에너지 이동(2-02-02), ㄱ은 생산자 여부(2-02-01)를 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-12",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "넘어짐 관성 및 매트 충돌 시간 연장에 따른 평균 힘 감소"
+  },
+  {
+    "id": "mock-2025-10-g1-13",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 선캄브리아 남세균·고생대 오존층·중생대 암모나이트·신생대 화폐석(2-01-01)"
+  },
+  {
+    "id": "mock-2025-10-g1-14",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "설탕/소금 수용액 전기 전도성과 이온·자유전자"
+  },
+  {
+    "id": "mock-2025-10-g1-15",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 환경 변화에 따른 털색 자연선택과 유전적 다양성(2-01-02)을 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-16",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 발산형·수렴형 판 경계의 지형(해령)과 지진 발생(1-03-02)을 평가"
+  },
+  {
+    "id": "mock-2025-10-g1-17",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "산화·합성 반응의 열 방출/흡수(발열·흡열) 탐구"
+  },
+  {
+    "id": "mock-2025-10-g1-18",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "규산염 사면체 모형 탐구 및 감람석 결합 구조"
+  },
+  {
+    "id": "mock-2025-10-g1-19",
+    "primary_ordered": [
+      "10통과1-02-02",
+      "10통과1-02-03"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "별 내부 원소·사람 질량비(02), 이온 전자 배치(03), 공유전자쌍(04)"
+  },
+  {
+    "id": "mock-2025-10-g1-20",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자유 낙하·수평 투사·원운동에서 중력과 운동 비교"
+  },
+  {
+    "id": "mock-2025-10-g1-21",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "생체 촉매 카탈레이스의 재사용 및 활성화 에너지 감소"
+  },
+  {
+    "id": "mock-2025-10-g1-22",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "엘니뇨 발생 원인(무역풍 약화)과 동·서태평양 대기 순환·기류 변화(2-02-03)"
+  },
+  {
+    "id": "mock-2025-10-g1-23",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "HCl·NaOH 중화 반응 최고 온도·BTB·물 분자 수·이온 수"
+  },
+  {
+    "id": "mock-2025-10-g1-24",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 헤모글로빈 정상·돌연변이 유전자의 전사, RNA 염기서열, 단백질 아미노산 서열(1-03-06)"
+  },
+  {
+    "id": "mock-2025-10-g1-25",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 물체 충돌 시 충격량, 힘-시간 그래프 면적, 평균 힘과 속력 계산(1-03-04)"
+  },
+  {
+    "id": "mock-2026-03-g2-01",
+    "primary_ordered": [
+      "10통과2-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "토양 세균 분해와 식물 광합성 산소 농도 등 생물요소·비생물요소 상호 관계"
+  },
+  {
+    "id": "mock-2026-03-g2-02",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-01"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "사람/지구 원소 질량비(02) 및 빅뱅 38만 년 생성 여부(01)"
+  },
+  {
+    "id": "mock-2026-03-g2-03",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-03"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ은 부피 유도량과 시간 SI 기본 단위(1-01-02), ㄷ은 물의 양 어림(1-01-03)을 평가"
+  },
+  {
+    "id": "mock-2026-03-g2-04",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과2-02-06"
+    ],
+    "discipline": [
+      "화",
+      "물"
+    ],
+    "evidence": "ㄱ·ㄷ 세포호흡 포도당 산화와 철 녹 전자 이동 산화·환원(2-01-03), ㄴ 배터리 화학→전기 에너지 전환(2-02-06)"
+  },
+  {
+    "id": "mock-2026-03-g2-05",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생",
+      "지"
+    ],
+    "evidence": "단백질 아미노산(생) + 규산염 사면체(지) 단위체 결합"
+  },
+  {
+    "id": "mock-2026-03-g2-06",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "양파 표피 세포 삼투 현상 및 세포막 선택적 투과성"
+  },
+  {
+    "id": "mock-2026-03-g2-07",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [
+      "10통과2-01-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ 산 수용액과 탄산 칼슘·금속 반응 공통성(2-01-04), ㄱ Mg 산화·환원 여부(2-01-03)"
+  },
+  {
+    "id": "mock-2026-03-g2-08",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 갈라파고스 핀치 부리 변이와 가뭄 환경에 따른 자연선택(2-01-02)"
+  },
+  {
+    "id": "mock-2026-03-g2-09",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자석 속력·구성에 따른 코일 자기장 변화 및 유도 전류 세기 실험"
+  },
+  {
+    "id": "mock-2026-03-g2-10",
+    "primary_ordered": [
+      "10통과2-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물",
+      "지"
+    ],
+    "evidence": "태양 수소 핵융합 질량 결손 및 태양 전지 에너지 전환"
+  },
+  {
+    "id": "mock-2026-03-g2-11",
+    "primary_ordered": [
+      "10통과2-03-04"
+    ],
+    "secondary": [
+      "10통과2-03-03"
+    ],
+    "discipline": [
+      "2-03"
+    ],
+    "evidence": "ㄴ·ㄷ은 자율주행 책임 소재와 과학 관련 사회적 쟁점(SSI)(2-03-04), ㄱ은 센서·통신 기술(2-03-03)을 평가"
+  },
+  {
+    "id": "mock-2026-03-g2-12",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ XCl 수용액 전기 전도성과 YCl 공유/이온 결합 판별(1-02-04), ㄱ X 2주기 여부(1-02-03)"
+  },
+  {
+    "id": "mock-2026-03-g2-13",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 자유 낙하와 수평 방향으로 던진 물체의 중력 가속도 및 수평 속력(1-03-03)을 평가"
+  },
+  {
+    "id": "mock-2026-03-g2-14",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지질 시대 해양 생물 과의 수, 대멸종(삼엽충), 판게아 분포"
+  },
+  {
+    "id": "mock-2026-03-g2-15",
+    "primary_ordered": [
+      "10통과2-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 에너지 보존, 내연 기관 vs 연료 전지 에너지 효율 비교(2-02-06)를 평가"
+  },
+  {
+    "id": "mock-2026-03-g2-16",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "염화 칼슘·염화 나트륨·염화 마그네슘 용해 시 발열/흡열 및 냉각팩 활용"
+  },
+  {
+    "id": "mock-2026-03-g2-17",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "해양-대기 물 순환과 에너지 이동 및 해수 성층 구조(혼합층·수온약층)"
+  },
+  {
+    "id": "mock-2026-03-g2-18",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 감자(카탈레이스) 효소의 과산화 수소 분해, 활성화에너지, 재사용성(1-03-05)을 평가"
+  },
+  {
+    "id": "mock-2026-03-g2-19",
+    "primary_ordered": [
+      "10통과2-03-01",
+      "10통과2-03-02",
+      "10통과2-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "2-03"
+    ],
+    "evidence": "ㄱ 감염병 PCR 핵산 진단(2-03-01), ㄴ 연구 윤리 원칙(2-03-04), ㄷ 빅데이터 유행 예측(2-03-02)"
+  },
+  {
+    "id": "mock-2026-03-g2-20",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 기체 방전관 방출 스펙트럼과 별 대기 흡수 스펙트럼 원소 분석(1-02-01)"
+  },
+  {
+    "id": "mock-2026-03-g2-21",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [
+      "10통과1-02-06"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ 스마트 워치 센서 아날로그→디지털 변환 및 정보 산출(1-01-04), ㄷ 불순물 반도체 제작(1-02-06)"
+  },
+  {
+    "id": "mock-2026-03-g2-22",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "CO2 농도 증가 추세 및 지구 열수지(흡수/방출) 복사 평형"
+  },
+  {
+    "id": "mock-2026-03-g2-23",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "수레·벽 충돌 시 운동량 변화량, 충격량, 평균 힘 비교"
+  },
+  {
+    "id": "mock-2026-03-g2-24",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "세포 내 유전정보 흐름(전사·번역), 코돈표, 염기서열 분석"
+  },
+  {
+    "id": "mock-2026-03-g2-25",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 묽은 염산과 수산화 나트륨 수용액의 중화 반응(지시약 색, 이온 수, 최고 온도)(2-01-04)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-01",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ km/m 길이 단위 비교, ㄴ m 길이 SI 기본 단위, ㄷ 기온 기본량 온도(1-01-02)"
+  },
+  {
+    "id": "mock-2026-06-g1-02",
+    "primary_ordered": [
+      "10통과1-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "달·세슘 원자 공간 규모, 관측 도구, 시간 측정 정밀도"
+  },
+  {
+    "id": "mock-2026-06-g1-03",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "한 뼘 어림하기 및 최소 눈금 1mm 줄자 정밀 측정"
+  },
+  {
+    "id": "mock-2026-06-g1-04",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자연의 연속적 아날로그 신호를 전기 신호로 변환하는 센서 원리(1-01-04)"
+  },
+  {
+    "id": "mock-2026-06-g1-05",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "학생 A·B·C 모두 DNA의 당, 염기 종류, 뉴클레오타이드 단위체 결합(1-02-05)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-06",
+    "primary_ordered": [
+      "10통과1-01-04",
+      "10통과1-01-02",
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물",
+      "생"
+    ],
+    "evidence": "ㄷ 혈당 측정기 전기 신호·디지털 정보(1-01-04), ㄱ 농도 기본량 여부(1-01-02), ㄴ 효소 구성 원소 탄소(1-03-05) 1:1:1 균등 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-07",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "연속/방출/흡수 스펙트럼 비교 및 별 S 수소 성분 판별"
+  },
+  {
+    "id": "mock-2026-06-g1-08",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 원자 A 전자 배치 모형에서 전자 껍질 수, 양성자수, 금속 여부(1-02-03)"
+  },
+  {
+    "id": "mock-2026-06-g1-09",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 빅뱅 초기 우주 온도, 중성자 쿼크 구성, 수소:헬륨 3:1 질량비(1-02-01)"
+  },
+  {
+    "id": "mock-2026-06-g1-10",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄷ 밀도 표 해석, ㄴ 밀도는 기본량에서 유도된 물리량"
+  },
+  {
+    "id": "mock-2026-06-g1-11",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "태양계 형성 순서, 성운 중심부 밀도, 원시 지구 온도 변화"
+  },
+  {
+    "id": "mock-2026-06-g1-12",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 별 S 내부 원소 층상 구조, 태양 대비 질량, 초신성 폭발 무거운 원소 생성(1-02-02)"
+  },
+  {
+    "id": "mock-2026-06-g1-13",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ 사람·지구 구성 원소 질량비와 별 진화 탄소 생성(1-02-02), ㄱ 원자가 전자 수 비교(1-02-03)"
+  },
+  {
+    "id": "mock-2026-06-g1-14",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "알칼리 금속(Li, Na, K) 같은 족 원소 성질 및 물 반응"
+  },
+  {
+    "id": "mock-2026-06-g1-15",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄷ 이온 결합 X 수용액 전기 전도성·화학식(1-02-04), ㄴ Ar 배치로 17족 판별(1-02-03)"
+  },
+  {
+    "id": "mock-2026-06-g1-16",
+    "primary_ordered": [
+      "10통과1-02-03",
+      "10통과1-02-05",
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화",
+      "지"
+    ],
+    "evidence": "ㄱ 주기율표 원소 추론(1-02-03), ㄴ 감람석·복사슬 규산염 구조(1-02-05), ㄷ Z₂ 공유 전자쌍 수(1-02-04) 1:1:1 균등 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-17",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 기권·수권·생물권 간 상호작용과 해수 혼합층·탄소 순환(1-03-01)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-18",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 도체, 순수 반도체, 불순물 반도체의 전기 전도성 비교 실험(1-02-06)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g1-19",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 물의 순환(증산·지표 유출 지형 변화·태양 에너지)(1-03-01)"
+  },
+  {
+    "id": "mock-2026-06-g1-20",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 단백질 단위체 아미노산, 펩타이드결합, 헤모글로빈 예시(1-02-05)"
+  },
+  {
+    "id": "mock-2026-06-g1-21",
+    "primary_ordered": [
+      "10통과1-03-02",
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "화산 활동 피해·지구 내부 에너지(1-03-02)와 화산 가스 탄소 이동·화산재 기온 하강 권역 상호작용(1-03-01)"
+  },
+  {
+    "id": "mock-2026-06-g1-22",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "DNA 상보적 염기쌍 결합 규칙성 탐구"
+  },
+  {
+    "id": "mock-2026-06-g1-23",
+    "primary_ordered": [
+      "10통과1-02-05",
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "단백질·핵산 비교(원자가 전자 4 탄소 포함 1-02-05, 유전 정보 저장·전달·RNA 1-03-06)"
+  },
+  {
+    "id": "mock-2026-06-g1-24",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "이온/공유 결합 화합물 분류 기준 적용"
+  },
+  {
+    "id": "mock-2026-06-g1-25",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 북아메리카 서해안 발산형·보존형 판 경계, 섭입 여부, 화산 활동(1-03-02)"
+  },
+  {
+    "id": "mock-2026-06-g2-01",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "산소와 결합하여 규산염 사면체를 형성하는 규소의 규칙성(1-02-05)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-02",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 생태계·유전적·종다양성 구분과 생태계 안정성(2-01-02)"
+  },
+  {
+    "id": "mock-2026-06-g2-03",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [
+      "10통과1-03-01"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄷ 맨틀 하강 판 경계 지형과 지구 내부 에너지(1-03-02), ㄴ 화산재 태양 복사 에너지 감소(1-03-01)"
+  },
+  {
+    "id": "mock-2026-06-g2-04",
+    "primary_ordered": [
+      "10통과1-01-04",
+      "10통과1-01-03",
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ 디지털 정보(04), ㄴ 측정값(03), ㄷ 유도량(02)"
+  },
+  {
+    "id": "mock-2026-06-g2-05",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 권역 간 탄소 순환(광합성·화석 연료 연소)과 에너지 흐름(1-03-01)"
+  },
+  {
+    "id": "mock-2026-06-g2-06",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-03"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "학생 A·B는 전류 기본량과 질량 SI 기본 단위(1-01-02), 학생 C는 측정 표준의 사회적 유용성(1-01-03)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-07",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 아미노산의 펩타이드결합과 단백질 입체 구조 결정 원리(1-02-05)를 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-08",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지질 시대 대멸종 시기, 대표 생물(삼엽충), 판게아 분리(2-01-01)를 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-09",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 HCl·KOH 수용액의 페놀프탈레인 색 변화와 탄산 칼슘 반응(2-01-04)"
+  },
+  {
+    "id": "mock-2026-06-g2-10",
+    "primary_ordered": [
+      "10통과2-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 태양 중심부 수소 핵융합 질량 결손 에너지 생성과 지구 대기 순환(2-02-04)"
+  },
+  {
+    "id": "mock-2026-06-g2-11",
+    "primary_ordered": [
+      "10통과2-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "태양 전지판의 빛→전기·열에너지 전환과 에너지 효율 계산(2-02-06)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-12",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ N₂·O₂·F₂ 공유 결합 모형과 공유 전자 수(1-02-04), ㄱ 원자가 전자 수 합(1-02-03)"
+  },
+  {
+    "id": "mock-2026-06-g2-13",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "태양계 성운→원시 태양→태양 형성 및 중원소 포함"
+  },
+  {
+    "id": "mock-2026-06-g2-14",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 수평 발사 쇠구슬의 수평·연직 구간 거리 비교와 중력 방향(1-03-03)"
+  },
+  {
+    "id": "mock-2026-06-g2-15",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 소금물 농도에 따른 적혈구 세포막 삼투 현상과 물 이동(1-03-05)"
+  },
+  {
+    "id": "mock-2026-06-g2-16",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과2-01-05"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ Mg 연소·Fe 산화에서 전자 이동(2-01-03), ㄷ 에너지 방출 공통점(2-01-05)"
+  },
+  {
+    "id": "mock-2026-06-g2-17",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 우주 원소 질량비, 스펙트럼 분석, 초기 우주 수소 기원(1-02-01)을 평가"
+  },
+  {
+    "id": "mock-2026-06-g2-18",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 DNA-RNA 염기 대응, 전사 주형 가닥, 라이보솜 번역(1-03-06)"
+  },
+  {
+    "id": "mock-2026-06-g2-19",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 복사 평형 상태의 지구 열수지(반사·흡수·방출)와 온실 기체 효과(2-02-03)"
+  },
+  {
+    "id": "mock-2026-06-g2-20",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "염화 나트륨(이온 결합)·설탕(공유 결합)·구리 고체 및 수용액 전기 전도성 비교 실험(1-02-04)"
+  },
+  {
+    "id": "mock-2026-06-g2-21",
+    "primary_ordered": [
+      "10통과2-02-01"
+    ],
+    "secondary": [
+      "10통과2-01-02"
+    ],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄴ·ㄷ 온도→성결정 비생물→생물 영향과 개체군 개념(2-02-01), ㄱ 산호초 백화 생물다양성 감소(2-01-02)"
+  },
+  {
+    "id": "mock-2026-06-g2-22",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "충돌 F-t 그래프 면적, 충격량, 충돌 시간 및 평균 힘 비교"
+  },
+  {
+    "id": "mock-2026-06-g2-23",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "HCl·NaOH 부피별 혼합 용액 중화 반응 최고 온도·액성·이온 수"
+  },
+  {
+    "id": "mock-2026-06-g2-24",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자석 왕복 운동 시 코일 유도 전류 세기/방향 및 에너지 전환"
+  },
+  {
+    "id": "mock-2026-06-g2-25",
+    "primary_ordered": [
+      "10통과2-03-02",
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "2-03",
+      "지"
+    ],
+    "evidence": "동태평양 표층 수온·해면 기압 편차(2-02-03)와 산점도·빅데이터 경향 분석(2-03-02)을 융합 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-01",
+    "primary_ordered": [
+      "10통과1-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "그네·지구의 시공간 규모 비교 및 초시계·원자시계 측정 정밀도"
+  },
+  {
+    "id": "mock-2026-09-g1-02",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 질량 SI 기본 단위, 부피·밀도 유도량 구분(1-01-02)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-03",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 심박 센서 LED 빛 아날로그 신호·광센서 전기 신호 변환·디지털 정보(1-01-04)"
+  },
+  {
+    "id": "mock-2026-09-g1-04",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "별 S 흡수 스펙트럼과 수소 방출 스펙트럼 비교를 통한 대기 성분 판별"
+  },
+  {
+    "id": "mock-2026-09-g1-05",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "빅뱅→쿼크·전자→양성자·중성자→헬륨 원자핵→원자 형성"
+  },
+  {
+    "id": "mock-2026-09-g1-06",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 별 내부 6층 원소 구조, 태양 대비 질량, 초신성 폭발 철보다 무거운 원소 생성(1-02-02)"
+  },
+  {
+    "id": "mock-2026-09-g1-07",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-03"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄴ·ㄷ 이온·공유 결합 모형의 전자 배치와 공유 전자쌍(1-02-04), ㄱ 원자가 전자 수 비교(1-02-03)"
+  },
+  {
+    "id": "mock-2026-09-g1-08",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "전자껍질 수·원자가 전자 수 기반 족/주기/금속·비금속 판별"
+  },
+  {
+    "id": "mock-2026-09-g1-09",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 리튬·나트륨의 산소·물 반응성 및 같은 족 화학적 성질 유사성(1-02-03)"
+  },
+  {
+    "id": "mock-2026-09-g1-10",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "염화 나트륨·포도당·A 고체/수용액 전기 전도성 및 이온 이동"
+  },
+  {
+    "id": "mock-2026-09-g1-11",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 감람석·흑운모의 규산염 사면체 기본 단위체와 결합 구조(1-02-05)를 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-12",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 DNA 상보적 염기쌍, 당(디옥시라이보스), 뉴클레오타이드 총개수(1-02-05)"
+  },
+  {
+    "id": "mock-2026-09-g1-13",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 순수 반도체·불순물 반도체 및 다이오드/트랜지스터의 전기적 성질 제어(1-02-06)를 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-14",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지구 시스템 물의 순환, 에너지원, 풍화·침식, 물 수지"
+  },
+  {
+    "id": "mock-2026-09-g1-15",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [
+      "10통과2-01-02"
+    ],
+    "discipline": [
+      "지",
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ은 화석 연료 탄소 이동과 해양 산성화(1-03-01), ㄷ은 해양 생물 종다양성 감소(2-01-02)를 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-16",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 대륙판·해양판 수렴형 경계의 맨틀 하강과 지형(1-03-02)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g1-17",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "인공위성 원운동 중력, 사과 자유 낙하, 질량과 중력 가속도 관계"
+  },
+  {
+    "id": "mock-2026-09-g1-18",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 자유 낙하와 수평 던진 물체의 중력·질량 비교와 낙하 시간(1-03-03)"
+  },
+  {
+    "id": "mock-2026-09-g1-19",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "충돌 시간·운동량 변화량·충격량·평균 힘·질량 비교"
+  },
+  {
+    "id": "mock-2026-09-g1-20",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [
+      "10통과1-01-03"
+    ],
+    "discipline": [
+      "생",
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ 아밀레이스 효소의 활성화에너지와 주성분 단백질(1-03-05), ㄷ 종이컵 어림(1-01-03)"
+  },
+  {
+    "id": "mock-2026-09-g1-21",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "DNA→RNA 전사 및 코돈표 기반 아미노산 번역"
+  },
+  {
+    "id": "mock-2026-09-g1-22",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 마이토콘드리아·라이보솜(단백질 합성)과 세포막 막단백질 물질 이동(1-03-05)"
+  },
+  {
+    "id": "mock-2026-09-g1-23",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "바다거북 종 다양성, 남획 감소 요인, 보전 방안"
+  },
+  {
+    "id": "mock-2026-09-g1-24",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지질 시대 주요 사건(광합성·다세포·판게아·대멸종·육상식물·화폐석)"
+  },
+  {
+    "id": "mock-2026-09-g1-25",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 낫모양적혈구 돌연변이, 말라리아 지역 자연선택, 유전적 다양성(2-01-02)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-01",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "순수 규소(X)에 불순물 첨가한 반도체 소자 및 태양 전지"
+  },
+  {
+    "id": "mock-2026-09-g2-02",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [
+      "10통과1-01-02"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ 측정 표준 활용(03), ㄴ 속력 기본량 여부(02), ㄷ 시간 계산"
+  },
+  {
+    "id": "mock-2026-09-g2-03",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 성운→별→초신성 폭발 진화 과정과 태양 대비 질량, 방출 물질 순환(1-02-02)"
+  },
+  {
+    "id": "mock-2026-09-g2-04",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "수렴/발산/보존형 판 경계에서의 판 생성 및 소멸"
+  },
+  {
+    "id": "mock-2026-09-g2-05",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [
+      "10통과1-01-04"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄷ 보폭 어림과 레이저 측정기 정확도 비교(1-01-03), ㄴ 센서 아날로그→전기 신호 변환(1-01-04)"
+  },
+  {
+    "id": "mock-2026-09-g2-06",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "물풍선 충돌 시간·평균 힘 크기 비교와 자동차 안전띠 원리(1-03-04)를 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-07",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "녹말·엿당 분해 효소의 기질 특이성 및 활성화 에너지 감소"
+  },
+  {
+    "id": "mock-2026-09-g2-08",
+    "primary_ordered": [
+      "10통과1-02-03",
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-05"
+    ],
+    "discipline": [
+      "화",
+      "지"
+    ],
+    "evidence": "(가) 별 내부 원소(1-02-02)와 (나)·ㄱ 주기율표 금속 여부(1-02-03) 공동 핵심, ㄴ 규산염 광물 구성 원소(1-02-05)"
+  },
+  {
+    "id": "mock-2026-09-g2-09",
+    "primary_ordered": [
+      "10통과2-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "2-03"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 대기질 빅데이터와 인공지능 기술 활용 및 농도 그래프 탐구 분석(2-03-02)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-10",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ CuO+C 산화·환원 및 석회수 CO2 확인(2-01-03), ㄷ CO2 이온결합 여부(1-02-04)"
+  },
+  {
+    "id": "mock-2026-09-g2-11",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 알칼리 금속(Li·Na·K) 같은 족 원자가 전자 수, 물 반응 염기성 및 수용액 성질(1-02-03)"
+  },
+  {
+    "id": "mock-2026-09-g2-12",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [
+      "10통과2-01-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "학생 B·C는 드라이아이스 승화 흡열 및 반응 에너지 방출(2-01-05), 학생 A·C는 레몬즙 비린내 중화 반응(2-01-04)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-13",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [
+      "10통과2-01-04"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "ㄱ·ㄷ 화석 연료 탄소 이동과 CO₂ 증가에 따른 해양 산성화·조개 생장(1-03-01), ㄴ H⁺ 증가 산성화 반응(2-01-04)"
+  },
+  {
+    "id": "mock-2026-09-g2-14",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "NaCl 수용액 농도에 따른 적혈구 삼투 실험"
+  },
+  {
+    "id": "mock-2026-09-g2-15",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "DNA 전사 및 라이보솜·코돈 기반 단백질 번역"
+  },
+  {
+    "id": "mock-2026-09-g2-16",
+    "primary_ordered": [
+      "10통과2-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "화력/열병합 발전 에너지 손실 및 에너지 효율 계산"
+  },
+  {
+    "id": "mock-2026-09-g2-17",
+    "primary_ordered": [
+      "10통과2-02-04"
+    ],
+    "secondary": [
+      "10통과1-02-01"
+    ],
+    "discipline": [
+      "물",
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ 태양 수소 핵융합 질량 결손·에너지 방출(2-02-04), ㄷ 우주 헬륨 기원(1-02-01)"
+  },
+  {
+    "id": "mock-2026-09-g2-18",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [
+      "10통과2-02-01"
+    ],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ 생태계·종·유전적 다양성(2-01-02), ㄷ 수온 상승→분홍돌고래 비생물→생물 영향(2-02-01)"
+  },
+  {
+    "id": "mock-2026-09-g2-19",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "자석 낙하 높이 변화에 따른 코일 유도 전류 최댓값 실험"
+  },
+  {
+    "id": "mock-2026-09-g2-20",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "HCl·NaOH 중화 반응 최고 온도·BTB·생성 물 양·이온 수"
+  },
+  {
+    "id": "mock-2026-09-g2-21",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구 열수지 복사 평형, 온실 기체 증가, 대기권 밖 vs 지표면 태양 복사 스펙트럼(2-02-03)"
+  },
+  {
+    "id": "mock-2026-09-g2-22",
+    "primary_ordered": [
+      "10통과1-02-05",
+      "10통과2-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생",
+      "2-03"
+    ],
+    "evidence": "ㄱ·ㄴ은 핵산·단백질 단위체(1-02-05), ㄷ·제시문은 신속항원·PCR 감염병 진단 기술(2-03-01)을 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-23",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [
+      "10통과2-02-03"
+    ],
+    "discipline": [
+      "생",
+      "지"
+    ],
+    "evidence": "ㄴ·ㄷ 핀치 부리 크기 변이와 자연선택(2-01-02), ㄱ 엘니뇨 동태평양 상승 기류(2-02-03)"
+  },
+  {
+    "id": "mock-2026-09-g2-24",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ은 2주기 원소와 이온 전자 배치(1-02-03), ㄷ은 공유 전자쌍 수 비(1-02-04)를 평가"
+  },
+  {
+    "id": "mock-2026-09-g2-25",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "수평으로 던진 물체의 중력·낙하 시간·수평 속력 비교"
+  },
+  {
+    "id": "mock-2026-10-g1-01",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [
+      "10통과1-01-02"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄴ·ㄷ 모래시계 vs 원자시계 시간 측정 표준·정밀도(1-01-03), ㄱ 시간 기본량(1-01-02)"
+  },
+  {
+    "id": "mock-2026-10-g1-02",
+    "primary_ordered": [
+      "10통과2-02-01"
+    ],
+    "secondary": [
+      "10통과2-01-03",
+      "10통과1-03-05"
+    ],
+    "discipline": [
+      "생",
+      "화"
+    ],
+    "evidence": "ㄱ은 빛(비생물)→식물(생물) 상호작용(2-02-01), ㄴ은 잎 엽록체(1-03-05), ㄷ은 광합성 산화·환원 반응(2-01-03)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g1-03",
+    "primary_ordered": [
+      "10통과1-01-03"
+    ],
+    "secondary": [
+      "10통과1-01-04"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ 계량컵 측정(03), ㄴ 손 어림(03), ㄷ 디지털 정보(04, 1개)"
+  },
+  {
+    "id": "mock-2026-10-g1-04",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "LED 플라스틱 렌즈(부도체)·LED 칩(반도체)·금속 전극(도체) 전기적 성질"
+  },
+  {
+    "id": "mock-2026-10-g1-05",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-03"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄴ·ㄷ은 온도 SI 기본 단위와 농도 유도량(1-01-02), ㄱ은 측정값 의미(1-01-03)를 평가"
+  },
+  {
+    "id": "mock-2026-10-g1-06",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "빅뱅 헬륨 원자핵 생성 + 별 스펙트럼 원소 판별"
+  },
+  {
+    "id": "mock-2026-10-g1-07",
+    "primary_ordered": [
+      "10통과1-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "햇빛(아날로그 신호)→센서 전기 신호 변환→디지털 전송 손상 비교"
+  },
+  {
+    "id": "mock-2026-10-g1-08",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 뉴턴 사고 실험에서 수평 속력에 따른 포물선·원운동과 중력(1-03-03)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g1-09",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 별 내부 원소 층상 구조, 지구·사람 구성 원소 질량비, 별 진화 산소 생성(1-02-02)"
+  },
+  {
+    "id": "mock-2026-10-g1-10",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 원자가 전자 수, 전자 껍질 수, 양성자수, 같은 족 화학적 성질 유사성(1-02-03)"
+  },
+  {
+    "id": "mock-2026-10-g1-11",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [
+      "10통과1-02-05"
+    ],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ 세포막 막단백질·인지질 2중층 확산 경로와 농도 차(1-03-05), ㄷ 막단백질 펩타이드결합(1-02-05)"
+  },
+  {
+    "id": "mock-2026-10-g1-12",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "지구시스템 권역 간 상호작용(수권·기권·생물권·지권)과 탄소 순환"
+  },
+  {
+    "id": "mock-2026-10-g1-13",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 알짜힘 0일 때의 정지, 관성, 충돌 시간과 평균 힘(1-03-04)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g1-14",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "구피 집단 반점 수 변이와 포식자에 의한 자연선택 진화"
+  },
+  {
+    "id": "mock-2026-10-g1-15",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "판 경계 유형, 해구, 맨틀 대류 상승부, 화산 활동"
+  },
+  {
+    "id": "mock-2026-10-g1-16",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지",
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 휘석 규산염 결합 구조, RNA 유라실(U), 두 물질의 기본 단위체 결합 원리(1-02-05)"
+  },
+  {
+    "id": "mock-2026-10-g1-17",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "이온 결합 물질 고체/수용액 전기 전도성 탐구"
+  },
+  {
+    "id": "mock-2026-10-g1-18",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "카탈레이스 효소에 의한 과산화 수소 분해 및 활성화에너지"
+  },
+  {
+    "id": "mock-2026-10-g1-19",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "아연+황산, 아연+황산구리 산화·환원 반응"
+  },
+  {
+    "id": "mock-2026-10-g1-20",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ CH4 공유 결합 물질(1-02-04), ㄴ·ㄷ 메테인 연소 시 주변 온도·반응물/생성물 에너지 합(2-01-05)"
+  },
+  {
+    "id": "mock-2026-10-g1-21",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "동전 모의활동 기반 DNA 전사 및 코돈 번역 탐구"
+  },
+  {
+    "id": "mock-2026-10-g1-22",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "삼엽충·암모나이트·매머드 지질 시대 및 육상 생물·판게아 분리"
+  },
+  {
+    "id": "mock-2026-10-g1-23",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 HCl+NaOH 혼합 용액의 이온 수 그래프 해석과 액성 판별(2-01-04)"
+  },
+  {
+    "id": "mock-2026-10-g1-24",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 태평양 표층 수온 분포, 무역풍 세기, 용승 변화로 평상시 vs 엘니뇨(2-02-03)를 평가"
+  },
+  {
+    "id": "mock-2026-10-g1-25",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "장애물·벽 충돌 충격량 크기 비를 이용한 속력 비 산출"
+  },
+  {
+    "id": "mock-2026-10-g2-01",
+    "primary_ordered": [
+      "10통과1-01-02"
+    ],
+    "secondary": [
+      "10통과1-01-04"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄷ은 길이 SI 기본 단위와 속력 유도량(1-01-02), ㄴ은 디지털 정보 여부(1-01-04)를 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-02",
+    "primary_ordered": [
+      "10통과1-03-02"
+    ],
+    "secondary": [
+      "10통과1-03-01"
+    ],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ 판 경계(02), ㄴ 화산재-태양복사 상호작용(01), ㄷ 지구 내부 에너지"
+  },
+  {
+    "id": "mock-2026-10-g2-03",
+    "primary_ordered": [
+      "10통과1-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지",
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 각섬석(규산염), DNA, 헤모글로빈(펩타이드결합)의 결합 규칙성(1-02-05)"
+  },
+  {
+    "id": "mock-2026-10-g2-04",
+    "primary_ordered": [
+      "10통과1-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "주기율표 족·주기에 따른 2주기 15족 원자 전자 배치 모형 추론(1-02-03)"
+  },
+  {
+    "id": "mock-2026-10-g2-05",
+    "primary_ordered": [
+      "10통과2-01-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "생물다양성의 3가지 요소(유전적·종·생태계 다양성) 구분(2-01-02)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-06",
+    "primary_ordered": [
+      "10통과2-02-04",
+      "10통과2-02-06"
+    ],
+    "secondary": [
+      "10통과1-02-06"
+    ],
+    "discipline": [
+      "물",
+      "지"
+    ],
+    "evidence": "ㄱ 태양 수소 핵융합(2-02-04), ㄷ·도식 태양 전지 자동차 에너지 전환·효율(2-02-06), ㄴ 태양 전지 반도체 제작(1-02-06)"
+  },
+  {
+    "id": "mock-2026-10-g2-07",
+    "primary_ordered": [
+      "10통과2-02-01",
+      "10통과2-01-04",
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생",
+      "화"
+    ],
+    "evidence": "ㄱ 토양-수국 상호작용(2-02-01), ㄴ 산성 토양 석회 중화(2-01-04), ㄷ 식물 세포벽(1-03-05)"
+  },
+  {
+    "id": "mock-2026-10-g2-08",
+    "primary_ordered": [
+      "10통과1-02-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "성운 방출 스펙트럼과 수소 스펙트럼 비교"
+  },
+  {
+    "id": "mock-2026-10-g2-09",
+    "primary_ordered": [
+      "10통과1-02-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "설탕/NaCl 수용액 전기 전도성 및 금속 원소·이온 분리"
+  },
+  {
+    "id": "mock-2026-10-g2-10",
+    "primary_ordered": [
+      "10통과2-02-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 태평양 적도 구름양 분포로 평상시 vs 엘니뇨 시기와 무역풍 세기 판별(2-02-03)"
+  },
+  {
+    "id": "mock-2026-10-g2-11",
+    "primary_ordered": [
+      "10통과1-03-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 지구시스템 기권·지권·수권 상호작용과 해수 혼합층·수온 약층 분포(1-03-01)"
+  },
+  {
+    "id": "mock-2026-10-g2-12",
+    "primary_ordered": [
+      "10통과1-02-06"
+    ],
+    "secondary": [
+      "10통과2-02-06"
+    ],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "학생 A·B 구리 도선(도체)과 전선 피복 자유 전자 비교(1-02-06), 학생 C 배터리 전기→화학 에너지 전환(2-02-06)"
+  },
+  {
+    "id": "mock-2026-10-g2-13",
+    "primary_ordered": [
+      "10통과2-02-01",
+      "10통과2-02-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ 생산자·에너지 전달(01), ㄷ+그래프 질병에 따른 개체수 변화(02)"
+  },
+  {
+    "id": "mock-2026-10-g2-14",
+    "primary_ordered": [
+      "10통과2-01-03"
+    ],
+    "secondary": [
+      "10통과2-01-01"
+    ],
+    "discipline": [
+      "화",
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ 광합성·철 산화(03), ㄷ 오존층과 생물 육상 진출(01)"
+  },
+  {
+    "id": "mock-2026-10-g2-15",
+    "primary_ordered": [
+      "10통과1-03-03"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 수평 던진 물체와 자유 낙하 물체의 중력 방향, 낙하 시간, 수평 속력(1-03-03)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-16",
+    "primary_ordered": [
+      "10통과2-01-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "산화 칼슘과 물의 반응에서 열을 방출하는 발열 반응(2-01-05)을 직접 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-17",
+    "primary_ordered": [
+      "10통과2-02-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 자석·코일 전자기 유도 전류 방향, 자기장 변화, 역학적→전기 에너지 전환(2-02-05)"
+  },
+  {
+    "id": "mock-2026-10-g2-18",
+    "primary_ordered": [
+      "10통과2-03-01"
+    ],
+    "secondary": [
+      "10통과1-02-05"
+    ],
+    "discipline": [
+      "2-03",
+      "생"
+    ],
+    "evidence": "ㄱ·ㄷ은 신속항원검사와 PCR 온도 센서(2-03-01), ㄴ은 단백질 단위체(1-02-05)를 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-19",
+    "primary_ordered": [
+      "10통과1-03-06"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 코돈표 기반 RNA 염기서열 추론, 전사 주형 가닥, 라이보솜 번역(1-03-06)"
+  },
+  {
+    "id": "mock-2026-10-g2-20",
+    "primary_ordered": [
+      "10통과1-02-02"
+    ],
+    "secondary": [
+      "10통과1-02-04"
+    ],
+    "discipline": [
+      "지",
+      "화"
+    ],
+    "evidence": "ㄱ·ㄷ 별 S 내부 층상 구조·초신성 폭발 무거운 원소(1-02-02), ㄴ YX4 공유 전자쌍 수(1-02-04)"
+  },
+  {
+    "id": "mock-2026-10-g2-21",
+    "primary_ordered": [
+      "10통과2-03-02"
+    ],
+    "secondary": [],
+    "discipline": [
+      "2-03"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 최근 5년 월별 일사량·태양광 발전량 빅데이터 그래프 및 추세 분석(2-03-02)"
+  },
+  {
+    "id": "mock-2026-10-g2-22",
+    "primary_ordered": [
+      "10통과1-03-05"
+    ],
+    "secondary": [],
+    "discipline": [
+      "생"
+    ],
+    "evidence": "세포막 인지질 2중층을 통한 물질 확산"
+  },
+  {
+    "id": "mock-2026-10-g2-23",
+    "primary_ordered": [
+      "10통과1-03-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "물"
+    ],
+    "evidence": "동일 힘·시간 가속 후 벽 충돌 시 질량·충격량·평균 힘"
+  },
+  {
+    "id": "mock-2026-10-g2-24",
+    "primary_ordered": [
+      "10통과2-01-01"
+    ],
+    "secondary": [],
+    "discipline": [
+      "지"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 고생대 말 판게아와 중생대 말 수륙 분포 및 지질 시대 생물(매머드)(2-01-01)을 평가"
+  },
+  {
+    "id": "mock-2026-10-g2-25",
+    "primary_ordered": [
+      "10통과2-01-04"
+    ],
+    "secondary": [],
+    "discipline": [
+      "화"
+    ],
+    "evidence": "ㄱ·ㄴ·ㄷ 모두 HCl+NaOH 중화 반응 생성 물 분자 수, 액성, 양이온 수(2-01-04)"
+  }
+]

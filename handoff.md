@@ -1,7 +1,9 @@
 # 세션 인계서 (`handoff.md`)
 
 > **최종 업데이트:** 2026-12-11  
-> **현재 상태:** Route A (`DCI × SP`) HITL 문항 생성 파이프라인 V1 기준선([`SPEC.md`](file:///C:/Data/SPEC.md)) 확정.
+> **현재 상태:**
+> - Route A (`DCI × SP`) HITL 문항 생성 파이프라인 V1 기준선([`SPEC.md`](file:///C:/Data/SPEC.md)) 확정.
+> - **287문항 성취기준·교과 재태깅 V2.3 확정 (`retag_pilot/retagged_287_v23.json`):** 전수 `question_json`(`figure_description` 포함) 8-배치 LLM 재검수 및 TF-IDF·`standards_enriched.json` 교차 검증 완료 (V2.2 대비 Tier 1 11건 + Tier 2 11건 + Tier 3 2건 = 24건 반영, 과잉·꼬투리 8건 기각 / 스키마·차용 오류 0건). 상세 내역은 [`retag_pilot/RETAG_PIPELINE_ALGO.md`](file:///C:/Data/retag_pilot/RETAG_PIPELINE_ALGO.md) 참조.
 
 ---
 
