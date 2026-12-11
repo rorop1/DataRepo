@@ -37,6 +37,56 @@ OUT_MASTER = AUDIT_DIR / "master_287_v3_19d.json"
 OUT_FLAGS = AUDIT_DIR / "phase4_hitl_flags.json"
 OUT_REPORT = AUDIT_DIR / "phase4_audit_report.md"
 
+# Approved Phase 4 80-item LLM Eval + 25-item Re-audit patches
+APPROVED_LLM_EVAL_PATCHES: Dict[str, Dict[str, Any]] = {
+    "mock-2026-10-g1-24": {
+        "remove_b_tags": ["b_graph"],
+        "cross": 0,
+        "note": "LLM_EVAL_ERROR:drop_b_graph,cross:1->0",
+    },
+    "mock-2025-10-g1-23": {
+        "pat": "c_pat_causal_mech",
+        "note": "LLM_EVAL_ERROR:pat:quant_calc->causal_mech",
+    },
+    "mock-2026-09-g1-08": {
+        "pat": "c_pat_entity_matching",
+        "note": "LLM_EVAL_ERROR:pat:causal_mech->entity_matching",
+    },
+    "mock-2026-06-g2-01": {
+        "mask": 0.5,
+        "note": "LLM_EVAL_MINOR:mask:0.0->0.5",
+    },
+    "mock-2026-10-g2-18": {
+        "mask": 0.5,
+        "note": "LLM_EVAL_MINOR:mask:0.0->0.5",
+    },
+    "mock-2026-06-g1-15": {
+        "pat": "c_pat_causal_mech",
+        "note": "REAUDIT_25_ERROR:pat:quant_calc->causal_mech",
+    },
+    "mock-2026-10-g2-16": {
+        "mask": 0.5,
+        "note": "REAUDIT_25_MINOR:mask:0.0->0.5",
+    },
+}
+
+
+def apply_approved_patch(fixed: Dict[str, Any], iid: str) -> List[str]:
+    patch = APPROVED_LLM_EVAL_PATCHES.get(iid)
+    if not patch:
+        return []
+    if "remove_b_tags" in patch:
+        rem = set(patch["remove_b_tags"])
+        fixed["b_tags"] = [t for t in fixed["b_tags"] if t not in rem]
+    if "add_b_tags" in patch:
+        for t in patch["add_b_tags"]:
+            if t not in fixed["b_tags"]:
+                fixed["b_tags"].append(t)
+    for k in ("pat", "hops", "cross", "mask"):
+        if k in patch:
+            fixed[k] = patch[k]
+    return [patch["note"]]
+
 
 def check_invariants(b_tags: List[str], pat: str, hops: int, cross: int, mask: float, has_fig: bool) -> List[str]:
     v = []
@@ -94,6 +144,7 @@ def main():
 
     repaired_212 = []
     repair_logs = []
+    patch_logs = []
     hitl_flags = []
     raw_inv_violations = 0
 
@@ -116,6 +167,11 @@ def main():
             raw_inv_violations += 1
 
         fixed, repairs = repair_prediction_v3(raw_it, has_figure=has_fig)
+        patch_notes = apply_approved_patch(fixed, iid)
+        if patch_notes:
+            repairs = repairs + patch_notes
+            patch_logs.append({"id": iid, "batch": m["batch"], "patches": patch_notes})
+
         post_inv = check_invariants(
             fixed["b_tags"], fixed["pat"], fixed["hops"], fixed["cross"], fixed["mask"], has_fig
         )

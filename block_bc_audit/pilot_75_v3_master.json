@@ -2398,7 +2398,7 @@
       1.0,
       0.0,
       0.0,
-      0.0
+      0.5
     ],
     "gold_pat_6way": "c_pat_entity_matching",
     "gold_hops": 2,

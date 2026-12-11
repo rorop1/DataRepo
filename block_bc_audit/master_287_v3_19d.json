@@ -673,8 +673,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -684,7 +683,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -704,9 +703,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -1457,8 +1454,7 @@
     "has_figure": true,
     "b_tags": [
       "b_table",
-      "b_graph",
-      "b_multi_panel"
+      "b_graph"
     ],
     "v3_block_b": [
       1.0,
@@ -1468,7 +1464,7 @@
       0.0,
       0.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -1488,9 +1484,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 1.0,
     "chk": "FIXED:CHK-1,CHK-5",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -1581,8 +1575,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -1592,7 +1585,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -1612,9 +1605,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -1828,8 +1819,7 @@
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
-      "b_process_schema",
-      "b_multi_panel"
+      "b_process_schema"
     ],
     "v3_block_b": [
       0.0,
@@ -1839,7 +1829,7 @@
       1.0,
       0.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -1859,9 +1849,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -2608,8 +2596,7 @@
     "b_tags": [
       "b_model_spatial",
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -2619,7 +2606,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -2639,9 +2626,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-1,CHK-4",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -3056,8 +3041,7 @@
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -3067,7 +3051,7 @@
       0.0,
       0.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -3087,9 +3071,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-1",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -3221,8 +3203,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -3232,7 +3213,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -3252,9 +3233,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 1.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -3790,8 +3769,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -3801,7 +3779,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -3821,9 +3799,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -4285,8 +4261,7 @@
     "has_figure": true,
     "b_tags": [
       "b_table",
-      "b_model_spatial",
-      "b_multi_panel"
+      "b_model_spatial"
     ],
     "v3_block_b": [
       1.0,
@@ -4296,7 +4271,7 @@
       0.0,
       0.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -4316,9 +4291,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-1",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -4509,9 +4482,9 @@
     "v3_block_c": [
       0.0,
       0.0,
-      0.0,
-      0.0,
       1.0,
+      0.0,
+      0.0,
       0.0,
       0.0,
       1.0,
@@ -4519,12 +4492,14 @@
       0.0,
       0.5
     ],
-    "pat_6way": "c_pat_quant_calc",
+    "pat_6way": "c_pat_causal_mech",
     "hops": 2,
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "LLM_EVAL_ERROR:pat:quant_calc->causal_mech"
+    ],
     "inv_violations": []
   },
   {
@@ -4738,8 +4713,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -4749,7 +4723,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -4769,9 +4743,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -5649,8 +5621,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -5660,7 +5631,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -5680,9 +5651,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-4",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -6232,9 +6201,9 @@
     "v3_block_c": [
       0.0,
       0.0,
-      0.0,
-      0.0,
       1.0,
+      0.0,
+      0.0,
       0.0,
       0.0,
       1.0,
@@ -6242,12 +6211,14 @@
       0.0,
       0.5
     ],
-    "pat_6way": "c_pat_quant_calc",
+    "pat_6way": "c_pat_causal_mech",
     "hops": 2,
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "REAUDIT_25_ERROR:pat:quant_calc->causal_mech"
+    ],
     "inv_violations": []
   },
   {
@@ -6693,14 +6664,16 @@
       0.0,
       0.0,
       0.0,
-      0.0
+      0.5
     ],
     "pat_6way": "c_pat_direct_concept",
     "hops": 1,
     "cross_panel_link": 0,
-    "hidden_masking": 0.0,
+    "hidden_masking": 0.5,
     "chk": "FIXED:CHK-3",
-    "repairs": [],
+    "repairs": [
+      "LLM_EVAL_MINOR:mask:0.0->0.5"
+    ],
     "inv_violations": []
   },
   {
@@ -7689,8 +7662,7 @@
     "has_figure": true,
     "b_tags": [
       "b_table",
-      "b_photo_illust",
-      "b_multi_panel"
+      "b_photo_illust"
     ],
     "v3_block_b": [
       1.0,
@@ -7700,7 +7672,7 @@
       0.0,
       1.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -7720,9 +7692,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-5",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -7993,8 +7963,8 @@
     ],
     "v3_block_c": [
       0.0,
-      0.0,
       1.0,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -8004,12 +7974,14 @@
       1.0,
       1.0
     ],
-    "pat_6way": "c_pat_causal_mech",
+    "pat_6way": "c_pat_entity_matching",
     "hops": 3,
     "cross_panel_link": 1,
     "hidden_masking": 1.0,
     "chk": "FIXED:CHK-2,CHK-4",
-    "repairs": [],
+    "repairs": [
+      "LLM_EVAL_ERROR:pat:causal_mech->entity_matching"
+    ],
     "inv_violations": []
   },
   {
@@ -8919,8 +8891,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -8930,7 +8901,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -8950,9 +8921,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 1.0,
     "chk": "FIXED:CHK-4",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -9834,8 +9803,7 @@
     "has_figure": true,
     "b_tags": [
       "b_process_schema",
-      "b_photo_illust",
-      "b_multi_panel"
+      "b_photo_illust"
     ],
     "v3_block_b": [
       0.0,
@@ -9845,7 +9813,7 @@
       1.0,
       1.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -9865,9 +9833,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -10000,8 +9966,7 @@
     "has_figure": true,
     "b_tags": [
       "b_process_schema",
-      "b_photo_illust",
-      "b_multi_panel"
+      "b_photo_illust"
     ],
     "v3_block_b": [
       0.0,
@@ -10011,7 +9976,7 @@
       1.0,
       1.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -10031,9 +9996,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -10044,8 +10007,7 @@
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -10055,7 +10017,7 @@
       0.0,
       0.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -10075,9 +10037,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-4",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -10292,8 +10252,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -10303,7 +10262,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -10323,9 +10282,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -10358,12 +10315,12 @@
       1.0,
       0.0,
       0.0,
-      0.0
+      0.5
     ],
     "pat_6way": "c_pat_entity_matching",
     "hops": 2,
     "cross_panel_link": 0,
-    "hidden_masking": 0.0,
+    "hidden_masking": 0.5,
     "chk": "GOLD_ANCHOR",
     "repairs": [],
     "inv_violations": []
@@ -10539,8 +10496,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -10550,7 +10506,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -10570,9 +10526,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -10707,13 +10661,12 @@
     "block_a": "",
     "has_figure": true,
     "b_tags": [
-      "b_graph",
       "b_model_spatial",
       "b_multi_panel"
     ],
     "v3_block_b": [
       0.0,
-      1.0,
+      0.0,
       0.0,
       1.0,
       0.0,
@@ -10731,15 +10684,17 @@
       0.0,
       1.0,
       0.0,
-      1.0,
+      0.0,
       0.0
     ],
     "pat_6way": "c_pat_causal_mech",
     "hops": 2,
-    "cross_panel_link": 1,
+    "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "LLM_EVAL_ERROR:drop_b_graph,cross:1->0"
+    ],
     "inv_violations": []
   },
   {
@@ -10913,8 +10868,7 @@
     "has_figure": true,
     "b_tags": [
       "b_table",
-      "b_model_spatial",
-      "b_multi_panel"
+      "b_model_spatial"
     ],
     "v3_block_b": [
       1.0,
@@ -10924,7 +10878,7 @@
       0.0,
       0.0,
       0.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -10944,9 +10898,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "FIXED:CHK-1",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -11037,8 +10989,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -11048,7 +10999,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       0.0,
@@ -11068,9 +11019,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -11246,8 +11195,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -11257,7 +11205,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -11277,9 +11225,7 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [
-      "AUTO_MULTI_PANEL"
-    ],
+    "repairs": [],
     "inv_violations": []
   },
   {
@@ -11412,8 +11358,7 @@
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
-      "b_text_narrative",
-      "b_multi_panel"
+      "b_text_narrative"
     ],
     "v3_block_b": [
       0.0,
@@ -11423,7 +11368,7 @@
       0.0,
       1.0,
       1.0,
-      1.0
+      0.0
     ],
     "v3_block_c": [
       1.0,
@@ -11436,15 +11381,15 @@
       0.0,
       0.0,
       0.0,
-      0.0
+      0.5
     ],
     "pat_6way": "c_pat_direct_concept",
     "hops": 1,
     "cross_panel_link": 0,
-    "hidden_masking": 0.0,
+    "hidden_masking": 0.5,
     "chk": "FIXED:CHK-3",
     "repairs": [
-      "AUTO_MULTI_PANEL"
+      "REAUDIT_25_MINOR:mask:0.0->0.5"
     ],
     "inv_violations": []
   },
@@ -11522,14 +11467,16 @@
       0.0,
       0.0,
       0.0,
-      0.0
+      0.5
     ],
     "pat_6way": "c_pat_direct_concept",
     "hops": 1,
     "cross_panel_link": 0,
-    "hidden_masking": 0.0,
+    "hidden_masking": 0.5,
     "chk": "FIXED:CHK-3",
-    "repairs": [],
+    "repairs": [
+      "LLM_EVAL_MINOR:mask:0.0->0.5"
+    ],
     "inv_violations": []
   },
   {

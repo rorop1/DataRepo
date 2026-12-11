@@ -206,9 +206,9 @@ def repair_prediction_v3(pred: Dict[str, Any], has_figure: bool = True) -> Tuple
         clean_b.append("b_text_narrative")
         core_b = ["b_text_narrative"]
         repairs.append("CORE_B_EMPTY->b_text_narrative")
-    if len(core_b) >= 2 and "b_multi_panel" not in clean_b:
-        clean_b.append("b_multi_panel")
-        repairs.append("AUTO_MULTI_PANEL")
+    # Note: AUTO_MULTI_PANEL (forcing b_multi_panel when len(core_b) >= 2) was removed
+    # after Phase 4 LLM Eval confirmed single-panel composite figures/table-cell graphics
+    # should retain the original E4_A b_multi_panel decision per phase3_schema_v3.md.
 
     pat = str(out.get("pat", "")).strip()
     if pat not in CANONICAL_PAT_SET:

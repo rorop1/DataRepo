@@ -1,6 +1,6 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-12 (Phase 4 212문항 전면 태깅 + 7대 목적함수 수치 평가 + 80문항 독립 LLM 직접평가 완료, 패치 반영 전 인간 승인 대기 상태)
+> **최종 업데이트:** 2026-12-12 (Phase 4 212문항 전면 태깅 + 80문항 독립 LLM 직접평가 + 25문항 후속 타깃 재검수 + 전체 패치 반영 및 7대 목적함수 재검증 완료, `master_287_v3_19d.json` 최종 확정 — Phase 5 착수 준비 완료)
 
 ---
 
@@ -17,9 +17,9 @@
 - **Phase 4 212문항 전면 태깅 실행 완료 (9개 병렬 배치, `E4_A` 6-Point Self-Critique):**
   - 배치 준비: `block_bc_audit/phase4_prepare.py` → `block_bc_audit/phase4_batches/batch_01.txt ~ batch_09.txt` (KICE·모의고사 균등 분배, 배치당 23~24문항, `v3` 코드 힌트 포함)
   - 원시 태깅 결과: `block_bc_audit/phase4_runs/batch_01_raw.json ~ batch_09_raw.json` (212/212문항 누락·중복·골드 겹침 **0건**)
-  - 병합·후처리 마스터 (패치 전 v1): **`block_bc_audit/master_287_v3_19d.json`** (`pilot_75` 골드 75 + Phase 4 `E4_A` 212 = **287문항**, `INV-1~5` 위반 **0/287**, Raw `INV-1~5` 위반 **0/212**)
-  - 287문항 6대 추론 원형 분포 (패치 전): `direct_concept` 108(37.6%), `entity_matching` 81(28.2%), `causal_mech` 42(14.6%), `quant_calc` 25(8.7%), `data_trend` 18(6.3%), `inquiry_design` 13(4.5%).
-  - 287문항 추론 홉 분포: `1홉` 105(36.6%), `2홉` 154(53.7%), `3홉` 28(9.8%).
+  - 최종 확정 마스터 (패치 반영 완료): **`block_bc_audit/master_287_v3_19d.json`** (`pilot_75` 골드 75 + Phase 4 `E4_A` 212 = **287문항**, 전수 `INV-1~5` 위반 **0/287**, 스칼라-벡터 불일치 **0/287**)
+  - 287문항 6대 추론 원형 분포 (최종 확정): `direct_concept` 108(37.6%), `entity_matching` 82(28.6%), `causal_mech` 43(15.0%), `quant_calc` 23(8.0%), `data_trend` 18(6.3%), `inquiry_design` 13(4.5%).
+  - 287문항 추론 홉·복잡도 분포 (최종 확정): `1홉` 105(36.6%), `2홉` 154(53.7%), `3홉` 28(9.8%) · `b_multi_panel` 138(48.1%) · `cross=1` 66(23.0%) · `mask` `0.0`: 130 / `0.5`: 94 / `1.0`: 63.
 
 ---
 
@@ -52,30 +52,30 @@
   1. `v2 data_trend` 26건 이동은 `data_trend` 과소 태깅 ERROR **0건**으로 정상 교정 판명. `hops`·`b_photo_illust` ERROR도 **0건**.
   2. **중요 코드 버그 발견 (`phase35_code_hints_v3.py` `AUTO_MULTI_PANEL`):** MINOR 12건 중 **10건**은 LLM 태깅 오류가 아니라 `repair_prediction_v3`의 `if len(core_b) >= 2 and "b_multi_panel" not in clean_b:` 강제 삽입 로직이 단일 표 셀 내부 소형 그림/단일 복합 그림에도 `b_multi_panel`을 오삽입한 것이 원인으로 확인됨.
 
-### 2.4 미반영 수정 제안 목록 (다음 세션 시작 시 인간 확인 후 패치)
-- **ERROR 3건:**
-  1. `mock-2026-10-g1-24` (Tier 1, `batch_04`): `b_graph` 제거, `cross: 1 → 0` (태평양 등수온선 분포 지도는 `b_model_spatial`이며 발문에 (가)=평상시·(나)=엘니뇨 명시)
-  2. `mock-2025-10-g1-23` (Tier 2, `batch_06`): `pat: c_pat_quant_calc → c_pat_causal_mech` (공식·비례 계산 없이 지시약 색·온도·액성 기반 정성 중화 메커니즘)
-  3. `mock-2026-09-g1-08` (Tier 2, `batch_08`): `pat: c_pat_causal_mech → c_pat_entity_matching` (숫자 카드 6장 소거로 미지 원소 `W~Z` 특정 퍼즐형)
-- **실질 MINOR 2건 (`mask` 보정):**
-  4. `mock-2026-06-g2-01` (Tier 3): `mask: 0.0 → 0.5` (규산염 사면체 원소명 `ⓐ` 단일 은닉)
-  5. `mock-2026-10-g2-18` (Tier 3): `mask: 0.0 → 0.5` (`(가)`/`(나)` 신속 항원·PCR 검사 단층 1:1 짝짓기)
-- **코드 수정 권고 (`phase35_code_hints_v3.py`):**
-  - `repair_prediction_v3`에서 `AUTO_MULTI_PANEL` 강제 삽입 로직 제거(또는 `cross == 1`일 때만 `INV-2`로 보정) 후, 22건의 `b_multi_panel`을 `E4_A` 원본 판정으로 복원.
+### 2.4 최종 패치 반영 및 25문항 후속 타깃 재검수 완료 (`phase4_llm_eval/reaudit_25_report.md`)
+- **코드 버그 수정 (`phase35_code_hints_v3.py`):** `repair_prediction_v3`의 `AUTO_MULTI_PANEL` 강제 삽입 로직 제거 → 해당 22건 전원 `E4_A` 원본 `b_multi_panel` 판정 복원(미감사 잔여 11건 역검수 100% 통과).
+- **80문항 LLM 직접평가 패치 5건 반영 (`phase4_merge_and_audit.py`):**
+  1. `mock-2026-10-g1-24`: `b_graph` 제거, `cross: 1 → 0`
+  2. `mock-2025-10-g1-23`: `pat: c_pat_quant_calc → c_pat_causal_mech`
+  3. `mock-2026-09-g1-08`: `pat: c_pat_causal_mech → c_pat_entity_matching`
+  4. `mock-2026-06-g2-01`: `mask: 0.0 → 0.5`
+  5. `mock-2026-10-g2-18`: `mask: 0.0 → 0.5`
+- **교훈 기반 후속 타깃 재검수 (25문항: OK 22 / ERROR 2 / MINOR 1) 및 추가 3건 패치 반영:**
+  6. `mock-2026-10-g1-15` (`pilot_75_v3_master.json`): `mask: 0.0 → 0.5` (전체 287문항 중 유일했던 `INV-5` 위반 해소)
+  7. `mock-2026-06-g1-15` (`phase4_merge_and_audit.py`): `pat: c_pat_quant_calc → c_pat_causal_mech`
+  8. `mock-2026-10-g2-16` (`phase4_merge_and_audit.py`): `mask: 0.0 → 0.5`
+- **패치 후 7대 목적함수 재평가 (`phase4_numeric_eval.py`):**
+  - **Composite: `0.9080 → 0.9165`** (`O1_Inv_Structural` `0.9481 → 0.9835`, `O4_V2_Migration_Fidelity` `0.9006 → 0.9023`, `O5_Cluster_Quality` `0.8164 → 0.8165`, `O7_Batch_Stability` `0.9440 → 0.9731`, `cross` $\chi^2$ $p=0.0600 \to 0.1328$ 완전 해소).
 
 ---
 
 ## 3. 다음 독립 세션 실행 계획
 
-### [1순위] Phase 4 패치 확정 & `master_287_v3_19d.json` 최종화
-1. 위 **2.4절 수정 제안**(ERROR 3건 + 실질 MINOR 2건 + `AUTO_MULTI_PANEL` 버그 수정 및 22건 원본 복원)에 대한 인간 최종 승인을 받는다.
-2. `phase35_code_hints_v3.py` 수정 → 패치 스크립트 적용 → `master_287_v3_19d.json` 재생성 및 `phase4_numeric_eval.py` 재실행으로 최종 `INV-1~5` 100% 및 7대 지표 갱신을 검증한다.
-
-### [2순위] Phase 5: `v3_19d` 벡터 갱신 및 열 축(`CA'`) 클러스터 확정
-- 확정된 287문항 `master_287_v3_19d.json`으로 `fair_vectors_v2_287.json`과 `unified_v2_287.db`의 `Block B'·C'` 구간을 갱신한다(단, 원천 DB 백업 또는 신규 버전 격리 원칙 준수).
+### [1순위] Phase 5: `v3_19d` 벡터 갱신 및 열 축(`CA'`) 클러스터 확정
+- 최종 확정된 287문항 `master_287_v3_19d.json`으로 `fair_vectors_v2_287.json`과 `unified_v2_287.db`의 `Block B'·C'` 구간을 갱신한다(단, 원천 DB 백업 또는 신규 버전 격리 원칙 준수).
 - 핵심 추론·홉(`w_pat`, `w_hops`) 가중치를 강화하고 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제하는 서브가중치 MOO(`E_G1_12` 계열, `phase3_moo_validation_report.md` 참조)를 287문항 전체에 최적화해 최종 열 축(`CA'`)을 확정한다.
 
-### [3순위] `Block A × CA'` Stage A CLI 프로토타입 & 1건 HITL 파일럿
+### [2순위] `Block A × CA'` Stage A CLI 프로토타입 & 1건 HITL 파일럿
 - 확정 `Block A`(22행) × `CA'`(열) 2축 매트릭스 기반 Stage A CLI(`machine_context.json` + `human_brief.md`)를 구현한다.
 - 대표 군집 1건으로 `HITL #1 → Stage B1 → HITL #2 → Stage B2 → Human Gate`를 5~8회 호출 이내로 완주 검증한다.
 
@@ -85,14 +85,15 @@
 
 | 파일 경로 | 설명 |
 |---|---|
-| `master_287_v3_19d.json` | 287문항 통합 `v3_19d` 마스터 (Gold 75 + Phase 4 212, 패치 적용 전) |
+| `master_287_v3_19d.json` | 287문항 통합 `v3_19d` 최종 확정 마스터 (Gold 75 + Phase 4 212, 패치 8건 + `AUTO_MULTI_PANEL` 해제 반영, `INV-1~5` 0위반) |
 | `phase4_prepare.py` · `phase4_batches/` | 212문항 9개 균등 배치 패킷(`batch_01~09.txt`) 및 메타/매니페스트 |
 | `phase4_runs/batch_01~09_raw.json` | `E4_A` 9개 병렬 배치 원시 태깅 결과 |
-| `phase4_merge_and_audit.py` · `phase4_audit_report.md` · `phase4_hitl_flags.json` | 후처리·병합 스크립트 및 1차 무결성 감사 리포트 |
-| `phase4_numeric_eval.py` · `phase4_numeric_eval_report.md`/`.json` | 7대 목적함수(`O1~O7`) 정량 수치 평가 스크립트 및 결과 |
+| `phase4_merge_and_audit.py` · `phase4_audit_report.md` · `phase4_hitl_flags.json` | 후처리·승인 패치·병합 스크립트 및 최종 무결성 감사 리포트 |
+| `phase4_numeric_eval.py` · `phase4_numeric_eval_report.md`/`.json` | 7대 목적함수(`O1~O7`) 정량 수치 평가 스크립트 및 최종 결과 (`0.9165`) |
 | `phase4_tier_anomalies.py` · `phase4_tiered_anomalies.md`/`.json` | 212문항 중 100건 이상치 Tier 1/2/3 계층화 분류 결과 |
 | `phase4_prepare_llm_eval.py` · `phase4_llm_eval_summarize.py` | 80문항 독립 LLM 감사 패킷 생성 및 집계 스크립트 |
 | `phase4_llm_eval/eval_batch_01~04_verdict.json` · `llm_eval_80_report.md`/`.json` | 80문항 독립 LLM 직접평가 원시 판정 및 종합 리포트 |
+| `phase4_llm_eval/reaudit_25_packets.txt` · `reaudit_25_report.md` | 교훈 기반 25문항 후속 타깃 재검수 패킷 및 결과 리포트 |
 
 ## 5. 운영 원칙
 - `01_datasets/`, `02_curriculum/` 원천 자산은 Read-Only로 유지하고 신규 산출물은 별도 경로에 저장한다.
