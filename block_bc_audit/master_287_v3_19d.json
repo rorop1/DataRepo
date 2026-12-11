@@ -63,8 +63,8 @@
       1.0
     ],
     "v3_block_c": [
-      1.0,
       0.0,
+      1.0,
       0.0,
       0.0,
       0.0,
@@ -75,12 +75,14 @@
       1.0,
       0.0
     ],
-    "pat_6way": "c_pat_direct_concept",
+    "pat_6way": "c_pat_entity_matching",
     "hops": 2,
     "cross_panel_link": 1,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: direct_concept -> entity_matching (2-hop spectrum cross-match)"
+    ],
     "inv_violations": []
   },
   {
@@ -2594,7 +2596,6 @@
     "block_a": "",
     "has_figure": true,
     "b_tags": [
-      "b_model_spatial",
       "b_photo_illust",
       "b_text_narrative"
     ],
@@ -2602,7 +2603,7 @@
       0.0,
       0.0,
       0.0,
-      1.0,
+      0.0,
       0.0,
       1.0,
       1.0,
@@ -2626,7 +2627,9 @@
     "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "FIXED:CHK-1,CHK-4",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: remove b_model_spatial (simple auxiliary illustration)"
+    ],
     "inv_violations": []
   },
   {
@@ -5391,18 +5394,20 @@
       0.0,
       0.0,
       0.0,
-      0.0,
       1.0,
+      0.0,
       0.0,
       0.0,
       0.5
     ],
     "pat_6way": "c_pat_direct_concept",
-    "hops": 2,
+    "hops": 1,
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "FIXED:CHK-6(INV-3)",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: hops 2->1 (1-hop direct_concept)"
+    ],
     "inv_violations": []
   },
   {
@@ -6490,8 +6495,8 @@
     ],
     "v3_block_c": [
       0.0,
-      0.0,
       1.0,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -6501,12 +6506,14 @@
       1.0,
       1.0
     ],
-    "pat_6way": "c_pat_causal_mech",
+    "pat_6way": "c_pat_entity_matching",
     "hops": 3,
     "cross_panel_link": 1,
     "hidden_masking": 1.0,
     "chk": "FIXED:CHK-1,CHK-2",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: causal_mech -> entity_matching (3-hop DNA base-pair puzzle)"
+    ],
     "inv_violations": []
   },
   {
@@ -8500,8 +8507,8 @@
     ],
     "v3_block_c": [
       0.0,
-      0.0,
       1.0,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -8511,12 +8518,14 @@
       1.0,
       1.0
     ],
-    "pat_6way": "c_pat_causal_mech",
+    "pat_6way": "c_pat_entity_matching",
     "hops": 3,
     "cross_panel_link": 1,
     "hidden_masking": 1.0,
     "chk": "FIXED:CHK-2",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: causal_mech -> entity_matching (3-hop DNA/codon puzzle)"
+    ],
     "inv_violations": []
   },
   {
@@ -11002,7 +11011,6 @@
       0.0
     ],
     "v3_block_c": [
-      0.0,
       1.0,
       0.0,
       0.0,
@@ -11010,16 +11018,19 @@
       0.0,
       0.0,
       1.0,
+      0.0,
       0.0,
       0.0,
       0.5
     ],
-    "pat_6way": "c_pat_entity_matching",
-    "hops": 2,
+    "pat_6way": "c_pat_direct_concept",
+    "hops": 1,
     "cross_panel_link": 0,
     "hidden_masking": 0.5,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: entity_matching->direct_concept, hops 2->1"
+    ],
     "inv_violations": []
   },
   {
@@ -11050,18 +11061,20 @@
       0.0,
       0.0,
       0.0,
-      0.0,
       1.0,
       0.0,
-      1.0,
+      0.0,
+      0.0,
       0.0
     ],
     "pat_6way": "c_pat_direct_concept",
-    "hops": 2,
-    "cross_panel_link": 1,
+    "hops": 1,
+    "cross_panel_link": 0,
     "hidden_masking": 0.0,
     "chk": "OK",
-    "repairs": [],
+    "repairs": [
+      "phase5_llm91: hops 2->1, cross 1->0 (INV-4, 1-hop direct_concept)"
+    ],
     "inv_violations": []
   },
   {

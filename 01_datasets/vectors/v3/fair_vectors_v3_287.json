@@ -3475,8 +3475,8 @@
         0.0,
         0.0,
         0.387298,
-        0.316228,
         0.0,
+        0.316228,
         0.0,
         0.0,
         0.0,
@@ -4320,8 +4320,8 @@
         0.707107
       ],
       "block_c": [
-        0.57735,
         0.0,
+        0.57735,
         0.0,
         0.0,
         0.0,
@@ -4343,8 +4343,8 @@
         1.0
       ],
       "v3_block_c_raw": [
-        1.0,
         0.0,
+        1.0,
         0.0,
         0.0,
         0.0,
@@ -4373,13 +4373,15 @@
         "b_model_spatial",
         "b_multi_panel"
       ],
-      "pat_6way": "c_pat_direct_concept",
+      "pat_6way": "c_pat_entity_matching",
       "hops": 2,
       "cross_panel_link": 1,
       "hidden_masking": 0.0,
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: direct_concept -> entity_matching (2-hop spectrum cross-match)"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -111539,10 +111541,10 @@
         0.0,
         0.0,
         0.0,
-        0.316228,
         0.0,
-        0.316228,
-        0.316228,
+        0.0,
+        0.387298,
+        0.387298,
         0.0,
         0.387298,
         0.0,
@@ -112382,10 +112384,10 @@
         0.0,
         0.0,
         0.0,
-        0.57735,
         0.0,
-        0.57735,
-        0.57735,
+        0.0,
+        0.707107,
+        0.707107,
         0.0
       ],
       "block_c": [
@@ -112405,7 +112407,7 @@
         0.0,
         0.0,
         0.0,
-        1.0,
+        0.0,
         0.0,
         1.0,
         1.0,
@@ -112433,13 +112435,12 @@
       "b_table": 0,
       "b_graph": 0,
       "b_exp_setup": 0,
-      "b_model_spatial": 1,
+      "b_model_spatial": 0,
       "b_process_schema": 0,
       "b_photo_illust": 1,
       "b_text_narrative": 1,
       "b_multi_panel": 0,
       "b_tags": [
-        "b_model_spatial",
         "b_photo_illust",
         "b_text_narrative"
       ],
@@ -112449,7 +112450,9 @@
       "hidden_masking": 0.0,
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1,CHK-4",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: remove b_model_spatial (simple auxiliary illustration)"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -230062,8 +230065,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.365149,
+        0.0,
         0.0,
         0.0,
         0.182574
@@ -230907,8 +230910,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.666667,
+        0.0,
         0.0,
         0.0,
         0.333333
@@ -230930,8 +230933,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         1.0,
+        0.0,
         0.0,
         0.0,
         0.5
@@ -230956,12 +230959,14 @@
         "b_multi_panel"
       ],
       "pat_6way": "c_pat_direct_concept",
-      "hops": 2,
+      "hops": 1,
       "cross_panel_link": 0,
       "hidden_masking": 0.5,
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "FIXED:CHK-6(INV-3)",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: hops 2->1 (1-hop direct_concept)"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -277114,8 +277119,8 @@
         0.273861,
         0.273861,
         0.0,
-        0.0,
         0.273861,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -277959,8 +277964,8 @@
       ],
       "block_c": [
         0.0,
-        0.0,
         0.5,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -277982,8 +277987,8 @@
       ],
       "v3_block_c_raw": [
         0.0,
-        0.0,
         1.0,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -278013,13 +278018,15 @@
         "b_text_narrative",
         "b_multi_panel"
       ],
-      "pat_6way": "c_pat_causal_mech",
+      "pat_6way": "c_pat_entity_matching",
       "hops": 3,
       "cross_panel_link": 1,
       "hidden_masking": 1.0,
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-1,CHK-2",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: causal_mech -> entity_matching (3-hop DNA base-pair puzzle)"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -362523,8 +362530,8 @@
         0.0,
         0.316228,
         0.0,
-        0.0,
         0.273861,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -363368,8 +363375,8 @@
       ],
       "block_c": [
         0.0,
-        0.0,
         0.5,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -363391,8 +363398,8 @@
       ],
       "v3_block_c_raw": [
         0.0,
-        0.0,
         1.0,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -363421,13 +363428,15 @@
         "b_process_schema",
         "b_multi_panel"
       ],
-      "pat_6way": "c_pat_causal_mech",
+      "pat_6way": "c_pat_entity_matching",
       "hops": 3,
       "cross_panel_link": 1,
       "hidden_masking": 1.0,
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-2",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: causal_mech -> entity_matching (3-hop DNA/codon puzzle)"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -468848,7 +468857,6 @@
         0.387298,
         0.387298,
         0.0,
-        0.0,
         0.365149,
         0.0,
         0.0,
@@ -468856,6 +468864,7 @@
         0.0,
         0.0,
         0.365149,
+        0.0,
         0.0,
         0.0,
         0.182574
@@ -469693,7 +469702,6 @@
         0.0
       ],
       "block_c": [
-        0.0,
         0.666667,
         0.0,
         0.0,
@@ -469701,6 +469709,7 @@
         0.0,
         0.0,
         0.666667,
+        0.0,
         0.0,
         0.0,
         0.333333
@@ -469716,7 +469725,6 @@
         0.0
       ],
       "v3_block_c_raw": [
-        0.0,
         1.0,
         0.0,
         0.0,
@@ -469724,6 +469732,7 @@
         0.0,
         0.0,
         1.0,
+        0.0,
         0.0,
         0.0,
         0.5
@@ -469746,13 +469755,15 @@
         "b_photo_illust",
         "b_text_narrative"
       ],
-      "pat_6way": "c_pat_entity_matching",
-      "hops": 2,
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
       "cross_panel_link": 0,
       "hidden_masking": 0.5,
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: entity_matching->direct_concept, hops 2->1"
+      ],
       "v3_inv_violations": []
     },
     {
@@ -470591,16 +470602,16 @@
         0.0,
         0.316228,
         0.316228,
-        0.316228,
+        0.387298,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
+        0.387298,
         0.0,
-        0.316228,
         0.0,
-        0.316228,
+        0.0,
         0.0
       ],
       "block_a": [
@@ -471436,16 +471447,16 @@
         0.57735
       ],
       "block_c": [
-        0.57735,
+        0.707107,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
+        0.707107,
         0.0,
-        0.57735,
         0.0,
-        0.57735,
+        0.0,
         0.0
       ],
       "v3_block_b_raw": [
@@ -471465,10 +471476,10 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         1.0,
         0.0,
-        1.0,
+        0.0,
+        0.0,
         0.0
       ],
       "has_figure": 1,
@@ -471491,12 +471502,14 @@
         "b_multi_panel"
       ],
       "pat_6way": "c_pat_direct_concept",
-      "hops": 2,
-      "cross_panel_link": 1,
+      "hops": 1,
+      "cross_panel_link": 0,
       "hidden_masking": 0.0,
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
-      "v3_repairs": [],
+      "v3_repairs": [
+        "phase5_llm91: hops 2->1, cross 1->0 (INV-4, 1-hop direct_concept)"
+      ],
       "v3_inv_violations": []
     },
     {

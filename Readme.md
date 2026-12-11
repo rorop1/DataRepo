@@ -5,7 +5,7 @@
 ## 핵심 파이프라인 (V2)
 
 ```text
-[Block A × CA']      확정 Block A 22행(완료) × v3_19d 287문항 태깅·평가 완료(패치 후 Phase 5 진행)
+[Block A × CA']      확정 Block A 22행 × 확정 CA' 11열 (242셀 2축 교차 매트릭스 확정 완료)
       │
       ▼
 [Stage A 패키저]     결정론적 CLI → machine_context.json + human_brief.md 생성
@@ -31,13 +31,12 @@
 - [`block_a_prime_eval/block_a_centroids_k22_h3.json`](file:///C:/Data/block_a_prime_eval/block_a_centroids_k22_h3.json): 신규 문항 자동 배정용 22×820D 중심 벡터
 - [`retag_pilot/retagged_287_v23.json`](file:///C:/Data/retag_pilot/retagged_287_v23.json): 287문항 성취기준·다중 교과 마스터
 
-### 열 축 (`v3_19d` → `CA'`, Phase 4 태깅·검증 완료 · 패치 승인 후 Phase 5 진입)
+### 열 축 (`CA'`, `K=11` 확정 완료)
+- [`ca_prime_eval/ca_prime_final_clusters.json`](file:///C:/Data/ca_prime_eval/ca_prime_final_clusters.json): 확정 `CA'` `K=11`(`E_G4_15_sphe_K11` + 91문항 LLM 전수조사 7건 패치, 추론 순도 100%)
+- [`ca_prime_eval/ca_prime_centroids.json`](file:///C:/Data/ca_prime_eval/ca_prime_centroids.json): 신규 문항 자동 배정용 11×19D 중심 벡터 및 `projection_spec` (재투영 일치율 287/287)
+- [`ca_prime_eval/block_a_x_ca_prime_matrix.md`](file:///C:/Data/ca_prime_eval/block_a_x_ca_prime_matrix.md) · [`.json`](file:///C:/Data/ca_prime_eval/block_a_x_ca_prime_matrix.json): `Block A(22행) × CA'(11열)` 2축 교차 매트릭스 (밀집 39셀 · 희소 65셀 · 대표 Medoid)
+- [`block_bc_audit/master_287_v3_19d.json`](file:///C:/Data/block_bc_audit/master_287_v3_19d.json): 287문항 통합 `v3_19d` 최종 마스터 (`INV-1~5` 0위반)
 - [`block_bc_audit/phase3_schema_v3.md`](file:///C:/Data/block_bc_audit/phase3_schema_v3.md): **`v3_19d` (19D) 공식 스키마 및 `INV-1~5` 규격**
-- [`block_bc_audit/phase35_code_hints_v3.py`](file:///C:/Data/block_bc_audit/phase35_code_hints_v3.py): 결정론적 구조 힌트 전처리 및 `INV-1~5` 후처리 모듈 (`AUTO_MULTI_PANEL` 패치 예정)
-- [`block_bc_audit/master_287_v3_19d.json`](file:///C:/Data/block_bc_audit/master_287_v3_19d.json): 287문항 통합 `v3_19d` 마스터 (Gold 75 + Phase 4 `E4_A` 212)
-- [`block_bc_audit/phase4_numeric_eval_report.md`](file:///C:/Data/block_bc_audit/phase4_numeric_eval_report.md): 7대 목적함수 정량 수치 평가 리포트 (`Composite 0.9080`)
-- [`block_bc_audit/phase4_tiered_anomalies.md`](file:///C:/Data/block_bc_audit/phase4_tiered_anomalies.md): 212문항 중 100건 이상치 Tier 1/2/3 분류 리포트
-- [`block_bc_audit/phase4_llm_eval/llm_eval_80_report.md`](file:///C:/Data/block_bc_audit/phase4_llm_eval/llm_eval_80_report.md): 80문항 독립 LLM 직접평가 리포트 (`OK 65 / MINOR 12 / ERROR 3`)
 
 ### 원천 자산 (Read-Only)
 - [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 `generation_scope` / `audit_guards` / `core_propositions` / `ring_concepts`
