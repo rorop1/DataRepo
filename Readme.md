@@ -1,45 +1,42 @@
 # 2028 통합과학 문항 생성기 (2축 매트릭스 HITL)
 
-2022 개정 통합과학(1·2) 교육과정과 287문항 기출 DB를 **`Block A`(자연 내용 군집) × `CA'`(자료·추론 구조 군집)** 2축 매트릭스로 구조화하고, 좋은 기출 예시의 뼈대에서 변형·응용 문항을 **HITL(Human-in-the-Loop)** 협업으로 생성·검수하는 프로젝트입니다.
-
----
+2022 개정 통합과학(1·2) 교육과정과 287문항 기출 DB를 **`Block A`(자연 내용 군집, 22행) × `CA'`(자료·추론 구조 군집, 열)** 2축 매트릭스로 구조화하고, 대표 기출(Medoid)의 자료·추론 뼈대를 변형해 **HITL(Human-in-the-Loop)** 협업으로 신규 문항을 생성·검수합니다.
 
 ## 핵심 파이프라인 (V2)
 
 ```text
-[Block A × CA']      확정 Block A 내용 군집(행, 완료) × 재정비 Block B·C 기반 CA'(열, 진행 예정)
+[Block A × CA']      확정 Block A 22행(완료) × v3_19d 기반 CA' 열(Phase 4~5 진행)
       │
       ▼
-[Stage A 패키저]     결정론적 CLI → 기계용(machine_context.json) + 인간용(human_brief.md) 분리 생성
+[Stage A 패키저]     결정론적 CLI → machine_context.json + human_brief.md 생성
       │
-      ▼  ◀── HITL 개입 #1: 출발 기출 뼈대(Medoid)·목표 DCI·변형 축 확정
+      ▼  ◀── HITL #1: 출발 기출 뼈대(Medoid)·목표 DCI·변형 축 확정
 [Stage B1: 자료]     출발 뼈대를 새 맥락·변인으로 변형한 자족적 제시자료 단독 생성
       │
-      ▼  ◀── HITL 개입 #2: 수치·논리 일관성 및 Scope Lock 검증·확정
-[Stage B2: 발문·선지] 자료 필수(2~3홉) 발문 + 풀이 경로 기반 오답 메커니즘 선지 생성 (필요 시 B1 역조정)
+      ▼  ◀── HITL #2: 수치·논리 일관성 및 Scope Lock 검증·확정
+[Stage B2: 발문·선지] 자료 필수(2~3홉) 발문 + 풀이 경로 기반 오답 메커니즘 선지 생성 (필요 시 B1 역조율)
       │
       ▼
-[Human Gate]         인간 블라인드 검수 (변형 완성도 / 경계 준수 / 자료 필수 / 변별력)
+[Human Gate]         블라인드 4기준 검수 (변형 완성도 / 경계 준수 / 자료 필수 / 변별력)
 ```
 
----
+## 핵심 문서 및 자산
 
-## 현행 문서 및 핵심 자산
+### 루트 문서
+- [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A × CA'`) 및 HITL 문항 생성 파이프라인 명세
+- [`handoff.md`](file:///C:/Data/handoff.md): 현재 확정 상태 및 다음 세션 실행 계획
 
-### 루트 문서 (V2 기준선)
-- [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A × CA'`) 및 기출 예시 기반 HITL 파이프라인 명세
-- [`handoff.md`](file:///C:/Data/handoff.md): 현재 상태(`Block A` 확정 완료, `Block B·C` 재태깅 및 `CA'` 재구축 최우선 전환) 및 다음 세션 실행 계획
+### 행 축 (`Block A`, 확정 완료)
+- [`block_a_prime_eval/block_a_final_clusters.json`](file:///C:/Data/block_a_prime_eval/block_a_final_clusters.json): Primary `K=22` + Secondary 다중 연결 56건 확정 마스터
+- [`block_a_prime_eval/block_a_centroids_k22_h3.json`](file:///C:/Data/block_a_prime_eval/block_a_centroids_k22_h3.json): 신규 문항 자동 배정용 22×820D 중심 벡터
+- [`retag_pilot/retagged_287_v23.json`](file:///C:/Data/retag_pilot/retagged_287_v23.json): 287문항 성취기준·다중 교과 마스터
 
-### `Block A` 최종 확정 클러스터 산출물 (`block_a_prime_eval/`)
-- [`block_a_prime_eval/block_a_final_clusters.json`](file:///C:/Data/block_a_prime_eval/block_a_final_clusters.json): **최종 확정 마스터** (`E06_Spec_nn15_k22` + `H3_HITL_4` Primary `K=22` + `Evo_Gen2_g09` 다중 연결 56건)
-- [`block_a_prime_eval/block_a_centroids_k22_h3.json`](file:///C:/Data/block_a_prime_eval/block_a_centroids_k22_h3.json): 신규 문항 자동 배정용 22×820D 동결 중심 벡터
+### 열 축 (`v3_19d` → `CA'`, Phase 4 준비 완료)
+- [`block_bc_audit/phase3_schema_v3.md`](file:///C:/Data/block_bc_audit/phase3_schema_v3.md): **`v3_19d` (19D) 공식 스키마 및 Phase 4 `E4_A` 태깅 규격**
+- [`block_bc_audit/phase35_code_hints_v3.py`](file:///C:/Data/block_bc_audit/phase35_code_hints_v3.py): 결정론적 구조 힌트 전처리 및 `INV-1~5` 후처리 모듈
+- [`block_bc_audit/pilot_75_v3_master.json`](file:///C:/Data/block_bc_audit/pilot_75_v3_master.json): 75문항 `v3_19d` 골드 앵커 마스터
 
-### 287문항 재태깅 마스터 (`retag_pilot/`)
-- [`retag_pilot/RETAG_PIPELINE_ALGO.md`](file:///C:/Data/retag_pilot/RETAG_PIPELINE_ALGO.md): 287문항 재태깅 파이프라인 V3.0 명세 및 V2.3 전수 검수 이력
-- [`retag_pilot/retagged_287_v23.json`](file:///C:/Data/retag_pilot/retagged_287_v23.json): 287문항 V2.3 확정 성취기준·다중 교과 마스터
-
-### 교육과정·기출 원천 자산 (Read-Only)
+### 원천 자산 (Read-Only)
 - [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 `generation_scope` / `audit_guards` / `core_propositions` / `ring_concepts`
 - [`01_datasets/trends/outputs/standard_profiles.json`](file:///C:/Data/01_datasets/trends/outputs/standard_profiles.json): 31개 성취기준 출제경향성 프로파일
-- [`01_datasets/trends/outputs/cluster_map.json`](file:///C:/Data/01_datasets/trends/outputs/cluster_map.json): 14개 자료·추론 구조 원형 클러스터 (`CA_01` ~ `CA_14`)
 - [`01_datasets/vectors/v2/unified_v2_287.db`](file:///C:/Data/01_datasets/vectors/v2/unified_v2_287.db): 287문항 통합 SQLite DB
