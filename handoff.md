@@ -71,9 +71,9 @@
 
 ## 3. 다음 독립 세션 실행 계획
 
-### [1순위] Phase 5: `v3_19d` 벡터 갱신 및 열 축(`CA'`) 클러스터 확정
-- 최종 확정된 287문항 `master_287_v3_19d.json`으로 `fair_vectors_v2_287.json`과 `unified_v2_287.db`의 `Block B'·C'` 구간을 갱신한다(단, 원천 DB 백업 또는 신규 버전 격리 원칙 준수).
-- 핵심 추론·홉(`w_pat`, `w_hops`) 가중치를 강화하고 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제하는 서브가중치 MOO(`E_G1_12` 계열, `phase3_moo_validation_report.md` 참조)를 287문항 전체에 최적화해 최종 열 축(`CA'`)을 확정한다.
+### [1순위] Phase 5: `v3_839d` 열 축(`CA'`) 클러스터 확정 *(벡터 DB·JSON 생성 완료)*
+- **완료 (2026-12-12):** `01_datasets/vectors/v2/` Read-Only 보호 하에 `01_datasets/vectors/v3/`(`build_fair_vectors_and_db_v3.py`, `fair_vectors_v3_287.json`, `unified_v3_287.db`, `README.md`) 생성 완료 — `v3_839d` (`Block A' 820D` + `Block B' 8D` + `Block C' 11D`), `FK=0`, `Block A diff=0`, 유니크 287/287.
+- **다음 실행:** `unified_v3_287.db` / `fair_vectors_v3_287.json` 기반으로 핵심 추론·홉(`w_pat`, `w_hops`) 가중치를 강화하고 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제하는 서브가중치 MOO(`E_G1_12` 계열, `phase3_moo_validation_report.md` 참조)를 287문항 전체에 최적화해 최종 열 축(`CA'`) 및 `Block A(22행) × CA'(열)` 교차 매트릭스를 확정한다.
 
 ### [2순위] `Block A × CA'` Stage A CLI 프로토타입 & 1건 HITL 파일럿
 - 확정 `Block A`(22행) × `CA'`(열) 2축 매트릭스 기반 Stage A CLI(`machine_context.json` + `human_brief.md`)를 구현한다.
