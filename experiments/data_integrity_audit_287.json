@@ -1,0 +1,1540 @@
+{
+  "audited_at": "2026-12-13T02:54:28",
+  "db_path": "C:\\Data\\01_datasets\\vectors\\v3\\unified_v3_287.db",
+  "backup_path": "C:\\Data\\Archive\\unified_v3_287_backup_20261213.db",
+  "total_questions": 287,
+  "summary": {
+    "keep": 281,
+    "major_fix_patched": 2,
+    "minor_patch_patched": 4,
+    "mocks_figure_refs_normalized": 276,
+    "canonical_item_meta_drop_added": [
+      "extraction_notes"
+    ]
+  },
+  "applied_patches": [
+    {
+      "id": "mock-2025-10-g1-08",
+      "severity": "MAJOR_FIX",
+      "fields": [
+        "stimuli[0].text",
+        "raw_text"
+      ],
+      "summary": "2025-10 고1 학평 [8~9] 공통 주기율표(A=H, B=He, C=B, D=Si, E=P) 복원"
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "severity": "MAJOR_FIX",
+      "fields": [
+        "stimuli[0].text",
+        "raw_text"
+      ],
+      "summary": "2025-10 고1 학평 [8~9] 공통 주기율표(A=H, B=He, C=B, D=Si, E=P) 복원"
+    },
+    {
+      "id": "mock-2026-03-g2-04",
+      "severity": "MINOR_PATCH",
+      "fields": [
+        "figure_description",
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: 'ㄷ' -> '㉢' (2곳)"
+    },
+    {
+      "id": "mock-2026-09-g1-13",
+      "severity": "MINOR_PATCH",
+      "fields": [
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: 'ㄷ을 이용하면' -> '㉢을 이용하면'"
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "severity": "MINOR_PATCH",
+      "fields": [
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: '중 ㄷ은' -> '중 ㉢은'"
+    },
+    {
+      "id": "mock-2026-06-g1-07",
+      "severity": "MINOR_PATCH",
+      "fields": [
+        "figure_description",
+        "raw_text"
+      ],
+      "summary": "스펙트럼 흡수선 개수 교정: '9개' -> '10개'"
+    }
+  ],
+  "items": [
+    {
+      "id": "kice-2028-draft-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-draft-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "kice-2028-sample-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-06-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-09-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-08",
+      "verdict": "MAJOR_FIX",
+      "status": "PATCHED",
+      "fields": [
+        "stimuli[0].text",
+        "raw_text"
+      ],
+      "summary": "2025-10 고1 학평 [8~9] 공통 주기율표(A=H, B=He, C=B, D=Si, E=P) 복원"
+    },
+    {
+      "id": "mock-2025-10-g1-09",
+      "verdict": "MAJOR_FIX",
+      "status": "PATCHED",
+      "fields": [
+        "stimuli[0].text",
+        "raw_text"
+      ],
+      "summary": "2025-10 고1 학평 [8~9] 공통 주기율표(A=H, B=He, C=B, D=Si, E=P) 복원"
+    },
+    {
+      "id": "mock-2025-10-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2025-10-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-04",
+      "verdict": "MINOR_PATCH",
+      "status": "PATCHED",
+      "fields": [
+        "figure_description",
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: 'ㄷ' -> '㉢' (2곳)"
+    },
+    {
+      "id": "mock-2026-03-g2-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-03-g2-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-07",
+      "verdict": "MINOR_PATCH",
+      "status": "PATCHED",
+      "fields": [
+        "figure_description",
+        "raw_text"
+      ],
+      "summary": "스펙트럼 흡수선 개수 교정: '9개' -> '10개'"
+    },
+    {
+      "id": "mock-2026-06-g1-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-06-g2-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-13",
+      "verdict": "MINOR_PATCH",
+      "status": "PATCHED",
+      "fields": [
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: 'ㄷ을 이용하면' -> '㉢을 이용하면'"
+    },
+    {
+      "id": "mock-2026-09-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-13",
+      "verdict": "MINOR_PATCH",
+      "status": "PATCHED",
+      "fields": [
+        "bogi[2]",
+        "raw_text"
+      ],
+      "summary": "OCR 오인식 교정: '중 ㄷ은' -> '중 ㉢은'"
+    },
+    {
+      "id": "mock-2026-09-g2-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-09-g2-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g1-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-01",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-02",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-03",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-04",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-05",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-06",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-07",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-08",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-09",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-10",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-11",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-12",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-13",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-14",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-15",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-16",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-17",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-18",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-19",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-20",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-21",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-22",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-23",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-24",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    },
+    {
+      "id": "mock-2026-10-g2-25",
+      "verdict": "KEEP",
+      "status": "VERIFIED_CLEAN"
+    }
+  ]
+}

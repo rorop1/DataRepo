@@ -1,6 +1,6 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-13 02:33 (**무손실 단일 문항 모듈 `stage_b/canonical_item.py` 전면 적용 · 치명 버그 6건 수정(`kice-2028-draft-06` 표 증발·도너 `stimuli` 누락·`[:2000]` 절단·내부 `hydrogen-low` Critic 일원화) · Tier 1~3(`The Core / Selective Variation / Occasional Variation / Occasional Example Pools`) 전 파일 동기화 · `pytest tests -q` 19/19 PASS · MOO V2 개혁안([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)) & 287문항 이미지 대조 전수조사 계획 확정**)
+> **최종 업데이트:** 2026-12-13 02:56 (**287문항 DB ↔ 원본 PNG 멀티모달 전수조사 및 패치 완료(`KEEP` 281 · `MAJOR_FIX` 2 · `MINOR_PATCH` 4 · `mocks2022_250` `figure_refs` 276건 경로 정규화 · `Dangling Symbol` 0건 · `pytest tests -q` 19/19 PASS · 최종 감사본 `experiments/data_integrity_audit_287.json`) · 무손실 단일 문항 모듈 `stage_b/canonical_item.py`(`extraction_notes` 메타 제외 추가) · MOO V2 개혁안([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)) 착수 준비 완료**)
 
 ---
 
@@ -17,12 +17,15 @@
      - `stage_a/stage_a_packager.py`: `render_b2_core_propositions`에 누락됐던 Tier 2 `visual_tasks`, Tier 3 `propositions`/`visual_tasks` 복구.
      - `tests/test_canonical_item.py`: 287문항 전수 무손실 테스트 + `kice-2028-draft-06` 기호 보존 + catch-all 테스트 4건 추가.
    - **Tier 1~3 용어·모드·설명 전수 동기화**: `standards_tiered_31_llm_refined.json`, `_review.md`, `compile_tiered.py`, `prompts/semantic_distill_v1.md`, `stage_a_packager.py`, `stage_a/runs/*/context_slices/*.md`(18개), `handoff.md` 전체를 `The Core` / `Selective Variation` / `Occasional Variation(occasional_variation)` / `Occasional Example Pools(occasional_example_pool)`로 통일.
+   - **287문항 DB ↔ 원본 PNG 멀티모달 전수조사 및 정화 완료 (`experiments/data_integrity_audit_287.json`, 원본 백업 `Archive/unified_v3_287_backup_20261213.db`):**
+     - 1단계 코드 정밀 진단(`experiments/audit_287_stage1.py`) + 2단계 원본 PNG 287/287 전수 대조(`experiments/run_audit_287_vision.py`, `gemini-4-hydrogen-low` 29청크, 160.7s, 실패 0) + 3단계 패턴 역추적(자모 오인식 전수 스캔 · 24개 원본 PDF `[N~M]` 세트 문항 전수 스캔) 완료.
+     - **최종 판정 (`KEEP` 281 · `MAJOR_FIX` 2 · `MINOR_PATCH` 4)**:
+       - `MAJOR_FIX` 2건 패치: `mock-2025-10-g1-08`, `mock-2025-10-g1-09` — 24개 PDF 중 유일한 `[8~9]` 공통 주기율표(`A=H, B=He, C=B, D=Si, E=P`) `stimuli[0]` 및 `raw_text` 복원.
+       - `MINOR_PATCH` 4건 패치: `mock-2026-03-g2-04` (`ㄷ`→`㉢` 2곳), `mock-2026-09-g1-13` (`ㄷ을`→`㉢을`), `mock-2026-09-g2-13` (`중 ㄷ은`→`중 ㉢은`), `mock-2026-06-g1-07` (스펙트럼 흡수선 `9개`→`10개`).
+       - 메타·코드 정리: `stage_b/canonical_item.py` `META_DROP_KEYS`에 `"extraction_notes"` 추가, `mocks2022_250` `figure_refs` 276건 경로 정규화(`figures/<파일명>`).
+     - **패치 후 1단계 재검증**: `question_image` 287/287 `EXACT_OK`, `mocks2022_250` `figure_refs` 276/276 `EXACT_OK` (경로 불일치 0건), `DANGLING_SYMBOL_IN_QUERY` **0건**, `pytest tests -q` **19/19 PASS**.
 2. **다음 독립 세션 즉시 착수 TODO (우선순위 순):**
-   - **TODO 1 — 287문항 DB ↔ 원본 이미지(`01_datasets/` 605장) 오염 전수조사 실행**:
-     - 1단계(코드 정밀 진단 1분): `question_image`/`figure_refs` 파일 실존 여부 + 발문/`<보기>` 기호의 Dangling Symbol 검사(`NFKC` 정규화) → 의심군 추출.
-     - 2단계(멀티모달 대조): 15~20문항 × 15배치로 원본 PNG 이미지 ↔ `question_json` 대조(수치·첨자·표 셀 밀림·그림 묘사 오류 탐지).
-     - 3단계: `data_integrity_audit_287.json` 기록 및 정화/플래그(`anchor_eligible=false`).
-   - **TODO 2 — MOO V2 Reform (`SPEC-algo-v33`) 구현 및 Gen 2 1회 실행**:
+   - **TODO 1 — MOO V2 Reform (`SPEC-algo-v33`) 구현 및 Gen 2 1회 실행**:
      - 상세 확정 방향은 [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md) 참조 (`moo_results_v2.jsonl` 분리, 2부류 목적함수 $J_{\text{semantic}}$ + $J_{\text{efficiency}}$, 하이브리드 2단계 Eval, `SP_11` `agy Neon low` + 1-Shot 원칙, `KICE/G2/G1` 가중합 도너 샘플러, 시드 과적합 방어 2안 중 택1).
 
 ### 0.1 현재 아키텍처 및 검증 완료 상태

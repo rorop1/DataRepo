@@ -32,6 +32,7 @@ META_DROP_KEYS: frozenset[str] = frozenset(
         "has_figure",
         "verified",
         "source_meta_json",
+        "extraction_notes",
     }
 )
 
