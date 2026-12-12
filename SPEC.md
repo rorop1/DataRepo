@@ -54,7 +54,7 @@
   4. **`g1` 단독 셀 자동 `cross` 우회**: 셀에 `g1`만 있거나 `CA_09`처럼 `KICE=0`인 열이 걸리면 타 단원 `KICE`/`G2` Structure Donor를 결합하는 `cross` 레시피를 자동 제안한다.
 - **타이밍·역할 분리 출력 (3종 패키지):**
   1. **`generator_context.json` (Stage B1/B2 생성기 전용):** 선택된 도너 기출 1~3건의 원문·`v3_19d` 뼈대, `recipe_proposals`, `hitl_overrides` 슬롯 (`audit_guards` 제외).
-  2. **`auditor_context.json` (Critic / Human Gate 전용):** 목표 `CA` 중심 벡터, 최근접 기존 기출 Top-5 거리 기준선(골디락스 밴드 검증용), `audit_guards` 메타.
+  2. **`auditor_context.json` (Critic / Human Gate 전용):** 목표 `CA` 중심 벡터, 최근접 기존 기출 Top-5 거리 기준선(골디락스 밴드 검증용), `audit_guards_5.md` 슬라이스 경로 (`stage_b/verify_draft.py` 입력).
   3. **`context_slices/` (타이밍별 성취기준 슬라이스):** `b1_scope_1to4.md`(B1 전용 1~4번 평탄화 전문), `b2_core_propositions.md`(B2 전용 핵심 명제·정량상한), `audit_guards_5.md`(Critic/Gate 전용 5번 경계).
   4. **`human_brief.md` (1페이지 선택형 브리프):** 셀 현황 + Anti-G1 진단 + **자동 추천 레시피 카드 2~3안**(밀집 변형 / 공백 교배 / 경계 융합)을 제시해 인간이 빠르게 선택·수정.
 - **HITL #1:** 인간이 제안된 레시피 중 1안을 선택하고 `target_dci`·`variation_axes`(맥락·변인·수치·표상)·`radicals`를 최종 확정한다.

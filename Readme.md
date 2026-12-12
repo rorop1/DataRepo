@@ -38,9 +38,10 @@
 - [`block_bc_audit/master_287_v3_19d.json`](file:///C:/Data/block_bc_audit/master_287_v3_19d.json): 287문항 통합 `v3_19d` 최종 마스터 (`INV-1~5` 0위반)
 - [`block_bc_audit/phase3_schema_v3.md`](file:///C:/Data/block_bc_audit/phase3_schema_v3.md): **`v3_19d` (19D) 공식 스키마 및 `INV-1~5` 규격**
 
-### 실행 도구 (`vector_toolkit/` · `stage_a/`)
+### 실행 도구 (`vector_toolkit/` · `stage_a/` · `stage_b/`)
 - [`vector_toolkit/abc_query.py`](file:///C:/Data/vector_toolkit/abc_query.py) · [`vector_recipes.json`](file:///C:/Data/vector_toolkit/vector_recipes.json) · [`vector_guide.md`](file:///C:/Data/vector_toolkit/vector_guide.md): 7종 프리셋 조회, 수동 가중치 검색, `CA` 투영 CLI
-- [`stage_a/stage_a_packager.py`](file:///C:/Data/stage_a/stage_a_packager.py): Stage A V3 패키저 (3모드 + Anti-G1 보정 + 타이밍별 컨텍스트 슬라이스)
+- [`stage_a/stage_a_packager.py`](file:///C:/Data/stage_a/stage_a_packager.py): Stage A V3 패키저 (3모드 + Anti-G1 보정 + 중복 제거 경량 컨텍스트 + 타이밍별 슬라이스)
+- [`stage_b/verify_draft.py`](file:///C:/Data/stage_b/verify_draft.py): Stage B1/B2 폐루프 텔레메트리 자동 검증기 (`INV-1~5`, `CA` 재투영, 골디락스 밴드, 텍스트 중복 검사)
 
 ### 원천 자산 (Read-Only)
 - [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 `generation_scope` / `audit_guards` / `core_propositions` / `ring_concepts`

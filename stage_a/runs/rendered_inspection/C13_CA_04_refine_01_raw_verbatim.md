@@ -1,26 +1,20 @@
 # [C13_CA_04_refine] Stage A Output & Stage B Input ? ?? ?? (100% Verbatim)
 
 - **??? ??**: `stage_a_v3` (`SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)`)
-- **?? ??**: `2026-12-12T13:36:54`
+- **?? ??**: `2026-12-12T13:44:44`
 - **??**: `C13 ? CA_04` (개체 매칭·공간모형형 (2홉)) / ?? `refine`
-- **?? ??**: `C:\Data\stage_a\runs\C13_CA_04_refine`
 
-## ??? Stage A ? Stage B ??? ??
-
-| # | ?? ?? | ??(Bytes) | ? ? | ????? ?? (Output ? Input) |
+| # | ?? ?? | ??(Bytes) | ? ? | ????? ?? |
 |---|---|---:|---:|---|
 | 1 | `human_brief.md` | 3,956 | 40 | Stage A Output (?? HITL #1 ??? ???) |
-| 2 | `generator_context.json` | 17,914 | 321 | Stage A Output ? Stage B1 & B2 Generator Input (audit_guards ??) |
+| 2 | `generator_context.json` | 13,728 | 311 | Stage A Output ? Stage B1 & B2 Generator Input (audit_guards ??) |
 | 3 | `context_slices/b1_scope_1to4.md` | 13,951 | 81 | Stage A Output ? Stage B1 Generator Input (???? 1~4? ???) |
 | 4 | `context_slices/b2_core_propositions.md` | 2,529 | 15 | Stage A Output ? Stage B2 Generator Input (?? ???????) |
-| 5 | `auditor_context.json` | 9,794 | 233 | Stage A Output ? Stage B1 Critic & B2/Human Gate Input |
+| 5 | `auditor_context.json` | 3,425 | 137 | Stage A Output ? Stage B1 Critic & B2/Human Gate Input |
 | 6 | `context_slices/audit_guards_5.md` | 3,314 | 15 | Stage A Output ? Stage B1 Critic & Human Gate Input (5? ??/??) |
 
-> ? 6? ??, ?? **51,458 bytes** ? ?? ??? ?????.
-
 ## 1. `human_brief.md`
-- **??**: Stage A Output (?? HITL #1 ??? ???)
-- **?? / ? ?**: 3,956 bytes / 40 lines
+- **??**: Stage A Output (?? HITL #1 ??? ???) (3,956B / 40 lines)
 
 ```markdown
 # Stage A V3 Human Brief — `C13` × `CA_04` (`refine`)
@@ -65,15 +59,14 @@
 ```
 
 ## 2. `generator_context.json`
-- **??**: Stage A Output ? Stage B1 & B2 Generator Input (audit_guards ??)
-- **?? / ? ?**: 17,914 bytes / 321 lines
+- **??**: Stage A Output ? Stage B1 & B2 Generator Input (audit_guards ??) (13,728B / 311 lines)
 
 ```json
 {
   "meta": {
     "schema_version": "stage_a_v3",
     "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
-    "generated_at": "2026-12-12T13:36:54",
+    "generated_at": "2026-12-12T13:44:44",
     "query": {
       "topic": "C13",
       "standard": null,
@@ -139,8 +132,6 @@
           "cross_panel_link": 0,
           "hidden_masking": 0.5
         },
-        "preview_text": "13. 그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 별 S와 원소 ㉠, ㉡의 스펙트럼을 나타낸 것이다. (가) (나) 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점] <보 기> ㄱ. ㉠ 원자는 빅뱅 이후 약 38만 년이 지난 뒤 형성되었다. ㄴ. 우주를 구성하는 ㉡의 대부분은 별 내부의 핵융합 반응으로 만들어졌다. ㄷ. S의 대기는 ㉠과 ㉡으로만 구성되어 있다. ①ㄱ ②ㄴ ③ㄷ ④ㄱ, ㄴ ⑤ㄱ, ㄷ [도식 묘사] 그림...",
-        "raw_text": "13. 그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 별 S와\n원소 ㉠, ㉡의 스펙트럼을 나타낸 것이다.\n(가)\n(나)\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른\n것은? [1.5점]\n<보 기>\nㄱ. ㉠ 원자는 빅뱅 이후 약 38만 년이 지난 뒤 형성되었다.\nㄴ. 우주를 구성하는 ㉡의 대부분은 별 내부의 핵융합 반응으로\n만들어졌다.\nㄷ. S의 대기는 ㉠과 ㉡으로만 구성되어 있다.\n①ㄱ\n②ㄴ\n③ㄷ\n④ㄱ, ㄴ\n⑤ㄱ, ㄷ\n\n[도식 묘사]\n그림 (가)는 원형 그래프로 ㉠ 74%, ㉡ 24%, 기타 2%로 구성되어 있다. 그림 (나)는 가로축 '파장(nm)'이 400에서 700까지 표시된 스펙트럼 비교 그림으로, 위에서부터 '별 S', '㉠', '㉡'이 나란히 배치되어 있다. '별 S'는 밝은 회색 배경에 여러 개의 검은색 흡수선이 있고, '㉠'은 검은색 배경에 4개의 흰색 방출선, '㉡'은 검은색 배경에 6개의 흰색 방출선이 있다. '별 S'의 흡수선 위치에는 '㉠'과 '㉡'의 방출선 위치와 일치하는 선들 외에 추가적인 검은 선들도 포함되어 있다.",
         "question_json": {
           "stem": "그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 별 S와 원소 ㉠, ㉡의 스펙트럼을 나타낸 것이다.",
           "stimuli": [
@@ -178,9 +169,7 @@
           "visual_grade": "A",
           "figure_description": "[fig1] 그림 (가)는 원형 그래프로 ㉠ 74%, ㉡ 24%, 기타 2%로 구성되어 있다.\n[fig2] 그림 (나)는 가로축 '파장(nm)'이 400에서 700까지 표시된 스펙트럼 비교 그림으로, 위에서부터 '별 S', '㉠', '㉡'이 나란히 배치되어 있다. '별 S'는 밝은 회색 배경에 여러 개의 검은색 흡수선이 있고, '㉠'은 검은색 배경에 4개의 흰색 방출선, '㉡'은 검은색 배경에 6개의 흰색 방출선이 있다. '별 S'의 흡수선 위치에는 '㉠'과 '㉡'의 방출선 위치와 일치하는 선들 외에 추가적인 검은 선들도 포함되어 있다."
         },
-        "answer": "①",
-        "intent": "",
-        "explanation": ""
+        "answer": "①"
       },
       {
         "id": "mock-2026-06-g2-17",
@@ -211,8 +200,6 @@
           "cross_panel_link": 0,
           "hidden_masking": 0.5
         },
-        "preview_text": "그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 원소 ㉠, ㉡과 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? 그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 원소 ㉠, ㉡과 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점] [도식 묘사] (가)는 세로축이 질량비(%)(0, 50, 100), 가로축이 ㉠, ㉡, 기타인 막대그래...",
-        "raw_text": "그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 원소 ㉠, ㉡과 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?\n\n그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 원소 ㉠, ㉡과 별 S의 스펙트럼을 나타낸 것이다.\n이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2점]\n\n[도식 묘사]\n(가)는 세로축이 질량비(%)(0, 50, 100), 가로축이 ㉠, ㉡, 기타인 막대그래프로 ㉠은 약 74~75%, ㉡은 약 24~25%, 기타는 매우 작은 값으로 나타난다. (나)는 파장(nm) 400~700 구간에서 ㉠과 ㉡의 방출 스펙트럼(검은 배경에 흰색 선)과 별 S의 흡수 스펙트럼(회색 배경에 검은색 선)을 나란히 배치한 그림이다. ㉠의 4개 방출선과 ㉡의 7개 방출선 위치가 별 S의 검은색 흡수선 위치와 모두 일치한다.\n\n<보기>\nㄱ. 헬륨은 ㉡에 해당한다.\nㄴ. S의 대기에는 ㉠과 ㉡이 모두 포함되어 있다.\nㄷ. 우주를 구성하는 ㉠의 대부분은 별 내부에서 생성된 것이다.\n\n① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ",
         "question_json": {
           "stem": "그림 (가)는 우주를 구성하는 원소의 질량비를, (나)는 원소 ㉠, ㉡과 별 S의 스펙트럼을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
           "stimuli": [
@@ -285,8 +272,6 @@
           "cross_panel_link": 1,
           "hidden_masking": 0.0
         },
-        "preview_text": "그림 (가)는 고온의 기체 방전관에서 관찰한 수소, 헬륨, 탄소의 스펙트럼을, (나)는 별 S의 흡수 스펙트럼을 나타낸 것이다. (가)와 (나)에서 관측한 스펙트럼의 파장 영역은 동일하다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
-        "raw_text": "",
         "question_json": {
           "stem": "그림 (가)는 고온의 기체 방전관에서 관찰한 수소, 헬륨, 탄소의 스펙트럼을, (나)는 별 S의 흡수 스펙트럼을 나타낸 것이다. (가)와 (나)에서 관측한 스펙트럼의 파장 영역은 동일하다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
           "stimuli": [
@@ -319,9 +304,7 @@
           "visual_grade": "A",
           "figure_description": "[fig1] (가) 고온의 기체 방전관에서 관찰한 수소, 헬륨, 탄소의 방출 선 스펙트럼으로, 위에서부터 '수소', '헬륨', '탄소'로 라벨링된 3개의 띠가 검은색 배경에 흰색 세로선들로 나타나 있다.\n[fig2] (나) 별 S의 연속 스펙트럼 위에 검은색 세로선(흡수선)들이 나타난 흡수 스펙트럼으로, '별 S'로 라벨링되어 있다. 수소·헬륨의 스펙트럼 선 위치는 모두 일치하나 탄소의 일부 선 위치는 나타나지 않는다."
         },
-        "answer": "①",
-        "intent": "",
-        "explanation": ""
+        "answer": "①"
       }
     ],
     "bridge_donors": []
@@ -393,8 +376,7 @@
 ```
 
 ## 3. `context_slices/b1_scope_1to4.md`
-- **??**: Stage A Output ? Stage B1 Generator Input (???? 1~4? ???)
-- **?? / ? ?**: 13,951 bytes / 81 lines
+- **??**: Stage A Output ? Stage B1 Generator Input (???? 1~4? ???) (13,951B / 81 lines)
 
 ```markdown
 # [10통과1-02-01] 물질과 규칙성 (PRIMARY — 평가 핵심 성취기준)
@@ -480,8 +462,7 @@
 ```
 
 ## 4. `context_slices/b2_core_propositions.md`
-- **??**: Stage A Output ? Stage B2 Generator Input (?? ???????)
-- **?? / ? ?**: 2,529 bytes / 15 lines
+- **??**: Stage A Output ? Stage B2 Generator Input (?? ???????) (2,529B / 15 lines)
 
 ```markdown
 # [10통과1-02-01] 물질과 규칙성 (PRIMARY) — Stage B2 경량 슬라이스
@@ -501,15 +482,14 @@
 ```
 
 ## 5. `auditor_context.json`
-- **??**: Stage A Output ? Stage B1 Critic & B2/Human Gate Input
-- **?? / ? ?**: 9,794 bytes / 233 lines
+- **??**: Stage A Output ? Stage B1 Critic & B2/Human Gate Input (3,425B / 137 lines)
 
 ```json
 {
   "meta": {
     "schema_version": "stage_a_v3",
     "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
-    "generated_at": "2026-12-12T13:36:54",
+    "generated_at": "2026-12-12T13:44:44",
     "query": {
       "topic": "C13",
       "standard": null,
@@ -640,109 +620,12 @@
       "tier_boosted_score": 0.713
     }
   ],
-  "audit_guards_slice": "context_slices/audit_guards_5.md",
-  "audit_guards_structured": {
-    "10통과1-02-01": {
-      "depth_exceeds_boundaries": [
-        {
-          "material": "스펙트럼 도식 및 nm 파장 축 자료",
-          "exceeds": "파장 수치 기반 광자 에너지·적색편이 정량 계산"
-        },
-        {
-          "material": "우주(또는 태양) 구성 원소 질량비 원그래프 및 입자 개수·질량비 도식",
-          "exceeds": "질량비·개수비의 원자량·몰(mol) 환산 계산"
-        },
-        {
-          "material": "빅뱅 이후 입자·원자핵·원자 형성 타임라인",
-          "exceeds": "쿼크 전하량 계산 및 인플레이션·우주 배경 복사 정량 분석"
-        },
-        {
-          "material": "분광기 및 기체 방전관 탐구 사진·기록 표",
-          "exceeds": "회절 격자 간섭 공식·프리즘 굴절률 정량 계산"
-        }
-      ],
-      "forbidden_depth": [
-        "보어 원자 모형 에너지 준위·광자 파장-에너지 정량 계산",
-        "도플러 적색편이·허블 법칙 정량 계산 및 별의 분광형·광도 계급 분류",
-        "쿼크 전하량·약력 붕괴 반응식 및 인플레이션·흑체 복사 심화 우주론",
-        "회절 격자 간섭·프리즘 굴절률 정량 계산"
-      ],
-      "forbidden_single_subject_tools": [
-        "광자 에너지·원자 에너지 준위 정량 공식",
-        "도플러 적색편이·허블 법칙 정량 계산",
-        "회절 격자·스넬 굴절 법칙 정량 계산"
-      ],
-      "textbook_exceeds_warnings": [
-        {
-          "publishers": [
-            "미래엔"
-          ],
-          "risk": "5종 중 미래엔에만 수록된 개념이므로, 빅뱅 우주론의 증거라는 정성적 맥락과 자료 기반 해석 범위까지만 출제해야 함.",
-          "snippet": "약 38만 년, 온도 약 3000 K에서 원자핵과 전자가 결합해 중성 원자가 형성되자 빛이 전기를 띤 입자의 방해 없이 퍼져 나갔으며, 우주 배경 복사 분포가 빅뱅 우주론의 결정적 증거임을 설명한다. (미래엔 p.52)",
-          "term_or_topic": "우주 배경 복사 (및 전천 온도 요동 분포)"
-        },
-        {
-          "publishers": [
-            "미래엔",
-            "지학사"
-          ],
-          "risk": "2종 교과서에만 빅뱅 우주론의 배경으로 수록되어 있으므로, 우주가 팽창한다는 정성적 사실 확인 범위까지만 출제해야 함.",
-          "snippet": "1929년 허블의 외부 은하 관측이 현재 우주의 팽창을 밝힌 근거로 제시(미래엔 p.51) / 우리은하로부터 외부 은하가 멀어지며 거리가 멀수록 더 빠른 속도로 멀어진다는 관측(지학사 p.42)",
-          "term_or_topic": "허블의 외부 은하 관측 및 후퇴 속도"
-        },
-        {
-          "publishers": [
-            "동아출판",
-            "미래엔"
-          ],
-          "risk": "2종에만 수치가 명시되어 있으므로, 자료에 온도를 함께 제시하고 온도가 낮아져 원자가 형성되었다는 정성적 인과 비교까지만 출제해야 함.",
-          "snippet": "대폭발 후 약 38만 년, 온도 3000 K(동아출판 p.44) / 약 38만 년, 온도 약 3000 K에서 원자핵과 전자가 결합해 중성 원자가 형성(미래엔 p.52)",
-          "term_or_topic": "원자 형성 시기 우주 온도 '약 3000 K'"
-        },
-        {
-          "publishers": [
-            "동아출판",
-            "미래엔",
-            "비상교육"
-          ],
-          "risk": "교과서별로 '기본 입자' 또는 '쿼크·전자' 명칭 수준까지만 다루므로, 양성자·중성자를 이루는 초기 입자의 형성 순서 확인 범위까지만 출제해야 함.",
-          "snippet": "최초의 입자·기본 입자로 쿼크와 전자 제시(동아출판 p.43-44, 미래엔 p.51-52, 비상교육 p.43) vs 기본 입자로만 서술(지학사 p.42, 천재교과서 p.44-45)",
-          "term_or_topic": "쿼크 명칭 및 기본 입자 세부 분류"
-        },
-        {
-          "publishers": [
-            "미래엔"
-          ],
-          "risk": "우주 헬륨 대부분은 빅뱅 직후 핵합성(약 3분)에서 형성되므로, 빅뱅 핵합성·원자 형성(약 38만 년)·이후 별 내부 원소 생성의 시간대 구분 범위까지만 명확히 출제해야 함.",
-          "snippet": "우주 진화 초기에 생성된 수소와 헬륨은 별과 은하를 만드는 재료가 되었고, 이후 별의 진화 과정을 거쳐 지구와 생명체를 구성하는 물질의 다양한 원소들이 만들어졌다. (미래엔 p.53)",
-          "term_or_topic": "별의 진화 이후 원소 생성과 빅뱅 초기 헬륨 생성의 시간대 혼동 위험"
-        },
-        {
-          "publishers": [
-            "지학사"
-          ],
-          "risk": "지학사 단독 모형·해석이므로, 7:1→12:1 개수비 모형과 선의 세기 자료를 문항 내에 제시한 뒤 단순 정수비 및 상대적 많고 적음 비교까지만 출제해야 함.",
-          "snippet": "선의 세기가 강할수록 흡수선을 나타내는 원소의 밀도가 큼(지학사 p.41) / 기본 입자 형성 후 양성자와 중성자의 개수비는 약 7:1이 되었고, 전자가 원자핵에 결합하여 개수비 약 12:1, 질량비 약 3:1의 수소 원자와 헬륨 원자가 형성(지학사 p.43)",
-          "term_or_topic": "양성자:중성자 7:1 → 개수비 12:1 산출 및 흡수선 세기-원소 밀도 관계"
-        },
-        {
-          "publishers": [
-            "동아출판",
-            "천재교과서"
-          ],
-          "risk": "개별 출판사 단독 탐구 기체와 천체 사례이므로, 해당 스펙트럼 자료를 문항 내에 제시하고 기준 선 위치 대조를 통한 원소 판별 범위까지만 출제해야 함.",
-          "snippet": "햇빛과 수소·헬륨·네온 기체 방전관(동아출판 p.41) / 수소·헬륨·아르곤 기체 방전관 및 베가·알타이르(천재교과서 p.41, 43)",
-          "term_or_topic": "단독 탐구 기체(네온·아르곤) 및 개별 천체 사례(베가·알타이르)"
-        }
-      ]
-    }
-  }
+  "audit_guards_slice": "context_slices/audit_guards_5.md"
 }
 ```
 
 ## 6. `context_slices/audit_guards_5.md`
-- **??**: Stage A Output ? Stage B1 Critic & Human Gate Input (5? ??/??)
-- **?? / ? ?**: 3,314 bytes / 15 lines
+- **??**: Stage A Output ? Stage B1 Critic & Human Gate Input (5? ??/??) (3,314B / 15 lines)
 
 ```markdown
 # [10통과1-02-01] 물질과 규칙성 — 5. 검수 경계 (Audit/Gate Only)

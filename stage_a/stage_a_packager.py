@@ -164,7 +164,7 @@ class StageAPackagerV3:
         it = self.tk.items[item_id]
         ca = self.tk.ca_clusters["items"][item_id]
         db = self.db_items.get(item_id, {})
-        return {
+        card: dict[str, Any] = {
             "id": item_id,
             "role": role,
             "source_tier": source_tier(item_id),
@@ -185,13 +185,14 @@ class StageAPackagerV3:
                 "cross_panel_link": it["cross_panel_link"],
                 "hidden_masking": it["hidden_masking"],
             },
-            "preview_text": self.item_preview_text(item_id, 260),
-            "raw_text": db.get("raw_text", ""),
             "question_json": db.get("question_json"),
             "answer": db.get("answer"),
-            "intent": db.get("intent", ""),
-            "explanation": db.get("explanation", ""),
         }
+        if db.get("intent"):
+            card["intent"] = db["intent"]
+        if db.get("explanation"):
+            card["explanation"] = db["explanation"]
+        return card
 
     # --- Anti-G1-Bias Rule 1: Anchor Override (KICE -> G2 -> G1) ---
     def select_tier_prioritized_anchor(
@@ -652,6 +653,16 @@ class StageAPackagerV3:
             "row_total_items": row_meta["n"],
         }
 
+        inferred_hops = (
+            hops_filter
+            if hops_filter is not None
+            else (
+                self.tk.items[suggested_base]["hops"]
+                if suggested_base and suggested_base in self.tk.items
+                else 2
+            )
+        )
+
         generator_context = {
             "meta": meta,
             "anti_g1_diagnostics": anti_g1_diag,
@@ -670,7 +681,7 @@ class StageAPackagerV3:
                 "primary_standard": primary_std,
                 "secondary_standards": sec_stds,
                 "target_ca": target_ca,
-                "target_hops": hops_filter or 2,
+                "target_hops": inferred_hops,
                 "target_dci": "",
                 "variation_axes": {
                     "context": "",
@@ -694,11 +705,6 @@ class StageAPackagerV3:
             },
             "nearest_existing_baseline_top5": nearest_baseline[:5],
             "audit_guards_slice": "context_slices/audit_guards_5.md",
-            "audit_guards_structured": {
-                sid: self.standards_by_id[sid].get("audit_guards")
-                for sid in all_target_stds
-                if sid in self.standards_by_id
-            },
         }
 
         b1_slice = self.render_b1_scope_1to4(primary_std, sec_stds, target_ca)
@@ -765,7 +771,7 @@ class StageAPackagerV3:
                     f"- **`{d['id']}`** [`{d['source_tier'].upper()}`, `{d['block_a_row']}×{d['ca_col']}`] "
                     f"{v3['pat_6way'].replace('c_pat_', '')} {v3['hops']}홉 / `{', '.join(v3['b_tags'])}`"
                 )
-                lines.append(f"  - 미리보기: {d['preview_text']}")
+                lines.append(f"  - 미리보기: {self.item_preview_text(d['id'], 260)}")
             lines.append("")
 
         lines.append("## 3. HITL #1 확정 체크리스트 (`generator_context.json` → `hitl_overrides`)")
