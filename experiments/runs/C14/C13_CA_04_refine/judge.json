@@ -1,0 +1,19 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 3,
+    "distractor": 2,
+    "depth": 4,
+    "polish": 3
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 3,
+    "polish": 5
+  },
+  "rationale": "문항 A는 제시문에서 '빅뱅 후 약 3분 무렵 형성된 ㉠, ㉡의 원자핵'이라고 명시해 놓고 보기 ㄷ에서 38만 년 형성 여부를 묻는 치명적인 정답 노출 결함이 있으며 제시문도 과도하게 장황하다. 문항 B는 결함 없이 간결하고 명확한 표현으로 핵심 개념을 안정적으로 평가한다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-02",
+  "eval_model": "neon medium"
+}

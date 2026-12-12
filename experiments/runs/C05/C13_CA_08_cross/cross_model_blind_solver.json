@@ -1,0 +1,15 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "data_trend",
+  "hops": 2,
+  "b_tags": [
+    "b_graph",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": false,
+  "cross_panel_link": false,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "ㄷ의 오답 근거가 그래프의 자유 전자 비율 변화(약 38만 년에 급감)와 직접 연결되도록 보기 표현을 다듬으면 자료 해석 문항으로 더 분명해진다. 헬륨 핵합성 시기(약 3분)와 원자 형성 시기(약 38만 년)의 시간대 구분을 자료에서 확인하게 하는 방향이 좋다."
+}

@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 2,
+    "distractor": 2,
+    "depth": 3,
+    "polish": 2
+  },
+  "rationale": "문항 A는 원소 비율 그래프와 스펙트럼 비교를 결합해 선 스펙트럼 해석을 요구하고, 보기가 오개념을 적절히 겨냥한다. 문항 B는 스펙트럼 해석과 거리가 먼 우주 온도·헬륨 함량 그래프 문항이며, 보기 ㄴ의 표현이 부정확하다. 보기 ㄱ·ㄷ이 길고 장황하며, 정답이 ④로 쉽게 드러난다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-sample-13"
+}

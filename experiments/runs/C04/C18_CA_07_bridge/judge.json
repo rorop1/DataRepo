@@ -1,0 +1,19 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 1,
+    "distractor": 2,
+    "depth": 2,
+    "polish": 3
+  },
+  "scores_b": {
+    "coherence": 5,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "rationale": "문항 A는 보기의 ㉠, t₁, t₂, x, y, N을 정의하는 핵심 실험 표가 누락되어 문항 자체의 완결성이 무너져 풀이가 불가능하다. 반면 문항 B는 온도와 BTB 색 자료가 완결적으로 제시되어 중화점 판별, 생성 물 분자 수 비, 혼합 후 전체 이온 수 비(4:3)를 단계적으로 계산하는 정량 추론을 깔끔하게 구현하였다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-draft-06",
+  "eval_model": "neon medium"
+}

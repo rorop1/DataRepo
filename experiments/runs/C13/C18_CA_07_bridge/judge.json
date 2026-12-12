@@ -1,0 +1,19 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 5
+  },
+  "scores_b": {
+    "coherence": 1,
+    "distractor": 1,
+    "depth": 1,
+    "polish": 2
+  },
+  "rationale": "문항 A는 중화점(Ⅰ)의 전체 이온 수로부터 두 수용액의 2:1 농도비를 도출해 (Ⅱ)·(Ⅲ)의 액성, 전체 이온 수, 생성된 물 분자 수를 깔끔하게 묻는 완성도 높은 정량 문항이다. 반면 문항 B는 핵심 표와 보기 기호(㉠, t₁, t₂, x, y, N)가 누락되어 문항으로서 완결성이 결여되어 있다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-06",
+  "eval_model": "neon medium"
+}

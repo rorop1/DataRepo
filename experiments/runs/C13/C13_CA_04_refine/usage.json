@@ -1,0 +1,57 @@
+{
+  "calls_used": 4,
+  "algo_calls": 2,
+  "eval_calls": 2,
+  "totalTokens": 33431,
+  "algo_tokens": 18267,
+  "eval_tokens": 15164,
+  "inputTokens": 28111,
+  "outputTokens": 5320,
+  "thoughtTokens": 3565,
+  "peak_prompt_chars": 5276,
+  "total_prompt_chars": 9399,
+  "author_handoffs": 0,
+  "duration_seconds": 28.78,
+  "steps": [
+    {
+      "step": "trap_first_b2",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 5276,
+      "is_author_handoff": false,
+      "totalTokens": 10530,
+      "duration_seconds": 13.37
+    },
+    {
+      "step": "critic_1",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 4123,
+      "is_author_handoff": false,
+      "totalTokens": 7737,
+      "duration_seconds": 4.83
+    },
+    {
+      "step": "cross_model_blind_solver",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": true,
+      "is_eval_only": true,
+      "prompt_chars": 4123,
+      "is_author_handoff": false,
+      "totalTokens": 7768,
+      "duration_seconds": 5.22
+    },
+    {
+      "step": "cross_model_judge_pairwise_kice",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": true,
+      "is_eval_only": true,
+      "prompt_chars": 3310,
+      "is_author_handoff": false,
+      "totalTokens": 7396,
+      "duration_seconds": 5.36
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "data_trend",
+  "hops": 2,
+  "b_tags": [
+    "b_graph"
+  ],
+  "b_multi_panel": false,
+  "cross_panel_link": false,
+  "hidden_masking": 0.0,
+  "semantic_guard_violations": [],
+  "positive_directive": "",
+  "eval_model": "neon medium"
+}

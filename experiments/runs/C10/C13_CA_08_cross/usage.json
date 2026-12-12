@@ -1,0 +1,87 @@
+{
+  "calls_used": 7,
+  "algo_calls": 5,
+  "eval_calls": 2,
+  "totalTokens": 67235,
+  "algo_tokens": 46293,
+  "eval_tokens": 20942,
+  "inputTokens": 54363,
+  "outputTokens": 11830,
+  "thoughtTokens": 6673,
+  "peak_prompt_chars": 5242,
+  "total_prompt_chars": 22008,
+  "author_handoffs": 0,
+  "duration_seconds": 62.99,
+  "steps": [
+    {
+      "step": "bo3_cand_1",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 4342,
+      "is_author_handoff": false,
+      "totalTokens": 9292,
+      "duration_seconds": 9.79
+    },
+    {
+      "step": "bo3_cand_2",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 4347,
+      "is_author_handoff": false,
+      "totalTokens": 10660,
+      "duration_seconds": 16.76
+    },
+    {
+      "step": "bo3_cand_3",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 4351,
+      "is_author_handoff": false,
+      "totalTokens": 9725,
+      "duration_seconds": 11.64
+    },
+    {
+      "step": "bo3_tournament_select",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 5242,
+      "is_author_handoff": false,
+      "totalTokens": 8807,
+      "duration_seconds": 5.98
+    },
+    {
+      "step": "critic_1",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 3726,
+      "is_author_handoff": false,
+      "totalTokens": 7809,
+      "duration_seconds": 6.42
+    },
+    {
+      "step": "cross_model_blind_solver",
+      "model": "claude-sonnet-5-5-low",
+      "fallback_used": false,
+      "is_eval_only": true,
+      "prompt_chars": 3726,
+      "is_author_handoff": false,
+      "totalTokens": 10776,
+      "duration_seconds": 8.11
+    },
+    {
+      "step": "cross_model_judge_pairwise_kice",
+      "model": "claude-sonnet-5-5-low",
+      "fallback_used": false,
+      "is_eval_only": true,
+      "prompt_chars": 3526,
+      "is_author_handoff": false,
+      "totalTokens": 10166,
+      "duration_seconds": 4.29
+    }
+  ]
+}

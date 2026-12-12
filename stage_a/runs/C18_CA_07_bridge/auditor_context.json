@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "schema_version": "stage_a_v3",
+    "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
+    "generated_at": "2026-12-12T15:20:47",
+    "query": {
+      "topic": "C18",
+      "standard": null,
+      "ca_filter": "CA_07",
+      "hops_filter": 2,
+      "requested_mode": "bridge"
+    },
+    "resolved_block_a_row": "C18",
+    "resolved_target_ca": "CA_07",
+    "resolved_ca_label": "정량 계산·수치 추론 (2~3홉)",
+    "resolved_mode": "bridge",
+    "primary_standard": "10통과2-01-04",
+    "secondary_standards": [],
+    "row_total_items": 10
+  },
+  "target_ca": "CA_07",
+  "target_ca_centroid_19d": [
+    0.21505687,
+    0.13587837,
+    0.0,
+    0.1909081,
+    0.08200007,
+    0.0,
+    0.05800583,
+    0.0170981,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.87172362,
+    0.0,
+    0.0,
+    0.31630089,
+    0.16868533,
+    0.00563173,
+    0.0050878
+  ],
+  "goldilocks_thresholds": {
+    "ca_axis_min_fidelity": 0.85,
+    "default_40_30_30_band": [
+      0.5,
+      0.82
+    ],
+    "plagiarism_warning_above": 0.88,
+    "drift_warning_below": 0.35
+  },
+  "nearest_existing_baseline_top5": [
+    {
+      "id": "mock-2026-09-g2-20",
+      "similarity": 0.8711,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "block_a_row": "C18",
+      "ca_col": "CA_07",
+      "pat_6way": "c_pat_quant_calc",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.9408
+    },
+    {
+      "id": "kice-2028-sample-24",
+      "similarity": 0.7239,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-04",
+      "block_a_row": "C18",
+      "ca_col": "CA_07",
+      "pat_6way": "c_pat_quant_calc",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_graph"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.8687
+    },
+    {
+      "id": "mock-2026-03-g2-25",
+      "similarity": 0.7839,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "block_a_row": "C18",
+      "ca_col": "CA_07",
+      "pat_6way": "c_pat_quant_calc",
+      "hops": 3,
+      "b_tags": [
+        "b_table"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.8466
+    },
+    {
+      "id": "mock-2026-06-g2-23",
+      "similarity": 0.7618,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "block_a_row": "C18",
+      "ca_col": "CA_07",
+      "pat_6way": "c_pat_quant_calc",
+      "hops": 3,
+      "b_tags": [
+        "b_table"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.8227
+    },
+    {
+      "id": "mock-2026-10-g2-25",
+      "similarity": 0.76,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과2-01-04",
+      "block_a_row": "C18",
+      "ca_col": "CA_07",
+      "pat_6way": "c_pat_quant_calc",
+      "hops": 3,
+      "b_tags": [
+        "b_table"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.8208
+    }
+  ],
+  "audit_guards_slice": "context_slices/audit_guards_5.md"
+}

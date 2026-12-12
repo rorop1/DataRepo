@@ -1,0 +1,15 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_process_schema",
+    "b_table"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": ""
+}

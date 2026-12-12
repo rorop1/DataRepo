@@ -1,0 +1,19 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 2,
+    "depth": 2,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 5,
+    "distractor": 5,
+    "depth": 5,
+    "polish": 4
+  },
+  "rationale": "문항 B는 DNA 가닥 Ⅱ의 아데닌 개수(3개)와 RNA의 유라실 개수(4개)를 결합해 주형가닥과 코돈 ㉠(AAG)을 3단계로 연쇄 추론하게 하여 목표 CA(CA_11)와 변별력을 완벽히 충족한다. 반면 문항 A는 염기서열과 코돈표에서 ㉠·㉡을 중복 단서로 단순 1대1 판독할 수 있어 퍼즐 깊이가 부족하고 가닥 Ⅰ이 불필요하게 언급되었다.",
+  "cand_slot": "A",
+  "benchmark_id": "mock-2026-10-g2-19",
+  "eval_model": "neon medium"
+}

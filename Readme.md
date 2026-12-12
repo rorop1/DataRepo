@@ -24,7 +24,8 @@
 
 ### 루트 문서
 - [`SPEC.md`](file:///C:/Data/SPEC.md): 2축 매트릭스(`Block A × CA`) 및 HITL 문항 생성 파이프라인 명세
-- [`handoff.md`](file:///C:/Data/handoff.md): 현재 확정 상태, Phase 4 수치/LLM 평가 요약 및 다음 세션 실행 계획
+- [`SPEC-algo-v32.md`](file:///C:/Data/SPEC-algo-v32.md): Algo V3.2 (`C13` MOO 승격, Goodhart 방어 게이트, Tiered 스펙 무절단 연결)
+- [`handoff.md`](file:///C:/Data/handoff.md): 현재 확정 상태, MOO·Tiered 스펙 정제 요약 및 다음 세션 실행 계획
 
 ### 행 축 (`Block A`, 확정 완료)
 - [`block_a_prime_eval/block_a_final_clusters.json`](file:///C:/Data/block_a_prime_eval/block_a_final_clusters.json): Primary `K=22` + Secondary 다중 연결 56건 확정 마스터
@@ -43,6 +44,7 @@
 - [`stage_a/stage_a_packager.py`](file:///C:/Data/stage_a/stage_a_packager.py): Stage A V3 패키저 (3모드 + Anti-G1 보정 + 중복 제거 경량 컨텍스트 + 타이밍별 슬라이스)
 - [`stage_b/verify_draft.py`](file:///C:/Data/stage_b/verify_draft.py): Stage B1/B2 폐루프 텔레메트리 자동 검증기 (`INV-1~5`, `CA` 재투영, 골디락스 밴드, 텍스트 중복 검사)
 
-### 원천 자산 (Read-Only)
-- [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 `generation_scope` / `audit_guards` / `core_propositions` / `ring_concepts`
+### 원천 및 정제 성취기준 자산
+- [`standards_distill/standards_tiered_31_llm_refined.json`](file:///C:/Data/standards_distill/standards_tiered_31_llm_refined.json): 31개 성취기준 Coverage-Tiered LLM 강정제 스펙 (`74.42%↓`, Tier 1~3 통일 `role` + `mode`, 파이프라인 기본 입력)
+- [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 원천 마스터 (Read-Only)
 - [`01_datasets/vectors/v3/unified_v3_287.db`](file:///C:/Data/01_datasets/vectors/v3/unified_v3_287.db): 287문항 `v3_839d` 통합 SQLite DB

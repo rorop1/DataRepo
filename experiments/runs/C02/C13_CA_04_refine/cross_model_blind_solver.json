@@ -1,0 +1,19 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [
+    "그림 (나) 설명에서 B의 방출선이 '6개'로 되어 있으나 나열된 파장은 5개(447, 502, 588, 668, 706 nm)이다. 또한 706 nm는 400~700 nm 축 범위를 벗어난다.",
+    "별 S의 흡수선이 A·B의 모든 선과 일치한다고 했지만 C는 '일부'만 나타나지 않는다고 했다. C의 선별 일치 여부가 명확하지 않다(423, 518 nm 일치 여부 불명). 다만 ㄷ의 오답 판단에는 영향이 없다."
+  ],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_model_spatial",
+    "b_graph",
+    "b_table"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": false,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "B의 방출선 개수와 파장 값을 일치시키고 모든 선이 400~700 nm 안에 들어오도록 정리하라. C의 선 중 별 S에 나타나지 않는 선을 명확히 지정하면 원소 판별 근거가 분명해진다."
+}

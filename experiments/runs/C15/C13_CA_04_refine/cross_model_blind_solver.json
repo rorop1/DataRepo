@@ -1,0 +1,17 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [
+    "별 S 스펙트럼에서 A와 B의 흡수선 세기(굵기) 차이가 제시되지 않아 A=수소 판별이 발머선 파장 지식에 의존함"
+  ],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_model_spatial"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 1.0,
+  "semantic_guard_violations": [],
+  "positive_directive": "별 S 스펙트럼에 A의 흡수선이 B보다 굵게 나타난다는 시각 단서를 추가하면 발머선 암기 없이도 (가)의 3:1 질량비와 연계해 판별할 수 있다.",
+  "eval_model": "neon medium"
+}

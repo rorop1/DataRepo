@@ -1,0 +1,16 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_graph",
+    "b_table",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "별 A의 588 nm 흡수선과 Z의 589·590 nm 이중선이 눈금상 구분되기 어려우므로, 그림에서 Z의 이중선 위치가 별 A에 없음을 시각적으로 분명히 구분해 제시하거나 해당 파장 수치를 보기에서 확인할 수 있게 하면 좋다."
+}

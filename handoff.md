@@ -1,6 +1,82 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-12 (`CA'`→`CA` 전면 명칭 통일 + 백업, `SPEC.md` V3 Vector-Native 폐루프 개정, `vector_toolkit/` 및 **Stage A V3 패키저(3모드 + Anti-G1 보정 + 타이밍별 1~4번 평탄화 슬라이스)** 구현·검증 완료 — 1건 HITL 파일럿 완주 착수 준비 완료)
+> **최종 업데이트:** 2026-12-12 20:53 (**Coverage-Tiered 31개 성취기준 LLM 강정제 완료(`74.42%↓`) · Tier 3 안 1(사례 풀 4건/회피 27건) 및 통일 멘트 확정 · Stage A/B·MOO 무절단 연결 완료 (`pytest 15/15 PASS`) · Block A 동결 & Warm-Start A/B 전략 확정**)
+
+---
+
+## 0. 다음 독립 세션 / Gemini Web 즉시 착수 가이드 (2026-12-12 최신 상태)
+
+### 0.1 현재 아키텍처 및 검증 완료 상태
+1. **Old vs New 데이터 정합성 전수 감사 완료:**
+   - 활성 코드(`stage_a/`, `stage_b/`, `vector_toolkit/`) 내 `Archive/` · `v2` 벡터 · `trends_legacy` · `ca_prime` 참조 **0건**, 287문항 5대 마스터 교차 정합성 **0 불일치**.
+   - **주의(DB 함정):** `01_datasets/vectors/v3/unified_v3_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 **절대 조회 금지**(`fair_vectors.primary_standard` / `tk.items`만 사용).
+2. **Algo V3.2 승격 & 실전 프롬프트 세트 구축 완료:**
+   - [`SPEC-algo-v32.md`](file:///c:/Data/SPEC-algo-v32.md) (baseline: `SPEC-algo-v31.md`), 실전 프롬프트 `stage_b/prompts/` (`trap_first_author.md`, `blind_solve_critic.md`, `revise_b2.md`, `orchestration_v32.md`) 생성 완료.
+   - 3-Ways 출제 모드(`refine` 기존 셀 변형 / `cross` 빈 셀 공략 / `bridge` 2차 성취기준 융합) 모두 Stage A 패키징 및 MOO 검증 완료.
+3. **MOO 하이브리드 러너 (`BareLM Author + Gemini Web Subagent Orchestrator`) 고도화 완료:**
+   - **핵심 파일:**
+     - [`experiments/moo_runner.py`](file:///c:/Data/experiments/moo_runner.py): Author + Algorithm Critic만 `barelm`(`gemini-4-hydrogen-low`, `concurrency=3`, `timeout=180s`, `retries=2`)으로 실행해 `f6`/`f7` 토큰·호출·핸드오프 정밀 계측 유지. `CA_08` 계약 문구 단원 범용화 완료.
+     - [`experiments/web_eval_bridge.py`](file:///c:/Data/experiments/web_eval_bridge.py): 단일 세션 오케스트레이터 지시서 **`GEMINI_WEB_ORCHESTRATOR.md`** 자동 생성 (모든 Gemini Web 평가 모델 표기 = **`neon medium`**). 부모 세션이 배치 원문을 읽지 않고 배치별 독립 Subagent(`Blind-Solve Auditor Batch N`, `Pairwise KICE Judge Batch N`)를 병렬 실행해 교차 오염을 0으로 차단. (기존 2-채팅 `GEMINI_WEB_BLIND_SOLVE.md` / `GEMINI_WEB_JUDGE.md`는 수동 폴백 유지.)
+     - [`experiments/moo_configs.json`](file:///c:/Data/experiments/moo_configs.json): `barelm_defaults` + `web_eval_defaults` (`provider: gemini_web`, `model: neon medium`) + Gen 0 (`C00`~`C11`, 12개) + Gen 1 (`C12`~`C15`, 4개).
+     - [`experiments/moo_eval.py`](file:///c:/Data/experiments/moo_eval.py) · [`tests/test_moo_eval.py`](file:///c:/Data/tests/test_moo_eval.py) · [`tests/test_moo_runner_validators.py`](file:///c:/Data/tests/test_moo_runner_validators.py) (`pytest` **9/9 PASS**).
+   - **Goodhart's Law 방어 게이트 적용 완료 (`moo_eval.py`):**
+     - `BLIND_SOLVE_AMBIGUITY`: `ambiguity_flag_count > 0` 즉시 탈락.
+     - `JUDGE_QUALITY_FLOOR`: `f5 < 0.35` 즉시 탈락 (효율만으로 저품질 설정이 Rank 1에 남는 왜곡 차단).
+     - `topic_keyword_hit_count`: `standards_enriched.json` 리스트 구조 파싱 버그 수정으로 주제 이탈 시 `f3 = 0.0` 정상 작동.
+   - **벤치마크 4셀 사전 패키징 완료:**
+     - 탐색용 2셀 (`screening`): `stage_a/runs/C13_CA_04_refine/`, `stage_a/runs/C13_CA_08_cross/`
+     - 홀드아웃 2셀 (`holdout`): `stage_a/runs/C17_CA_11_refine/` (`hops=3`), `stage_a/runs/C18_CA_07_bridge/` (`hops=2`)
+4. **현재 누적 결과 현황 ([`experiments/moo_results.jsonl`](file:///c:/Data/experiments/moo_results.jsonl), 총 40건 — 동일 Goodhart 기준선 소급 재채점 완료):**
+   - Gen 0 (`C00`~`C11`, 24건, `claude-sonnet-5-5-low`) + Gen 1 (`C12`~`C15`, 8건, `neon medium`) + Gen 2 Holdout (`C04, C05, C12, C13` × `holdout`, 8건, `neon medium`).
+   - **`C13` (`trap_first_reverse + explicit_boundary + tier_boost_3 + blind_solve`) 압도적 1위**: 4셀 중 3셀 통과(**75%**, 차순위 `C12`는 25%), `f1=0.979`, `f2=1.000`, `f3=0.731`, `f4=1.000`, `f5=0.664` (`CA_04`: 0.875, `CA_08`: 0.750, `CA_07 bridge`: **1.000**), `f6=0.516`, `f7=0.863`, `UtopiaDist=0.662`. 4대 축 주효과 모두 `C13` 조합이 1위.
+   - **유일한 미해결 병목**: **`C17_CA_11_refine`(고난도 3홉 복합 퍼즐)**은 `C04, C05, C12, C13` 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락. (원인: 3단계 제약 전파 퍼즐 대신 1~2홉 단순 대조 문항으로 타협.)
+5. **Coverage-Tiered 31개 성취기준 스펙 정제 및 파이프라인 무절단 연결 완료 (`standards_distill/`):**
+   - **원본 백업(Read-Only 유지):** `Archive/standards_enriched_backup_20261212.json` (원본 `02_curriculum/standards/standards_enriched.json` SHA-256 100% 일치).
+   - **최종 정제 산출물:** [`standards_distill/standards_tiered_31_llm_refined.json`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined.json) (`543,729 → 139,062자`, **`74.42%↓`**, 단원당 평균 `4,485.9자`, Hard Gate `31/31 PASS`, LLM 5축 평가 `31/31 PASS`) 및 육안 검수본 [`standards_tiered_31_llm_refined_review.md`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined_review.md) (`3,582줄`).
+   - **Tier 1~3 통일 멘트 & 안 1 확정 (`compile_tiered.py` + `prompts/semantic_distill_v1.md`):**
+     - `Tier 1 (4~5종)`: `필수 반영 — 4~5종 교과서 공통 핵심으로, 본문과 문항의 뼈대로 반드시 사용한다.`
+     - `Tier 2 (3종)`: `선택 보강 — 3종 교과서 채택 항목으로, 변별 문항이나 보조 설명이 필요할 때 선택적으로 활용한다.`
+     - `Tier 3 (mode="example_pool", 4건)`: `10통과1-01-03`, `10통과1-01-04`, `10통과2-03-02`, `10통과2-03-04` (`len(t1) < 5 or (len(t1) <= 12 and len(t3) >= 2.0 * len(t1))`) — `선택 예시 사례 풀 — 교과서마다 다른 예시를 쓰는 단원이므로, 1~2개만 골라 원리 설명 예시로 활용한다(전체 암기·단독 출제 금지).`
+     - `Tier 3 (mode="avoid", 27건)`: `출제·서술 회피 — 1~2종 교과서 지엽 항목으로, 단독 출제하거나 핵심 개념처럼 다루지 않는다.`
+   - **파이프라인 연결 & 테스트 통과 (`pytest` 15/15 PASS):**
+     - `stage_a/stage_a_packager.py`: 기본 소스를 `standards_tiered_31_llm_refined.json`으로 전환(`--standards-source tiered|enriched` 지원), Tier 1~3 슬라이스 및 `avoid` 회피 용어·`target_curriculum_keywords` 주입.
+     - `stage_b/verify_draft.py` · `experiments/moo_eval.py`: Tiered JSON `keywords` 우선 파싱 및 `--generator-safe` 리포트 `matched_keywords` 금지어 누출 차단.
+     - `experiments/moo_runner.py` · `experiments/web_eval_bridge.py`: 기존 `[:800]`/`[:1000]`/`[:2000]` 절단 제거 → **무절단(Full)** 주입.
+   - **아키텍처 결정 기록 (2026-12-12):**
+     - **Block A(`K=22` + TF-IDF) 동결 유지:** `pool_ingest.py`는 이미 신규 문항에 `block_a_centroids[target_row]`를 사용하며 표면 중복은 `lexical_check`가 분리 처리함. Block A V4 개혁은 `generated_pool` 50~100문항+ 누적 또는 2022 개정 신설 기출 대량 유입 시점에 일괄 진행.
+     - **MOO 운영 전략:** 16개 조합 전체 재탐색 대신 **`C13`(기존 vs Tiered JSON) 4셀 1:1 A/B 회귀 검증** 후, 확보된 13K자 컨텍스트 여유를 `CA_11` 3홉 제약 퍼즐 돌파·`example_pool` 4단원 검증 등 **Warm-Start Gen 2 부분 MOO**에 투입.
+
+---
+
+### 0.2 Human-Guided MOO 표준 실행 플레이북 (단일 세션 Subagent + 매 세대 전 문항 인간 Eval)
+
+앞으로 모든 추가 MOO 세대(Gen 2+ / Gen 3...)는 아래 **4단계 폐루프**로 운영한다:
+1. **Author 실행 + Eval 큐 Export (BareLM — `f6/f7` 정밀 계측)**:
+   `python experiments/moo_runner.py ...` → 완료 Trial 자동 스킵, 미완료 건만 BareLM(`gemini-4-hydrogen-low`) 실행 후 `experiments/web_eval_queue/batch_<timestamp>/GEMINI_WEB_ORCHESTRATOR.md` 생성 (`status=AWAITING_WEB_EVAL`).
+2. **단일 Gemini Web 세션 실행 (`neon medium` 독립 Subagent 병렬 처리)**:
+   `@WindowsPCAgent C:\Data\experiments\web_eval_queue\batch_<timestamp>\GEMINI_WEB_ORCHESTRATOR.md 읽고 실행해`
+   - 부모 세션은 배치 원문·`manifest.json`을 읽지 않고, 각 배치 파일을 **독립 Subagent**에 1:1 병렬 위임.
+   - 모든 `responses/*.json` 저장 완료 후 부모 세션이 `python experiments/moo_runner.py --import-web-eval "<queue_dir>"`를 실행해 검증·채점·`moo_report.md` 갱신까지 완료.
+3. **세대 종료 시 전 문항 인간 평가 (Mandatory Human-in-the-Loop Gate)**:
+   - `--import-web-eval` 완료 직후 다음 세대로 바로 넘어가지 않고, **해당 세대에서 생성된 모든 최종 문항(`b2_draft.json`)의 전문(제시문·`figure_specs`·발문·`<보기>`·선지·정답) + 자동 지표(`f1..f7`) + Judge 평을 사용자에게 전부 출력**한다.
+   - 사용자가 직접 전 문항을 리뷰하고 정성 평가(출제 가능성, 오답 매력도, 난이도 체감, 결함)를 기록한다.
+4. **인간 피드백 기반 다음 세대 변이·교배 설계**:
+   - 자동 지표(`f1..f7`)와 사용자 직접 평가 피드백을 결합해 다음 세대 설정(`C16~`, 예: `CA_11` 3홉 제약 전파 퍼즐 전용 변이, 상위 추론 모델 라우팅, 3-Ways 확장)을 `moo_configs.json`에 추가하고 반복한다.
+
+#### 즉시 실행 예시 (다음 세대 확장 시)
+```powershell
+# 1) 드라이런 확인 (LLM 호출 0회)
+python experiments/moo_runner.py --gen 2 --cell-group holdout --dry-run
+
+# 2) Author 실행 + 단일 세션 Subagent 큐 Export
+python experiments/moo_runner.py --gen 2 --cell-group holdout
+
+# 3) Gemini Web 단일 채팅에서 실행:
+#    @WindowsPCAgent C:\Data\experiments\web_eval_queue\batch_<timestamp>\GEMINI_WEB_ORCHESTRATOR.md 읽고 실행해
+# 4) 자동 채점 완료 후, 해당 세대 전 문항(b2_draft.json)을 사용자에게 출력해 Human Eval 수집
+```
+
+*(수동 2-채팅 폴백이 필요할 때만 `GEMINI_WEB_BLIND_SOLVE.md` / `GEMINI_WEB_JUDGE.md`를 별도 채팅으로 분리 실행한다.)*
 
 ---
 
@@ -89,10 +165,23 @@
 
 ---
 
-## 4. 다음 독립 세션 실행 계획
+## 4. 다음 독립 세션 필독 파일 (파이프라인 Algo: Code + LLM + Prompt)
 
-### [1순위] 1건 HITL 파일럿 전 구간 완주 (`SPEC.md` V3)
-- 구현 완료된 `stage_a/stage_a_packager.py` V3(3모드 `refine`/`cross`/`bridge` · 4대 Anti-G1 보정 · `generator_context.json`/`auditor_context.json` 분리 · `context_slices/b1_scope_1to4.md`, `b2_core_propositions.md`, `audit_guards_5.md` · 레시피 3안)로 대표 셀 1건(`C13 × CA_04` `refine` 또는 `C13 × CA_08` `cross` 등)을 선택해 `HITL #1 → Stage B1(+벡터 재투영/Critic) → HITL #2 → Stage B2(+골디락스 밴드) → Human Gate`를 5~8회 호출 이내로 완주 검증한다.
+1. **명세·스키마**
+   - `SPEC.md`
+   - `block_bc_audit/phase3_schema_v3.md`
+2. **파이프라인 실행 코드**
+   - `stage_a/stage_a_packager.py`
+   - `stage_b/verify_draft.py`
+   - `vector_toolkit/abc_query.py`
+   - `vector_toolkit/vector_recipes.json`
+3. **Stage A → Stage B 입출력 샘플**
+   - `stage_a/runs/rendered_inspection/README_STAGE_A_TO_B_OVERVIEW.md`
+   - `stage_a/runs/C13_CA_04_refine/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
+   - `stage_a/runs/C13_CA_08_cross/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
+4. **기반 레퍼런스 (Read-Only, 필요 시 발췌 조회)**
+   - `ca_eval/block_a_x_ca_matrix.md`
+   - `02_curriculum/standards/standards_enriched.json`
 
 ### [완료] `CA` 명칭 통일 · `SPEC.md` V3 개정 · `vector_toolkit/` · Stage A V3 패키저
 - `ca_prime_eval/` → `ca_eval/` 및 36개 활성 파일 전면 교체 완료(사전 백업: `Archive/ca_prime_backup_20261212/`).

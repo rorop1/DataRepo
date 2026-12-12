@@ -1,0 +1,16 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_table",
+    "b_graph",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "별 B의 흡수선 위치를 ㉠의 방출선 위치와 대조해 원소 포함 여부를 판단하는 범위로 유지하세요. 빅뱅 후 약 3분 무렵이라는 시기 표현은 빅뱅 핵합성이라는 정성적 맥락으로 제시하면 더 명확해집니다."
+}

@@ -1,0 +1,19 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 5,
+    "distractor": 5,
+    "depth": 5,
+    "polish": 5
+  },
+  "scores_b": {
+    "coherence": 1,
+    "distractor": 1,
+    "depth": 1,
+    "polish": 2
+  },
+  "rationale": "문항 A는 이온 모형과 혼합 부피 표를 통해 2:1 농도비를 추론하고 생성된 물 분자 수(Ⅰ=Ⅱ>Ⅲ), 최고 온도, 단위 부피당 이온 수 비까지 논리적 모순 없이 정교하게 연결했다. 반면 문항 B는 발문과 보기에서 참조하는 혼합 부피·온도·BTB 표와 기호(㉠, t₁, t₂, x, y, N)가 모두 누락되어 풀이가 불가능하다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-06",
+  "eval_model": "neon medium"
+}

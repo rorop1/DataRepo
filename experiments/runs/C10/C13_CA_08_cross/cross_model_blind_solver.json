@@ -1,0 +1,18 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "data_trend",
+  "hops": 3,
+  "b_tags": [
+    "b_graph",
+    "b_table"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [
+    "ㄷ: 양성자:중성자 비(약 7:1)로부터 수소·헬륨 질량비(약 75:25)를 도출해야 하므로 개수비→질량비 환산 계산 범위로 초과 소지",
+    "지학사 단독 모형(7:1→12:1 개수비)이 문항 내에 제시되지 않아 교과서 의존성 위반 소지"
+  ],
+  "positive_directive": "개수비 모형(예: 수소 원자핵과 헬륨 원자핵의 상대적 개수 도식)을 문항 내에 제시하고, 질량 환산 없이 '헬륨보다 수소가 더 많이 존재한다'는 상대적 많고 적음 비교로 천체 A와 B 중 우주 초기 조성과 더 가까운 것을 고르게 하세요."
+}

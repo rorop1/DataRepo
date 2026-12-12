@@ -40,6 +40,7 @@ if str(DATA_ROOT) not in sys.path:
 from vector_toolkit.abc_query import VectorToolkit, dot  # noqa: E402
 
 STANDARDS_ENRICHED_PATH = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
+STANDARDS_TIERED_PATH = DATA_ROOT / "standards_distill" / "standards_tiered_31_llm_refined.json"
 V3_DB_PATH = DATA_ROOT / "01_datasets" / "vectors" / "v3" / "unified_v3_287.db"
 
 TIER_BOOST: dict[str, float] = {"kice": 1.20, "g2": 1.08, "g1": 0.95}
@@ -101,11 +102,20 @@ def safe_json_loads(val: str | None) -> Any:
 
 
 class StageAPackagerV3:
-    def __init__(self, data_root: Path = DATA_ROOT) -> None:
+    def __init__(self, data_root: Path = DATA_ROOT, standards_source: str = "tiered") -> None:
         self.data_root = Path(data_root)
         self.tk = VectorToolkit(data_root=self.data_root)
 
-        se_list = json.loads(STANDARDS_ENRICHED_PATH.read_text(encoding="utf-8"))
+        tiered_path = self.data_root / "standards_distill" / "standards_tiered_31_llm_refined.json"
+        enriched_path = self.data_root / "02_curriculum" / "standards" / "standards_enriched.json"
+        if standards_source == "tiered" and tiered_path.exists():
+            src_path = tiered_path
+            self.standards_source = "tiered_31_llm_refined"
+        else:
+            src_path = enriched_path
+            self.standards_source = "enriched"
+
+        se_list = json.loads(src_path.read_text(encoding="utf-8"))
         self.standards_by_id: dict[str, dict[str, Any]] = {
             normalize_std_id(entry["id"]): entry for entry in se_list
         }
@@ -323,6 +333,40 @@ class StageAPackagerV3:
             key=lambda v: (0 if v.get("visual_kind") in preferred_kinds else 1, -int(v.get("df", 0))),
         )
 
+    @staticmethod
+    def _is_tiered_entry(s: dict[str, Any]) -> bool:
+        return "tier1_core_4to5" in s
+
+    def _extract_curriculum_keywords(self, std_ids: list[str]) -> list[str]:
+        kws: list[str] = []
+        seen: set[str] = set()
+        for sid in std_ids:
+            s = self.standards_by_id.get(sid)
+            if not s:
+                continue
+            cand = s.get("keywords") or (s.get("core_indicators") or {}).get("curriculum_keywords") or []
+            for kw in cand:
+                if isinstance(kw, str) and kw.strip() and kw.strip() not in seen:
+                    seen.add(kw.strip())
+                    kws.append(kw.strip())
+        return kws
+
+    def _prioritize_tiered_visuals(self, vlist: list[str], target_ca: str | None) -> list[str]:
+        if not target_ca or target_ca not in self.tk.ca_centroids:
+            return vlist
+        dom_b = self.tk._dominant_b_tags_for_col(target_ca)
+        preferred_kinds: set[str] = set()
+        for bt in dom_b:
+            preferred_kinds |= B_TAG_TO_VISUAL_KINDS.get(bt, set())
+        if not preferred_kinds:
+            return vlist
+
+        def _is_pref(entry: str) -> int:
+            head = entry.split("]", 1)[0].lstrip("[").split("·", 1)[0].strip()
+            return 0 if head in preferred_kinds else 1
+
+        return sorted(vlist, key=_is_pref)
+
     def render_b1_scope_1to4(self, primary_std: str, secondary_stds: list[str], target_ca: str | None) -> str:
         blocks: list[str] = []
         ordered = [(primary_std, "PRIMARY — 평가 핵심 성취기준")] + [
@@ -332,6 +376,43 @@ class StageAPackagerV3:
             s = self.standards_by_id.get(sid)
             if not s:
                 continue
+            if self._is_tiered_entry(s):
+                t1 = s["tier1_core_4to5"]
+                t2 = s["tier2_sub_3"]
+                t3 = s["tier3_fringe_1to2_avoid"]
+                t3_mode = t3.get("mode", "avoid")
+                t3_tag = "선택 예시 사례 풀" if t3_mode == "example_pool" else "출제·서술 회피"
+                lines = [
+                    f"# [{s['id']}] {s.get('domain', '')} ({role_label})",
+                    f"- 성취기준: {s.get('standard', '')}",
+                    f"- 핵심어: {', '.join(s.get('keywords', []))}",
+                    f"- 정량상한: {s.get('quant_ceiling', '')}",
+                    "",
+                    "## 설계 원칙",
+                    *[f"- {r}" for r in s.get("design_rules", [])],
+                    "",
+                    f"## Tier 1 — 필수 반영 (4~5/5)",
+                    f"> {t1.get('role', '')}",
+                    *[f"- [명제] {p}" for p in t1.get("propositions", [])],
+                    *[f"- [개념] {c}" for c in t1.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t1.get("visual_tasks", []), target_ca)],
+                    "",
+                    f"## Tier 2 — 선택 보강 (3/5)",
+                    f"> {t2.get('role', '')}",
+                    *[f"- [명제] {p}" for p in t2.get("propositions", [])],
+                    *[f"- [개념] {c}" for c in t2.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t2.get("visual_tasks", []), target_ca)],
+                    "",
+                    f"## Tier 3 — {t3_tag} (1~2/5, mode={t3_mode})",
+                    f"> {t3.get('role', '')}",
+                    *[f"- [명제] {p}" for p in t3.get("propositions", [])],
+                    *[f"- [개념] {c}" for c in t3.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t3.get("visual_tasks", []), target_ca)],
+                    "",
+                ]
+                blocks.append("\n".join(lines))
+                continue
+
             ci = s["core_indicators"]
             props = [
                 f"({p.get('df','')}/5) {p.get('proposition','')}" if isinstance(p, dict) else str(p)
@@ -375,6 +456,36 @@ class StageAPackagerV3:
             s = self.standards_by_id.get(sid)
             if not s:
                 continue
+            if self._is_tiered_entry(s):
+                t1 = s["tier1_core_4to5"]
+                t2 = s["tier2_sub_3"]
+                t3 = s["tier3_fringe_1to2_avoid"]
+                t3_mode = t3.get("mode", "avoid")
+                t3_tag = "선택 예시 사례 풀" if t3_mode == "example_pool" else "출제·서술 회피"
+                lines = [
+                    f"# [{s['id']}] {s.get('domain', '')} ({role}) — Tiered 스펙",
+                    f"- 성취기준: {s.get('standard', '')}",
+                    f"- 핵심어: {', '.join(s.get('keywords', []))}",
+                    f"- 정량상한: {s.get('quant_ceiling', '')}",
+                    "## 설계 원칙",
+                    *[f"- {r}" for r in s.get("design_rules", [])],
+                    "## Tier 1 — 필수 반영 (4~5/5)",
+                    f"> {t1.get('role', '')}",
+                    *[f"- {p}" for p in t1.get("propositions", [])],
+                    *[f"- [개념] {c}" for c in t1.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in t1.get("visual_tasks", [])],
+                    "## Tier 2 — 선택 보강 (3/5)",
+                    f"> {t2.get('role', '')}",
+                    *[f"- {p}" for p in t2.get("propositions", [])],
+                    *[f"- [개념] {c}" for c in t2.get("concepts", [])],
+                    f"## Tier 3 — {t3_tag} (1~2/5, mode={t3_mode})",
+                    f"> {t3.get('role', '')}",
+                    *[f"- [개념] {c}" for c in t3.get("concepts", [])],
+                    "",
+                ]
+                blocks.append("\n".join(lines))
+                continue
+
             props = [
                 f"({p.get('df','')}/5) {p.get('proposition','')}" if isinstance(p, dict) else str(p)
                 for p in s["core_indicators"].get("core_propositions", [])
@@ -396,6 +507,33 @@ class StageAPackagerV3:
             s = self.standards_by_id.get(sid)
             if not s:
                 continue
+            if self._is_tiered_entry(s):
+                t1 = s["tier1_core_4to5"]
+                t2 = s["tier2_sub_3"]
+                t3 = s["tier3_fringe_1to2_avoid"]
+                t3_mode = t3.get("mode", "avoid")
+                all_cautions = (
+                    [f"[T1주의] {c}" for c in t1.get("cautions", [])]
+                    + [f"[T2주의] {c}" for c in t2.get("cautions", [])]
+                    + [f"[T3주의] {c}" for c in t3.get("cautions", [])]
+                )
+                lines = [
+                    f"# [{s['id']}] {s.get('domain', '')} — 검수 경계 (Audit/Gate & Explicit Boundary)",
+                    "## 절대 금지 경계 (forbidden)",
+                    *[f"- [금지] {f}" for f in s.get("forbidden", [])],
+                ]
+                if all_cautions:
+                    lines.append("## 출제 주의사항 (cautions)")
+                    lines.extend([f"- {c}" for c in all_cautions])
+                lines.append(f"## Tier 3 유형 경계 (mode={t3_mode})")
+                lines.append(f"- {t3.get('role', '')}")
+                if t3_mode == "avoid" and t3.get("concepts"):
+                    t3_terms = [c.split("[", 1)[0].strip() for c in t3["concepts"]]
+                    lines.append(f"- [회피 대상 용어] {', '.join(t3_terms)}")
+                lines.append("")
+                blocks.append("\n".join(lines))
+                continue
+
             ag = s.get("audit_guards", {})
             tb_warn = [
                 f"{w.get('term_or_topic','')}({','.join(w.get('publishers',[]))}): {w.get('risk','')}"
@@ -651,6 +789,7 @@ class StageAPackagerV3:
             "primary_standard": primary_std,
             "secondary_standards": sec_stds,
             "row_total_items": row_meta["n"],
+            "standards_source": self.standards_source,
         }
 
         inferred_hops = (
@@ -704,6 +843,7 @@ class StageAPackagerV3:
                 "drift_warning_below": 0.35,
             },
             "nearest_existing_baseline_top5": nearest_baseline[:5],
+            "target_curriculum_keywords": self._extract_curriculum_keywords(all_target_stds),
             "audit_guards_slice": "context_slices/audit_guards_5.md",
         }
 
@@ -795,10 +935,16 @@ def main() -> int:
     parser.add_argument("--ca", default=None, help="Target CA column ID (CA_01~CA_11)")
     parser.add_argument("--hops", type=int, choices=[1, 2, 3], default=None, help="Target hops (1, 2, or 3)")
     parser.add_argument("--mode", choices=["auto", "refine", "cross", "bridge"], default="auto", help="Target mode")
+    parser.add_argument(
+        "--standards-source",
+        choices=["tiered", "enriched"],
+        default="tiered",
+        help="Curriculum standards source (default: tiered = standards_tiered_31_llm_refined.json)",
+    )
     parser.add_argument("--out-dir", default=None, help="Output directory")
 
     args = parser.parse_args()
-    packager = StageAPackagerV3()
+    packager = StageAPackagerV3(standards_source=args.standards_source)
 
     if args.list_cells:
         cells = packager.list_top_cells(top_n=args.top_n, require_kice=args.require_kice)

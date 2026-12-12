@@ -1,0 +1,57 @@
+{
+  "calls_used": 4,
+  "algo_calls": 2,
+  "eval_calls": 2,
+  "totalTokens": 38326,
+  "algo_tokens": 16980,
+  "eval_tokens": 21346,
+  "inputTokens": 32224,
+  "outputTokens": 5060,
+  "thoughtTokens": 2046,
+  "peak_prompt_chars": 3994,
+  "total_prompt_chars": 7366,
+  "author_handoffs": 0,
+  "duration_seconds": 30.99,
+  "steps": [
+    {
+      "step": "trap_first_b2",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 3372,
+      "is_author_handoff": false,
+      "totalTokens": 9138,
+      "duration_seconds": 12.49
+    },
+    {
+      "step": "critic_1",
+      "model": "gemini-4-hydrogen-low",
+      "fallback_used": false,
+      "is_eval_only": false,
+      "prompt_chars": 3994,
+      "is_author_handoff": false,
+      "totalTokens": 7842,
+      "duration_seconds": 5.03
+    },
+    {
+      "step": "cross_model_blind_solver",
+      "model": "claude-sonnet-5-5-low",
+      "fallback_used": false,
+      "is_eval_only": true,
+      "prompt_chars": 3994,
+      "is_author_handoff": false,
+      "totalTokens": 10829,
+      "duration_seconds": 6.75
+    },
+    {
+      "step": "cross_model_judge_pairwise_kice",
+      "model": "claude-sonnet-5-5-low",
+      "fallback_used": false,
+      "is_eval_only": true,
+      "prompt_chars": 3497,
+      "is_author_handoff": false,
+      "totalTokens": 10517,
+      "duration_seconds": 6.72
+    }
+  ]
+}

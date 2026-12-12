@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 3,
+    "distractor": 3,
+    "depth": 2,
+    "polish": 3
+  },
+  "rationale": "문항 A는 원소 비율 그래프와 스펙트럼(방출선·흡수선)을 연결해 추론하게 하며 ㄷ(추가 흡수선)·ㄴ(헬륨의 기원) 선지가 오개념을 잘 겨냥한다. 문항 B는 스펙트럼 요소가 없어 목표 CA(스펙트럼 해석)에서 벗어나 있고, 그래프를 읽으면 바로 판단되는 암기형 선지 위주여서 변별력과 깊이가 낮다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-sample-13"
+}

@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-12T16:56:01",
+  "status": "COMPLETED",
+  "completed_count": 1,
+  "completed_pairs": [
+    "C13::C13_CA_08_cross"
+  ],
+  "remaining_pairs": [],
+  "pareto_front": [
+    "C13"
+  ],
+  "knee_point": "C13",
+  "hypervolume_by_generation": {
+    "1": 0.0321
+  },
+  "last_error": null
+}

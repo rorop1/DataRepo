@@ -1,0 +1,19 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 3,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 5,
+    "distractor": 5,
+    "depth": 5,
+    "polish": 5
+  },
+  "rationale": "문항 B는 DNA 가닥 Ⅱ의 아데닌 개수(3개) 조건과 코돈의 중복성을 결합해 ㉠(AAG)과 주형 가닥(Ⅰ)을 연쇄 추론하게 하는 완성도 높은 3홉 퍼즐이며 선지 변별력도 탁월하다. 반면 문항 A는 단순 일대일 상보적 대응 수준에 머무르고 ㄷ 선지에 자명한 서술과 교과서 암기 명제가 혼재되어 사고 깊이가 떨어진다.",
+  "cand_slot": "A",
+  "benchmark_id": "mock-2026-10-g2-19",
+  "eval_model": "neon medium"
+}

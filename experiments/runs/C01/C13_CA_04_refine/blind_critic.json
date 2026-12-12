@@ -1,0 +1,18 @@
+{
+  "solved_answer": 4,
+  "ambiguity_flags": [],
+  "pat_6way": "entity_matching",
+  "hops": 2,
+  "b_tags": [
+    "b_table",
+    "b_graph"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [
+    "표 (가)의 우주 구성 질량비(%) 자료는 정답 도출에 쓰이지 않는 불필요한 자료이며, 질량비 원그래프·도식 계열의 초과 경계에 가깝다.",
+    "스펙트럼에 nm 파장 축과 구체적 선 위치 수치가 제시되어 있으나, 문항은 선 위치 대조(원소 판별) 수준에 머물러 정량 계산 초과는 없다."
+  ],
+  "positive_directive": ""
+}

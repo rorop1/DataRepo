@@ -1,0 +1,18 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 3,
+    "distractor": 3,
+    "depth": 2,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 3
+  },
+  "rationale": "문항 B는 방출선과 흡수선의 위치를 대조해 천체 구성 원소를 매칭하고, 이를 수소·헬륨 모형과 질량비로 연결하는 2홉 추론을 요구한다. 문항 A는 스펙트럼 대조가 단순하고, ㄱ·ㄴ이 쉽게 판별되며, ㄷ의 근거도 자료에 없어 변별력과 깊이가 낮다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-draft-02"
+}

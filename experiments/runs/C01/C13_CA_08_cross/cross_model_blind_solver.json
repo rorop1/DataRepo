@@ -1,0 +1,19 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [
+    "ㄷ의 '현재 우주 전역의 천체 스펙트럼 분석'은 교과서 범위에서는 수소:헬륨 약 3:1(질량비)로 서술되므로 정답에 영향은 없다. 다만 시기 Ⅱ가 '3분 직후'이고 그래프의 상승 구간이 '3분 부근'이라 시기 표기가 약간 겹친다.",
+    "표 (나)의 '수소:헬륨 질량비 3:1'과 그래프의 '헬륨 25%'는 서로 일치한다(수소 75%, 헬륨 25%)."
+  ],
+  "pat_6way": "data_trend",
+  "hops": 2,
+  "b_tags": [
+    "b_graph",
+    "b_table",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "시기 Ⅱ와 그래프의 급상승 구간이 겹치지 않도록 시기 표기를 '3분 직후'가 아닌 구체적인 시간 구간으로 분리하세요. 또 ㄴ을 그래프와 표를 함께 읽어야 판단되는 선지로 바꾸면 두 자료의 연계성이 더 분명해집니다."
+}

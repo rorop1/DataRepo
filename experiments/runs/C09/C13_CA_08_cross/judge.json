@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 5
+  },
+  "scores_b": {
+    "coherence": 3,
+    "distractor": 3,
+    "depth": 3,
+    "polish": 3
+  },
+  "rationale": "A은 평가원 기출처럼 간결하며, 원소 비율 그래프와 스펙트럼 대조 및 우주 초기 핵합성 개념을 자연스럽게 결합하고 ㄷ 선지가 적절한 오답으로 작동한다. B는 자료가 인위적이고 선지가 장황하며, 표의 '흡수선 세기'와 질량비 연결이 부자연스럽고 ㄱ·ㄷ이 단순 판독에 그친다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-sample-13"
+}

@@ -1,0 +1,15 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "data_trend",
+  "hops": 2,
+  "b_tags": [
+    "b_graph",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": false,
+  "cross_panel_link": false,
+  "hidden_masking": 0.0,
+  "semantic_guard_violations": [],
+  "positive_directive": "ㄷ의 '처음으로 약 3:1이 되었다'는 그래프상 t₂ 이후의 값과 대비해 판단하게 하는 문항이므로 현재 범위 안에서 적절하다. 다만 t₂ 시기의 헬륨 생성(약 3분)과 t₃ 시기의 원자 형성(약 38만 년)의 시간대 구분이 선지에서 더 분명히 드러나도록 다듬으면 좋다."
+}

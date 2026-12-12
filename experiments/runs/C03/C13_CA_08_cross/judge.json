@@ -1,0 +1,18 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 3,
+    "distractor": 2,
+    "depth": 3,
+    "polish": 3
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "rationale": "문항 B는 원형 그래프와 스펙트럼 비교(CA_08)를 결합해 원소 판별과 우주 원소의 기원을 함께 묻고, ㄷ의 '으로만'이 매력적인 오답이 된다. 문항 A는 그래프를 읽으면 바로 풀리고, ㄷ의 오류가 지나치게 명백하며 t₃ 시기 서술도 어색해 변별력과 깊이가 떨어진다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-sample-13"
+}

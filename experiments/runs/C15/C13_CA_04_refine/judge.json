@@ -1,0 +1,19 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 2,
+    "distractor": 4,
+    "depth": 3,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 3,
+    "polish": 5
+  },
+  "rationale": "문항 A는 제시문에 별 S 대기의 ㉠:㉡ 질량비가 3:1이라고 주고도 그림 (나)에 A와 B의 흡수선 세기·굵기 차이를 제시하지 않아, 파장 수치를 암기하지 않고는 보기 ㄴ(A=㉠)을 논리적으로 판별할 수 없는 치명적 누락이 있다. 문항 B는 자료만으로 완결된 추론이 가능하며 표현이 깔끔하다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-02",
+  "eval_model": "neon medium"
+}

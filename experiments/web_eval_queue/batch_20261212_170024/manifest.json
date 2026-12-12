@@ -1,0 +1,137 @@
+{
+  "batch_id": "batch_20261212_170024",
+  "created_at": "2026-12-12T17:00:24",
+  "results_path": "C:\\Data\\experiments\\moo_results.jsonl",
+  "runs_dir": "C:\\Data\\experiments\\runs",
+  "tasks": [
+    {
+      "task_key": "C12::C13_CA_04_refine",
+      "config_id": "C12",
+      "generation": 1,
+      "cell_id": "C13_CA_04_refine",
+      "axes": {
+        "topology": "serial_patch",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "B",
+      "benchmark_id": "kice-2028-draft-02",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C12::C13_CA_08_cross",
+      "config_id": "C12",
+      "generation": 1,
+      "cell_id": "C13_CA_08_cross",
+      "axes": {
+        "topology": "serial_patch",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-sample-13",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C13::C13_CA_04_refine",
+      "config_id": "C13",
+      "generation": 1,
+      "cell_id": "C13_CA_04_refine",
+      "axes": {
+        "topology": "trap_first_reverse",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-draft-02",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C13::C13_CA_08_cross",
+      "config_id": "C13",
+      "generation": 1,
+      "cell_id": "C13_CA_08_cross",
+      "axes": {
+        "topology": "trap_first_reverse",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-sample-13",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C14::C13_CA_04_refine",
+      "config_id": "C14",
+      "generation": 1,
+      "cell_id": "C13_CA_04_refine",
+      "axes": {
+        "topology": "unified_oneshot",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "contrastive_1",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-draft-02",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C14::C13_CA_08_cross",
+      "config_id": "C14",
+      "generation": 1,
+      "cell_id": "C13_CA_08_cross",
+      "axes": {
+        "topology": "unified_oneshot",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "contrastive_1",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-sample-13",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C15::C13_CA_04_refine",
+      "config_id": "C15",
+      "generation": 1,
+      "cell_id": "C13_CA_04_refine",
+      "axes": {
+        "topology": "branch_expand",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-draft-02",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    },
+    {
+      "task_key": "C15::C13_CA_08_cross",
+      "config_id": "C15",
+      "generation": 1,
+      "cell_id": "C13_CA_08_cross",
+      "axes": {
+        "topology": "branch_expand",
+        "guard_policy": "explicit_boundary",
+        "donor_policy": "tier_boost_3",
+        "critic_mode": "blind_solve"
+      },
+      "cand_slot": "A",
+      "benchmark_id": "kice-2028-sample-13",
+      "needs_blind_solve": true,
+      "needs_judge": true
+    }
+  ],
+  "eval_model": "neon medium"
+}

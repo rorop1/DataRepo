@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 3,
+    "distractor": 2,
+    "depth": 3,
+    "polish": 3
+  },
+  "rationale": "문항 A는 원그래프와 스펙트럼 선 비교를 함께 사용해 목표 CA인 자료 해석을 요구한다. ㄷ은 '추가 흡수선이 있으면 다른 원소가 있다'는 오개념을, ㄴ은 헬륨의 기원을 겨냥해 매력적인 오답을 만든다. 문항 B는 ㄱ이 그래프를 그대로 읽는 수준이고 ㄴ은 근거가 어색하다. 스펙트럼 자료도 없어서 성취기준과의 정합성이 낮다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-sample-13"
+}

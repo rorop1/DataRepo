@@ -1,0 +1,16 @@
+{
+  "solved_answer": 3,
+  "ambiguity_flags": [],
+  "pat_6way": "entity_matching",
+  "hops": 3,
+  "b_tags": [
+    "b_graph",
+    "b_table",
+    "b_text_narrative"
+  ],
+  "b_multi_panel": true,
+  "cross_panel_link": true,
+  "hidden_masking": 0.5,
+  "semantic_guard_violations": [],
+  "positive_directive": "ㄴ의 개수비 판단은 질량비를 원자량·몰로 환산해야 풀리는 형태가 되지 않게, 개수비 모형(예: 12:1)을 문항에 제시하고 정수비 비교만 하도록 조건을 보완하면 좋다. 또한 원자 형성 시기에 온도 등 근거 자료를 함께 제시해 정성적 비교 범위에 머물도록 하면 좋다."
+}

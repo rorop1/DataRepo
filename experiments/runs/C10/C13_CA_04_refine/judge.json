@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 3,
+    "distractor": 3,
+    "depth": 3,
+    "polish": 3
+  },
+  "rationale": "문항 A는 스펙트럼 선의 위치·개수를 대조하고 질량비 자료까지 연계해 2홉 추론을 요구하며, 선지도 38만 년과 3분 같은 시점 혼동과 ㉢의 일부 선 불일치를 정확히 겨냥한다. 문항 B는 자료 설명이 모호하고, ㄴ은 탄소가 일부만 일치한다는 점만으로 쉽게 가려져서 변별력과 깊이가 떨어진다. ㄷ의 '모두'도 소거용 선지에 가깝다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-02"
+}

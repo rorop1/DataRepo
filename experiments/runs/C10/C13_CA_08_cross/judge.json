@@ -1,0 +1,18 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 2,
+    "distractor": 3,
+    "depth": 4,
+    "polish": 3
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "rationale": "문항 A는 ㉡이 약 7에 수렴한다는 점으로 헬륨 생성을 추론하게 하지만, ㉡이 1에서 시작해 약 1.2가 되는 등 자료 수치가 불일치하고 ㄱ이 단순 확인에 그친다. ㄷ의 근거도 부족해 정합성이 떨어진다. 문항 B는 기출형 구성으로 스펙트럼 선 비교, 원자 형성 시기(38만 년), 헬륨의 기원, 'S의 대기가 ㉠과 ㉡으로만 구성된다'는 오개념 선지를 하나의 자료 안에서 다루어 변별력이 좋다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-sample-13"
+}
