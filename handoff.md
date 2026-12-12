@@ -1,10 +1,29 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-12 23:15 (**MOO V2 전면 개혁안 확정([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)): Stage A 레거시 폐지 + 초반 `forbidden` 단일 번들 · `KICE>G2>G1` 확률적 유사 기출 2문제 + 참고 부위 명시 · 1-Champion · 블라인드 다자 리그 + 인간 1:1 Active Arena(8~12회) & 3축 차등 채점 & 4대 가시성 Diff**)
+> **최종 업데이트:** 2026-12-13 02:33 (**무손실 단일 문항 모듈 `stage_b/canonical_item.py` 전면 적용 · 치명 버그 6건 수정(`kice-2028-draft-06` 표 증발·도너 `stimuli` 누락·`[:2000]` 절단·내부 `hydrogen-low` Critic 일원화) · Tier 1~3(`The Core / Selective Variation / Occasional Variation / Occasional Example Pools`) 전 파일 동기화 · `pytest tests -q` 19/19 PASS · MOO V2 개혁안([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)) & 287문항 이미지 대조 전수조사 계획 확정**)
 
 ---
 
-## 0. 다음 독립 세션 / Gemini Web 즉시 착수 가이드 (2026-12-12 최신 상태)
+## 0. 다음 독립 세션 / Gemini Web 즉시 착수 가이드 (2026-12-13 최신 상태)
+
+### 0.0 이번 세션 완료 내역 & 다음 독립 세션 우선 착수 TODO
+1. **완료된 코드/데이터 수정 (`pytest tests -q` 19/19 PASS, `--dry-run` 검증 완료):**
+   - **단일 무손실 문항 직렬화 모듈 신설 (`stage_b/canonical_item.py`)**: 쓸모없는 DB/파일 메타(`META_DROP_KEYS`)는 항상 제외하고, `include_answer=False` 및 `exclude_fields=(...)`로 용도별 마스킹하되 **의미 있는 모든 문항 본문(`stem`, `stimuli`/`stimulus_blocks`의 `text`·표 `rows`·대화 `lines`, `figure_description`/`figure_specs`, `bogi`, `choices`, 미등록 키 `extra_fields`)을 100% 무손실 보존**.
+   - **참조처 일괄 연결 & 누락 버그 6건 수정**:
+     - `experiments/moo_eval.py`: `normalize_item_for_blind_judge`를 `to_blind_dict`로 교체(`kice-2028-draft-06` 표 2개 증발 해결, `stim_blocks: 1 → 3`).
+     - `experiments/moo_runner.py`: `_compact_donor_card`/`_extract_donors_snippet`을 `to_donor_dict`로 교체(도너 `stimuli` 100% 복구 + `[:240]`/`[:1050]`/`[:2400]` JSON 중간 절단 제거), 기본 `critic_provider="gemini_web"`로 전환해 내부 `BareLM(hydrogen-low)` `algo_critic` 오판 경로 제거.
+     - `experiments/web_eval_bridge.py`: `audit_guards_5.md`의 `[:2000]` 절단 제거 → 무절단 주입 복구.
+     - `stage_b/verify_draft.py`: `_flatten_question_json`을 `to_plain_text`로 교체(dict 키 오염 제거).
+     - `stage_a/stage_a_packager.py`: `render_b2_core_propositions`에 누락됐던 Tier 2 `visual_tasks`, Tier 3 `propositions`/`visual_tasks` 복구.
+     - `tests/test_canonical_item.py`: 287문항 전수 무손실 테스트 + `kice-2028-draft-06` 기호 보존 + catch-all 테스트 4건 추가.
+   - **Tier 1~3 용어·모드·설명 전수 동기화**: `standards_tiered_31_llm_refined.json`, `_review.md`, `compile_tiered.py`, `prompts/semantic_distill_v1.md`, `stage_a_packager.py`, `stage_a/runs/*/context_slices/*.md`(18개), `handoff.md` 전체를 `The Core` / `Selective Variation` / `Occasional Variation(occasional_variation)` / `Occasional Example Pools(occasional_example_pool)`로 통일.
+2. **다음 독립 세션 즉시 착수 TODO (우선순위 순):**
+   - **TODO 1 — 287문항 DB ↔ 원본 이미지(`01_datasets/` 605장) 오염 전수조사 실행**:
+     - 1단계(코드 정밀 진단 1분): `question_image`/`figure_refs` 파일 실존 여부 + 발문/`<보기>` 기호의 Dangling Symbol 검사(`NFKC` 정규화) → 의심군 추출.
+     - 2단계(멀티모달 대조): 15~20문항 × 15배치로 원본 PNG 이미지 ↔ `question_json` 대조(수치·첨자·표 셀 밀림·그림 묘사 오류 탐지).
+     - 3단계: `data_integrity_audit_287.json` 기록 및 정화/플래그(`anchor_eligible=false`).
+   - **TODO 2 — MOO V2 Reform (`SPEC-algo-v33`) 구현 및 Gen 2 1회 실행**:
+     - 상세 확정 방향은 [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md) 참조 (`moo_results_v2.jsonl` 분리, 2부류 목적함수 $J_{\text{semantic}}$ + $J_{\text{efficiency}}$, 하이브리드 2단계 Eval, `SP_11` `agy Neon low` + 1-Shot 원칙, `KICE/G2/G1` 가중합 도너 샘플러, 시드 과적합 방어 2안 중 택1).
 
 ### 0.1 현재 아키텍처 및 검증 완료 상태
 1. **Old vs New 데이터 정합성 전수 감사 완료:**
@@ -34,10 +53,10 @@
    - **원본 백업(Read-Only 유지):** `Archive/standards_enriched_backup_20261212.json` (원본 `02_curriculum/standards/standards_enriched.json` SHA-256 100% 일치).
    - **최종 정제 산출물:** [`standards_distill/standards_tiered_31_llm_refined.json`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined.json) (`543,729 → 139,062자`, **`74.42%↓`**, 단원당 평균 `4,485.9자`, Hard Gate `31/31 PASS`, LLM 5축 평가 `31/31 PASS`) 및 육안 검수본 [`standards_tiered_31_llm_refined_review.md`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined_review.md) (`3,582줄`).
    - **Tier 1~3 통일 멘트 & 안 1 확정 (`compile_tiered.py` + `prompts/semantic_distill_v1.md`):**
-     - `Tier 1 (4~5종)`: `필수 반영 — 4~5종 교과서 공통 핵심으로, 본문과 문항의 뼈대로 반드시 사용한다.`
-     - `Tier 2 (3종)`: `선택 보강 — 3종 교과서 채택 항목으로, 변별 문항이나 보조 설명이 필요할 때 선택적으로 활용한다.`
-     - `Tier 3 (mode="example_pool", 4건)`: `10통과1-01-03`, `10통과1-01-04`, `10통과2-03-02`, `10통과2-03-04` (`len(t1) < 5 or (len(t1) <= 12 and len(t3) >= 2.0 * len(t1))`) — `선택 예시 사례 풀 — 교과서마다 다른 예시를 쓰는 단원이므로, 1~2개만 골라 원리 설명 예시로 활용한다(전체 암기·단독 출제 금지).`
-     - `Tier 3 (mode="avoid", 27건)`: `출제·서술 회피 — 1~2종 교과서 지엽 항목으로, 단독 출제하거나 핵심 개념처럼 다루지 않는다.`
+     - `Tier 1 — The Core (4~5종)`: `The Core (필수 핵심) — 4~5종 교과서 공통 핵심으로, 본문과 문항의 중심 뼈대로 반드시 사용한다.`
+     - `Tier 2 — Selective Variation (3종)`: `Selective Variation (선택 변주) — 3종 교과서 채택 항목으로, 변별력 강화나 보조 변주가 필요할 때 선택적으로 활용한다.`
+     - `Tier 3 — Occasional Example Pools (mode="occasional_example_pool", 4건)`: `10통과1-01-03`, `10통과1-01-04`, `10통과2-03-02`, `10통과2-03-04` (`len(t1) < 5 or (len(t1) <= 12 and len(t3) >= 2.0 * len(t1))`) — `Occasional Example Pools (가끔의 예시 풀) — 교과서마다 다른 예시를 쓰는 단원이므로, 가끔의 변주나 원리 설명 예시로 1~2개만 골라 활용한다(전체 암기·단독 출제 금지).`
+     - `Tier 3 — Occasional Variation (mode="occasional_variation", 27건)`: `Occasional Variation (가끔의 변주) — 1~2종 교과서에 나온 항목으로, 가끔의 변주로 사용할 수 있지만 단독 출제하거나 핵심 개념처럼 다루지 않는다.`
    - **파이프라인 연결 & 테스트 통과 (`pytest` 15/15 PASS):**
      - `stage_a/stage_a_packager.py`: 기본 소스를 `standards_tiered_31_llm_refined.json`으로 전환(`--standards-source tiered|enriched` 지원), Tier 1~3 슬라이스 및 `avoid` 회피 용어·`target_curriculum_keywords` 주입.
      - `stage_b/verify_draft.py` · `experiments/moo_eval.py`: Tiered JSON `keywords` 우선 파싱 및 `--generator-safe` 리포트 `matched_keywords` 금지어 누출 차단.

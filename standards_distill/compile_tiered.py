@@ -224,14 +224,14 @@ def compile_standard(s: dict[str, Any]) -> dict[str, Any]:
     is_case_diverse = len(t1_concepts) < 5 or (
         len(t1_concepts) <= 12 and len(t3_concepts) >= 2.0 * max(1, len(t1_concepts))
     )
-    t3_mode = "example_pool" if is_case_diverse else "avoid"
+    t3_mode = "occasional_example_pool" if is_case_diverse else "occasional_variation"
     if is_case_diverse:
-        t3_role = "선택 예시 사례 풀 — 교과서마다 다른 예시를 쓰는 단원이므로, 1~2개만 골라 원리 설명 예시로 활용한다(전체 암기·단독 출제 금지)."
+        t3_role = "Occasional Example Pools (가끔의 예시 풀) — 교과서마다 다른 예시를 쓰는 단원이므로, 가끔의 변주나 원리 설명 예시로 1~2개만 골라 활용한다(전체 암기·단독 출제 금지)."
     else:
-        t3_role = "출제·서술 회피 — 1~2종 교과서 지엽 항목으로, 단독 출제하거나 핵심 개념처럼 다루지 않는다."
+        t3_role = "Occasional Variation (가끔의 변주) — 1~2종 교과서에 나온 항목으로, 가끔의 변주로 사용할 수 있지만 단독 출제하거나 핵심 개념처럼 다루지 않는다."
 
     tier1: dict[str, Any] = {
-        "role": "필수 반영 — 4~5종 교과서 공통 핵심으로, 본문과 문항의 뼈대로 반드시 사용한다.",
+        "role": "The Core (필수 핵심) — 4~5종 교과서 공통 핵심으로, 본문과 문항의 중심 뼈대로 반드시 사용한다.",
         "propositions": t1_props,
         "concepts": t1_concepts,
         "visual_tasks": t1_vis,
@@ -240,7 +240,7 @@ def compile_standard(s: dict[str, Any]) -> dict[str, Any]:
         tier1["cautions"] = t1_cautions
 
     tier2: dict[str, Any] = {
-        "role": "선택 보강 — 3종 교과서 채택 항목으로, 변별 문항이나 보조 설명이 필요할 때 선택적으로 활용한다.",
+        "role": "Selective Variation (선택 변주) — 3종 교과서 채택 항목으로, 변별력 강화나 보조 변주가 필요할 때 선택적으로 활용한다.",
         "propositions": t2_props,
         "concepts": t2_concepts,
         "visual_tasks": t2_vis,

@@ -19,12 +19,12 @@
    - `"교과서가 ~ 초과 서술하고 있으나"`, `"본 성취기준은 ~"`, `"특정 출판사/일부 교과서"` 같은 메타 서술은 자연스러운 직접 지시문(`"~금지, ~수준까지만"`)으로 재작성하고, 비문·미완결 어미(`"~하는 데"`, `"~라는 로"`)를 남기지 마라.
 5. **안전 제약 보존 및 티어별 밀도 강약 조절:**
    - `concepts`나 `cautions` 내부에 포함된 **출제 금지·범위 제한 조건**(예: `Q1·Q2·W 공식 대신 일반 에너지 효율(% = 생산/공급 × 100) 범위로만 평가`)은 티어와 무관하게 절대 생략하지 마라.
-   - `tier1_core_4to5`, `tier2_sub_3`, `tier3_fringe_1to2_avoid`의 `role` 문자열과 `tier3_fringe_1to2_avoid.mode`(`"avoid"` | `"example_pool"`)는 입력값 그대로 원문 유지하라.
+   - `tier1_core_4to5`, `tier2_sub_3`, `tier3_fringe_1to2_avoid`의 `role` 문자열과 `tier3_fringe_1to2_avoid.mode`(`"occasional_variation"` | `"occasional_example_pool"`)는 입력값 그대로 원문 유지하라.
    - `tier1_core_4to5`: 핵심 인과·조건·수치가 또렷하게 살아 있는 정밀 단문 (`concepts`는 `용어[df/5]: 3~6단어 핵심 역할`).
    - `tier2_sub_3`: `용어[3/5]: 2~4단어 핵심 역할`.
    - `tier3_fringe_1to2_avoid`:
-     - `mode`가 `"avoid"`(`"출제·서술 회피"`)이면 `용어[df/5]: 2~3단어 핵심 키워드`로 초압축해 `tier3` 비중을 최소화하라.
-     - `mode`가 `"example_pool"`(`"선택 예시 사례 풀"`, 측정 표준·디지털 변환·빅데이터·SSI 등)이면 `용어[df/5]: 2~4단어 사례 맥락`으로 간결하되 선택 기준이 드러나게 유지하라.
+     - `mode`가 `"occasional_variation"`(`"Occasional Variation (가끔의 변주)"`)이면 `용어[df/5]: 2~3단어 핵심 키워드`로 초압축해 `tier3` 비중을 최소화하라.
+     - `mode`가 `"occasional_example_pool"`(`"Occasional Example Pools (가끔의 예시 풀)"`, 측정 표준·디지털 변환·빅데이터·SSI 등)이면 `용어[df/5]: 2~4단어 사례 맥락`으로 간결하되 선택 기준이 드러나게 유지하라.
    - `design_rules`: 각 규칙을 `[태그] 핵심 1구절`로 50% 이상 압축.
    - `quant_ceiling`: 핵심 수치·허용 연산만 남기고 서술 군더더기 제거.
 6. **목표 길이 예산 (`f7` Context Rot 방어):**

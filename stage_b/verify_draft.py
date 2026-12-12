@@ -94,16 +94,9 @@ def _flatten_question_json(qj: Any) -> str:
         return qj
     if not isinstance(qj, dict):
         return ""
-    parts: list[str] = []
-    for key in ("stem", "stimuli", "bogi", "choices", "figure_description"):
-        val = qj.get(key)
-        if isinstance(val, str):
-            parts.append(val)
-        elif isinstance(val, list):
-            parts.extend(str(x) for x in val)
-        elif isinstance(val, dict):
-            parts.append(json.dumps(val, ensure_ascii=False))
-    return " ".join(parts)
+    from stage_b.canonical_item import to_plain_text
+
+    return to_plain_text(qj)
 
 
 def find_forbidden_tag_keys(obj: Any, path: str = "$") -> list[str]:

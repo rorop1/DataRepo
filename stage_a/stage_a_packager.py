@@ -380,8 +380,8 @@ class StageAPackagerV3:
                 t1 = s["tier1_core_4to5"]
                 t2 = s["tier2_sub_3"]
                 t3 = s["tier3_fringe_1to2_avoid"]
-                t3_mode = t3.get("mode", "avoid")
-                t3_tag = "선택 예시 사례 풀" if t3_mode == "example_pool" else "출제·서술 회피"
+                t3_mode = t3.get("mode", "occasional_variation")
+                t3_tag = "Occasional Example Pools (가끔의 예시 풀)" if t3_mode in ("example_pool", "occasional_example_pool") else "Occasional Variation (가끔의 변주)"
                 lines = [
                     f"# [{s['id']}] {s.get('domain', '')} ({role_label})",
                     f"- 성취기준: {s.get('standard', '')}",
@@ -391,13 +391,13 @@ class StageAPackagerV3:
                     "## 설계 원칙",
                     *[f"- {r}" for r in s.get("design_rules", [])],
                     "",
-                    f"## Tier 1 — 필수 반영 (4~5/5)",
+                    f"## Tier 1 — The Core (4~5/5)",
                     f"> {t1.get('role', '')}",
                     *[f"- [명제] {p}" for p in t1.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t1.get("concepts", [])],
                     *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t1.get("visual_tasks", []), target_sp)],
                     "",
-                    f"## Tier 2 — 선택 보강 (3/5)",
+                    f"## Tier 2 — Selective Variation (3/5)",
                     f"> {t2.get('role', '')}",
                     *[f"- [명제] {p}" for p in t2.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t2.get("concepts", [])],
@@ -460,8 +460,8 @@ class StageAPackagerV3:
                 t1 = s["tier1_core_4to5"]
                 t2 = s["tier2_sub_3"]
                 t3 = s["tier3_fringe_1to2_avoid"]
-                t3_mode = t3.get("mode", "avoid")
-                t3_tag = "선택 예시 사례 풀" if t3_mode == "example_pool" else "출제·서술 회피"
+                t3_mode = t3.get("mode", "occasional_variation")
+                t3_tag = "Occasional Example Pools (가끔의 예시 풀)" if t3_mode in ("example_pool", "occasional_example_pool") else "Occasional Variation (가끔의 변주)"
                 lines = [
                     f"# [{s['id']}] {s.get('domain', '')} ({role}) — Tiered 스펙",
                     f"- 성취기준: {s.get('standard', '')}",
@@ -469,18 +469,21 @@ class StageAPackagerV3:
                     f"- 정량상한: {s.get('quant_ceiling', '')}",
                     "## 설계 원칙",
                     *[f"- {r}" for r in s.get("design_rules", [])],
-                    "## Tier 1 — 필수 반영 (4~5/5)",
+                    "## Tier 1 — The Core (4~5/5)",
                     f"> {t1.get('role', '')}",
                     *[f"- {p}" for p in t1.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t1.get("concepts", [])],
                     *[f"- [시각] {v}" for v in t1.get("visual_tasks", [])],
-                    "## Tier 2 — 선택 보강 (3/5)",
+                    "## Tier 2 — Selective Variation (3/5)",
                     f"> {t2.get('role', '')}",
                     *[f"- {p}" for p in t2.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t2.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in t2.get("visual_tasks", [])],
                     f"## Tier 3 — {t3_tag} (1~2/5, mode={t3_mode})",
                     f"> {t3.get('role', '')}",
+                    *[f"- {p}" for p in t3.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t3.get("concepts", [])],
+                    *[f"- [시각] {v}" for v in t3.get("visual_tasks", [])],
                     "",
                 ]
                 blocks.append("\n".join(lines))
@@ -511,7 +514,7 @@ class StageAPackagerV3:
                 t1 = s["tier1_core_4to5"]
                 t2 = s["tier2_sub_3"]
                 t3 = s["tier3_fringe_1to2_avoid"]
-                t3_mode = t3.get("mode", "avoid")
+                t3_mode = t3.get("mode", "occasional_variation")
                 all_cautions = (
                     [f"[T1주의] {c}" for c in t1.get("cautions", [])]
                     + [f"[T2주의] {c}" for c in t2.get("cautions", [])]
@@ -527,9 +530,9 @@ class StageAPackagerV3:
                     lines.extend([f"- {c}" for c in all_cautions])
                 lines.append(f"## Tier 3 유형 경계 (mode={t3_mode})")
                 lines.append(f"- {t3.get('role', '')}")
-                if t3_mode == "avoid" and t3.get("concepts"):
+                if t3_mode in ("avoid", "occasional_variation") and t3.get("concepts"):
                     t3_terms = [c.split("[", 1)[0].strip() for c in t3["concepts"]]
-                    lines.append(f"- [회피 대상 용어] {', '.join(t3_terms)}")
+                    lines.append(f"- [가끔의 변주 — 단독 출제·핵심화 금지 용어] {', '.join(t3_terms)}")
                 lines.append("")
                 blocks.append("\n".join(lines))
                 continue

@@ -97,7 +97,7 @@ def _render_blind_solve_batch(
         run_dir = data_root / "stage_a" / "runs" / cell_id
         aud_ctx = _load_json(run_dir / "auditor_context.json")
         ag_path = run_dir / "context_slices" / "audit_guards_5.md"
-        ag_text = ag_path.read_text(encoding="utf-8")[:2000] if ag_path.exists() else ""
+        ag_text = ag_path.read_text(encoding="utf-8") if ag_path.exists() else ""
         blind_input = _load_json(runs_dir / cid / cell_id / "b2_blind_input.json")
 
         blocks.extend(

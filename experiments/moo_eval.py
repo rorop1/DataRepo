@@ -106,32 +106,13 @@ def strip_key_from_draft(draft: dict[str, Any]) -> dict[str, Any]:
 def normalize_item_for_blind_judge(item: dict[str, Any], is_db_question: bool = False) -> dict[str, Any]:
     """Normalize either a generated B2 draft or a real DB question_json into an identical blind schema.
 
-    Prevents format-leakage (e.g. stimulus_blocks vs stimuli, question_image, exam_id) so the
-    pairwise judge cannot tell which item is real KICE/G2 vs AI-generated.
+    Delegates to the Single-Source-of-Truth lossless serializer (`stage_b.canonical_item.to_blind_dict`)
+    so no stimulus block (text, table rows, dialogue lines, or extra fields) can ever be silently dropped.
     """
-    if is_db_question:
-        stim_raw = item.get("stimuli") or []
-        stimulus: list[str] = []
-        for s in stim_raw:
-            if isinstance(s, dict):
-                txt = str(s.get("text") or "").strip()
-                if txt:
-                    stimulus.append(txt)
-            elif isinstance(s, str) and s.strip():
-                stimulus.append(s.strip())
-        fig_desc = item.get("figure_description")
-        figure_specs = [str(fig_desc).strip()] if isinstance(fig_desc, str) and fig_desc.strip() else []
-    else:
-        stimulus = [str(x).strip() for x in (item.get("stimulus_blocks") or []) if str(x).strip()]
-        figure_specs = [str(x).strip() for x in (item.get("figure_specs") or []) if str(x).strip()]
+    from stage_b.canonical_item import to_blind_dict
 
-    return {
-        "stimulus": stimulus,
-        "figure_specs": figure_specs,
-        "stem": str(item.get("stem") or "").strip(),
-        "bogi": [str(x).strip() for x in (item.get("bogi") or []) if str(x).strip()],
-        "choices": [str(x).strip() for x in (item.get("choices") or []) if str(x).strip()],
-    }
+    _ = is_db_question
+    return to_blind_dict(item)
 
 
 def load_kice_benchmark_item(

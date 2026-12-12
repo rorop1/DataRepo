@@ -201,18 +201,10 @@ def _sanitize_donor_obj(obj: Any) -> Any:
 
 
 def _compact_donor_card(card: dict[str, Any]) -> dict[str, Any]:
-    """Extract only high-signal pedagogical fields from a donor card to prevent Context Rot."""
-    q = card.get("question_json") if isinstance(card.get("question_json"), dict) else {}
-    out: dict[str, Any] = {
-        "tier": card.get("source_tier", "unknown"),
-        "stem": str(q.get("stem") or "")[:240],
-        "bogi": [str(x)[:140] for x in (q.get("bogi") or [])[:3]],
-        "choices": [str(x)[:60] for x in (q.get("choices") or [])[:5]],
-    }
-    fig = str(q.get("figure_description") or "").strip()
-    if fig:
-        out["figure"] = fig[:300]
-    return out
+    """Losslessly extract ALL canonical donor content (full stimuli/tables/dialogues/figures)."""
+    from stage_b.canonical_item import to_donor_dict
+
+    return to_donor_dict(card)
 
 
 def _extract_donors_snippet(gen_ctx: dict[str, Any], donor_policy: str) -> str:
@@ -235,7 +227,7 @@ def _extract_donors_snippet(gen_ctx: dict[str, Any], donor_policy: str) -> str:
                 c = _compact_donor_card(content_cards[0])
                 c["donor_role"] = "CONTENT_DONOR (교과 소재만 참고, 구조 틀은 목표 CA 준수)"
                 picked.append(c)
-            return json.dumps(picked, ensure_ascii=False, indent=2)[:1050]
+            return json.dumps(picked, ensure_ascii=False, indent=2)
 
         picked = []
         for sc in struct_cards[:2]:
@@ -246,7 +238,7 @@ def _extract_donors_snippet(gen_ctx: dict[str, Any], donor_policy: str) -> str:
             c = _compact_donor_card(cc)
             c["donor_role"] = "CONTENT_DONOR (교과 소재 참고용 — 개체 매칭 형식은 모방 금지)"
             picked.append(c)
-        return json.dumps(picked, ensure_ascii=False, indent=2)[:2400]
+        return json.dumps(picked, ensure_ascii=False, indent=2)
 
     cards: list[dict[str, Any]] = []
     for key in ("structure_donors", "content_donors", "bridge_donors", "reference_neighbors", "anchor_item"):
@@ -256,9 +248,8 @@ def _extract_donors_snippet(gen_ctx: dict[str, Any], donor_policy: str) -> str:
         elif isinstance(val, dict):
             cards.append(val)
     limit = 1 if donor_policy == "contrastive_1" else 3
-    cap = 950 if donor_policy == "contrastive_1" else 2200
     selected = [_compact_donor_card(c) for c in cards[:limit]]
-    return json.dumps(selected, ensure_ascii=False, indent=2)[:cap]
+    return json.dumps(selected, ensure_ascii=False, indent=2)
 
 
 def _extract_guard_snippet(run_dir: Path, guard_policy: str) -> str:
@@ -735,11 +726,12 @@ def run_single_trial(
             p_sample = _prompt_branch_b1(header, donors, guard)
         else:
             p_sample = _prompt_b1(header, donors, guard)
-        bench_id, _ = load_kice_benchmark_item(gen_ctx, aud_ctx, data_root=DATA_ROOT)
+        bench_id, bench_blind = load_kice_benchmark_item(gen_ctx, aud_ctx, data_root=DATA_ROOT)
+        critic_provider = str(cfg.get("critic_provider") or "gemini_web")
         log_progress(
             f"[DRY-RUN] {cid} x {cell_id}: topology={topo} guard={cfg['guard_policy']} "
-            f"donor={cfg['donor_policy']} critic={cfg['critic_mode']} max_rev={cfg.get('max_revisions', 1)} "
-            f"prompt_chars={len(p_sample)} kice_anchor={bench_id}"
+            f"donor={cfg['donor_policy']} critic={cfg['critic_mode']}({critic_provider}) max_rev={cfg.get('max_revisions', 1)} "
+            f"prompt_chars={len(p_sample)} kice_anchor={bench_id}(stim_blocks={len(bench_blind.get('stimulus') or [])})"
         )
         return None
 
@@ -809,13 +801,17 @@ def run_single_trial(
     else:
         b2 = _load_json(b2_path)
 
-    # Step 2: Algorithm Critic (+ optional 1 revision if max_revisions > 0)
+    # Step 2: Critic routing — default 'gemini_web' skips BareLM(hydrogen-low) internal critic
+    # and delegates blind critique directly to Gemini Web (neon medium) without misjudging hops.
     algo_critic_path = trial_dir / "algo_critic.json"
     blind_input_path = trial_dir / "b2_blind_input.json"
-    if not algo_critic_path.exists():
+    critic_provider = str(cfg.get("critic_provider") or "gemini_web")
+    if not blind_input_path.exists():
+        _save_json(blind_input_path, strip_key_from_draft(b2))
+
+    if critic_provider == "barelm" and not algo_critic_path.exists():
         blind_mode = cfg["critic_mode"] == "blind_solve"
-        blind_input = strip_key_from_draft(b2)
-        _save_json(blind_input_path, blind_input)
+        blind_input = _load_json(blind_input_path)
 
         payload_1 = blind_input if blind_mode else b2
         critic = _ask_json_tracked(author_lm, _prompt_critic(payload_1, aud_ctx, run_dir, blind=blind_mode), _validate_critic, usage_acc, "critic_1")
@@ -824,7 +820,9 @@ def run_single_trial(
         target_sp = str(aud_ctx.get("target_sp") or (aud_ctx.get("meta") or {}).get("resolved_target_sp") or "")
         contract = SP_STRUCTURAL_CONTRACTS.get(target_sp, {})
         expected_pat = contract.get("pat_6way")
+        target_hops = int((aud_ctx.get("meta") or {}).get("resolved_target_hops") or contract.get("target_hops") or 2)
         pat_mismatch = bool(expected_pat and critic.get("pat_6way") != expected_pat)
+        hops_shortfall = int(critic.get("hops") or 0) < target_hops
         needs_revise = (
             cfg.get("max_revisions", 1) > 0
             and (
@@ -832,6 +830,7 @@ def run_single_trial(
                 or bool(critic.get("ambiguity_flags"))
                 or bool(critic.get("semantic_guard_violations"))
                 or pat_mismatch
+                or hops_shortfall
             )
         )
         if needs_revise:
@@ -854,8 +853,6 @@ def run_single_trial(
             _save_json(usage_path, usage_acc)
 
         _save_json(algo_critic_path, critic)
-    elif not blind_input_path.exists():
-        _save_json(blind_input_path, strip_key_from_draft(b2))
 
     # Step 3~4: If Gemini Web Eval checkpoints already exist, score immediately; otherwise wait for web eval
     critic_path = trial_dir / "blind_critic.json"
