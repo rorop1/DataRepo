@@ -2,13 +2,13 @@
   "meta": {
     "schema_version": "stage_a_v3",
     "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
-    "generated_at": "2026-12-12T13:20:42",
+    "generated_at": "2026-12-12T13:36:57",
     "query": {
       "topic": "C02",
       "standard": null,
       "ca_filter": "CA_04",
       "hops_filter": null,
-      "requested_mode": "auto"
+      "requested_mode": "cross"
     },
     "resolved_block_a_row": "C02",
     "resolved_target_ca": "CA_04",

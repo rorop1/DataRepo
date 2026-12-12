@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": "stage_a_v3",
     "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
-    "generated_at": "2026-12-12T13:20:39",
+    "generated_at": "2026-12-12T13:36:54",
     "query": {
       "topic": "C13",
       "standard": null,
@@ -255,95 +255,6 @@
     ],
     "bridge_donors": []
   },
-  "profile_guidance": [
-    {
-      "standard_id": "10통과1-02-01",
-      "counts": {
-        "primary_total": 16,
-        "primary_solo": 15,
-        "primary_fused": 1,
-        "primary_kice": 2,
-        "primary_g2": 3,
-        "primary_g1": 11,
-        "primary_fused_kice": 1,
-        "primary_fused_g2": 0,
-        "primary_fused_g1": 0,
-        "secondary_total": 0,
-        "secondary_kice": 0,
-        "secondary_g2": 0,
-        "secondary_g1": 0
-      },
-      "has_kice": true,
-      "generation_headroom": {
-        "mode": "conservative",
-        "untested_angles": [
-          {
-            "angle": "스펙트럼 선의 세기(굵기·진하기) 차이를 시각적으로 제시하여 별의 대기 구성 원소 간 상대적 질량비(많고 적음)를 정성 비교하는 문항",
-            "target_cluster_id": "CA_07",
-            "rationale": "핵심 명제 4번(untested_gap)에 해당하며, 허용 깊이 내 스펙트럼 선 세기 비교와 기존 최빈 클러스터 CA_07에 부합"
-          },
-          {
-            "angle": "분광기·고전압 기체 방전관 탐구 사진과 안전 수칙(태양 직시 금지, 고전압·화상 주의) 및 햇빛·백열등·방전관 파장 기록 축을 결합한 탐구형 문항",
-            "target_cluster_id": "CA_08",
-            "rationale": "1-3 시각 자료 행위([photo|4/5], [scale_axis|2/5])가 기출에서 아직 본격화되지 않았으며 CA_08(exp_setup) 구조로 안전하게 구현 가능"
-          }
-        ],
-        "compatible_borrow_clusters": [
-          "CA_01",
-          "CA_03",
-          "CA_07",
-          "CA_08",
-          "CA_12"
-        ],
-        "incompatible_clusters": [
-          {
-            "cluster_id": "CA_14",
-            "reason": "3홉 이상의 고난도 수치 표·그래프 정량 계산(quant_calc)은 이 성취기준의 정량 상한(단순 정수비·백분율 수준)을 초과함"
-          },
-          {
-            "cluster_id": "CA_10",
-            "reason": "변인 통제 실험 설계(inquiry_control)는 분광기 관찰·스펙트럼 대조 중심인 이 성취기준의 본질과 맞지 않음"
-          }
-        ]
-      },
-      "distractor_mechanisms": [
-        {
-          "pattern": "형성 시기·장소 혼동 (빅뱅 초기 vs 별 내부)",
-          "example_summary": "우주를 구성하는 수소나 헬륨의 대부분이 빅뱅 초기가 아닌 별 내부의 핵융합 반응으로 생성되었다고 진술",
-          "evidence_ids": [
-            "kice-2028-sample-13",
-            "mock-2026-06-g2-17",
-            "kice-2028-draft-02"
-          ]
-        },
-        {
-          "pattern": "구성 원소의 유일성 과잉 단정 (~로만 구성)",
-          "example_summary": "별 S의 스펙트럼에 비교 원소 외의 추가 흡수선이 있음에도 비교 원소로만 구성되어 있다고 진술",
-          "evidence_ids": [
-            "kice-2028-sample-13",
-            "mock-2026-09-g1-04"
-          ]
-        },
-        {
-          "pattern": "스펙트럼 유형·원소 고유성 역전",
-          "example_summary": "흡수 스펙트럼을 방출 스펙트럼으로 바꾸거나, 서로 다른 원소 X와 Y의 선 위치·개수가 같다고 진술",
-          "evidence_ids": [
-            "mock-2026-03-g2-20",
-            "mock-2026-09-g1-04"
-          ]
-        },
-        {
-          "pattern": "초기 우주 온도 변화·질량비 대소 역전",
-          "example_summary": "우주 팽창에 따라 온도가 높아진다고 하거나, 헬륨 원자핵 총질량이 수소 원자핵 총질량보다 크다고 진술",
-          "evidence_ids": [
-            "mock-2026-10-g1-06",
-            "mock-2026-06-g1-09"
-          ]
-        }
-      ],
-      "blueprint_prompt_card": "[10통과1-02-01 출제 지침] 천체(별 S·성운)의 흡수·방출 스펙트럼과 비교 원소(수소·헬륨 등)의 방출 스펙트럼을 동일 파장(400~700 nm) 축에 수직 정렬해 제시하고, 필요시 우주 구성 원소 질량비 그래프(수소 약 74%, 헬륨 약 24%)나 빅뱅 이후 입자 형성 단계 도식을 결합한다. concept·data_trend 유형, 1~2홉, L0~L2 은닉(원소·광원을 ㉠·㉡으로 가려 질량비·선 위치로 역추론)을 기본으로 하되, ㄱ/ㄴ/ㄷ 선지에서는 스펙트럼 종류·은닉 원소 동정, 선 일치를 통한 포함 여부 및 추가 선 기반 '~로만 구성' 오답 함정, 빅뱅(약 3분·약 38만 년) vs 별 내부 생성 기원 구분을 균형 있게 배치한다. 파장 수치 계산이나 교과서 단독 심화 수치 암기는 배제한다."
-    }
-  ],
   "context_slices": {
     "stage_b1_inject": "context_slices/b1_scope_1to4.md",
     "stage_b2_inject": "context_slices/b2_core_propositions.md",

@@ -97,7 +97,7 @@
 ### [완료] `CA` 명칭 통일 · `SPEC.md` V3 개정 · `vector_toolkit/` · Stage A V3 패키저
 - `ca_prime_eval/` → `ca_eval/` 및 36개 활성 파일 전면 교체 완료(사전 백업: `Archive/ca_prime_backup_20261212/`).
 - `vector_toolkit/` (`vector_recipes.json`, `abc_query.py`, `vector_guide.md`): `self-test` 287/287 `CA` 재투영 일치 100%, 7종 프리셋(`ca_axis` 포함) 통과.
-- `stage_a/stage_a_packager.py` V3: `refine`/`cross`/`bridge`/`auto` 4개 케이스 검증 완료(Anti-G1 Anchor Override 및 가중 밀도 정상 작동, 1개 성취기준 기준 `b1=6,209자 / b2=1,916자 / audit=1,455자`).
+- `stage_a/stage_a_packager.py` V3: `refine`/`cross`/`bridge`/`auto` 4개 케이스 검증 완료(Anti-G1 Anchor Override 및 가중 밀도 정상 작동, 1개 성취기준 기준 `b1=6,209자 / b2=1,133자 / audit=1,455자`).
 
 ---
 

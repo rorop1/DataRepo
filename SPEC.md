@@ -15,7 +15,7 @@
      - `02_curriculum/standards/preview/*.md`(31개 총 ~39.5만 자)는 **인간 열람 전용**이며 LLM 프롬프트에 통째로 주입하지 않는다.
      - 대신 Stage A가 `standards_enriched.json`을 원천 Read-Only로 읽어 **의미 무손실 평탄화(교과서 쪽수·`linked_terms`·`aliases`·반복 키 제거, -50% 절감)**한 3종 슬라이스를 미리 생성해 타이밍별로 최소 투입한다:
        - **Stage B1 (자료 설계 — 1회 집중 투입)**: `b1_scope_1to4.md` (대상 1~2개 성취기준의 평탄화 1~4번 전문, 성취기준당 ~7,000자, `[PRIMARY]`/`[SECONDARY]` 역할 명시, 목표 `CA` 표상과 일치하는 `visual_verbs` 상단 정렬)
-       - **Stage B2 (발문·선지 — 경량 투입)**: `b2_core_propositions.md` (1번 핵심 명제 + 정량 상한 + `distractor_mechanisms`, 약 1,200자 — `ring_concepts`·`semi_verbs` 재주입 생략)
+       - **Stage B2 (발문·선지 — 경량 투입)**: `b2_core_propositions.md` (1번 핵심 명제 + 정량 상한, 약 1,000자 — `ring_concepts`·`semi_verbs` 재주입 생략)
        - **B1 Critic / Human Gate (검수기 전용)**: `audit_guards_5.md` (5번 `audit_guards` 전문, 약 1,500자 — 생성기 미주입으로 부정 프롬프팅 오염 차단)
 
 ---
@@ -30,7 +30,6 @@
 | `ca_eval/block_a_x_ca_matrix.json` | `22 × 11 = 242셀` 교차 매트릭스 (밀집 39 · 희소 65 · 공백 138 · 인접 `CA` 폴백) |
 | `vector_toolkit/vector_recipes.json` · `abc_query.py` | 7종 검증 프리셋(`default`, `block_a_axis`, `ca_axis`, `same_std_variant`, `cross_unit_structure`, `solving_only`, `stimulus_only`) 및 19D 투영 엔진 |
 | `02_curriculum/standards/standards_enriched.json` | 31개 성취기준 `generation_scope`(생성기용) / `audit_guards`(검수기용) / `core_indicators` |
-| `01_datasets/trends/outputs/standard_profiles.json` | 성취기준별 `generation_headroom`, `distractor_mechanisms`, `blueprint_prompt_card` |
 | `02_curriculum/standards/preview/*.md` | **인간 참고 전용** 상세 루브릭 프리뷰 (프롬프트 일괄 주입 금지) |
 
 ---
@@ -54,7 +53,7 @@
   3. **가중 유효 밀도 (`Weighted Density`)**: 레시피 추천 순위는 단순 문항 수 대신 `3×KICE + 2×G2 + 1×G1`으로 계산해 `g1` 단순 개념 열(`CA_02/05/06/09`)의 과대 추천을 차단한다.
   4. **`g1` 단독 셀 자동 `cross` 우회**: 셀에 `g1`만 있거나 `CA_09`처럼 `KICE=0`인 열이 걸리면 타 단원 `KICE`/`G2` Structure Donor를 결합하는 `cross` 레시피를 자동 제안한다.
 - **타이밍·역할 분리 출력 (3종 패키지):**
-  1. **`generator_context.json` (Stage B1/B2 생성기 전용):** 선택된 도너 기출 1~3건의 원문·`v3_19d` 뼈대, `blueprint_prompt_card`, `distractor_mechanisms`, `hitl_overrides` 슬롯 (`audit_guards` 제외).
+  1. **`generator_context.json` (Stage B1/B2 생성기 전용):** 선택된 도너 기출 1~3건의 원문·`v3_19d` 뼈대, `recipe_proposals`, `hitl_overrides` 슬롯 (`audit_guards` 제외).
   2. **`auditor_context.json` (Critic / Human Gate 전용):** 목표 `CA` 중심 벡터, 최근접 기존 기출 Top-5 거리 기준선(골디락스 밴드 검증용), `audit_guards` 메타.
   3. **`context_slices/` (타이밍별 성취기준 슬라이스):** `b1_scope_1to4.md`(B1 전용 1~4번 평탄화 전문), `b2_core_propositions.md`(B2 전용 핵심 명제·정량상한), `audit_guards_5.md`(Critic/Gate 전용 5번 경계).
   4. **`human_brief.md` (1페이지 선택형 브리프):** 셀 현황 + Anti-G1 진단 + **자동 추천 레시피 카드 2~3안**(밀집 변형 / 공백 교배 / 경계 융합)을 제시해 인간이 빠르게 선택·수정.
@@ -68,7 +67,7 @@
 - **HITL #2:** 인간이 사전 검수 텔레메트리와 함께 자료의 과학적·수학적 일관성을 확인·확정한다.
 
 ### Step 3. Stage B2 — 발문·선지 생성 & 골디락스 유사도 검증
-- 확정된 B1 자료와 `standard_profiles.json`의 `distractor_mechanisms`를 참조해 발문·선지(ㄱ·ㄴ·ㄷ 포함)·해설을 작성한다.
+- 확정된 B1 자료와 `b2_core_propositions.md`(핵심 명제·정량 상한)를 참조해 발문·선지(ㄱ·ㄴ·ㄷ 포함)·해설을 작성한다.
 - **핵심 기준 & 정량 텔레메트리:**
   1. **구조 충실도 (`ca_axis`):** 목표 `CA` 중심 또는 Structure Donor 대비 코사인 유사도 **`>= 0.85`** 유지 (목표 추론 홉·표상 뼈대 이탈 방지).
   2. **신규성 골디락스 밴드 (`default 40:30:30`):** 기존 287기출(+ `generated_pool`) 중 최근접 문항과의 유사도가 **`0.50 ~ 0.82`** 범위에 안착하도록 점검(`> 0.88` 과유사/복사 경고, `< 0.35` 단원·유형 이탈 경고).

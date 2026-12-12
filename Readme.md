@@ -14,7 +14,7 @@
 [Stage B1: 자료]     b1_scope_1to4.md(평탄화 1~4번) 1회 투입 → 자료 단독 생성 → CA 재투영 + audit_guards_5.md 사전 검수
       │
       ▼  ◀── HITL #2: 텔레메트리 + 수치·논리 일관성 검증·확정
-[Stage B2: 발문·선지] b2_core_propositions.md(경량) + 오답 메커니즘 → 발문·선지 생성 + 골디락스 유사도 밴드 검증
+[Stage B2: 발문·선지] b2_core_propositions.md(경량) → 발문·선지 생성 + 골디락스 유사도 밴드 검증
       │
       ▼
 [Human Gate]         벡터 텔레메트리 카드 + 블라인드 4기준 검수 → 승인 문항 generated_pool/ 환류
@@ -44,5 +44,4 @@
 
 ### 원천 자산 (Read-Only)
 - [`02_curriculum/standards/standards_enriched.json`](file:///C:/Data/02_curriculum/standards/standards_enriched.json): 31개 성취기준 `generation_scope` / `audit_guards` / `core_propositions` / `ring_concepts`
-- [`01_datasets/trends/outputs/standard_profiles.json`](file:///C:/Data/01_datasets/trends/outputs/standard_profiles.json): 31개 성취기준 출제경향성 프로파일
 - [`01_datasets/vectors/v3/unified_v3_287.db`](file:///C:/Data/01_datasets/vectors/v3/unified_v3_287.db): 287문항 `v3_839d` 통합 SQLite DB

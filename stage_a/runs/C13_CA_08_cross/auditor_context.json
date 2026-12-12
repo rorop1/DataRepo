@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": "stage_a_v3",
     "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
-    "generated_at": "2026-12-12T13:20:40",
+    "generated_at": "2026-12-12T13:36:55",
     "query": {
       "topic": "C13",
       "standard": null,

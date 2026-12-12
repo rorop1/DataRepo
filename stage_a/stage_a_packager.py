@@ -12,7 +12,7 @@ Features:
       - generator_context.json (Stage B1/B2 Generator only; zero audit_guards)
       - auditor_context.json   (B1 Critic / Human Gate; CA centroid + Goldilocks baseline + guards)
       - context_slices/b1_scope_1to4.md        (Lossless flattened 1~4 for B1)
-      - context_slices/b2_core_propositions.md (Core propositions + quant + distractors for B2)
+      - context_slices/b2_core_propositions.md (Core propositions + quant ceiling for B2)
       - context_slices/audit_guards_5.md       (Section 5 guards for Critic/Gate)
       - human_brief.md                         (1-page HITL #1 brief with 2-3 Recipe Cards)
 
@@ -40,7 +40,6 @@ if str(DATA_ROOT) not in sys.path:
 from vector_toolkit.abc_query import VectorToolkit, dot  # noqa: E402
 
 STANDARDS_ENRICHED_PATH = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
-STANDARD_PROFILES_PATH = DATA_ROOT / "01_datasets" / "trends" / "outputs" / "standard_profiles.json"
 V3_DB_PATH = DATA_ROOT / "01_datasets" / "vectors" / "v3" / "unified_v3_287.db"
 
 TIER_BOOST: dict[str, float] = {"kice": 1.20, "g2": 1.08, "g1": 0.95}
@@ -109,11 +108,6 @@ class StageAPackagerV3:
         se_list = json.loads(STANDARDS_ENRICHED_PATH.read_text(encoding="utf-8"))
         self.standards_by_id: dict[str, dict[str, Any]] = {
             normalize_std_id(entry["id"]): entry for entry in se_list
-        }
-
-        sp_doc = json.loads(STANDARD_PROFILES_PATH.read_text(encoding="utf-8"))
-        self.profiles_by_id: dict[str, dict[str, Any]] = {
-            normalize_std_id(entry["standard_id"]): entry for entry in sp_doc["profiles"]
         }
 
         self.db_items: dict[str, dict[str, Any]] = self._load_db_questions()
@@ -378,7 +372,6 @@ class StageAPackagerV3:
         ordered = [(primary_std, "PRIMARY")] + [(s, "SECONDARY") for s in secondary_stds if s != primary_std]
         for sid, role in ordered:
             s = self.standards_by_id.get(sid)
-            sp = self.profiles_by_id.get(sid)
             if not s:
                 continue
             props = [
@@ -391,20 +384,8 @@ class StageAPackagerV3:
                 f"- 정량상한: {s.get('generation_scope', {}).get('quant_ceiling', '')}",
                 "## 핵심 명제",
                 *[f"- {p}" for p in props],
+                "",
             ]
-            if sp:
-                dm = sp.get("qualitative", {}).get("distractor_mechanisms")
-                if dm:
-                    lines.append("## 오답 메커니즘 (`standard_profiles.json`)")
-                    if isinstance(dm, list):
-                        for item in dm:
-                            lines.append(f"- {json.dumps(item, ensure_ascii=False) if isinstance(item, dict) else item}")
-                    elif isinstance(dm, dict):
-                        for k, v in dm.items():
-                            lines.append(f"- {k}: {json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v}")
-                    else:
-                        lines.append(f"- {dm}")
-            lines.append("")
             blocks.append("\n".join(lines))
         return "\n".join(blocks).strip() + "\n"
 
@@ -634,23 +615,6 @@ class StageAPackagerV3:
 
         recipe_cards = self._build_recipe_cards(row_id, primary_std, target_ca)
 
-        # Profile guidance (Generator-safe)
-        profile_guidance = []
-        for sid in all_target_stds:
-            sp = self.profiles_by_id.get(sid)
-            if sp:
-                qual = sp.get("qualitative", {})
-                profile_guidance.append(
-                    {
-                        "standard_id": sid,
-                        "counts": sp.get("counts"),
-                        "has_kice": sp.get("has_kice"),
-                        "generation_headroom": qual.get("generation_headroom"),
-                        "distractor_mechanisms": qual.get("distractor_mechanisms"),
-                        "blueprint_prompt_card": sp.get("blueprint_prompt_card"),
-                    }
-                )
-
         suggested_base = (
             donors["structure_donors"][0]["id"]
             if donors["structure_donors"]
@@ -692,7 +656,6 @@ class StageAPackagerV3:
             "meta": meta,
             "anti_g1_diagnostics": anti_g1_diag,
             "donors": donors,
-            "profile_guidance": profile_guidance,
             "context_slices": {
                 "stage_b1_inject": "context_slices/b1_scope_1to4.md",
                 "stage_b2_inject": "context_slices/b2_core_propositions.md",
