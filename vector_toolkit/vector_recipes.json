@@ -8,9 +8,9 @@
     "vectors_db": "01_datasets/vectors/v3/unified_v3_287.db",
     "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
     "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
-    "ca_prime_clusters": "ca_prime_eval/ca_prime_final_clusters.json",
-    "ca_prime_centroids": "ca_prime_eval/ca_prime_centroids.json",
-    "matrix_json": "ca_prime_eval/block_a_x_ca_prime_matrix.json"
+    "ca_clusters": "ca_eval/ca_final_clusters.json",
+    "ca_centroids": "ca_eval/ca_centroids.json",
+    "matrix_json": "ca_eval/block_a_x_ca_matrix.json"
   },
   "slices": {
     "block_a": [0, 820],
@@ -54,7 +54,7 @@
     "c_cross_panel_link",
     "c_hidden_masking"
   ],
-  "ca_prime_projection_spec": {
+  "ca_projection_spec": {
     "source_model": "E_G4_15_sphe_K11",
     "K": 11,
     "reprojection_agreement": "287/287 (100.00%)",
@@ -82,7 +82,7 @@
       "b_core_7d_only": false,
       "purpose": "교과 내용·성취기준 행 축(C00~C21) 기준 동일 개념 기출 검색"
     },
-    "ca_prime_axis": {
+    "ca_axis": {
       "weights": [0.00, 0.235, 0.765],
       "use_ca_subweights": true,
       "b_core_7d_only": false,
@@ -123,6 +123,6 @@
   "manual_tuning_rules": [
     "블록 결합 시 원시 값이 아니라 L2 정규화 블록에 sqrt(wA), sqrt(wB), sqrt(wC)를 곱해야 코사인 유사도 에너지가 wA:wB:wC 비율을 유지함.",
     "구조·군집화 목적에서는 보조 3축(b_multi_panel, c_cross_panel_link, c_hidden_masking) 가중치를 0.06 이하로 억제하고, 필요 시 스칼라 필터로 분리.",
-    "CA' 공간(w_c=0.765)은 동일 추론 원형 내 기본 유사도가 높으므로, 복합 표상 경계 판별은 stimulus_only(핵심 7D) 유사도나 secondary_hint.margin으로 확인."
+    "CA 공간(w_c=0.765)은 동일 추론 원형 내 기본 유사도가 높으므로, 복합 표상 경계 판별은 stimulus_only(핵심 7D) 유사도나 secondary_hint.margin으로 확인."
   ]
 }

@@ -3,7 +3,7 @@
   "finalized_at": "2026-12-12",
   "source_model": "E_G4_15_sphe_K11",
   "algorithm": "spherical_kmeans (swap=True)",
-  "centroids_file": "ca_prime_centroids.json",
+  "centroids_file": "ca_centroids.json",
   "K": 11,
   "N": 287,
   "projection_spec": {

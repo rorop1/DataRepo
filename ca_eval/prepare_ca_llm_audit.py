@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Prepare 91-item Full Tier 1/2/3 LLM Audit Packets for Finalized CA' (E_G4_15_sphe_K11)
+Prepare 91-item Full Tier 1/2/3 LLM Audit Packets for Finalized CA (E_G4_15_sphe_K11)
 ======================================================================================
 - Tier 1: 20 items
 - Tier 2: 29 items
 - Tier 3: 42 items
-Total = 91 items -> 4 balanced batches (23, 23, 23, 22 items) with clean item text + CA' metadata.
+Total = 91 items -> 4 balanced batches (23, 23, 23, 22 items) with clean item text + CA metadata.
 """
 
 import json
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(r"C:\Data")
-CA_DIR = ROOT / "ca_prime_eval"
+CA_DIR = ROOT / "ca_eval"
 AUDIT_DIR = ROOT / "block_bc_audit"
 OUT_DIR = CA_DIR / "llm_audit_91"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -24,8 +24,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(AUDIT_DIR))
 from phase35_prepare_bench import extract_clean_fields, format_item_clean
 
-TIER_PATH = CA_DIR / "ca_prime_tiered_anomalies.json"
-FC_PATH = CA_DIR / "ca_prime_final_clusters.json"
+TIER_PATH = CA_DIR / "ca_tiered_anomalies.json"
+FC_PATH = CA_DIR / "ca_final_clusters.json"
 MASTER_PATH = AUDIT_DIR / "master_287_v3_19d.json"
 DB_PATH = ROOT / r"01_datasets\vectors\v3\unified_v3_287.db"
 
@@ -49,7 +49,7 @@ def main():
     for idx, item in enumerate(all_items):
         batches[idx % 4].append(item)
 
-    ca_ref_header = ["=== CA' 11개 열 축 정의 (E_G4_15_sphe_K11) ==="]
+    ca_ref_header = ["=== CA 11개 열 축 정의 (E_G4_15_sphe_K11) ==="]
     for c in range(1, 12):
         cid = f"CA_{c:02d}"
         m = cm[cid]

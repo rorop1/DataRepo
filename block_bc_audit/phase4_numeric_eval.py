@@ -6,8 +6,8 @@ Evaluates `master_287_v3_19d.json` (75 Gold + 212 Phase 4 E4_A) on:
   O2_CodeHint_Alignment  : Calibration alignment vs deterministic v3 code hints (212 vs 75 Gold)
   O3_Dist_Consistency    : Dataset-stratified JSD similarity (Gold 75 vs Phase 4 212)
   O4_V2_Migration_Fidel  : Continuity & expected decomposition fidelity vs v2_25d DB
-  O5_Cluster_Quality     : Downstream CA' clustering (E_G1_12 MOO weights) on full 287 items
-  O6_Orthogonality_A     : Orthogonality between Block A (22 rows) and CA' (10 cols)
+  O5_Cluster_Quality     : Downstream CA clustering (E_G1_12 MOO weights) on full 287 items
+  O6_Orthogonality_A     : Orthogonality between Block A (22 rows) and CA (10 cols)
   O7_Batch_Stability     : Homogeneity across 9 parallel subagent batches (subagent drift test)
 
 Outputs:
@@ -293,7 +293,7 @@ def main():
     O4 = 0.5 * float(np.mean(kappas_212)) + 0.25 * max(0.0, hops212_k) + 0.25 * concept_clean_212
 
     # =========================================================================
-    # O5 & O6: Downstream CA' Clustering Quality (287 items) & Block A Orthogonality
+    # O5 & O6: Downstream CA Clustering Quality (287 items) & Block A Orthogonality
     # =========================================================================
     e_g1_12_weights = {
         "w_b": 0.15,
@@ -536,7 +536,7 @@ def main():
         f"| `O3_Dist_Consistency` | 0.15 | **{O3:.4f}** | `mocks2022` JSD유사도 평균={js_sims[0][1]:.3f}, `kice2028` 평균={js_sims[1][1]:.3f} |",
         f"| `O4_V2_Migration_Fidelity` | 0.15 | **{O4:.4f}** | `v2` 공유시각 평균 κ={np.mean(kappas_212):.3f} (Gold75={np.mean(kappas_75):.3f}), `hops` κ={hops212_k:.3f}, `concept` 분해 정합={concept_clean_212*100:.1f}% |",
         f"| `O5_Cluster_Quality` | 0.15 | **{O5:.4f}** | 287문항 `E_G1_12` K=10: Sil={sil_cos:.3f}, Pur_C6={pur_c6:.3f}, R²={r2_anova:.3f}, Bal={bal_ent:.3f} |",
-        f"| `O6_Orthogonality_A` | 0.10 | **{O6:.4f}** | `NMI(Block A, CA')`={nmi_ba_ca:.3f} → 직교성 {O6:.3f} (Phase 3 Gold75=0.482 대비 대폭 개선) |",
+        f"| `O6_Orthogonality_A` | 0.10 | **{O6:.4f}** | `NMI(Block A, CA)`={nmi_ba_ca:.3f} → 직교성 {O6:.3f} (Phase 3 Gold75=0.482 대비 대폭 개선) |",
         f"| `O7_Batch_Stability` | 0.15 | **{O7:.4f}** | 9개 병렬 배치 동질성 검정(p≥0.05): {sum(1 for v in batch_tests.values() if v['pass_005'])}/{len(batch_tests)} 통과 |",
         "",
         "## 2. 세부 진단: 코드 힌트 캘리브레이션 (`O2`)",

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Phase 5 Anomaly Audit: Tier 1 / Tier 2 / Tier 3 Outlier Classification for Finalized CA' (E_G4_15_sphe_K11)
+Phase 5 Anomaly Audit: Tier 1 / Tier 2 / Tier 3 Outlier Classification for Finalized CA (E_G4_15_sphe_K11)
 ===========================================================================================================
 Mutually exclusive 3-tier classification across all 287 items:
   - Tier 1 (Critical):
-      * T1_NEG_SIL_CAND: sil_cand < 0.0 (geometrically closer to neighbor CA')
+      * T1_NEG_SIL_CAND: sil_cand < 0.0 (geometrically closer to neighbor CA)
       * T1_DC_HOPS2: direct_concept with hops != 1 (structural hops mismatch in CA_05)
       * T1_CATCHALL_MISMATCH: sil_cand < 0.10 AND b7_sim < 0.30 (residual catch-all absorption)
   - Tier 2 (Boundary & Canonical Conflict, excl. Tier 1):
@@ -28,11 +28,11 @@ from sklearn.metrics import silhouette_samples
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(r"C:\Data")
-OUT_DIR = ROOT / "ca_prime_eval"
+OUT_DIR = ROOT / "ca_eval"
 sys.path.insert(0, str(OUT_DIR))
-import run_moo_ca_prime as moo
+import run_moo_ca as moo
 
-FC_PATH = OUT_DIR / "ca_prime_final_clusters.json"
+FC_PATH = OUT_DIR / "ca_final_clusters.json"
 MASTER_PATH = ROOT / r"block_bc_audit\master_287_v3_19d.json"
 
 
@@ -154,18 +154,18 @@ def main():
     }
 
     out_json = {"summary": summary, "tiers": {k: tiers[k] for k in ("Tier1", "Tier2", "Tier3")}}
-    p_json = OUT_DIR / "ca_prime_tiered_anomalies.json"
+    p_json = OUT_DIR / "ca_tiered_anomalies.json"
     with open(p_json, "w", encoding="utf-8") as f:
         json.dump(out_json, f, ensure_ascii=False, indent=2)
 
     # Write Markdown report
     lines = [
-        "# CA' (`E_G4_15_sphe_K11`) 이상치 Tier 1 / 2 / 3 분류 리포트",
+        "# CA (`E_G4_15_sphe_K11`) 이상치 Tier 1 / 2 / 3 분류 리포트",
         "",
         f"- **대상**: 287문항 전체 (`CA_01~CA_11`)",
         f"- **분포**: **Tier 1 (Critical) {len(tiers['Tier1'])}건** · **Tier 2 (Boundary/Conflict) {len(tiers['Tier2'])}건** · **Tier 3 (Mild/Minority) {len(tiers['Tier3'])}건** · **Clean {len(tiers['Clean'])}건 ({len(tiers['Clean'])/N*100:.1f}%)**",
         "",
-        "## 1. 열(`CA'`)별 이상치 분포",
+        "## 1. 열(`CA`)별 이상치 분포",
         "| 열 ID | 레이블 | 총 문항 | Tier 1 | Tier 2 | Tier 3 | Clean |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
@@ -196,11 +196,11 @@ def main():
                 f"{x['pat_6way']} ({x['hops']}홉) | {bt} | `{rs}` |"
             )
 
-    p_md = OUT_DIR / "ca_prime_tiered_anomalies.md"
+    p_md = OUT_DIR / "ca_tiered_anomalies.md"
     with open(p_md, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    print("=== CA' ANOMALY TIERING SUMMARY ===")
+    print("=== CA ANOMALY TIERING SUMMARY ===")
     print("Counts:", summary["counts"])
     print("Reasons:", summary["reason_counts"])
     print("\n--- TIER 1 ITEMS ---")

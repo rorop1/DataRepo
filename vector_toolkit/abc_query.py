@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manual query, re-weighting, CA' projection, and 2-axis cell toolkit for Block A/B'/C' (v3_839d).
+"""Manual query, re-weighting, CA projection, and 2-axis cell toolkit for Block A/B'/C' (v3_839d).
 
 Reads finalized artifacts under C:\\Data strictly Read-Only.
 Zero external dependencies (Python standard library only).
@@ -73,10 +73,10 @@ class VectorToolkit:
             (self.data_root / paths["block_a_clusters"]).read_text(encoding="utf-8")
         )
         self.ca_clusters = json.loads(
-            (self.data_root / paths["ca_prime_clusters"]).read_text(encoding="utf-8")
+            (self.data_root / paths["ca_clusters"]).read_text(encoding="utf-8")
         )
         self.ca_centroids_doc = json.loads(
-            (self.data_root / paths["ca_prime_centroids"]).read_text(encoding="utf-8")
+            (self.data_root / paths["ca_centroids"]).read_text(encoding="utf-8")
         )
         self.matrix = json.loads(
             (self.data_root / paths["matrix_json"]).read_text(encoding="utf-8")
@@ -84,7 +84,7 @@ class VectorToolkit:
 
         self.b_dims: list[str] = self.recipes["block_b_dims"]
         self.c_dims: list[str] = self.recipes["block_c_dims"]
-        self.ca_sub_w: dict[str, float] = self.recipes["ca_prime_projection_spec"]["sub_weights"]
+        self.ca_sub_w: dict[str, float] = self.recipes["ca_projection_spec"]["sub_weights"]
         self.ca_centroids: dict[str, list[float]] = self.ca_centroids_doc["centroids"]
 
     def _subweighted_b(self, b_raw: list[float], use_ca_subweights: bool, b_core_7d_only: bool) -> list[float]:
@@ -134,7 +134,7 @@ class VectorToolkit:
         return l2_normalize(combined)
 
     def project_bc_to_ca_space(self, b_raw: list[float], c_raw: list[float]) -> list[float]:
-        """Project raw 8D Block B' + 11D Block C' into the frozen E_G4_15_sphe_K11 19D CA' space."""
+        """Project raw 8D Block B' + 11D Block C' into the frozen E_G4_15_sphe_K11 19D CA space."""
         wb = self.ca_sub_w["w_b"]
         wc = 1.0 - wb
         vb = self._subweighted_b(b_raw, use_ca_subweights=True, b_core_7d_only=False)
@@ -265,7 +265,7 @@ class VectorToolkit:
         best_sim, best_ca = c_scores[0]
         sec_sim, sec_ca = c_scores[1]
 
-        # Nearest existing items in the same 19D CA' space
+        # Nearest existing items in the same 19D CA space
         item_scores: list[tuple[float, str]] = []
         for oid in self.item_ids:
             it = self.items[oid]
@@ -302,14 +302,14 @@ class VectorToolkit:
         if row not in self.matrix["cells"]:
             raise KeyError(f"Unknown Block A row '{row}'. Valid: {sorted(self.matrix['cells'].keys())}")
         if col not in self.matrix["cells"][row]:
-            raise KeyError(f"Unknown CA' col '{col}'. Valid: {sorted(self.matrix['col_meta'].keys())}")
+            raise KeyError(f"Unknown CA col '{col}'. Valid: {sorted(self.matrix['col_meta'].keys())}")
 
         cell = self.matrix["cells"][row][col]
         col_meta = self.matrix["col_meta"][col]
         row_meta = self.matrix["row_meta"][row]
 
         # Lightweight rule-based composite-format reference:
-        # Same Block A row + same dominant pat_6way + holds a core b_tag characteristic of this CA' col
+        # Same Block A row + same dominant pat_6way + holds a core b_tag characteristic of this CA col
         dom_pat = col_meta["dominant_pat"]
         col_core_b = self._dominant_b_tags_for_col(col)
         primary_set = set(cell["items"])
@@ -344,7 +344,7 @@ class VectorToolkit:
         }
 
     def _dominant_b_tags_for_col(self, col: str) -> set[str]:
-        # Extract core B' tags with centroid weight >= 0.15 in this CA' column
+        # Extract core B' tags with centroid weight >= 0.15 in this CA column
         cvec = self.ca_centroids[col]
         return {self.b_dims[i] for i in range(7) if cvec[i] >= 0.15}
 
@@ -374,7 +374,7 @@ class VectorToolkit:
         }
 
     def run_self_test(self) -> dict[str, Any]:
-        # 1. Verify 287/287 CA' centroid reprojection agreement
+        # 1. Verify 287/287 CA centroid reprojection agreement
         matches = 0
         mismatches: list[str] = []
         for oid in self.item_ids:
@@ -407,7 +407,7 @@ class VectorToolkit:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Block A/B'/C' (v3_839d) manual vector query, CA' projection & cell lookup CLI"
+        description="Block A/B'/C' (v3_839d) manual vector query, CA projection & cell lookup CLI"
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -420,12 +420,12 @@ def main() -> int:
     p_sim.add_argument("--use-ca-subweights", action="store_true", help="Apply E_G4_15_sphe_K11 sub-weights to B'/C'")
     p_sim.add_argument("--b-core-only", action="store_true", help="Exclude b_multi_panel from Block B'")
     p_sim.add_argument("--same-row", action="store_true", help="Restrict to same Block A row")
-    p_sim.add_argument("--same-col", action="store_true", help="Restrict to same CA' column")
+    p_sim.add_argument("--same-col", action="store_true", help="Restrict to same CA column")
     p_sim.add_argument("--dataset", default=None, help="Filter by dataset (e.g., kice2028, mocks2022)")
     p_sim.add_argument("--top-k", type=int, default=10, help="Number of results (default 10)")
     p_sim.add_argument("--json", action="store_true", dest="as_json", help="Output raw JSON")
 
-    p_ca = sub.add_parser("assign-ca", help="Project Block B'/C' tags into frozen CA' (K=11) space")
+    p_ca = sub.add_parser("assign-ca", help="Project Block B'/C' tags into frozen CA (K=11) space")
     p_ca.add_argument("--pat", required=True, help="6-way pattern (e.g., quant_calc, entity_matching)")
     p_ca.add_argument("--hops", required=True, type=int, choices=[1, 2, 3], help="Reasoning hops (1, 2, or 3)")
     p_ca.add_argument("--b", required=True, help="Comma-separated Block B' tags (e.g., table,graph)")
@@ -435,16 +435,16 @@ def main() -> int:
     p_ca.add_argument("--top-k", type=int, default=5, help="Nearest existing items to return")
     p_ca.add_argument("--json", action="store_true", dest="as_json", help="Output raw JSON")
 
-    p_cell = sub.add_parser("cell", help="Inspect a Block A x CA' matrix cell")
+    p_cell = sub.add_parser("cell", help="Inspect a Block A x CA matrix cell")
     p_cell.add_argument("--row", required=True, help="Block A row ID (C00~C21)")
-    p_cell.add_argument("--col", required=True, help="CA' column ID (CA_01~CA_11)")
+    p_cell.add_argument("--col", required=True, help="CA column ID (CA_01~CA_11)")
     p_cell.add_argument("--json", action="store_true", dest="as_json", help="Output raw JSON")
 
     p_info = sub.add_parser("info", help="Show full Block A/B'/C' metadata for an item")
     p_info.add_argument("--id", required=True, help="Question ID")
     p_info.add_argument("--json", action="store_true", dest="as_json", help="Output raw JSON")
 
-    sub.add_parser("self-test", help="Verify 287/287 CA' reprojection and all presets")
+    sub.add_parser("self-test", help="Verify 287/287 CA reprojection and all presets")
 
     args = parser.parse_args()
     tk = VectorToolkit()
@@ -492,7 +492,7 @@ def main() -> int:
         if args.as_json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
-            print(f"[Assigned CA'] {res['assigned_ca']} ({res['label_ko']}) | sim={res['sim_primary']:.4f}")
+            print(f"[Assigned CA] {res['assigned_ca']} ({res['label_ko']}) | sim={res['sim_primary']:.4f}")
             sh = res["secondary_hint"]
             print(f"[Secondary Hint] {sh['ca']} ({sh['label_ko']}) | sim={sh['sim']:.4f} | margin={sh['margin']:.4f}")
             for wmsg in res["warnings"]:
@@ -514,7 +514,7 @@ def main() -> int:
             print(f"  Primary Items ({len(c['items'])}): {c['items']}")
             print(f"  Block A Secondary Bridges ({len(c['secondary_bridge_items'])}): {c['secondary_bridge_items']}")
             print(f"  Composite-Format Refs ({len(res['composite_format_refs'])}): {[r['id'] for r in res['composite_format_refs']]}")
-            print(f"  Nearest CA' Fallbacks: {c['nearest_ca_fallbacks']}")
+            print(f"  Nearest CA Fallbacks: {c['nearest_ca_fallbacks']}")
         return 0
 
     if args.cmd == "info":

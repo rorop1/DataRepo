@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Phase 5: 287-Item Full CA' Sub-Weight Multi-Objective Optimization (MOO)
+Phase 5: 287-Item Full CA Sub-Weight Multi-Objective Optimization (MOO)
 ========================================================================
-Reference architecture: Block A MOO (`run_moo_block_a_v2.py`) + Phase 3 CA' MOO (`phase3_moo_validation.py`).
+Reference architecture: Block A MOO (`run_moo_block_a_v2.py`) + Phase 3 CA MOO (`phase3_moo_validation.py`).
 
 Key Design Principles:
   1. Dual-Space Evaluation (Canonical Fixed Space + Candidate Weighted Space):
@@ -12,10 +12,10 @@ Key Design Principles:
      O2_Sil_cand  : Cosine Silhouette on weighted candidate space X_cand
      O3_Pur_C6    : 6-way cognitive reasoning pattern Purity
      O4_Coh_B     : Gold Block B' (core 7D) within-cluster cosine coherence
-     O5_Orth_A    : Cross-axis independence from Block A (1 - NMI(Block A, CA'))
-     O6_Mat_Dens  : 2-Axis Matrix Effective Coverage (Block A 22 x CA' K cells with n >= 3)
+     O5_Orth_A    : Cross-axis independence from Block A (1 - NMI(Block A, CA))
+     O6_Mat_Dens  : 2-Axis Matrix Effective Coverage (Block A 22 x CA K cells with n >= 3)
      O7_Clean     : Boundary cleanliness on X_cand (1 - neg_sil_rate)
-     O8_Bal_Fair  : Size balance & fairness (0.5 * H(CA')/log(K) + 0.5 * (1 - Gini))
+     O8_Bal_Fair  : Size balance & fairness (0.5 * H(CA)/log(K) + 0.5 * (1 - Gini))
   3. Two-Phase Testing Paradigm:
      - Phase A: Parallel Benchmark across 6 algorithm families (Ward, CosAvg, CosComp,
        Spherical K-Means, K-Medoids PAM, Spectral k-NN) + Family-Balanced Pareto Consensus.
@@ -52,7 +52,7 @@ ROOT = Path(r"C:\Data")
 MASTER_PATH = ROOT / r"block_bc_audit\master_287_v3_19d.json"
 BLOCK_A_PATH = ROOT / r"block_a_prime_eval\block_a_final_clusters.json"
 FV3_PATH = ROOT / r"01_datasets\vectors\v3\fair_vectors_v3_287.json"
-OUT_DIR = ROOT / "ca_prime_eval"
+OUT_DIR = ROOT / "ca_eval"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 B_NAMES = [
@@ -360,11 +360,11 @@ def evaluate_candidate(
             coh_sum += 0.5
     o4 = float(coh_sum / N)
 
-    # O5: Block A Orthogonality = 1 - NMI(Block A, CA')
+    # O5: Block A Orthogonality = 1 - NMI(Block A, CA)
     nmi_a = float(normalized_mutual_info_score(block_a, labels))
     o5 = 1.0 - nmi_a
 
-    # O6: 2-Axis Matrix Effective Coverage (Block A 22 x CA' K cells with >=3 items)
+    # O6: 2-Axis Matrix Effective Coverage (Block A 22 x CA K cells with >=3 items)
     cell_cnts = Counter((block_a[i], int(labels[i])) for i in range(N))
     items_ge3 = sum(v for v in cell_cnts.values() if v >= 3)
     o6 = float(items_ge3 / N)
@@ -857,7 +857,7 @@ def main():
         "best_topsis_clusters": best_desc,
         "best_cheb_clusters": cheb_desc,
     }
-    report_path = OUT_DIR / "moo_ca_prime_report.json"
+    report_path = OUT_DIR / "moo_ca_report.json"
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
@@ -875,7 +875,7 @@ def main():
             "diagnostics": cand["diagnostics"],
             "assignments": {ids[i]: f"CA_{int(cand['labels'][i])+1:02d}" for i in range(N)},
         }
-    champs_path = OUT_DIR / "moo_ca_prime_champions.json"
+    champs_path = OUT_DIR / "moo_ca_champions.json"
     with open(champs_path, "w", encoding="utf-8") as f:
         json.dump(champs, f, ensure_ascii=False, indent=2)
 

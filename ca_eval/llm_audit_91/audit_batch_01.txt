@@ -1,4 +1,4 @@
-=== CA' 11개 열 축 정의 (E_G4_15_sphe_K11) ===
+=== CA 11개 열 축 정의 (E_G4_15_sphe_K11) ===
 - CA_01: 인과·메커니즘 추론 (2~3홉) | pat=causal_mech | hops={'2': 39, '3': 4} | top_B={'b_multi_panel': 0.535, 'b_model_spatial': 0.395, 'b_text_narrative': 0.349, 'b_table': 0.209}
 - CA_02: 직접 개념·지문/대화형 (1홉) | pat=direct_concept | hops={'1': 36} | top_B={'b_text_narrative': 1.0, 'b_photo_illust': 0.333}
 - CA_03: 개체 매칭·표/복합형 (2홉) | pat=entity_matching | hops={'2': 35} | top_B={'b_table': 0.6, 'b_multi_panel': 0.571, 'b_exp_setup': 0.2, 'b_text_narrative': 0.2, 'b_graph': 0.2}

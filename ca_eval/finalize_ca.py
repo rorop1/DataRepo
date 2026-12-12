@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Phase 5 Finalization: Freeze E_G4_15_sphe_K11 (K=11) CA' Axis & 2-Axis Cross Matrix
+Phase 5 Finalization: Freeze E_G4_15_sphe_K11 (K=11) CA Axis & 2-Axis Cross Matrix
 ===================================================================================
 Produces:
-  1. C:\Data\ca_prime_eval\ca_prime_final_clusters.json
-  2. C:\Data\ca_prime_eval\ca_prime_centroids.json
-  3. C:\Data\ca_prime_eval\block_a_x_ca_prime_matrix.json
-  4. C:\Data\ca_prime_eval\block_a_x_ca_prime_matrix.md
+  1. C:\Data\ca_eval\ca_final_clusters.json
+  2. C:\Data\ca_eval\ca_centroids.json
+  3. C:\Data\ca_eval\block_a_x_ca_matrix.json
+  4. C:\Data\ca_eval\block_a_x_ca_matrix.md
 """
 
 import json
@@ -21,13 +21,13 @@ from sklearn.metrics import normalized_mutual_info_score, silhouette_samples
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(r"C:\Data")
-OUT_DIR = ROOT / "ca_prime_eval"
-CHAMPS_PATH = OUT_DIR / "moo_ca_prime_champions.json"
+OUT_DIR = ROOT / "ca_eval"
+CHAMPS_PATH = OUT_DIR / "moo_ca_champions.json"
 MASTER_PATH = ROOT / r"block_bc_audit\master_287_v3_19d.json"
 BLOCK_A_PATH = ROOT / r"block_a_prime_eval\block_a_final_clusters.json"
 
 sys.path.insert(0, str(OUT_DIR))
-import run_moo_ca_prime as moo
+import run_moo_ca as moo
 
 # Human-readable semantic labels for E_G4_15_sphe_K11 (verified from cluster profiles)
 CLUSTER_LABELS = {
@@ -127,7 +127,7 @@ def main():
             "kice_anchors": kice_ids[:5],
         }
 
-    # Centroid similarity matrix (for nearest CA' fallback)
+    # Centroid similarity matrix (for nearest CA fallback)
     C_sim = C_mat @ C_mat.T
     nearest_ca_map = {}
     for c in range(K):
@@ -197,13 +197,13 @@ def main():
         "metric": "cosine",
     }
 
-    # Save 1: ca_prime_final_clusters.json
+    # Save 1: ca_final_clusters.json
     final_clusters = {
         "status": "FINALIZED",
         "finalized_at": "2026-12-12",
         "source_model": bt["name"],
         "algorithm": f"{cfg['method']} (swap={cfg.get('swap', False)})",
-        "centroids_file": "ca_prime_centroids.json",
+        "centroids_file": "ca_centroids.json",
         "K": K,
         "N": N,
         "projection_spec": projection_spec,
@@ -215,11 +215,11 @@ def main():
         "cluster_meta": cluster_meta,
         "items": items_out,
     }
-    p_clusters = OUT_DIR / "ca_prime_final_clusters.json"
+    p_clusters = OUT_DIR / "ca_final_clusters.json"
     with open(p_clusters, "w", encoding="utf-8") as f:
         json.dump(final_clusters, f, ensure_ascii=False, indent=2)
 
-    # Save 2: ca_prime_centroids.json
+    # Save 2: ca_centroids.json
     final_centroids = {
         "status": "FINALIZED",
         "finalized_at": "2026-12-12",
@@ -231,11 +231,11 @@ def main():
         "raw_mean_profiles": raw_profiles,
         "nearest_ca_neighbors": nearest_ca_map,
     }
-    p_centroids = OUT_DIR / "ca_prime_centroids.json"
+    p_centroids = OUT_DIR / "ca_centroids.json"
     with open(p_centroids, "w", encoding="utf-8") as f:
         json.dump(final_centroids, f, ensure_ascii=False, indent=2)
 
-    # 2. Build Block A (22 rows) x CA' (11 cols) 2-Axis Cross Matrix
+    # 2. Build Block A (22 rows) x CA (11 cols) 2-Axis Cross Matrix
     id_to_i = {iid: i for i, iid in enumerate(ids)}
     cell_primary = defaultdict(list)
     cell_secondary = defaultdict(list)
@@ -297,7 +297,7 @@ def main():
                 sub_S = S_cand[np.ix_(idxs, idxs)]
                 mean_in = sub_S.mean(axis=1)
                 sim_c = sims_item_c[idxs, c_idx]
-                # Primary criterion: mean intra-cell similarity; tie-breaker: similarity to CA' centroid
+                # Primary criterion: mean intra-cell similarity; tie-breaker: similarity to CA centroid
                 best_local = int(np.lexsort((-sim_c, -mean_in))[0])
                 anchor_medoid = p_ids[best_local]
 
@@ -320,7 +320,7 @@ def main():
         "status": "FINALIZED",
         "finalized_at": "2026-12-12",
         "row_axis": {"name": "Block A", "K": len(ba_names), "source": "block_a_prime_eval/block_a_final_clusters.json"},
-        "col_axis": {"name": "CA'", "K": len(ca_names), "source": "ca_prime_eval/ca_prime_final_clusters.json", "model": bt["name"]},
+        "col_axis": {"name": "CA", "K": len(ca_names), "source": "ca_eval/ca_final_clusters.json", "model": bt["name"]},
         "summary": {
             "N_primary": N,
             "N_secondary_block_a_links": sum(len(v) for v in cell_secondary.values()),
@@ -330,7 +330,7 @@ def main():
             "sparse_cells_1_2": sparse_cells,
             "empty_cells": empty_cells,
             "dense_item_coverage": round(dense_items / N, 4),
-            "nmi_block_a_ca_prime": round(nmi_val, 4),
+            "nmi_block_a_ca": round(nmi_val, 4),
             "orthogonality_1_minus_nmi": round(1.0 - nmi_val, 4),
         },
         "row_meta": {
@@ -353,17 +353,17 @@ def main():
         "sparse_cells_list": sparse_list,
         "cells": matrix_cells,
     }
-    p_matrix = OUT_DIR / "block_a_x_ca_prime_matrix.json"
+    p_matrix = OUT_DIR / "block_a_x_ca_matrix.json"
     with open(p_matrix, "w", encoding="utf-8") as f:
         json.dump(matrix_out, f, ensure_ascii=False, indent=2)
 
     # Save 4: Readable Markdown summary of the 2-axis cross matrix
     md_lines = [
-        "# Block A (22행) × CA' (11열) 2축 교차 매트릭스 (`E_G4_15_sphe_K11`)",
+        "# Block A (22행) × CA (11열) 2축 교차 매트릭스 (`E_G4_15_sphe_K11`)",
         "",
         f"- **확정일**: 2026-12-12 | **총 문항**: {N}문항 (Primary) + {matrix_out['summary']['N_secondary_block_a_links']}건 (Block A Secondary 참고 연결)",
         f"- **매트릭스 밀도**: 전체 {total_cells}셀 중 활성 **{active_cells}셀** (밀집 ≥3: **{dense_cells}셀**, 문항 커버리지 **{dense_items}/{N} = {dense_items/N*100:.1f}%** · 희소 1~2: **{sparse_cells}셀** · 공백: **{empty_cells}셀**)",
-        f"- **축 직교성**: `NMI(Block A, CA') = {nmi_val:.4f}` (`1 - NMI = {1.0 - nmi_val:.4f}`)",
+        f"- **축 직교성**: `NMI(Block A, CA) = {nmi_val:.4f}` (`1 - NMI = {1.0 - nmi_val:.4f}`)",
         f"- **중심 벡터 재투영 일치율**: `{reproj_match}/{N} ({reproj_match/N*100:.2f}%)`",
         "",
         "## 1. 열 축 (`CA_01 ~ CA_11`) 정의",
@@ -401,7 +401,7 @@ def main():
         md_lines.append(f"| `{r}` ({top_std}) | " + " | ".join(row_cells) + f" | **{row_totals[r]}** |")
     md_lines.append("| **합계** | " + " | ".join(f"**{col_totals[c]}**" for c in ca_names) + f" | **{N}** |")
 
-    p_md = OUT_DIR / "block_a_x_ca_prime_matrix.md"
+    p_md = OUT_DIR / "block_a_x_ca_matrix.md"
     with open(p_md, "w", encoding="utf-8") as f:
         f.write("\n".join(md_lines) + "\n")
 
@@ -412,7 +412,7 @@ def main():
     print(f"  [4] {p_md}")
     print(f"  Centroid re-projection agreement: {reproj_match}/{N} ({reproj_match/N*100:.2f}%)")
     print(f"  Matrix: {active_cells}/{total_cells} active | {dense_cells} dense (>=3, {dense_items}/{N}={dense_items/N*100:.1f}%) | {sparse_cells} sparse (1~2) | {empty_cells} empty")
-    print(f"  NMI(Block A, CA') = {nmi_val:.4f} (Orthogonality = {1.0 - nmi_val:.4f})")
+    print(f"  NMI(Block A, CA) = {nmi_val:.4f} (Orthogonality = {1.0 - nmi_val:.4f})")
 
 
 if __name__ == "__main__":

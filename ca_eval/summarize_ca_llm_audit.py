@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Aggregate 91-item Full Tier 1/2/3 LLM Audit Verdicts for Finalized CA' (E_G4_15_sphe_K11)
+Aggregate 91-item Full Tier 1/2/3 LLM Audit Verdicts for Finalized CA (E_G4_15_sphe_K11)
 =========================================================================================
 Reads:
-  C:\Data\ca_prime_eval\llm_audit_91\audit_batch_01_verdict.json ~ 04_verdict.json
+  C:\Data\ca_eval\llm_audit_91\audit_batch_01_verdict.json ~ 04_verdict.json
 Writes:
-  C:\Data\ca_prime_eval\llm_audit_91\ca_prime_llm_audit_91_report.json
-  C:\Data\ca_prime_eval\llm_audit_91\ca_prime_llm_audit_91_report.md
+  C:\Data\ca_eval\llm_audit_91\ca_llm_audit_91_report.json
+  C:\Data\ca_eval\llm_audit_91\ca_llm_audit_91_report.md
 """
 
 import json
@@ -17,9 +17,9 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(r"C:\Data")
-CA_DIR = ROOT / "ca_prime_eval"
+CA_DIR = ROOT / "ca_eval"
 AUDIT_DIR = CA_DIR / "llm_audit_91"
-TIER_PATH = CA_DIR / "ca_prime_tiered_anomalies.json"
+TIER_PATH = CA_DIR / "ca_tiered_anomalies.json"
 
 
 def main():
@@ -70,12 +70,12 @@ def main():
         "reassign_ca": reassigns,
         "minor_boundary_count": len(boundaries),
     }
-    p_json = AUDIT_DIR / "ca_prime_llm_audit_91_report.json"
+    p_json = AUDIT_DIR / "ca_llm_audit_91_report.json"
     p_json.write_text(json.dumps({"summary": summary, "verdicts": all_verdicts}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Markdown report
     lines = [
-        "# CA' (`E_G4_15_sphe_K11`) 이상치 91문항 LLM 전수조사 리포트",
+        "# CA (`E_G4_15_sphe_K11`) 이상치 91문항 LLM 전수조사 리포트",
         "",
         f"- **전수 감사 완료**: **91 / 91문항** (Tier 1: 20 · Tier 2: 29 · Tier 3: 42, 누락·중복 0건)",
         f"- **전체 판정**: **OK {overall['OK']}건 ({overall['OK']/91*100:.1f}%)** · **MINOR_BOUNDARY {overall['MINOR_BOUNDARY']}건 ({overall['MINOR_BOUNDARY']/91*100:.1f}%)** · **REASSIGN_CA {overall['REASSIGN_CA']}건 ({overall['REASSIGN_CA']/91*100:.1f}%)** · **TAG_ERROR {overall['TAG_ERROR']}건 ({overall['TAG_ERROR']/91*100:.1f}%)**",
@@ -94,7 +94,7 @@ def main():
     lines += [
         "",
         f"## 2. TAG_ERROR (원천 v3_19d 태그 오류, {len(tag_errors)}건)",
-        "| 문항 ID | Tier | 현재 CA' | 제안 CA' | 태그 수정안 (`tag_fix`) | 근거 |",
+        "| 문항 ID | Tier | 현재 CA | 제안 CA | 태그 수정안 (`tag_fix`) | 근거 |",
         "|---|---|---|---|---|---|",
     ]
     for r in sorted(tag_errors, key=lambda x: (x["tier"], x["id"])):
@@ -105,7 +105,7 @@ def main():
     lines += [
         "",
         f"## 3. REASSIGN_CA (태그는 정상이나 열 재배정 권장, {len(reassigns)}건)",
-        "| 문항 ID | Tier | 현재 CA' | 제안 CA' | 근거 |",
+        "| 문항 ID | Tier | 현재 CA | 제안 CA | 근거 |",
         "|---|---|---|---|---|",
     ]
     for r in sorted(reassigns, key=lambda x: (x["tier"], x["id"])):
@@ -113,7 +113,7 @@ def main():
             f"| `{r['id']}` | {r['tier']} | `{r['current_ca']}` | `{r.get('suggested_ca') or '-'}` | {r['rationale']} |"
         )
 
-    p_md = AUDIT_DIR / "ca_prime_llm_audit_91_report.md"
+    p_md = AUDIT_DIR / "ca_llm_audit_91_report.md"
     p_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print("=== 91-ITEM FULL LLM AUDIT SUMMARY ===")

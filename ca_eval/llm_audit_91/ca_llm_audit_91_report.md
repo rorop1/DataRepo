@@ -1,4 +1,4 @@
-# CA' (`E_G4_15_sphe_K11`) 이상치 91문항 LLM 전수조사 리포트
+# CA (`E_G4_15_sphe_K11`) 이상치 91문항 LLM 전수조사 리포트
 
 - **전수 감사 완료**: **91 / 91문항** (Tier 1: 20 · Tier 2: 29 · Tier 3: 42, 누락·중복 0건)
 - **전체 판정**: **OK 65건 (71.4%)** · **MINOR_BOUNDARY 19건 (20.9%)** · **REASSIGN_CA 0건 (0.0%)** · **TAG_ERROR 7건 (7.7%)**
@@ -11,7 +11,7 @@
 | Tier3 | 42 | 39 | 3 | 0 | 0 |
 
 ## 2. TAG_ERROR (원천 v3_19d 태그 오류, 7건)
-| 문항 ID | Tier | 현재 CA' | 제안 CA' | 태그 수정안 (`tag_fix`) | 근거 |
+| 문항 ID | Tier | 현재 CA | 제안 CA | 태그 수정안 (`tag_fix`) | 근거 |
 |---|---|---|---|---|---|
 | `kice-2028-draft-02` | Tier1 | `CA_05` | `CA_04` | `pat=entity_matching` | (가)의 원소별 방출 스펙트럼과 (나)의 별 S 흡수 스펙트럼 선 위치를 교차 대조(cross=1, hops=2)해 구성 원소를 판별하는 문항이므로 direct_concept가 아니라 entity_matching(CA_04)으로 수정해야 한다. |
 | `mock-2025-09-g1-02` | Tier1 | `CA_05` | `CA_02` | `b_tags=['b_photo_illust', 'b_text_narrative'] (remove b_model_spatial)` | 제시문과 선지의 그림(적혈구·수소 원자·고양이 등)은 공간 구조 해석용 모형이 아닌 단순 보조 삽화이므로 b_model_spatial을 제거하고 지문·삽화 기반 직접 개념(CA_02)으로 분류하는 것이 타당하다. |
@@ -22,5 +22,5 @@
 | `mock-2026-09-g1-21` | Tier2 | `CA_01` | `CA_11` | `pat=causal_mech -> pat=entity_matching` | DNA 주형 가닥 판별, 상보적 염기 서열(Ⅰ·Ⅱ) 복원, 코돈표 대조를 통한 ㉠(ⓒ) 및 (가)(번역) 추론으로 이루어진 전형적인 3홉 복합 개체 매칭 퍼즐이므로 pat을 entity_matching으로 수정하고 CA_11로 재배정해야 한다. |
 
 ## 3. REASSIGN_CA (태그는 정상이나 열 재배정 권장, 0건)
-| 문항 ID | Tier | 현재 CA' | 제안 CA' | 근거 |
+| 문항 ID | Tier | 현재 CA | 제안 CA | 근거 |
 |---|---|---|---|---|

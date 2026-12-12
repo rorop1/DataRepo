@@ -7,9 +7,9 @@
     "source": "block_a_prime_eval/block_a_final_clusters.json"
   },
   "col_axis": {
-    "name": "CA'",
+    "name": "CA",
     "K": 11,
-    "source": "ca_prime_eval/ca_prime_final_clusters.json",
+    "source": "ca_eval/ca_final_clusters.json",
     "model": "E_G4_15_sphe_K11"
   },
   "summary": {
@@ -21,7 +21,7 @@
     "sparse_cells_1_2": 65,
     "empty_cells": 138,
     "dense_item_coverage": 0.7003,
-    "nmi_block_a_ca_prime": 0.3758,
+    "nmi_block_a_ca": 0.3758,
     "orthogonality_1_minus_nmi": 0.6242
   },
   "row_meta": {

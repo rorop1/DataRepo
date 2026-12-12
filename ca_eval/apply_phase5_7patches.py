@@ -5,7 +5,7 @@ Apply 7 Verified TAG_ERROR Patches from Phase 5 91-item LLM Audit
 1. Patch `master_287_v3_19d.json` (preserving INV-1~5 = 0 violations, scalar-vector sync = 100%).
 2. Rebuild `01_datasets/vectors/v3/` (`fair_vectors_v3_287.json`, `unified_v3_287.db`).
 3. Re-project updated vectors onto `E_G4_15_sphe_K11` centroids, update champion assignments,
-   and re-run `finalize_ca_prime.py` to refresh all 4 CA' final artifacts.
+   and re-run `finalize_ca.py` to refresh all 4 CA final artifacts.
 """
 
 import json
@@ -20,13 +20,13 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(r"C:\Data")
 MASTER_PATH = ROOT / r"block_bc_audit\master_287_v3_19d.json"
 V3_BUILDER = ROOT / r"01_datasets\vectors\v3\build_fair_vectors_and_db_v3.py"
-CA_DIR = ROOT / "ca_prime_eval"
-CHAMPS_PATH = CA_DIR / "moo_ca_prime_champions.json"
-CEN_PATH = CA_DIR / "ca_prime_centroids.json"
-FINALIZE_SCRIPT = CA_DIR / "finalize_ca_prime.py"
+CA_DIR = ROOT / "ca_eval"
+CHAMPS_PATH = CA_DIR / "moo_ca_champions.json"
+CEN_PATH = CA_DIR / "ca_centroids.json"
+FINALIZE_SCRIPT = CA_DIR / "finalize_ca.py"
 
 sys.path.insert(0, str(CA_DIR))
-import run_moo_ca_prime as moo
+import run_moo_ca as moo
 
 B_ORDER = moo.B_NAMES
 C_PATS = moo.C_PAT_NAMES
@@ -167,8 +167,8 @@ def main():
     CHAMPS_PATH.write_text(json.dumps(champs, ensure_ascii=False, indent=2), encoding="utf-8")
     print("[STEP 3] Updated metrics:", bt["metrics"])
 
-    # Step 4: Re-run finalize_ca_prime.py
-    print("[STEP 4] Re-running finalize_ca_prime.py...")
+    # Step 4: Re-run finalize_ca.py
+    print("[STEP 4] Re-running finalize_ca.py...")
     subprocess.run([sys.executable, str(FINALIZE_SCRIPT)], check=True)
 
 

@@ -12,7 +12,7 @@
 | `O3_Dist_Consistency` | 0.15 | **0.9692** | `mocks2022` JSD유사도 평균=0.984, `kice2028` 평균=0.925 |
 | `O4_V2_Migration_Fidelity` | 0.15 | **0.9023** | `v2` 공유시각 평균 κ=0.941 (Gold75=0.974), `hops` κ=0.734, `concept` 분해 정합=99.3% |
 | `O5_Cluster_Quality` | 0.15 | **0.8165** | 287문항 `E_G1_12` K=10: Sil=0.592, Pur_C6=0.976, R²=0.845, Bal=0.857 |
-| `O6_Orthogonality_A` | 0.10 | **0.7897** | `NMI(Block A, CA')`=0.210 → 직교성 0.790 (Phase 3 Gold75=0.482 대비 대폭 개선) |
+| `O6_Orthogonality_A` | 0.10 | **0.7897** | `NMI(Block A, CA)`=0.210 → 직교성 0.790 (Phase 3 Gold75=0.482 대비 대폭 개선) |
 | `O7_Batch_Stability` | 0.15 | **0.9731** | 9개 병렬 배치 동질성 검정(p≥0.05): 5/5 통과 |
 
 ## 2. 세부 진단: 코드 힌트 캘리브레이션 (`O2`)

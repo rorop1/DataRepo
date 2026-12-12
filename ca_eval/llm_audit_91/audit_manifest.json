@@ -1,7 +1,7 @@
 [
   {
     "batch": 1,
-    "file": "C:\\Data\\ca_prime_eval\\llm_audit_91\\audit_batch_01.txt",
+    "file": "C:\\Data\\ca_eval\\llm_audit_91\\audit_batch_01.txt",
     "count": 23,
     "tiers": {
       "Tier1": 5,
@@ -36,7 +36,7 @@
   },
   {
     "batch": 2,
-    "file": "C:\\Data\\ca_prime_eval\\llm_audit_91\\audit_batch_02.txt",
+    "file": "C:\\Data\\ca_eval\\llm_audit_91\\audit_batch_02.txt",
     "count": 23,
     "tiers": {
       "Tier1": 5,
@@ -71,7 +71,7 @@
   },
   {
     "batch": 3,
-    "file": "C:\\Data\\ca_prime_eval\\llm_audit_91\\audit_batch_03.txt",
+    "file": "C:\\Data\\ca_eval\\llm_audit_91\\audit_batch_03.txt",
     "count": 23,
     "tiers": {
       "Tier1": 5,
@@ -106,7 +106,7 @@
   },
   {
     "batch": 4,
-    "file": "C:\\Data\\ca_prime_eval\\llm_audit_91\\audit_batch_04.txt",
+    "file": "C:\\Data\\ca_eval\\llm_audit_91\\audit_batch_04.txt",
     "count": 22,
     "tiers": {
       "Tier1": 5,
