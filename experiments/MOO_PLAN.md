@@ -253,3 +253,18 @@ python experiments/moo_eval.py record `
 ```powershell
 python experiments/moo_eval.py analyze --results experiments/moo_results.jsonl --out-md experiments/moo_report.md
 ```
+
+---
+
+## 7. MOO V2 전면 개혁 방향 (`2026-12-12 23:15` Idea-Refine 확정)
+
+> 상세 원페이저: [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)
+
+기존 Gen 0~2a의 7D(`f1..f7`) 파레토, 1:1 단일 기출 앵커 맞대결, Stage A 3분할 레거시를 전면 개혁해 다음 원칙으로 Gen 2+를 재설계한다.
+1. **Stage A 레거시 전면 폐지 & 단일 통합 번들**: `b1`/`b2`/`audit` 3분할 및 `recipe_proposals`·`hitl_overrides`·`anti_g1_diagnostics` 삭제 → `DCI × SP` + `standardrefined`(4.5K) + 초반 `forbidden` + **확률적 유사 기출 2문제**.
+2. **확률적 기출 샘플링 & Anti-Ignore**: `KICE`(1순위) > `G2`(2순위) > `G1`(3순위) 서로 다른 확률로 유사 기출 2문제 비복원 추출(`KICE` 또는 `G2` 최소 1개 이상), 출력 JSON에 `referenced_past_items`(참고 기출 ID + 참고 부위) 명시 강제 + 주입 2문제 대비 복사 상한 차단. *(Focus Seed · SP 3문제 · LLM 자체 Pull · 2-Track 챔피언 폐기, **1-Champion** 집중.)*
+3. **목적함수 & LLM Eval 개혁**: Binary Hard Gate(Blind-Solve 유일해 · `forbidden`/`tier3` · 참고 명시 & 복사 차단 · `SP` 정합) + **블라인드 다자 리그(`R_league`: 실제 `KICE` 2문항 + 직전 세대 챔피언 고정 앵커)** + 실질 다양성(`D`) + 통합 비용 1축(`C`).
+4. **인간 Eval 개혁 (1:1 Active Arena + 3축 차등 채점 + 4대 가시성)**:
+   - 병렬 8개 후보를 **1:1 A/B Active Swiss / Bradley-Terry(TrueSkill) 근사 추정(8~12회, Hard Gate 컷 시 5~9회)**으로 서열화.
+   - 3축 차등 채점: ① 추론·변별 깊이, ② 오답·함정 매력도, ③ 완성도·교과 정합성.
+   - 4대 가시성 HTML/Markdown Diff 리포트: ① 결과 문항 전문(+참고 기출 하이라이트), ② Algo 전체(`Code + Prompt + LLM`), ③ Algo Diff, ④ 동일 셀 문항 Before/After. 인간 순위가 LLM 리그 순위를 오버라이드해 다음 세대 직렬 진화 부모 확정.

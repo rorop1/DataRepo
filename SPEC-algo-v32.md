@@ -53,4 +53,7 @@ Goodhart's Law 방어 게이트(`BLIND_SOLVE_AMBIGUITY`, `JUDGE_QUALITY_FLOOR(f5
 ## 3. 알려진 한계 및 후속 과제 (Human-Guided MOO 트랙)
 
 - **`SP_11` (고난도 3홉 복합 개체 퍼즐)**: `DCI_17_SP_11_refine` 홀드아웃에서 `C04, C05, C12, C13` 4개 설정 모두 `f5 = 0.031~0.125`로 탈락했다. 3홉 제약 전파 퍼즐은 향후 `SP_11` 전용 제약 우선 역설계(`puzzle_constraint_first`) 또는 상위 추론 모델 라우팅(Gen 2b+)으로 공략한다.
-- **세대별 전 문항 인간 평가(Human-Guided MOO) 의무화**: 앞으로 모든 추가 MOO 세대는 `--import-web-eval` 완료 직후 해당 세대의 **모든 최종 문항(`b2_draft.json`) 전문 + 자동 지표(`f1..f7`) + Judge 평을 사용자에게 전부 출력해 직접 Eval을 받은 뒤**, 그 피드백을 반영해 다음 세대 변이를 설계한다.
+- **MOO V2 전면 개혁 방향 확정 (`2026-12-12 23:15`, 상세: [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md))**:
+  - **Stage A 레거시 폐지 & 단일 번들**: `b1`/`b2`/`audit` 3분할 및 `recipe_proposals`·`hitl_overrides` 등 삭제 → `standardrefined` + 초반 `forbidden` + **확률적 유사 기출 2문제**(`KICE` 1순위 > `G2` 2순위 > `G1` 3순위, `KICE/G2 >= 1`, 출력 내 참고 부위 명시 강제). Focus Seed·SP 3문제·LLM 자체 Pull·2-Track 챔피언은 폐기하고 **1-Champion**으로 집중.
+  - **목적함수·LLM Eval·인간 Eval 전면 개혁**: 기존 7D(`f1..f7`)와 1:1 단일 앵커 맞대결 폐기 → Binary Hard Gate + **블라인드 다자 리그(`R_league`: 실제 `KICE` 2문항 + 직전 챔피언 고정 앵커)** + 실질 다양성(`D`) + 통합 비용 1축(`C`).
+  - **인간 Eval (Active Arena + 3축 차등 채점 + 4대 가시성)**: 8개 병렬 후보를 **1:1 A/B Active Swiss / Bradley-Terry 근사 추정(8~12회, Hard Gate 사전 컷 시 5~9회)**으로 서열화하고, 3축 차등 채점(`추론·변별 깊이`, `오답·함정 매력도`, `완성도·교과 정합성`) 및 4대 가시성 Diff 리포트(문항 전문 · Algo 전체 · Algo Diff · 문항 Before/After) 기반으로 다음 세대 직렬 진화 부모를 확정.

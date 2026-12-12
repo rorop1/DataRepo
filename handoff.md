@@ -1,6 +1,6 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-12 20:53 (**Coverage-Tiered 31개 성취기준 LLM 강정제 완료(`74.42%↓`) · Tier 3 안 1(사례 풀 4건/회피 27건) 및 통일 멘트 확정 · Stage A/B·MOO 무절단 연결 완료 (`pytest 15/15 PASS`) · Block A 동결 & Warm-Start A/B 전략 확정**)
+> **최종 업데이트:** 2026-12-12 23:15 (**MOO V2 전면 개혁안 확정([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)): Stage A 레거시 폐지 + 초반 `forbidden` 단일 번들 · `KICE>G2>G1` 확률적 유사 기출 2문제 + 참고 부위 명시 · 1-Champion · 블라인드 다자 리그 + 인간 1:1 Active Arena(8~12회) & 3축 차등 채점 & 4대 가시성 Diff**)
 
 ---
 
@@ -44,7 +44,7 @@
      - `experiments/moo_runner.py` · `experiments/web_eval_bridge.py`: 기존 `[:800]`/`[:1000]`/`[:2000]` 절단 제거 → **무절단(Full)** 주입.
    - **아키텍처 결정 기록 (2026-12-12):**
      - **Block A(`K=22` + TF-IDF) 동결 유지:** `pool_ingest.py`는 이미 신규 문항에 `block_a_centroids[target_row]`를 사용하며 표면 중복은 `lexical_check`가 분리 처리함. Block A V4 개혁은 `generated_pool` 50~100문항+ 누적 또는 2022 개정 신설 기출 대량 유입 시점에 일괄 진행.
-     - **MOO 운영 전략:** 16개 조합 전체 재탐색 대신 **`C13`(기존 vs Tiered JSON) 4셀 1:1 A/B 회귀 검증** 후, 확보된 13K자 컨텍스트 여유를 `SP_11` 3홉 제약 퍼즐 돌파·`example_pool` 4단원 검증 등 **Warm-Start Gen 2 부분 MOO**에 투입.
+     - **MOO 운영 전략 (2026-12-12 23:15 개혁 확정, [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)):** Stage A 레거시(`b1`/`b2`/`audit` 3분할 등)를 전면 폐지하고 `standardrefined` + 초반 `forbidden` + `KICE>G2>G1` 확률적 유사 기출 2문제(`KICE/G2 >= 1`, 참고 부위 명시 강제) 단일 번들로 재구축. 1-Champion 전제로 기존 7D(`f1..f7`)·1:1 단일 앵커 맞대결을 폐기하고, **블라인드 다자 리그(`R_league`) + 인간 1:1 Active Arena(8~12회 근사 서열) + 3축 차등 채점 + 4대 가시성 Diff**로 Gen 2+를 운영.
 
 ---
 
