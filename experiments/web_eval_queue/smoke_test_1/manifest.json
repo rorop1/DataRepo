@@ -5,10 +5,10 @@
   "runs_dir": "C:\\Data\\experiments\\web_eval_queue\\smoke_test_1\\runs",
   "tasks": [
     {
-      "task_key": "C13::C13_CA_08_cross",
+      "task_key": "C13::DCI_13_SP_08_cross",
       "config_id": "C13",
       "generation": 1,
-      "cell_id": "C13_CA_08_cross",
+      "cell_id": "DCI_13_SP_08_cross",
       "axes": {
         "topology": "trap_first_reverse",
         "guard_policy": "explicit_boundary",

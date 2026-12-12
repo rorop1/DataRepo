@@ -9,7 +9,7 @@ import pytest
 from experiments.moo_runner import (
     ALLOWED_B_TAGS,
     ALLOWED_PAT_6WAY,
-    CA_STRUCTURAL_CONTRACTS,
+    SP_STRUCTURAL_CONTRACTS,
     DATA_ROOT,
     _build_target_header,
     _extract_donors_snippet,
@@ -79,9 +79,9 @@ def test_validators_return_dict_and_raise_on_invalid() -> None:
 
 
 def test_cross_mode_header_and_donor_roles() -> None:
-    run_dir = Path("stage_a/runs/C13_CA_08_cross")
+    run_dir = Path("stage_a/runs/DCI_13_SP_08_cross")
     if not run_dir.exists():
-        pytest.skip("stage_a/runs/C13_CA_08_cross not present")
+        pytest.skip("stage_a/runs/DCI_13_SP_08_cross not present")
 
     gen_ctx = json.loads((run_dir / "generator_context.json").read_text(encoding="utf-8"))
     header = _build_target_header(gen_ctx, run_dir)
@@ -98,12 +98,12 @@ def test_cross_mode_header_and_donor_roles() -> None:
 
 
 def test_web_eval_bridge_export_and_import_e2e(tmp_path: Path) -> None:
-    src_trial = Path("experiments/runs/C13/C13_CA_08_cross")
+    src_trial = Path("experiments/runs/C13/DCI_13_SP_08_cross")
     if not (src_trial / "b2_draft.json").exists():
-        pytest.skip("Sample trial C13/C13_CA_08_cross not present")
+        pytest.skip("Sample trial C13/DCI_13_SP_08_cross not present")
 
     runs_dir = tmp_path / "runs"
-    dst_trial = runs_dir / "C13" / "C13_CA_08_cross"
+    dst_trial = runs_dir / "C13" / "DCI_13_SP_08_cross"
     dst_trial.mkdir(parents=True)
     for fn in ("b2_draft.json", "b2_blind_input.json", "usage.json"):
         shutil.copy2(src_trial / fn, dst_trial / fn)
@@ -114,7 +114,7 @@ def test_web_eval_bridge_export_and_import_e2e(tmp_path: Path) -> None:
         {
             "config_id": "C13",
             "generation": 1,
-            "cell_id": "C13_CA_08_cross",
+            "cell_id": "DCI_13_SP_08_cross",
             "axes": {
                 "topology": "trap_first_reverse",
                 "guard_policy": "explicit_boundary",
@@ -131,7 +131,7 @@ def test_web_eval_bridge_export_and_import_e2e(tmp_path: Path) -> None:
         runs_dir=runs_dir,
         allowed_b_tags=ALLOWED_B_TAGS,
         allowed_pat_6way=ALLOWED_PAT_6WAY,
-        ca_contracts=CA_STRUCTURAL_CONTRACTS,
+        sp_contracts=SP_STRUCTURAL_CONTRACTS,
         batch_size=4,
     )
     assert (qdir / "manifest.json").exists()
@@ -146,7 +146,7 @@ def test_web_eval_bridge_export_and_import_e2e(tmp_path: Path) -> None:
         + json.dumps(
             [
                 {
-                    "task_key": "C13::C13_CA_08_cross",
+                    "task_key": "C13::DCI_13_SP_08_cross",
                     "solved_answer": 3,
                     "ambiguity_flags": [],
                     "pat_6way": "data_trend",
@@ -168,7 +168,7 @@ def test_web_eval_bridge_export_and_import_e2e(tmp_path: Path) -> None:
         json.dumps(
             [
                 {
-                    "task_key": "C13::C13_CA_08_cross",
+                    "task_key": "C13::DCI_13_SP_08_cross",
                     "winner": "A",
                     "scores_a": {"coherence": 4, "distractor": 4, "depth": 4, "polish": 4},
                     "scores_b": {"coherence": 4, "distractor": 3, "depth": 4, "polish": 4},

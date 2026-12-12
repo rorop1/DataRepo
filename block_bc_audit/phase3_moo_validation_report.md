@@ -5,20 +5,20 @@
 - **파일럿 표본 (`pilot_75_v3_master.json`)**: 총 **75문항(전체 287문항의 26.1%)**, 5대 하드 불변식(`INV-1~5`) 위반 **0건**.
   - 구성: Phase 2 v1 블라인드(30) + Phase 2 v2 Phase 1 연계 블라인드(35) + 미감사 고가치 10문항(KICE 미감사 4 + Phase 1 행내 로컬 이상치 3 + 규칙 모순 R6/R5B/R9 3).
   - 데이터셋 분포: `mocks2022_250` 52문항, `kice2028_37` 23문항 (KICE 37문항 중 62.2% 커버).
-  - 축 커버리지: `Block A` 22개 행 중 **22/22행**, 기존 `CA` 14개 중 **14/14개** 커버.
+  - 축 커버리지: `Block A` 22개 행 중 **22/22행**, 기존 `SP` 14개 중 **14/14개** 커버.
   - 6대 추론 원형 분포: `c_pat_entity_matching` 23, `c_pat_direct_concept` 23, `c_pat_quant_calc` 9, `c_pat_data_trend` 7, `c_pat_causal_mech` 7, `c_pat_inquiry_design` 6
 
 ## 2. 6대 목적함수 및 테스트 설계 (총 49회 평가)
 | 목적함수 | 정의 | 방향 | TOPSIS 가중치 |
 |---|---|---|---|
 | `O1_Sil_cos` | 후보 공간 Cosine Silhouette Score (기하적 응집·분리도) | 높을수록 우수 | 0.20 |
-| `O2_Orth_A` | `1 - NMI(Block A, CA)` (내용축과 열축의 직교성) | 높을수록 우수 | 0.20 |
+| `O2_Orth_A` | `1 - NMI(Block A, SP)` (내용축과 열축의 직교성) | 높을수록 우수 | 0.20 |
 | `O3_Pur_C6` | 6대 골드 추론 원형 기준 열군집 순도 (Purity) | 높을수록 우수 | 0.25 |
 | `O4_Coh_B` | 골드 `Block B'`(8D) 군집 내 코사인 응집도 | 높을수록 우수 | 0.15 |
-| `O5_Bal_Ent` | 정규화 군집 크기 균형 엔트로피 `H(CA)/log(K)` | 높을수록 우수 | 0.10 |
+| `O5_Bal_Ent` | 정규화 군집 크기 균형 엔트로피 `H(SP)/log(K)` | 높을수록 우수 | 0.10 |
 | `O6_R2_Anova` | 후보 공간 군집 간 분산 설명력 `BSS/TSS` | 높을수록 우수 | 0.10 |
 
-- **병렬 테스트 (Parallel Benchmark, 13회)**: `P00`(기존 `CA_01~14` 그대로) + `P01`(기존 `v2_25d` K=10 재군집) vs `P02~P12`(`v3_19d` 가중치 변형, 3종 차원 절제(Ablation), 3종 `v2` 차원 복원 변형).
+- **병렬 테스트 (Parallel Benchmark, 13회)**: `P00`(기존 `SP_01~14` 그대로) + `P01`(기존 `v2_25d` K=10 재군집) vs `P02~P12`(`v3_19d` 가중치 변형, 3종 차원 절제(Ablation), 3종 `v2` 차원 복원 변형).
 - **순차 진화 테스트 (Sequential Evolution, 3세대 × 12개체 = 36회)**: 병렬 테스트 상위 파레토 엘리트 4종을 시드로 하여 연속 서브가중치(`w_b, w_pat, w_hops, w_cross, w_mask, w_multi_panel`) + `K(8~12)` + 군집화 연결법(`ward_l2`, `average_cosine`, `complete_cosine`)을 세대별 교차·변이(σ=0.25→0.14→0.07)로 탐색.
 
 ## 3. 핵심 대조 결과: 기존 `v2_25d` vs 기본 `v3_19d` vs MOO 챔피언

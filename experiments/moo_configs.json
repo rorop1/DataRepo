@@ -13,12 +13,12 @@
   },
   "cells": {
     "screening": [
-      "C13_CA_04_refine",
-      "C13_CA_08_cross"
+      "DCI_13_SP_04_refine",
+      "DCI_13_SP_08_cross"
     ],
     "holdout": [
-      "C17_CA_11_refine",
-      "C18_CA_07_bridge"
+      "DCI_17_SP_11_refine",
+      "DCI_18_SP_07_bridge"
     ]
   },
   "configs": [

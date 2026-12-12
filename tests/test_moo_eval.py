@@ -41,7 +41,7 @@ class TestMooEval(unittest.TestCase):
         self.assertEqual(cleaned["nested"]["keep"], "ok")
 
     def test_compute_trial_objectives_on_real_run_dir(self) -> None:
-        run_dir = DATA_ROOT / "stage_a" / "runs" / "C13_CA_04_refine"
+        run_dir = DATA_ROOT / "stage_a" / "runs" / "DCI_13_SP_04_refine"
         aud_ctx = json.loads((run_dir / "auditor_context.json").read_text(encoding="utf-8"))
         draft = {
             "stimulus_blocks": ["다음은 원소 A~C의 전자 배치와 화학 결합 모형을 나타낸 것이다."],
@@ -79,7 +79,7 @@ class TestMooEval(unittest.TestCase):
                 pool_dir=Path(td),
             )
         self.assertTrue(res["feasible"])
-        self.assertEqual(res["objectives"]["f1"], 1.0)  # saturated at ca_axis_min_fidelity (0.85)
+        self.assertEqual(res["objectives"]["f1"], 1.0)  # saturated at sp_axis_min_fidelity (0.85)
         self.assertEqual(res["objectives"]["f2"], 1.0)
         self.assertGreater(res["objectives"]["f3"], 0.5)
         self.assertEqual(res["objectives"]["f4"], 1.0)
@@ -101,7 +101,7 @@ class TestMooEval(unittest.TestCase):
         self.assertLess(res_frag["objectives"]["f7"], 0.55)
 
     def test_infeasible_on_blind_solve_mismatch(self) -> None:
-        run_dir = DATA_ROOT / "stage_a" / "runs" / "C13_CA_04_refine"
+        run_dir = DATA_ROOT / "stage_a" / "runs" / "DCI_13_SP_04_refine"
         aud_ctx = json.loads((run_dir / "auditor_context.json").read_text(encoding="utf-8"))
         draft = {
             "stimulus_blocks": ["원소 화학 결합 모형"],
@@ -151,7 +151,7 @@ class TestMooEval(unittest.TestCase):
             {
                 "config_id": "C00",
                 "generation": 0,
-                "cell_id": "C13_CA_04_refine",
+                "cell_id": "DCI_13_SP_04_refine",
                 "axes": {"topology": "serial_patch", "guard_policy": "strict_hidden", "donor_policy": "tier_boost_3", "critic_mode": "tag_with_key"},
                 "objectives": {"f1": 0.9, "f2": 1.0, "f3": 0.8, "f4": 1.0, "f5": 0.7, "f6": 0.5, "f7": 0.4},
                 "feasible": True,
@@ -159,7 +159,7 @@ class TestMooEval(unittest.TestCase):
             {
                 "config_id": "C01",
                 "generation": 1,
-                "cell_id": "C13_CA_04_refine",
+                "cell_id": "DCI_13_SP_04_refine",
                 "axes": {"topology": "branch_expand", "guard_policy": "positive_envelope", "donor_policy": "contrastive_1", "critic_mode": "blind_solve"},
                 "objectives": {"f1": 0.95, "f2": 1.0, "f3": 0.9, "f4": 1.0, "f5": 0.85, "f6": 0.7, "f7": 0.75},
                 "feasible": True,
@@ -173,7 +173,7 @@ class TestMooEval(unittest.TestCase):
         self.assertIn("**KNEE**", md)
 
     def test_pairwise_kice_judge_and_benchmark_loader(self) -> None:
-        run_dir = DATA_ROOT / "stage_a" / "runs" / "C13_CA_04_refine"
+        run_dir = DATA_ROOT / "stage_a" / "runs" / "DCI_13_SP_04_refine"
         gen_ctx = json.loads((run_dir / "generator_context.json").read_text(encoding="utf-8"))
         aud_ctx = json.loads((run_dir / "auditor_context.json").read_text(encoding="utf-8"))
         bench_id, ref_blind = load_kice_benchmark_item(gen_ctx, aud_ctx, data_root=DATA_ROOT)
@@ -239,7 +239,7 @@ class TestMooEval(unittest.TestCase):
         self.assertTrue(r_win["feasible"])
 
     def test_goodhart_gates_ambiguity_and_topic_keyword(self) -> None:
-        run_dir = DATA_ROOT / "stage_a" / "runs" / "C13_CA_04_refine"
+        run_dir = DATA_ROOT / "stage_a" / "runs" / "DCI_13_SP_04_refine"
         aud_ctx = json.loads((run_dir / "auditor_context.json").read_text(encoding="utf-8"))
         on_topic_draft = {
             "stimulus_blocks": ["별의 스펙트럼을 분석하여 수소와 헬륨 원소를 추론한다."],

@@ -91,43 +91,43 @@ ALLOWED_B_TAGS: tuple[str, ...] = (
     "b_text_narrative",
 )
 
-CA_STRUCTURAL_CONTRACTS: dict[str, dict[str, str]] = {
-    "CA_01": {
+SP_STRUCTURAL_CONTRACTS: dict[str, dict[str, str]] = {
+    "SP_01": {
         "pat_6way": "causal_mech",
         "target_hops": "2",
         "design_contract": "반드시 **인과·메커니즘 추론(`causal_mech`, 2홉)** 구조로 설계하라. 현상이나 과정의 원인→결과 연쇄를 단계적으로 추론하게 하라.",
     },
-    "CA_02": {
+    "SP_02": {
         "pat_6way": "direct_concept",
         "target_hops": "1",
         "design_contract": "핵심 교과 개념을 직접 확인하는 **직접 개념(`direct_concept`, 1홉)** 구조로 명료하게 설계하라.",
     },
-    "CA_03": {
+    "SP_03": {
         "pat_6way": "entity_matching",
         "target_hops": "2",
         "design_contract": "단일/핵심 자료에서 숨겨진 개체(A/B/C, ㉠/㉡ 등)의 정체와 속성을 대조·판별하는 **개체 식별·매칭(`entity_matching`, 2홉)** 구조로 설계하라.",
     },
-    "CA_04": {
+    "SP_04": {
         "pat_6way": "entity_matching",
         "target_hops": "2",
         "design_contract": "복합 자료(그림·표·모형)에서 마스킹된 개체(A/B/C, ㉠/㉡ 등)의 정체를 대조·추론하는 **복합 개체 매칭(`entity_matching`, 2홉)** 구조로 설계하라.",
     },
-    "CA_05": {
+    "SP_05": {
         "pat_6way": "direct_concept",
         "target_hops": "1",
         "design_contract": "자료에 제시된 핵심 개념을 직접 적용하는 **직접 개념(`direct_concept`, 1홉)** 구조로 설계하라.",
     },
-    "CA_06": {
+    "SP_06": {
         "pat_6way": "direct_concept",
         "target_hops": "1",
         "design_contract": "교과 기본 원리를 직접 판별하는 **직접 개념(`direct_concept`, 1홉)** 구조로 설계하라.",
     },
-    "CA_07": {
+    "SP_07": {
         "pat_6way": "quant_calc",
         "target_hops": "2",
         "design_contract": "반드시 **정량 계산(`quant_calc`, 2홉)** 구조로 설계하라. 표·그래프의 수치로부터 비례·질량비·개수비·보존 관계 등 정량 계산을 거쳐 정답이 도출되게 하라.",
     },
-    "CA_08": {
+    "SP_08": {
         "pat_6way": "data_trend",
         "target_hops": "2~3",
         "design_contract": (
@@ -138,17 +138,17 @@ CA_STRUCTURAL_CONTRACTS: dict[str, dict[str, str]] = {
             "단순 개체 정체 맞히기(미지 개체 A/B/X/Y 식별 위주의 `entity_matching`)나 그래프 단순 읽기(1홉) 보기로 흐르지 마라."
         ),
     },
-    "CA_09": {
+    "SP_09": {
         "pat_6way": "direct_concept",
         "target_hops": "1",
         "design_contract": "교과 개념을 직접 판별하는 **직접 개념(`direct_concept`, 1홉)** 구조로 설계하라.",
     },
-    "CA_10": {
+    "SP_10": {
         "pat_6way": "inquiry_design",
         "target_hops": "2",
         "design_contract": "반드시 **탐구 설계·변인 통제(`inquiry_design`, 2홉)** 구조로 설계하라. 실험 가설·조작변인·통제변인·대조군 설계를 판별하게 하라.",
     },
-    "CA_11": {
+    "SP_11": {
         "pat_6way": "entity_matching",
         "target_hops": "3",
         "design_contract": "다중 패널·복합 조건을 연계해 3단계 추론으로 숨겨진 개체를 판별하는 **고난도 다중 개체 매칭(`entity_matching`, 3홉)** 구조로 설계하라.",
@@ -284,8 +284,8 @@ def _extract_guard_snippet(run_dir: Path, guard_policy: str) -> str:
 
 def _build_target_header(gen_ctx: dict[str, Any], run_dir: Path) -> str:
     meta = gen_ctx.get("meta") or {}
-    target_ca = str(meta.get("resolved_target_ca") or "")
-    contract = CA_STRUCTURAL_CONTRACTS.get(target_ca, {})
+    target_sp = str(meta.get("resolved_target_sp") or "")
+    contract = SP_STRUCTURAL_CONTRACTS.get(target_sp, {})
     target_hops = meta.get("resolved_target_hops") or contract.get("target_hops") or "2"
     contract_block = (
         f"\n[목표 구조 계약 (필수 준수)]\n- {contract['design_contract']}\n"
@@ -294,10 +294,10 @@ def _build_target_header(gen_ctx: dict[str, Any], run_dir: Path) -> str:
     )
     b2_props = (run_dir / "context_slices" / "b2_core_propositions.md").read_text(encoding="utf-8")
     return (
-        f"- Target Block A Row: {meta.get('resolved_block_a_row')}\n"
+        f"- Target Block A Row: {meta.get('resolved_dci_row')}\n"
         f"- Primary Standard: {meta.get('primary_standard')}\n"
         f"- Secondary Standards: {meta.get('secondary_standards')}\n"
-        f"- Target CA: {target_ca} ({meta.get('resolved_ca_label')})\n"
+        f"- Target SP: {target_sp} ({meta.get('resolved_sp_label')})\n"
         f"- Mode: {meta.get('resolved_mode')}\n"
         f"- Target Hops: {target_hops}\n"
         f"{contract_block}"
@@ -610,7 +610,7 @@ def _prompt_critic(item_payload: dict[str, Any], aud_ctx: dict[str, Any], run_di
 - 문항이 실제로 교과 범위를 명백히 이탈한 경우(금지 공식·단과 심화 계산·문항에 미제시된 특정 교과서 단독 모형 요구 등)에만 해당 위반 사유를 문자열로 기록하라.
 - "위반 아님", "초과 없음", "허용 범위 내", "경계 수준", "확인 필요" 같은 정상 판정·참고 메모는 절대 넣지 말고 반드시 빈 배열 `[]`로 출력하라.
 
-[목표 CA 참고: {aud_ctx.get('target_ca')}]
+[목표 CA 참고: {aud_ctx.get('target_sp')}]
 
 [검토 대상 문항]
 {json.dumps(item_payload, ensure_ascii=False, indent=2)}
@@ -821,8 +821,8 @@ def run_single_trial(
         critic = _ask_json_tracked(author_lm, _prompt_critic(payload_1, aud_ctx, run_dir, blind=blind_mode), _validate_critic, usage_acc, "critic_1")
         _save_json(usage_path, usage_acc)
 
-        target_ca = str(aud_ctx.get("target_ca") or (aud_ctx.get("meta") or {}).get("resolved_target_ca") or "")
-        contract = CA_STRUCTURAL_CONTRACTS.get(target_ca, {})
+        target_sp = str(aud_ctx.get("target_sp") or (aud_ctx.get("meta") or {}).get("resolved_target_sp") or "")
+        contract = SP_STRUCTURAL_CONTRACTS.get(target_sp, {})
         expected_pat = contract.get("pat_6way")
         pat_mismatch = bool(expected_pat and critic.get("pat_6way") != expected_pat)
         needs_revise = (
@@ -839,7 +839,7 @@ def run_single_trial(
             if pat_mismatch:
                 directive = (
                     f"[구조 교정 필수] 현재 초안은 '{critic.get('pat_6way')}' 구조로 판정되었으나 "
-                    f"목표 CA({target_ca})는 반드시 '{expected_pat}' 구조여야 한다. "
+                    f"목표 CA({target_sp})는 반드시 '{expected_pat}' 구조여야 한다. "
                     f"{contract.get('design_contract', '')} "
                     f"추가 보완: {base_dir}"
                 )
@@ -1079,7 +1079,7 @@ def main() -> int:
             runs_dir=RUNS_DIR,
             allowed_b_tags=ALLOWED_B_TAGS,
             allowed_pat_6way=ALLOWED_PAT_6WAY,
-            ca_contracts=CA_STRUCTURAL_CONTRACTS,
+            sp_contracts=SP_STRUCTURAL_CONTRACTS,
             batch_size=args.batch_size,
             eval_model=eval_model,
         )

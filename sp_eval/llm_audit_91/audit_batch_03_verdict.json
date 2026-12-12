@@ -1,0 +1,209 @@
+[
+  {
+    "id": "mock-2026-06-g2-06",
+    "tier": "Tier1",
+    "current_ca": "SP_06",
+    "verdict": "MINOR_BOUNDARY",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "기본량과 측정 표준을 묻는 1홉 직접 개념 문항으로 충전기 삽화·상세 정보 표(SP_06)와 학생 대화(SP_02)가 함께 제시되어 두 열의 경계에 걸치므로 SP_06 유지가 타당하다."
+  },
+  {
+    "id": "mock-2025-10-g1-05",
+    "tier": "Tier1",
+    "current_ca": "SP_06",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "마그네슘 연소 실험 삽화와 반응식을 바탕으로 산화·환원 및 이온 결합 개념을 직접 확인하는 1홉 문항으로, 실험 장치 삽화라는 드문 형식이나 SP_06 배정과 태그 모두 적절하다."
+  },
+  {
+    "id": "mock-2025-10-g1-09",
+    "tier": "Tier1",
+    "current_ca": "SP_03",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "지문과 삽화를 바탕으로 미지 원소(D=Si, C=B, E=P)와 불순물·반도체 소자 개념을 대응시켜 판별하는 2홉 비공간 개체 매칭 문항으로 SP_03 배정과 태그가 정확하다."
+  },
+  {
+    "id": "mock-2026-03-g2-02",
+    "tier": "Tier1",
+    "current_ca": "SP_03",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "순서 없이 제시된 인체·지구 원소 질량비 원그래프 (가)·(나)와 미지 원소 A(철)를 판별하는 2홉 개체 매칭 문항으로 SP_03 배정과 태그 모두 타당하다."
+  },
+  {
+    "id": "mock-2026-03-g2-20",
+    "tier": "Tier1",
+    "current_ca": "SP_05",
+    "verdict": "TAG_ERROR",
+    "suggested_ca": "SP_05",
+    "tag_fix": "hops=2 -> hops=1",
+    "rationale": "기체 방전관 방출 스펙트럼 개념과 원소별 선 위치 일치 여부를 직접 확인하는 1홉 직접 개념 문항임에도 hops=2로 과대 태깅되었으므로 hops=1로 수정하고 CA_05를 유지해야 한다."
+  },
+  {
+    "id": "mock-2026-10-g1-08",
+    "tier": "Tier2",
+    "current_ca": "SP_05",
+    "verdict": "MINOR_BOUNDARY",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "지구 주위 수평 투사·원운동 궤도 모형(SP_05)과 과학자의 말풍선 설명(SP_02)이 결합된 1홉 직접 개념 문항으로 두 열의 경계에 해당하며 궤도 모형이 핵심이므로 SP_05 유지가 적절하다."
+  },
+  {
+    "id": "mock-2025-06-g1-14",
+    "tier": "Tier2",
+    "current_ca": "SP_03",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "고체 및 수용액 전기 전도성 실험 결과로부터 ㉠=2를 도출해 물질 A(NaCl)와 B(KCl)를 특정하는 2홉 개체 매칭 문항으로 SP_03 배정과 태그가 적절하다."
+  },
+  {
+    "id": "kice-2028-draft-03",
+    "tier": "Tier2",
+    "current_ca": "SP_03",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "자유 낙하(A)와 수평 투사(B) 실험 결과를 세 개의 미지 그래프 Ⅰ·Ⅱ·Ⅲ과 대응시켜 판별하는 2홉 개체 매칭 문항으로 SP_03 배정과 태그가 정확하다."
+  },
+  {
+    "id": "mock-2026-09-g2-08",
+    "tier": "Tier2",
+    "current_ca": "SP_04",
+    "verdict": "MINOR_BOUNDARY",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "별 내부 층상 공간모형(SP_04)과 주기율표(SP_03)를 함께 이용해 미지 원소 X·Y·Z를 매칭하는 2홉 문항으로 두 열의 경계에 걸치나 공간모형 비중이 커 SP_04 유지가 타당하다."
+  },
+  {
+    "id": "mock-2026-09-g2-23",
+    "tier": "Tier2",
+    "current_ca": "SP_01",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "엘니뇨 발생에 따른 상승 기류·강수량 증가, 먹이 씨앗 변화, 핀치 부리 크기 자연선택으로 이어지는 3홉 인과·메커니즘 추론 문항으로 SP_01 배정과 태그가 정확하다."
+  },
+  {
+    "id": "mock-2026-10-g2-25",
+    "tier": "Tier2",
+    "current_ca": "SP_07",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "산·염기 혼합 표에서 액성 판별, 단위 부피당 이온 수 추론, 생성 물 분자 수(x=9) 및 전체 양이온 수 비교까지 수행하는 3홉 정량 계산 문항으로 SP_07 배정과 태그가 타당하다."
+  },
+  {
+    "id": "mock-2026-06-g2-22",
+    "tier": "Tier2",
+    "current_ca": "SP_07",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "자유 낙하 모형과 F-t 그래프 P·Q·R을 대응시킨 뒤 운동량·충격량·평균 힘의 정량 비를 추론하는 3홉 수치 추론 문항으로 SP_07 배정과 태그 모두 적절하다."
+  },
+  {
+    "id": "mock-2026-09-g1-20",
+    "tier": "Tier3",
+    "current_ca": "SP_02",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "식혜 제조 지문 속 아밀레이스의 효소 특성과 어림 개념을 묻는 1홉 문항으로 1행 재료 표가 보조적으로 포함되나 지문 중심의 SP_02 배정과 태그가 적절하다."
+  },
+  {
+    "id": "mock-2026-03-g2-13",
+    "tier": "Tier3",
+    "current_ca": "SP_08",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "지구와 행성 X의 1초 간격 격자 위치 자료에서 연직·수평 이동 거리 변화 경향을 읽어 중력 가속도와 속력을 비교하는 2홉 자료 경향 해석 문항으로 SP_08 배정이 타당하다."
+  },
+  {
+    "id": "mock-2026-10-g1-01",
+    "tier": "Tier3",
+    "current_ca": "SP_02",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "모래시계와 원자시계 설명 지문에 삽화가 보조된 1홉 직접 개념 문항으로, 시간의 기본량 여부와 측정 표준·정밀도를 묻고 있어 SP_02 배정과 태그가 적절하다."
+  },
+  {
+    "id": "mock-2026-03-g2-04",
+    "tier": "Tier3",
+    "current_ca": "SP_02",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "전기 자전거 삽화에 연결된 세 설명 문장을 바탕으로 세포호흡 산화, 에너지 전환, 철의 부식을 묻는 1홉 직접 개념 문항으로 SP_02 배정과 태그가 타당하다."
+  },
+  {
+    "id": "mock-2026-10-g2-16",
+    "tier": "Tier3",
+    "current_ca": "SP_02",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "산화 칼슘 방역 설명 지문과 보조 삽화를 제시하고 열 방출 반응이 발열 반응임을 묻는 1홉 직접 개념 문항으로 SP_02 배정과 태그 모두 정확하다."
+  },
+  {
+    "id": "mock-2026-10-g2-06",
+    "tier": "Tier3",
+    "current_ca": "SP_07",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "태양 전지 장난감 자동차의 에너지 전환 도식에서 공급 에너지(20E₀)와 유용 에너지(3E₀)로 에너지 효율(15%)을 계산하는 2홉 정량 계산 문항으로 SP_07 배정이 적절하다."
+  },
+  {
+    "id": "kice-2028-sample-20",
+    "tier": "Tier3",
+    "current_ca": "SP_08",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "지구 표면에서의 0.1초 간격 구슬 위치 자료를 해석해 중력이 작은 행성에서의 연직·수평 위치 변화 경향을 예측하는 2홉 문항으로 SP_08 배정과 태그가 타당하다."
+  },
+  {
+    "id": "mock-2025-10-g1-23",
+    "tier": "Tier3",
+    "current_ca": "SP_01",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "중화 반응 실험 표의 최고 온도와 BTB 색 변화로부터 액성, 생성 물 분자 수, 단위 부피당 이온 수 대소를 인과적으로 추론하는 2홉 문항으로 SP_01 배정이 적절하다."
+  },
+  {
+    "id": "kice-2028-sample-25",
+    "tier": "Tier3",
+    "current_ca": "SP_08",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "적도 태평양 20℃ 등수온선 깊이 시계열 그래프에서 동·서태평양과 엘니뇨 시기를 판별하고 강수량·해수면 높이 편차를 추론하는 3홉 자료 경향 해석 문항으로 SP_08 배정이 정확하다."
+  },
+  {
+    "id": "mock-2026-09-g2-21",
+    "tier": "Tier3",
+    "current_ca": "SP_01",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "지구 열수지 모식도와 파장별 태양 복사 에너지 그래프를 바탕으로 복사 평형, 온실 기체 증가에 따른 지표 방출 변화, 대기 흡수를 추론하는 2홉 인과·메커니즘 문항으로 SP_01 배정이 타당하다."
+  },
+  {
+    "id": "mock-2026-10-g1-13",
+    "tier": "Tier3",
+    "current_ca": "SP_01",
+    "verdict": "OK",
+    "suggested_ca": null,
+    "tag_fix": null,
+    "rationale": "운동 경기 삽화 세 장면을 통해 관성의 원리와 충돌 시간 증가에 따른 평균 힘 감소 메커니즘을 추론하는 2홉 문항으로, 삽화 형식은 드무나 SP_01 배정과 태그가 적절하다."
+  }
+]

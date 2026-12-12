@@ -5,7 +5,7 @@ Verifies a B1 (stimulus) or B2 (full item) draft against:
   1) Draft & Blind-Tags JSON schema validation + recursive self-tagging block
   2) Hard Invariants (INV-1 ~ INV-5) on v3_19d tags
   3) Blind-Solve integrity (solved_answer match, ambiguity_flags, semantic_guard_violations)
-  4) Target CA Reprojection & Fidelity (ca_axis cosine >= 0.85 + exact CA match + secondary margin)
+  4) Target SP Reprojection & Fidelity (sp_axis cosine >= 0.85 + exact CA match + secondary margin)
   5) Goldilocks Novelty Band (default 40:30:30 cosine in [0.50, 0.82] vs 287 DB + generated_pool/)
   6) Lexical Overlap Check (word bigram Jaccard vs 287 DB + generated_pool/, dead-zone 0)
   7) Topic Keyword & Precision Guard Scan (+ --generator-safe full redaction)
@@ -137,7 +137,7 @@ def validate_draft_schema(draft: dict[str, Any], stage: str) -> list[str]:
 
     figs = draft.get("figure_specs")
     if not isinstance(figs, list):
-        errors.append("Draft requires list 'figure_specs' (may be [] for text-only CA_02).")
+        errors.append("Draft requires list 'figure_specs' (may be [] for text-only SP_02).")
 
     if stage == "b1":
         isp = draft.get("intended_solution_path")
@@ -449,9 +449,9 @@ class StageBVerifier:
         semantic_guard_violations: list[Any] | None = None,
     ) -> dict[str, Any]:
         meta = auditor_context["meta"]
-        target_row = meta["resolved_block_a_row"]
-        target_ca = auditor_context["target_ca"]
-        target_centroid = auditor_context["target_ca_centroid_19d"]
+        target_row = meta["resolved_dci_row"]
+        target_sp = auditor_context["target_sp"]
+        target_centroid = auditor_context["target_sp_centroid_19d"]
         th = auditor_context["goldilocks_thresholds"]
 
         b_raw, c_raw, inv_violations, inv_warnings = self.build_bc_raw(
@@ -464,30 +464,30 @@ class StageBVerifier:
         )
 
         # 1) CA Reprojection & Fidelity
-        q19 = self.tk.project_bc_to_ca_space(b_raw, c_raw)
+        q19 = self.tk.project_bc_to_sp_space(b_raw, c_raw)
         c_scores = sorted(
-            ((dot(q19, cvec), cid) for cid, cvec in self.tk.ca_centroids.items()),
+            ((dot(q19, cvec), cid) for cid, cvec in self.tk.sp_centroids.items()),
             key=lambda t: (-t[0], t[1]),
         )
-        assigned_sim, assigned_ca = c_scores[0]
-        sec_sim, sec_ca = c_scores[1]
-        target_ca_cos = dot(q19, target_centroid)
-        fidelity_min = float(th.get("ca_axis_min_fidelity", 0.85))
-        fidelity_pass = target_ca_cos >= fidelity_min
-        exact_ca_match = assigned_ca == target_ca
+        assigned_sim, assigned_sp = c_scores[0]
+        sec_sim, sec_sp = c_scores[1]
+        target_sp_cos = dot(q19, target_centroid)
+        fidelity_min = float(th.get("sp_axis_min_fidelity", 0.85))
+        fidelity_pass = target_sp_cos >= fidelity_min
+        exact_sp_match = assigned_sp == target_sp
 
         # 2) Goldilocks Novelty Band (default 40:30:30 using Block A row centroid + draft B'/C')
         va = l2_normalize(self.block_a_centroids[target_row])
-        vb = self.tk._subweighted_b(b_raw, use_ca_subweights=False, b_core_7d_only=False)
-        vc = self.tk._subweighted_c(c_raw, use_ca_subweights=False)
+        vb = self.tk._subweighted_b(b_raw, use_sp_subweights=False, b_core_7d_only=False)
+        vc = self.tk._subweighted_c(c_raw, use_sp_subweights=False)
         sa, sb, sc = math.sqrt(0.40), math.sqrt(0.30), math.sqrt(0.30)
         q839 = l2_normalize([x * sa for x in va] + [x * sb for x in vb] + [x * sc for x in vc])
 
         scored: list[tuple[float, str, str, str]] = []
         for oid in self.tk.item_ids:
             ovec = self.tk.build_item_vector(oid, (0.40, 0.30, 0.30), False, False)
-            row_id = self.tk.ca_clusters["items"][oid]["block_a_primary"]
-            col_id = self.tk.ca_clusters["items"][oid]["primary"]
+            row_id = self.tk.sp_clusters["items"][oid]["dci_primary"]
+            col_id = self.tk.sp_clusters["items"][oid]["primary"]
             scored.append((dot(q839, ovec), oid, "db_287", f"{row_id}x{col_id}"))
 
         pool_entries, pool_warnings = self._load_generated_pool_entries(pool_dir, exclude_pool_ids=exclude_pool_ids)
@@ -497,8 +497,8 @@ class StageBVerifier:
             pvc = self.tk._subweighted_c(pitem["v3_block_c_raw"], False)
             pvec = l2_normalize([x * sa for x in pva] + [x * sb for x in pvb] + [x * sc for x in pvc])
             pmeta = pitem.get("meta") if isinstance(pitem.get("meta"), dict) else {}
-            prow = pmeta.get("block_a_row")
-            pcol = pmeta.get("target_ca")
+            prow = pmeta.get("dci_row")
+            pcol = pmeta.get("target_sp")
             pcell = f"{prow}x{pcol}" if prow and pcol else "pool"
             scored.append((dot(q839, pvec), pitem["id"], "generated_pool", pcell))
 
@@ -637,11 +637,11 @@ class StageBVerifier:
         if inv_violations:
             reasons.extend(inv_violations)
             fail_flags = True
-        if not exact_ca_match:
-            reasons.append(f"CA mismatch: assigned={assigned_ca} vs target={target_ca}")
+        if not exact_sp_match:
+            reasons.append(f"SP mismatch: assigned={assigned_sp} vs target={target_sp}")
             revise_flags = True
         if not fidelity_pass:
-            reasons.append(f"CA fidelity below threshold: {target_ca_cos:.4f} < {fidelity_min}")
+            reasons.append(f"SP fidelity below threshold: {target_sp_cos:.4f} < {fidelity_min}")
             fail_flags = True
 
         if answer_mismatch:
@@ -693,9 +693,9 @@ class StageBVerifier:
             "verified_at": dt.datetime.now().isoformat(timespec="seconds"),
             "stage": stage,
             "target": {
-                "block_a_row": target_row,
-                "target_ca": target_ca,
-                "ca_label": meta.get("resolved_ca_label"),
+                "dci_row": target_row,
+                "target_sp": target_sp,
+                "sp_label": meta.get("resolved_sp_label"),
                 "mode": meta.get("resolved_mode"),
             },
             "draft_tags": {
@@ -712,16 +712,16 @@ class StageBVerifier:
                 "warnings": inv_warnings,
             },
             "blind_solve_check": blind_solve_check,
-            "ca_reprojection": {
-                "assigned_ca": assigned_ca,
-                "assigned_label": self.tk.matrix["col_meta"][assigned_ca]["label_ko"],
+            "sp_reprojection": {
+                "assigned_sp": assigned_sp,
+                "assigned_label": self.tk.matrix["col_meta"][assigned_sp]["label_ko"],
                 "assigned_cos": round(assigned_sim, 4),
-                "target_ca_cos": round(target_ca_cos, 4),
-                "exact_ca_match": exact_ca_match,
+                "target_sp_cos": round(target_sp_cos, 4),
+                "exact_sp_match": exact_sp_match,
                 "fidelity_threshold": fidelity_min,
                 "fidelity_pass": fidelity_pass,
                 "secondary_hint": {
-                    "ca": sec_ca,
+                    "sp": sec_sp,
                     "sim": round(sec_sim, 4),
                     "margin": round(assigned_sim - sec_sim, 4),
                 },
@@ -772,17 +772,17 @@ def sanitize_report_for_generator(report: dict[str, Any]) -> dict[str, Any]:
 
 def render_telemetry_md(rep: dict[str, Any]) -> str:
     t = rep["target"]
-    ca = rep["ca_reprojection"]
+    sp = rep["sp_reprojection"]
     gl = rep["goldilocks"]
     inv = rep["invariants"]
     lines = [
-        f"# Stage {rep['stage'].upper()} Telemetry Card — `{t['block_a_row']} × {t['target_ca']}` (`{rep['verdict']}`)",
+        f"# Stage {rep['stage'].upper()} Telemetry Card — `{t['dci_row']} × {t['target_sp']}` (`{rep['verdict']}`)",
         "",
         f"- **종합 판정**: **`{rep['verdict']}`**"
         + (f" — {'; '.join(rep['reasons'])}" if rep["reasons"] else " (전 항목 통과)"),
         f"- **INV-1~5 불변식**: `{'PASS' if inv['passed'] else 'FAIL'}`"
         + (f" ({', '.join(inv['violations'])})" if inv["violations"] else ""),
-        f"- **목표 `CA` 재투영**: 배정 `{ca['assigned_ca']}` ({ca['assigned_label']}) · 목표 `{t['target_ca']}` 유사도 **`{ca['target_ca_cos']:.4f}`** (기준 `>= {ca['fidelity_threshold']}`, `{'PASS' if ca['fidelity_pass'] else 'FAIL'}`) · 2순위 `{ca['secondary_hint']['ca']}` (margin=`{ca['secondary_hint']['margin']:.4f}`)",
+        f"- **목표 `CA` 재투영**: 배정 `{sp['assigned_sp']}` ({sp['assigned_label']}) · 목표 `{t['target_sp']}` 유사도 **`{sp['target_sp_cos']:.4f}`** (기준 `>= {sp['fidelity_threshold']}`, `{'PASS' if sp['fidelity_pass'] else 'FAIL'}`) · 2순위 `{sp['secondary_hint']['sp']}` (margin=`{sp['secondary_hint']['margin']:.4f}`)",
         f"- **골디락스 밴드 (`default 40:30:30`)**: **`{gl['status']}`** (최근접 유사도 `{gl['max_similarity']:.4f}`, 권장 `{gl['band']}`)",
     ]
 

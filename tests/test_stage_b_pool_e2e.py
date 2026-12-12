@@ -14,9 +14,9 @@ from pathlib import Path
 from stage_b import pool_ingest, verify_draft
 
 DATA_ROOT = Path(__file__).resolve().parent.parent
-SAMPLE_RUN_DIR = DATA_ROOT / "stage_a" / "runs" / "C13_CA_04_refine"
-SAMPLE_DRAFT_PATH = DATA_ROOT / "experiments" / "runs" / "C13" / "C13_CA_04_refine" / "b2_draft.json"
-SAMPLE_BLIND_PATH = DATA_ROOT / "experiments" / "runs" / "C13" / "C13_CA_04_refine" / "blind_critic.json"
+SAMPLE_RUN_DIR = DATA_ROOT / "stage_a" / "runs" / "DCI_13_SP_04_refine"
+SAMPLE_DRAFT_PATH = DATA_ROOT / "experiments" / "runs" / "C13" / "DCI_13_SP_04_refine" / "b2_draft.json"
+SAMPLE_BLIND_PATH = DATA_ROOT / "experiments" / "runs" / "C13" / "DCI_13_SP_04_refine" / "blind_critic.json"
 
 
 class TestStageBVerifierAndPoolIngest(unittest.TestCase):
@@ -52,7 +52,7 @@ class TestStageBVerifierAndPoolIngest(unittest.TestCase):
             rep = json.loads(out_json.read_text(encoding="utf-8"))
             self.assertEqual(rep["verdict"], "PASS")
             self.assertTrue(rep["invariants"]["passed"])
-            self.assertTrue(rep["ca_reprojection"]["fidelity_pass"])
+            self.assertTrue(rep["sp_reprojection"]["fidelity_pass"])
             self.assertEqual(rep["blind_solve_check"]["answer_match"], True)
             self.assertEqual(rep["lexical_check"]["status"], "LEXICAL_PASS")
             self.assertIn(rep["goldilocks"]["status"], ("GOLDILOCKS_PASS", "STRUCTURAL_NOVELTY_PASS"))

@@ -4,13 +4,13 @@
 Features:
   - 3 target modes: refine (dense anchor), cross (Dual-Donor white-space), bridge (fusion/boundary)
   - 4 Anti-G1-Bias rules:
-      1) Anchor Override (KICE -> G2 -> G1 closest to CA centroid)
+      1) Anchor Override (KICE -> G2 -> G1 closest to SP centroid)
       2) Tiered Donor Reranking (kice=1.20, g2=1.08, g1=0.95)
       3) Weighted Effective Density (3*kice + 2*g2 + 1*g1)
       4) Auto cross-pollination fallback for G1-only cells
   - Timing-split & role-split outputs:
       - generator_context.json (Stage B1/B2 Generator only; zero audit_guards)
-      - auditor_context.json   (B1 Critic / Human Gate; CA centroid + Goldilocks baseline + guards)
+      - auditor_context.json   (B1 Critic / Human Gate; SP centroid + Goldilocks baseline + guards)
       - context_slices/b1_scope_1to4.md        (Lossless flattened 1~4 for B1)
       - context_slices/b2_core_propositions.md (Core propositions + quant ceiling for B2)
       - context_slices/audit_guards_5.md       (Section 5 guards for Critic/Gate)
@@ -44,7 +44,7 @@ STANDARDS_TIERED_PATH = DATA_ROOT / "standards_distill" / "standards_tiered_31_l
 V3_DB_PATH = DATA_ROOT / "01_datasets" / "vectors" / "v3" / "unified_v3_287.db"
 
 TIER_BOOST: dict[str, float] = {"kice": 1.20, "g2": 1.08, "g1": 0.95}
-HIGH_VALUE_CROSS_COLS: list[str] = ["CA_08", "CA_07", "CA_04", "CA_10", "CA_01", "CA_11", "CA_03"]
+HIGH_VALUE_CROSS_COLS: list[str] = ["SP_08", "SP_07", "SP_04", "SP_10", "SP_01", "SP_11", "SP_03"]
 
 # Map Block B' tags to visual_kind keywords used in consensus_semi_verbs
 B_TAG_TO_VISUAL_KINDS: dict[str, set[str]] = {
@@ -172,7 +172,7 @@ class StageAPackagerV3:
 
     def build_full_item_card(self, item_id: str, role: str = "donor") -> dict[str, Any]:
         it = self.tk.items[item_id]
-        ca = self.tk.ca_clusters["items"][item_id]
+        sp_item = self.tk.sp_clusters["items"][item_id]
         db = self.db_items.get(item_id, {})
         card: dict[str, Any] = {
             "id": item_id,
@@ -183,10 +183,10 @@ class StageAPackagerV3:
             "q_num": db.get("q_num"),
             "score": db.get("score"),
             "primary_standard": normalize_std_id(it["primary_standard"]),
-            "block_a_row": ca["block_a_primary"],
-            "ca_col": ca["primary"],
-            "sim_primary": ca["sim_primary"],
-            "secondary_hint": ca["secondary_hint"],
+            "dci_row": sp_item["dci_primary"],
+            "sp_col": sp_item["primary"],
+            "sim_primary": sp_item["sim_primary"],
+            "secondary_hint": sp_item["secondary_hint"],
             "v3_19d": {
                 "pat_6way": it["pat_6way"],
                 "hops": it["hops"],
@@ -206,41 +206,41 @@ class StageAPackagerV3:
 
     # --- Anti-G1-Bias Rule 1: Anchor Override (KICE -> G2 -> G1) ---
     def select_tier_prioritized_anchor(
-        self, item_ids: list[str], ca_col: str | None = None
+        self, item_ids: list[str], sp_col: str | None = None
     ) -> tuple[str | None, bool, str | None]:
         """Returns (chosen_id, override_applied, raw_geometric_anchor_id)."""
         if not item_ids:
             return None, False, None
 
-        def ca_sim(iid: str) -> float:
-            if ca_col and ca_col in self.tk.ca_centroids:
+        def sp_sim(iid: str) -> float:
+            if sp_col and sp_col in self.tk.sp_centroids:
                 it = self.tk.items[iid]
-                v19 = self.tk.project_bc_to_ca_space(it["v3_block_b_raw"], it["v3_block_c_raw"])
-                return dot(v19, self.tk.ca_centroids[ca_col])
-            return float(self.tk.ca_clusters["items"][iid]["sim_primary"])
+                v19 = self.tk.project_bc_to_sp_space(it["v3_block_b_raw"], it["v3_block_c_raw"])
+                return dot(v19, self.tk.sp_centroids[sp_col])
+            return float(self.tk.sp_clusters["items"][iid]["sim_primary"])
 
-        raw_best = max(item_ids, key=lambda i: (ca_sim(i), i))
+        raw_best = max(item_ids, key=lambda i: (sp_sim(i), i))
         for tier in ("kice", "g2", "g1"):
             pool = [i for i in item_ids if source_tier(i) == tier]
             if pool:
-                chosen = max(pool, key=lambda i: (ca_sim(i), i))
+                chosen = max(pool, key=lambda i: (sp_sim(i), i))
                 override = source_tier(raw_best) == "g1" and tier in ("kice", "g2")
                 return chosen, override, raw_best
         return raw_best, False, raw_best
 
     # --- Anti-G1-Bias Rule 2: Tiered Donor Reranking ---
-    def find_cross_structure_donors(self, target_row: str, target_ca: str, top_k: int = 3) -> list[dict[str, Any]]:
-        """Find top cross-unit Structure Donors closest to target CA centroid, boosted for KICE/G2."""
-        cvec = self.tk.ca_centroids[target_ca]
+    def find_cross_structure_donors(self, target_row: str, target_sp: str, top_k: int = 3) -> list[dict[str, Any]]:
+        """Find top cross-unit Structure Donors closest to target SP centroid, boosted for KICE/G2."""
+        cvec = self.tk.sp_centroids[target_sp]
         scored: list[tuple[float, float, str]] = []
         for oid in self.tk.item_ids:
-            ca_info = self.tk.ca_clusters["items"][oid]
-            if ca_info["block_a_primary"] == target_row:
+            sp_info = self.tk.sp_clusters["items"][oid]
+            if sp_info["dci_primary"] == target_row:
                 continue
-            if ca_info["primary"] != target_ca:
+            if sp_info["primary"] != target_sp:
                 continue
             it = self.tk.items[oid]
-            v19 = self.tk.project_bc_to_ca_space(it["v3_block_b_raw"], it["v3_block_c_raw"])
+            v19 = self.tk.project_bc_to_sp_space(it["v3_block_b_raw"], it["v3_block_c_raw"])
             sim = dot(v19, cvec)
             boosted = sim * TIER_BOOST[source_tier(oid)]
             scored.append((boosted, sim, oid))
@@ -248,7 +248,7 @@ class StageAPackagerV3:
         donors: list[dict[str, Any]] = []
         for boosted, sim, oid in scored[:top_k]:
             card = self.build_full_item_card(oid, role="structure_donor_cross_unit")
-            card["ca_centroid_cos"] = round(sim, 4)
+            card["sp_centroid_cos"] = round(sim, 4)
             card["tier_boosted_score"] = round(boosted, 4)
             donors.append(card)
         return donors
@@ -256,7 +256,7 @@ class StageAPackagerV3:
     def find_content_donors(self, target_row: str, target_std: str | None, top_k: int = 2) -> list[dict[str, Any]]:
         """Find best KICE/G2-prioritized Content Donors inside the target Block A row."""
         row_items = [
-            oid for oid in self.tk.item_ids if self.tk.ca_clusters["items"][oid]["block_a_primary"] == target_row
+            oid for oid in self.tk.item_ids if self.tk.sp_clusters["items"][oid]["dci_primary"] == target_row
         ]
         if target_std:
             norm_s = normalize_std_id(target_std)
@@ -267,7 +267,7 @@ class StageAPackagerV3:
                 row_items = std_items
         scored: list[tuple[float, float, str]] = []
         for oid in row_items:
-            sim = float(self.tk.ca_clusters["items"][oid]["sim_primary"])
+            sim = float(self.tk.sp_clusters["items"][oid]["sim_primary"])
             boosted = sim * TIER_BOOST[source_tier(oid)]
             scored.append((boosted, sim, oid))
         scored.sort(key=lambda t: (-t[0], -t[1], t[2]))
@@ -319,10 +319,10 @@ class StageAPackagerV3:
         return rows[:top_n]
 
     # --- Timing-Split Context Slice Renderers (Lossless-Meaning Flattened) ---
-    def _prioritize_visual_verbs(self, vverbs: list[dict[str, Any]], target_ca: str | None) -> list[dict[str, Any]]:
-        if not target_ca or target_ca not in self.tk.ca_centroids:
+    def _prioritize_visual_verbs(self, vverbs: list[dict[str, Any]], target_sp: str | None) -> list[dict[str, Any]]:
+        if not target_sp or target_sp not in self.tk.sp_centroids:
             return vverbs
-        dom_b = self.tk._dominant_b_tags_for_col(target_ca)
+        dom_b = self.tk._dominant_b_tags_for_col(target_sp)
         preferred_kinds: set[str] = set()
         for bt in dom_b:
             preferred_kinds |= B_TAG_TO_VISUAL_KINDS.get(bt, set())
@@ -351,10 +351,10 @@ class StageAPackagerV3:
                     kws.append(kw.strip())
         return kws
 
-    def _prioritize_tiered_visuals(self, vlist: list[str], target_ca: str | None) -> list[str]:
-        if not target_ca or target_ca not in self.tk.ca_centroids:
+    def _prioritize_tiered_visuals(self, vlist: list[str], target_sp: str | None) -> list[str]:
+        if not target_sp or target_sp not in self.tk.sp_centroids:
             return vlist
-        dom_b = self.tk._dominant_b_tags_for_col(target_ca)
+        dom_b = self.tk._dominant_b_tags_for_col(target_sp)
         preferred_kinds: set[str] = set()
         for bt in dom_b:
             preferred_kinds |= B_TAG_TO_VISUAL_KINDS.get(bt, set())
@@ -367,7 +367,7 @@ class StageAPackagerV3:
 
         return sorted(vlist, key=_is_pref)
 
-    def render_b1_scope_1to4(self, primary_std: str, secondary_stds: list[str], target_ca: str | None) -> str:
+    def render_b1_scope_1to4(self, primary_std: str, secondary_stds: list[str], target_sp: str | None) -> str:
         blocks: list[str] = []
         ordered = [(primary_std, "PRIMARY — 평가 핵심 성취기준")] + [
             (s, "SECONDARY — 보조/융합 연결 성취기준") for s in secondary_stds if s != primary_std
@@ -395,19 +395,19 @@ class StageAPackagerV3:
                     f"> {t1.get('role', '')}",
                     *[f"- [명제] {p}" for p in t1.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t1.get("concepts", [])],
-                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t1.get("visual_tasks", []), target_ca)],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t1.get("visual_tasks", []), target_sp)],
                     "",
                     f"## Tier 2 — 선택 보강 (3/5)",
                     f"> {t2.get('role', '')}",
                     *[f"- [명제] {p}" for p in t2.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t2.get("concepts", [])],
-                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t2.get("visual_tasks", []), target_ca)],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t2.get("visual_tasks", []), target_sp)],
                     "",
                     f"## Tier 3 — {t3_tag} (1~2/5, mode={t3_mode})",
                     f"> {t3.get('role', '')}",
                     *[f"- [명제] {p}" for p in t3.get("propositions", [])],
                     *[f"- [개념] {c}" for c in t3.get("concepts", [])],
-                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t3.get("visual_tasks", []), target_ca)],
+                    *[f"- [시각] {v}" for v in self._prioritize_tiered_visuals(t3.get("visual_tasks", []), target_sp)],
                     "",
                 ]
                 blocks.append("\n".join(lines))
@@ -419,7 +419,7 @@ class StageAPackagerV3:
                 for p in ci.get("core_propositions", [])
             ]
             ring = [f"{r['canonical_term']}({r['df']}): {r['allowed_role']}" for r in s.get("ring_concepts", [])]
-            vverbs_sorted = self._prioritize_visual_verbs(s.get("consensus_semi_verbs", []), target_ca)
+            vverbs_sorted = self._prioritize_visual_verbs(s.get("consensus_semi_verbs", []), target_sp)
             vverbs = [f"[{v['visual_kind']}/{v['df']}] {v['canonical_semi_verb']}" for v in vverbs_sorted]
             gs = s.get("generation_scope", {})
 
@@ -436,7 +436,7 @@ class StageAPackagerV3:
                 "## 2. 주변 개념",
                 *[f"- {r}" for r in ring],
                 "",
-                "## 3. 시각 자료 Semi-Verbs" + (f" (`{target_ca}` 표상 우선 정렬)" if target_ca else ""),
+                "## 3. 시각 자료 Semi-Verbs" + (f" (`{target_sp}` 표상 우선 정렬)" if target_sp else ""),
                 *[f"- {v}" for v in vverbs],
                 "",
                 "## 4. 생성기 허용 범위 (`generation_scope`)",
@@ -551,7 +551,7 @@ class StageAPackagerV3:
             blocks.append("\n".join(lines))
         return "\n".join(blocks).strip() + "\n"
 
-    def _build_recipe_cards(self, row_id: str, primary_std: str, target_ca: str | None) -> list[dict[str, Any]]:
+    def _build_recipe_cards(self, row_id: str, primary_std: str, target_sp: str | None) -> list[dict[str, Any]]:
         """Auto-generate up to 3 concrete HITL #1 Recipe Cards: refine, cross, bridge."""
         cards: list[dict[str, Any]] = []
         row_cells = self.tk.matrix["cells"][row_id]
@@ -572,8 +572,8 @@ class StageAPackagerV3:
                 {
                     "option": "Option 1 (refine — 밀집 고품질 변형)",
                     "mode": "refine",
-                    "target_ca": cid,
-                    "ca_label": self.tk.matrix["col_meta"][cid]["label_ko"],
+                    "target_sp": cid,
+                    "sp_label": self.tk.matrix["col_meta"][cid]["label_ko"],
                     "weighted_density": wd,
                     "tier_counts": tc,
                     "base_item_id": anchor_id,
@@ -584,10 +584,10 @@ class StageAPackagerV3:
                 }
             )
 
-        # 2) Best Cross recipe (high-value empty/sparse CA column + cross-unit KICE Structure Donor)
+        # 2) Best Cross recipe (high-value empty/sparse SP column + cross-unit KICE Structure Donor)
         cross_col = None
-        if target_ca and row_cells[target_ca]["count"] <= 2:
-            cross_col = target_ca
+        if target_sp and row_cells[target_sp]["count"] <= 2:
+            cross_col = target_sp
         else:
             for cand_col in HIGH_VALUE_CROSS_COLS:
                 if row_cells[cand_col]["count"] == 0:
@@ -607,13 +607,13 @@ class StageAPackagerV3:
                     {
                         "option": "Option 2 (cross — 공백/희소 셀 이중 도너 교배)",
                         "mode": "cross",
-                        "target_ca": cross_col,
-                        "ca_label": self.tk.matrix["col_meta"][cross_col]["label_ko"],
+                        "target_sp": cross_col,
+                        "sp_label": self.tk.matrix["col_meta"][cross_col]["label_ko"],
                         "cell_current_count": row_cells[cross_col]["count"],
                         "content_donor_id": c_donors[0]["id"] if c_donors else None,
                         "structure_donor_id": s_donors[0]["id"],
                         "structure_donor_tier": s_donors[0]["source_tier"],
-                        "structure_donor_row": s_donors[0]["block_a_row"],
+                        "structure_donor_row": s_donors[0]["dci_row"],
                         "rationale": f"`{row_id} × {cross_col}`는 현재 {row_cells[cross_col]['count']}건인 블루오션 셀. 타 단원 `{s_donors[0]['source_tier'].upper()}` 앵커(`{s_donors[0]['id']}`) 뼈대를 `{primary_std}` 내용에 이식.",
                     }
                 )
@@ -633,23 +633,23 @@ class StageAPackagerV3:
             # Check tight CA secondary_hint margin in this row
             tight = []
             for oid in self.tk.item_ids:
-                info = self.tk.ca_clusters["items"][oid]
-                if info["block_a_primary"] == row_id and info["secondary_hint"]["margin"] < 0.05:
-                    tight.append((info["secondary_hint"]["margin"], oid, info["primary"], info["secondary_hint"]["ca"]))
+                info = self.tk.sp_clusters["items"][oid]
+                if info["dci_primary"] == row_id and info["secondary_hint"]["margin"] < 0.05:
+                    tight.append((info["secondary_hint"]["margin"], oid, info["primary"], info["secondary_hint"]["sp"]))
             if tight:
                 tight.sort()
-                margin, oid, p_ca, s_ca = tight[0]
+                margin, oid, p_sp, s_sp = tight[0]
                 bridge_item = oid
-                bridge_col = p_ca
-                bridge_reason = f"복합 표상 경계 문항(`{oid}`, `{p_ca}↔{s_ca}`, margin={margin:.3f}) 기반 복합 자료 문항 설계."
+                bridge_col = p_sp
+                bridge_reason = f"복합 표상 경계 문항(`{oid}`, `{p_sp}↔{s_sp}`, margin={margin:.3f}) 기반 복합 자료 문항 설계."
 
         if bridge_item and bridge_col:
             cards.append(
                 {
                     "option": "Option 3 (bridge — 융합·복합표상 경계 확장)",
                     "mode": "bridge",
-                    "target_ca": bridge_col,
-                    "ca_label": self.tk.matrix["col_meta"][bridge_col]["label_ko"],
+                    "target_sp": bridge_col,
+                    "sp_label": self.tk.matrix["col_meta"][bridge_col]["label_ko"],
                     "base_item_id": bridge_item,
                     "base_tier": source_tier(bridge_item),
                     "rationale": bridge_reason,
@@ -662,17 +662,17 @@ class StageAPackagerV3:
         self,
         topic: str | None = None,
         standard: str | None = None,
-        ca_filter: str | None = None,
+        sp_filter: str | None = None,
         hops_filter: int | None = None,
         mode: str = "auto",
         secondary_standards: list[str] | None = None,
     ) -> dict[str, Any]:
         if not topic and not standard:
-            raise ValueError("Either --topic (C00~C21) or --standard (e.g., 1-02-01) is required.")
+            raise ValueError("Either --topic (DCI_00~DCI_21) or --standard (e.g., 1-02-01) is required.")
 
         row_id = topic or self.resolve_row_for_standard(standard or "")
         if row_id not in self.tk.matrix["cells"]:
-            raise KeyError(f"Unknown Block A row '{row_id}'. Valid: C00~C21")
+            raise KeyError(f"Unknown Block A row '{row_id}'. Valid: DCI_00~DCI_21")
 
         row_meta = self.tk.matrix["row_meta"][row_id]
         row_std_ids = [normalize_std_id(s) for s, _ in row_meta["top_stds"]]
@@ -683,12 +683,12 @@ class StageAPackagerV3:
             sec_stds = [s for s in row_std_ids if s != primary_std][:1] if not standard else []
         all_target_stds = [primary_std] + sec_stds
 
-        # Resolve target CA column if omitted (pick highest weighted-density active col)
+        # Resolve target SP column if omitted (pick highest weighted-density active col)
         row_cells = self.tk.matrix["cells"][row_id]
-        if ca_filter:
-            if ca_filter not in self.tk.matrix["col_meta"]:
-                raise KeyError(f"Unknown CA column '{ca_filter}'")
-            target_ca = ca_filter
+        if sp_filter:
+            if sp_filter not in self.tk.matrix["col_meta"]:
+                raise KeyError(f"Unknown SP column '{sp_filter}'")
+            target_sp = sp_filter
         else:
             active_cols = [
                 (weighted_density(c["items"]), c["kice_count"], cid)
@@ -696,9 +696,9 @@ class StageAPackagerV3:
                 if c["count"] > 0
             ]
             active_cols.sort(key=lambda t: (-t[0], -t[1], t[2]))
-            target_ca = active_cols[0][2] if active_cols else "CA_04"
+            target_sp = active_cols[0][2] if active_cols else "SP_04"
 
-        cell = row_cells[target_ca]
+        cell = row_cells[target_sp]
         cell_tc = tier_counts(cell["items"])
         cell_wd = weighted_density(cell["items"])
 
@@ -715,7 +715,7 @@ class StageAPackagerV3:
                 resolved_mode = "refine"
 
         # Anti-G1 Rule 1: Anchor Override inside cell
-        anchor_id, anchor_override, raw_medoid = self.select_tier_prioritized_anchor(cell["items"], target_ca)
+        anchor_id, anchor_override, raw_medoid = self.select_tier_prioritized_anchor(cell["items"], target_sp)
 
         # Build mode-specific donors
         donors: dict[str, Any] = {"mode": resolved_mode, "content_donors": [], "structure_donors": [], "bridge_donors": []}
@@ -730,18 +730,18 @@ class StageAPackagerV3:
                     donors["content_donors"].append(self.build_full_item_card(nb["id"], role="tiered_neighbor"))
             if cell_tc["kice"] == 0:
                 # Extra safety: attach 1 cross-unit KICE structure reference when cell has 0 KICE
-                donors["structure_donors"].extend(self.find_cross_structure_donors(row_id, target_ca, top_k=1))
+                donors["structure_donors"].extend(self.find_cross_structure_donors(row_id, target_sp, top_k=1))
 
         elif resolved_mode == "cross":
             donors["content_donors"] = self.find_content_donors(row_id, primary_std, top_k=2)
-            donors["structure_donors"] = self.find_cross_structure_donors(row_id, target_ca, top_k=3)
+            donors["structure_donors"] = self.find_cross_structure_donors(row_id, target_sp, top_k=3)
             if donors["content_donors"]:
                 nearest_baseline = self.find_tiered_similar_neighbors(
                     donors["content_donors"][0]["id"], preset="default", top_k=5, same_row=False
                 )
 
         elif resolved_mode == "bridge":
-            cell_bundle = self.tk.inspect_cell(row_id, target_ca)
+            cell_bundle = self.tk.inspect_cell(row_id, target_sp)
             for entry in cell["secondary_bridge_items"][:2]:
                 bid = entry["id"] if isinstance(entry, dict) else entry
                 if bid in self.tk.items:
@@ -752,7 +752,7 @@ class StageAPackagerV3:
                 donors["structure_donors"].append(self.build_full_item_card(anchor_id, role="primary_anchor"))
                 nearest_baseline = self.find_tiered_similar_neighbors(anchor_id, preset="default", top_k=5)
 
-        recipe_cards = self._build_recipe_cards(row_id, primary_std, target_ca)
+        recipe_cards = self._build_recipe_cards(row_id, primary_std, target_sp)
 
         suggested_base = (
             donors["structure_donors"][0]["id"]
@@ -773,18 +773,18 @@ class StageAPackagerV3:
 
         meta = {
             "schema_version": "stage_a_v3",
-            "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, Block A 22 x CA 11)",
+            "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, DCI 22 x SP 11)",
             "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
             "query": {
                 "topic": topic,
                 "standard": normalize_std_id(standard) if standard else None,
-                "ca_filter": ca_filter,
+                "sp_filter": sp_filter,
                 "hops_filter": hops_filter,
                 "requested_mode": mode,
             },
-            "resolved_block_a_row": row_id,
-            "resolved_target_ca": target_ca,
-            "resolved_ca_label": self.tk.matrix["col_meta"][target_ca]["label_ko"],
+            "resolved_dci_row": row_id,
+            "resolved_target_sp": target_sp,
+            "resolved_sp_label": self.tk.matrix["col_meta"][target_sp]["label_ko"],
             "resolved_mode": resolved_mode,
             "primary_standard": primary_std,
             "secondary_standards": sec_stds,
@@ -819,7 +819,7 @@ class StageAPackagerV3:
                 "base_item_id": suggested_base,
                 "primary_standard": primary_std,
                 "secondary_standards": sec_stds,
-                "target_ca": target_ca,
+                "target_sp": target_sp,
                 "target_hops": inferred_hops,
                 "target_dci": "",
                 "variation_axes": {
@@ -834,10 +834,10 @@ class StageAPackagerV3:
 
         auditor_context = {
             "meta": meta,
-            "target_ca": target_ca,
-            "target_ca_centroid_19d": self.tk.ca_centroids[target_ca],
+            "target_sp": target_sp,
+            "target_sp_centroid_19d": self.tk.sp_centroids[target_sp],
             "goldilocks_thresholds": {
-                "ca_axis_min_fidelity": 0.85,
+                "sp_axis_min_fidelity": 0.85,
                 "default_40_30_30_band": [0.50, 0.82],
                 "plagiarism_warning_above": 0.88,
                 "drift_warning_below": 0.35,
@@ -847,7 +847,7 @@ class StageAPackagerV3:
             "audit_guards_slice": "context_slices/audit_guards_5.md",
         }
 
-        b1_slice = self.render_b1_scope_1to4(primary_std, sec_stds, target_ca)
+        b1_slice = self.render_b1_scope_1to4(primary_std, sec_stds, target_sp)
         b2_slice = self.render_b2_core_propositions(primary_std, sec_stds)
         audit_slice = self.render_audit_guards_5(all_target_stds)
         human_brief = self._render_human_brief(generator_context, len(b1_slice), len(b2_slice), len(audit_slice))
@@ -868,11 +868,11 @@ class StageAPackagerV3:
         ag = gctx["anti_g1_diagnostics"]
         tc = ag["cell_tier_counts"]
         lines = [
-            f"# Stage A V3 Human Brief — `{m['resolved_block_a_row']}` × `{m['resolved_target_ca']}` (`{m['resolved_mode']}`)",
+            f"# Stage A V3 Human Brief — `{m['resolved_dci_row']}` × `{m['resolved_target_sp']}` (`{m['resolved_mode']}`)",
             "",
             f"- **주 성취기준 (`PRIMARY`)**: `{m['primary_standard']}`"
             + (f" · **부 성취기준**: {', '.join(f'`{s}`' for s in m['secondary_standards'])}" if m["secondary_standards"] else ""),
-            f"- **목표 열 (`CA`)**: `{m['resolved_target_ca']}` ({m['resolved_ca_label']})",
+            f"- **목표 열 (`CA`)**: `{m['resolved_target_sp']}` ({m['resolved_sp_label']})",
             f"- **Anti-G1 진단**: 셀 구성 `KICE {tc['kice']} / G2 {tc['g2']} / G1 {tc['g1']}` (가중 밀도 **WD={ag['cell_weighted_density']}**) · "
             f"앵커 승격: `{'적용 (' + str(ag['raw_geometric_medoid']) + ' → ' + str(ag['selected_anchor_id']) + ')' if ag['anchor_override_applied'] else '해당없음'}`"
             + (" · `G1 단독 → cross 자동 전환`" if ag["g1_only_auto_cross_triggered"] else ""),
@@ -882,7 +882,7 @@ class StageAPackagerV3:
         ]
         for card in gctx["recipe_proposals"]:
             lines.append(f"### {card['option']}")
-            lines.append(f"- **목표 열**: `{card['target_ca']}` ({card['ca_label']})")
+            lines.append(f"- **목표 열**: `{card['target_sp']}` ({card['sp_label']})")
             if card["mode"] == "cross":
                 lines.append(
                     f"- **이중 도너**: Content `{card['content_donor_id']}` + Structure `{card['structure_donor_id']}` (`{card['structure_donor_tier'].upper()}`, `{card['structure_donor_row']}`)"
@@ -908,7 +908,7 @@ class StageAPackagerV3:
             for d in dlist:
                 v3 = d["v3_19d"]
                 lines.append(
-                    f"- **`{d['id']}`** [`{d['source_tier'].upper()}`, `{d['block_a_row']}×{d['ca_col']}`] "
+                    f"- **`{d['id']}`** [`{d['source_tier'].upper()}`, `{d['dci_row']}×{d['sp_col']}`] "
                     f"{v3['pat_6way'].replace('c_pat_', '')} {v3['hops']}홉 / `{', '.join(v3['b_tags'])}`"
                 )
                 lines.append(f"  - 미리보기: {self.item_preview_text(d['id'], 260)}")
@@ -929,10 +929,10 @@ def main() -> int:
     parser.add_argument("--list-cells", action="store_true", help="List top cells ranked by Anti-G1 weighted density")
     parser.add_argument("--require-kice", action="store_true", help="With --list-cells, only cells with KICE >= 1")
     parser.add_argument("--top-n", type=int, default=15, help="Number of cells to list")
-    parser.add_argument("--topic", default=None, help="Block A row ID (C00~C21)")
+    parser.add_argument("--topic", default=None, help="Block A row ID (DCI_00~DCI_21)")
     parser.add_argument("--standard", default=None, help="Primary standard ID (e.g., 1-02-01)")
     parser.add_argument("--secondary-standards", default=None, help="Comma-separated secondary standard IDs")
-    parser.add_argument("--ca", default=None, help="Target CA column ID (CA_01~CA_11)")
+    parser.add_argument("--sp", default=None, help="Target SP column ID (SP_01~SP_11)")
     parser.add_argument("--hops", type=int, choices=[1, 2, 3], default=None, help="Target hops (1, 2, or 3)")
     parser.add_argument("--mode", choices=["auto", "refine", "cross", "bridge"], default="auto", help="Target mode")
     parser.add_argument(
@@ -963,7 +963,7 @@ def main() -> int:
     pkg = packager.package(
         topic=args.topic,
         standard=args.standard,
-        ca_filter=args.ca,
+        sp_filter=args.sp,
         hops_filter=args.hops,
         mode=args.mode,
         secondary_standards=sec_list,
@@ -973,7 +973,7 @@ def main() -> int:
     if args.out_dir:
         out_dir = Path(args.out_dir)
     else:
-        slug = f"{m['resolved_block_a_row']}_{m['resolved_target_ca']}_{m['resolved_mode']}"
+        slug = f"{m['resolved_dci_row']}_{m['resolved_target_sp']}_{m['resolved_mode']}"
         out_dir = STAGE_A_DIR / "runs" / slug
 
     slices_dir = out_dir / "context_slices"
@@ -992,7 +992,7 @@ def main() -> int:
 
     ag = pkg["generator_context"]["anti_g1_diagnostics"]
     print(
-        f"[Stage A V3 Packaged] {m['resolved_block_a_row']} x {m['resolved_target_ca']} "
+        f"[Stage A V3 Packaged] {m['resolved_dci_row']} x {m['resolved_target_sp']} "
         f"(mode={m['resolved_mode']}, WD={ag['cell_weighted_density']}, override={ag['anchor_override_applied']})"
     )
     print(f"  - out_dir: {out_dir}")

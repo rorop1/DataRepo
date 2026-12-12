@@ -20,7 +20,7 @@
 ```json
 [
   {
-    "task_key": "C13::C17_CA_11_refine",
+    "task_key": "C13::DCI_17_SP_11_refine",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -36,7 +36,7 @@
 ```
 
 ---
-## Task `C13::C13_CA_08_cross` (목표 CA: `CA_08`)
+## Task `C13::DCI_13_SP_08_cross` (목표 SP: `SP_08`)
 
 ### 교과 이탈 감사 가드 (`audit_guards_5.md`)
 # [10통과1-02-01] 물질과 규칙성 — 5. 검수 경계 (Audit/Gate Only)

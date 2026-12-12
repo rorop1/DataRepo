@@ -5,7 +5,7 @@
 
 ## 입력 자료
 1. `b2_blind_input.json` (정답·해설·오답 메커니즘이 제거된 순수 문제지)
-2. `auditor_context.json` (`target_ca`, `meta`)
+2. `auditor_context.json` (`target_sp`, `meta`)
 3. `context_slices/audit_guards_5.md` (교과 이탈 감사 가드)
 
 ## 수행 절차

@@ -3,7 +3,7 @@
     "id": "kice-2028-draft-01",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -89,7 +89,7 @@
     "id": "kice-2028-draft-03",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C20",
+    "block_a": "DCI_20",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -172,7 +172,7 @@
     "id": "kice-2028-draft-05",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C07",
+    "block_a": "DCI_07",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -215,7 +215,7 @@
     "id": "kice-2028-draft-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C18",
+    "block_a": "DCI_18",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -257,7 +257,7 @@
     "id": "kice-2028-draft-07",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "kice2028_37",
-    "block_a": "C08",
+    "block_a": "DCI_08",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -299,7 +299,7 @@
     "id": "kice-2028-draft-08",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C06",
+    "block_a": "DCI_06",
     "has_figure": true,
     "b_tags": [
       "b_process_schema",
@@ -341,7 +341,7 @@
     "id": "kice-2028-draft-09",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "kice2028_37",
-    "block_a": "C00",
+    "block_a": "DCI_00",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -383,7 +383,7 @@
     "id": "kice-2028-draft-10",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C09",
+    "block_a": "DCI_09",
     "has_figure": true,
     "b_tags": [
       "b_process_schema",
@@ -425,7 +425,7 @@
     "id": "kice-2028-draft-11",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C17",
+    "block_a": "DCI_17",
     "has_figure": true,
     "b_tags": [
       "b_process_schema",
@@ -509,7 +509,7 @@
     "id": "kice-2028-sample-01",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C09",
+    "block_a": "DCI_09",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -589,7 +589,7 @@
     "id": "kice-2028-sample-03",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial"
@@ -629,7 +629,7 @@
     "id": "kice-2028-sample-04",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C12",
+    "block_a": "DCI_12",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -712,7 +712,7 @@
     "id": "kice-2028-sample-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C03",
+    "block_a": "DCI_03",
     "has_figure": true,
     "b_tags": [
       "b_graph"
@@ -752,7 +752,7 @@
     "id": "kice-2028-sample-07",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C07",
+    "block_a": "DCI_07",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -834,7 +834,7 @@
     "id": "kice-2028-sample-09",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C03",
+    "block_a": "DCI_03",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -875,7 +875,7 @@
     "id": "kice-2028-sample-10",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C06",
+    "block_a": "DCI_06",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -915,7 +915,7 @@
     "id": "kice-2028-sample-11",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C11",
+    "block_a": "DCI_11",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial"
@@ -955,7 +955,7 @@
     "id": "kice-2028-sample-12",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "kice2028_37",
-    "block_a": "C07",
+    "block_a": "DCI_07",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -1038,7 +1038,7 @@
     "id": "kice-2028-sample-14",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "kice2028_37",
-    "block_a": "C04",
+    "block_a": "DCI_04",
     "has_figure": null,
     "b_tags": [
       "b_table",
@@ -1080,7 +1080,7 @@
     "id": "kice-2028-sample-15",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C01",
+    "block_a": "DCI_01",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -1162,7 +1162,7 @@
     "id": "kice-2028-sample-17",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "kice2028_37",
-    "block_a": "C14",
+    "block_a": "DCI_14",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -1329,7 +1329,7 @@
     "id": "kice-2028-sample-21",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "kice2028_37",
-    "block_a": "C04",
+    "block_a": "DCI_04",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -1493,7 +1493,7 @@
     "id": "kice-2028-sample-25",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "kice2028_37",
-    "block_a": "C08",
+    "block_a": "DCI_08",
     "has_figure": true,
     "b_tags": [
       "b_graph"
@@ -1533,7 +1533,7 @@
     "id": "mock-2025-06-g1-01",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -1696,7 +1696,7 @@
     "id": "mock-2025-06-g1-05",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -1736,7 +1736,7 @@
     "id": "mock-2025-06-g1-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust"
@@ -1776,7 +1776,7 @@
     "id": "mock-2025-06-g1-07",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -1940,7 +1940,7 @@
     "id": "mock-2025-06-g1-11",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C11",
+    "block_a": "DCI_11",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -2064,7 +2064,7 @@
     "id": "mock-2025-06-g1-14",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C15",
+    "block_a": "DCI_15",
     "has_figure": true,
     "b_tags": [
       "b_exp_setup",
@@ -2187,7 +2187,7 @@
     "id": "mock-2025-06-g1-17",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "mocks2022_250",
-    "block_a": "C21",
+    "block_a": "DCI_21",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -2391,7 +2391,7 @@
     "id": "mock-2025-06-g1-22",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C01",
+    "block_a": "DCI_01",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -2553,7 +2553,7 @@
     "id": "mock-2025-09-g1-01",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust"
@@ -2636,7 +2636,7 @@
     "id": "mock-2025-09-g1-03",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -2718,7 +2718,7 @@
     "id": "mock-2025-09-g1-05",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C13",
+    "block_a": "DCI_13",
     "has_figure": true,
     "b_tags": [
       "b_process_schema"
@@ -2758,7 +2758,7 @@
     "id": "mock-2025-09-g1-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C04",
+    "block_a": "DCI_04",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial"
@@ -3487,7 +3487,7 @@
     "id": "mock-2025-09-g1-24",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "mocks2022_250",
-    "block_a": "C09",
+    "block_a": "DCI_09",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -3527,7 +3527,7 @@
     "id": "mock-2025-09-g1-25",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C09",
+    "block_a": "DCI_09",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -3648,7 +3648,7 @@
     "id": "mock-2025-10-g1-03",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -3688,7 +3688,7 @@
     "id": "mock-2025-10-g1-04",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C13",
+    "block_a": "DCI_13",
     "has_figure": true,
     "b_tags": [
       "b_process_schema"
@@ -3891,7 +3891,7 @@
     "id": "mock-2025-10-g1-09",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C12",
+    "block_a": "DCI_12",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
@@ -4753,7 +4753,7 @@
     "id": "mock-2026-03-g2-05",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C21",
+    "block_a": "DCI_21",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -4914,7 +4914,7 @@
     "id": "mock-2026-03-g2-09",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C05",
+    "block_a": "DCI_05",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -5077,7 +5077,7 @@
     "id": "mock-2026-03-g2-13",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C20",
+    "block_a": "DCI_20",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -5244,7 +5244,7 @@
     "id": "mock-2026-03-g2-17",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C01",
+    "block_a": "DCI_01",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -5414,7 +5414,7 @@
     "id": "mock-2026-03-g2-21",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
@@ -5582,7 +5582,7 @@
     "id": "mock-2026-03-g2-25",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C18",
+    "block_a": "DCI_18",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -5703,7 +5703,7 @@
     "id": "mock-2026-06-g1-03",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
@@ -5785,7 +5785,7 @@
     "id": "mock-2026-06-g1-05",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C17",
+    "block_a": "DCI_17",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -5825,7 +5825,7 @@
     "id": "mock-2026-06-g1-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust",
@@ -5987,7 +5987,7 @@
     "id": "mock-2026-06-g1-10",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -6313,7 +6313,7 @@
     "id": "mock-2026-06-g1-18",
     "source_batch": "pilot_75_gold(extra10)",
     "dataset": "mocks2022_250",
-    "block_a": "C12",
+    "block_a": "DCI_12",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -7092,7 +7092,7 @@
     "id": "mock-2026-06-g2-12",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C15",
+    "block_a": "DCI_15",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -7216,7 +7216,7 @@
     "id": "mock-2026-06-g2-15",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C00",
+    "block_a": "DCI_00",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -7420,7 +7420,7 @@
     "id": "mock-2026-06-g2-20",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C15",
+    "block_a": "DCI_15",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -7746,7 +7746,7 @@
     "id": "mock-2026-09-g1-03",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C19",
+    "block_a": "DCI_19",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -8157,7 +8157,7 @@
     "id": "mock-2026-09-g1-13",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C12",
+    "block_a": "DCI_12",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -8324,7 +8324,7 @@
     "id": "mock-2026-09-g1-17",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C20",
+    "block_a": "DCI_20",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -8404,7 +8404,7 @@
     "id": "mock-2026-09-g1-19",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C16",
+    "block_a": "DCI_16",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -8774,7 +8774,7 @@
     "id": "mock-2026-09-g2-03",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C11",
+    "block_a": "DCI_11",
     "has_figure": true,
     "b_tags": [
       "b_process_schema"
@@ -9061,7 +9061,7 @@
     "id": "mock-2026-09-g2-10",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C07",
+    "block_a": "DCI_07",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -9352,7 +9352,7 @@
     "id": "mock-2026-09-g2-17",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C06",
+    "block_a": "DCI_06",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -9434,7 +9434,7 @@
     "id": "mock-2026-09-g2-19",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C05",
+    "block_a": "DCI_05",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -9518,7 +9518,7 @@
     "id": "mock-2026-09-g2-21",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C08",
+    "block_a": "DCI_08",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -9929,7 +9929,7 @@
     "id": "mock-2026-10-g1-06",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C13",
+    "block_a": "DCI_13",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -10095,7 +10095,7 @@
     "id": "mock-2026-10-g1-10",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C04",
+    "block_a": "DCI_04",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -10298,7 +10298,7 @@
     "id": "mock-2026-10-g1-15",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C10",
+    "block_a": "DCI_10",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial"
@@ -10338,7 +10338,7 @@
     "id": "mock-2026-10-g1-16",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C21",
+    "block_a": "DCI_21",
     "has_figure": true,
     "b_tags": [
       "b_model_spatial",
@@ -10585,7 +10585,7 @@
     "id": "mock-2026-10-g1-22",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C14",
+    "block_a": "DCI_14",
     "has_figure": null,
     "b_tags": [
       "b_table"
@@ -10750,7 +10750,7 @@
     "id": "mock-2026-10-g2-01",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C02",
+    "block_a": "DCI_02",
     "has_figure": true,
     "b_tags": [
       "b_photo_illust"
@@ -10914,7 +10914,7 @@
     "id": "mock-2026-10-g2-05",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C09",
+    "block_a": "DCI_09",
     "has_figure": null,
     "b_tags": [
       "b_text_narrative"
@@ -10954,7 +10954,7 @@
     "id": "mock-2026-10-g2-06",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C06",
+    "block_a": "DCI_06",
     "has_figure": true,
     "b_tags": [
       "b_process_schema"
@@ -11410,7 +11410,7 @@
     "id": "mock-2026-10-g2-17",
     "source_batch": "pilot_75_gold(p2_v1)",
     "dataset": "mocks2022_250",
-    "block_a": "C05",
+    "block_a": "DCI_05",
     "has_figure": true,
     "b_tags": [
       "b_table",
@@ -11580,7 +11580,7 @@
     "id": "mock-2026-10-g2-21",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C03",
+    "block_a": "DCI_03",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -11663,7 +11663,7 @@
     "id": "mock-2026-10-g2-23",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C16",
+    "block_a": "DCI_16",
     "has_figure": true,
     "b_tags": [
       "b_graph",
@@ -11746,7 +11746,7 @@
     "id": "mock-2026-10-g2-25",
     "source_batch": "pilot_75_gold(p2_v2)",
     "dataset": "mocks2022_250",
-    "block_a": "C18",
+    "block_a": "DCI_18",
     "has_figure": null,
     "b_tags": [
       "b_table"

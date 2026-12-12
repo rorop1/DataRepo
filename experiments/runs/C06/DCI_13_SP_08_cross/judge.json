@@ -1,0 +1,18 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "scores_b": {
+    "coherence": 2,
+    "distractor": 2,
+    "depth": 2,
+    "polish": 3
+  },
+  "rationale": "문항 A는 원소 비율 그래프와 스펙트럼 선 대조를 결합해 목표 SP_08(자료 해석 2~3홉)을 충실히 반영한다. 또 ㄷ(S의 대기는 ㉠과 ㉡으로만 구성)이 추가 흡수선을 근거로 한 매력적 오답이다. 문항 B는 ㄱ이 질량비 결정까지 한 문장에 담아 길고 과하다. ㄷ은 그래프만 봐도 명백한 오답이라 변별력이 낮다. 스펙트럼 분석이라는 성취기준과도 거리가 있다.",
+  "cand_slot": "B",
+  "benchmark_id": "kice-2028-sample-13"
+}

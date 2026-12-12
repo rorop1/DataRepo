@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "schema_version": "stage_a_v3",
+    "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, DCI 22 x SP 11)",
+    "generated_at": "2026-12-12T21:13:48",
+    "query": {
+      "topic": "DCI_02",
+      "standard": null,
+      "sp_filter": "SP_04",
+      "hops_filter": null,
+      "requested_mode": "cross"
+    },
+    "resolved_dci_row": "DCI_02",
+    "resolved_target_sp": "SP_04",
+    "resolved_sp_label": "개체 매칭·공간모형형 (2홉)",
+    "resolved_mode": "cross",
+    "primary_standard": "10통과1-01-02",
+    "secondary_standards": [
+      "10통과1-01-03"
+    ],
+    "row_total_items": 26,
+    "standards_source": "tiered_31_llm_refined"
+  },
+  "target_sp": "SP_04",
+  "target_sp_centroid_19d": [
+    0.01939241,
+    0.02908861,
+    0.0096962,
+    0.44958965,
+    0.0096962,
+    0.0,
+    0.03878481,
+    0.0134077,
+    0.0,
+    0.77902518,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.43341315,
+    0.0,
+    0.00392991,
+    0.0056778
+  ],
+  "goldilocks_thresholds": {
+    "sp_axis_min_fidelity": 0.85,
+    "default_40_30_30_band": [
+      0.5,
+      0.82
+    ],
+    "plagiarism_warning_above": 0.88,
+    "drift_warning_below": 0.35
+  },
+  "nearest_existing_baseline_top5": [
+    {
+      "id": "kice-2028-draft-01",
+      "similarity": 0.6242,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-01-02",
+      "dci_row": "DCI_02",
+      "sp_col": "SP_05",
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
+      "b_tags": [
+        "b_table",
+        "b_model_spatial",
+        "b_text_narrative",
+        "b_multi_panel"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.749
+    },
+    {
+      "id": "mock-2026-06-g2-03",
+      "similarity": 0.6,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-02",
+      "dci_row": "DCI_10",
+      "sp_col": "SP_05",
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.648
+    },
+    {
+      "id": "mock-2026-09-g2-04",
+      "similarity": 0.6,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-02",
+      "dci_row": "DCI_10",
+      "sp_col": "SP_05",
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.648
+    },
+    {
+      "id": "mock-2026-10-g1-04",
+      "similarity": 0.68,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-06",
+      "dci_row": "DCI_12",
+      "sp_col": "SP_05",
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "source_tier": "g1",
+      "tier_boosted_score": 0.646
+    },
+    {
+      "id": "mock-2026-03-g2-03",
+      "similarity": 0.5581,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-01-02",
+      "dci_row": "DCI_02",
+      "sp_col": "SP_02",
+      "pat_6way": "c_pat_direct_concept",
+      "hops": 1,
+      "b_tags": [
+        "b_text_narrative"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.6027
+    }
+  ],
+  "target_curriculum_keywords": [
+    "기본량",
+    "단위",
+    "시간",
+    "길이",
+    "질량",
+    "전류",
+    "온도",
+    "부피",
+    "속력",
+    "농도",
+    "물리량",
+    "자연 현상",
+    "과학 탐구",
+    "측정",
+    "적용 사례",
+    "스마트 기기",
+    "어림",
+    "측정 표준",
+    "측정값",
+    "유용성",
+    "필요성",
+    "일상생활",
+    "논증"
+  ],
+  "audit_guards_slice": "context_slices/audit_guards_5.md"
+}

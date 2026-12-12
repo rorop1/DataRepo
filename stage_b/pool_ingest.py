@@ -111,7 +111,7 @@ def ingest_item(
                 "Pass --allow-human-cleared-revise only after explicit human review."
             )
         inv_ok = bool(report["invariants"]["passed"])
-        fid_ok = bool(report["ca_reprojection"]["fidelity_pass"])
+        fid_ok = bool(report["sp_reprojection"]["fidelity_pass"])
         lex_ok = (report.get("lexical_check") or {}).get("status") != "LEXICAL_OVERLAP_WARNING"
         if not (inv_ok and fid_ok and lex_ok):
             raise ValueError(
@@ -120,8 +120,8 @@ def ingest_item(
             )
 
     meta = auditor_context["meta"]
-    target_row = meta["resolved_block_a_row"]
-    target_ca = auditor_context["target_ca"]
+    target_row = meta["resolved_dci_row"]
+    target_sp = auditor_context["target_sp"]
     block_a_vec = _assert_finite_vec(verifier.block_a_centroids[target_row], 820, "block_a")
     b_raw, c_raw, _, _ = verifier.build_bc_raw(
         pat=blind_norm["pat"],
@@ -141,8 +141,8 @@ def ingest_item(
         "v3_block_c_raw": c_raw,
         "draft_text": lexical_text,
         "meta": {
-            "block_a_row": target_row,
-            "target_ca": target_ca,
+            "dci_row": target_row,
+            "target_sp": target_sp,
             "mode": meta.get("resolved_mode"),
             "primary_standard": meta.get("primary_standard"),
             "ingested_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
                 "item_id": record["id"],
                 "path": str(out_path),
                 "verdict": report["verdict"],
-                "cell": f"{record['meta']['block_a_row']}x{record['meta']['target_ca']}",
+                "cell": f"{record['meta']['dci_row']}x{record['meta']['target_sp']}",
                 "mode": record["meta"]["mode"],
             },
             ensure_ascii=False,

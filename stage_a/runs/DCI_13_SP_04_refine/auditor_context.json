@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "schema_version": "stage_a_v3",
+    "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, DCI 22 x SP 11)",
+    "generated_at": "2026-12-12T21:13:50",
+    "query": {
+      "topic": "DCI_13",
+      "standard": null,
+      "sp_filter": "SP_04",
+      "hops_filter": null,
+      "requested_mode": "refine"
+    },
+    "resolved_dci_row": "DCI_13",
+    "resolved_target_sp": "SP_04",
+    "resolved_sp_label": "개체 매칭·공간모형형 (2홉)",
+    "resolved_mode": "refine",
+    "primary_standard": "10통과1-02-01",
+    "secondary_standards": [],
+    "row_total_items": 16,
+    "standards_source": "tiered_31_llm_refined"
+  },
+  "target_sp": "SP_04",
+  "target_sp_centroid_19d": [
+    0.01939241,
+    0.02908861,
+    0.0096962,
+    0.44958965,
+    0.0096962,
+    0.0,
+    0.03878481,
+    0.0134077,
+    0.0,
+    0.77902518,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.43341315,
+    0.0,
+    0.00392991,
+    0.0056778
+  ],
+  "goldilocks_thresholds": {
+    "sp_axis_min_fidelity": 0.85,
+    "default_40_30_30_band": [
+      0.5,
+      0.82
+    ],
+    "plagiarism_warning_above": 0.88,
+    "drift_warning_below": 0.35
+  },
+  "nearest_existing_baseline_top5": [
+    {
+      "id": "kice-2028-sample-13",
+      "similarity": 0.7197,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-01",
+      "dci_row": "DCI_13",
+      "sp_col": "SP_04",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 2,
+      "b_tags": [
+        "b_graph",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.8636
+    },
+    {
+      "id": "mock-2026-06-g2-17",
+      "similarity": 0.7304,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "dci_row": "DCI_13",
+      "sp_col": "SP_04",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 2,
+      "b_tags": [
+        "b_graph",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.7888
+    },
+    {
+      "id": "kice-2028-sample-17",
+      "similarity": 0.6398,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과2-01-01",
+      "dci_row": "DCI_14",
+      "sp_col": "SP_04",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 2,
+      "b_tags": [
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.7678
+    },
+    {
+      "id": "mock-2026-10-g1-06",
+      "similarity": 0.7755,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-02-01",
+      "dci_row": "DCI_13",
+      "sp_col": "SP_04",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 2,
+      "b_tags": [
+        "b_model_spatial",
+        "b_process_schema",
+        "b_multi_panel"
+      ],
+      "source_tier": "g1",
+      "tier_boosted_score": 0.7367
+    },
+    {
+      "id": "kice-2028-sample-11",
+      "similarity": 0.5942,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-02-02",
+      "dci_row": "DCI_11",
+      "sp_col": "SP_04",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 2,
+      "b_tags": [
+        "b_model_spatial"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.713
+    }
+  ],
+  "target_curriculum_keywords": [
+    "천체",
+    "빛의 스펙트럼",
+    "스펙트럼",
+    "선스펙트럼",
+    "분광기",
+    "우주 초기",
+    "원소",
+    "구성 물질",
+    "구성 원소",
+    "수소",
+    "헬륨",
+    "우주 전역",
+    "현재 우주",
+    "진화"
+  ],
+  "audit_guards_slice": "context_slices/audit_guards_5.md"
+}

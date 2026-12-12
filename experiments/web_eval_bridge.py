@@ -72,7 +72,7 @@ def _render_blind_solve_batch(
         "```json",
         "[",
         "  {",
-        '    "task_key": "C13::C17_CA_11_refine",',
+        '    "task_key": "C13::DCI_17_SP_11_refine",',
         '    "solved_answer": 3,',
         '    "ambiguity_flags": [],',
         '    "pat_6way": "entity_matching",',
@@ -102,7 +102,7 @@ def _render_blind_solve_batch(
 
         blocks.extend(
             [
-                f"## Task `{task_key}` (목표 CA: `{aud_ctx.get('target_ca')}`)",
+                f"## Task `{task_key}` (목표 CA: `{aud_ctx.get('target_sp')}`)",
                 "",
                 "### 교과 이탈 감사 가드 (`audit_guards_5.md`)",
                 ag_text,
@@ -123,7 +123,7 @@ def _render_judge_batch(
     entries: list[dict[str, Any]],
     data_root: Path,
     runs_dir: Path,
-    ca_contracts: dict[str, dict[str, str]],
+    sp_contracts: dict[str, dict[str, str]],
 ) -> str:
     blocks: list[str] = [
         f"# Gemini Web Blinded Pairwise KICE Judge — Batch {batch_idx}",
@@ -143,7 +143,7 @@ def _render_judge_batch(
         "```json",
         "[",
         "  {",
-        '    "task_key": "C13::C17_CA_11_refine",',
+        '    "task_key": "C13::DCI_17_SP_11_refine",',
         '    "winner": "A",',
         '    "scores_a": {"coherence": 4, "distractor": 4, "depth": 4, "polish": 4},',
         '    "scores_b": {"coherence": 4, "distractor": 3, "depth": 4, "polish": 4},',
@@ -165,8 +165,8 @@ def _render_judge_batch(
         gen_ctx = _load_json(run_dir / "generator_context.json")
         aud_ctx = _load_json(run_dir / "auditor_context.json")
         meta = aud_ctx.get("meta") or {}
-        target_ca = str(aud_ctx.get("target_ca") or meta.get("resolved_target_ca") or "")
-        target_hops = meta.get("resolved_target_hops") or ca_contracts.get(target_ca, {}).get("target_hops") or "2"
+        target_sp = str(aud_ctx.get("target_sp") or meta.get("resolved_target_sp") or "")
+        target_hops = meta.get("resolved_target_hops") or sp_contracts.get(target_sp, {}).get("target_hops") or "2"
         b2_props = (run_dir / "context_slices" / "b2_core_propositions.md").read_text(encoding="utf-8")
 
         b2 = _load_json(runs_dir / cid / cell_id / "b2_draft.json")
@@ -177,7 +177,7 @@ def _render_judge_batch(
         blocks.extend(
             [
                 f"## Task `{task_key}`",
-                f"- 목표 CA: `{target_ca}` ({meta.get('resolved_ca_label')})",
+                f"- 목표 CA: `{target_sp}` ({meta.get('resolved_sp_label')})",
                 f"- 목표 Hops: `{target_hops}`",
                 f"- 성취기준 핵심 명제 요약: {b2_props}",
                 "",
@@ -289,7 +289,7 @@ def export_web_eval_queue(
     runs_dir: Path,
     allowed_b_tags: tuple[str, ...],
     allowed_pat_6way: tuple[str, ...],
-    ca_contracts: dict[str, dict[str, str]],
+    sp_contracts: dict[str, dict[str, str]],
     batch_size: int = 4,
     eval_model: str = GEMINI_WEB_EVAL_MODEL,
 ) -> Path:
@@ -339,7 +339,7 @@ def export_web_eval_queue(
     for idx, chunk in enumerate(_chunk(judge_entries, batch_size), start=1):
         fname = f"judge_batch_{idx}.md"
         (queue_dir / fname).write_text(
-            _render_judge_batch(idx, chunk, data_root, runs_dir, ca_contracts),
+            _render_judge_batch(idx, chunk, data_root, runs_dir, sp_contracts),
             encoding="utf-8",
         )
         judge_files.append(fname)

@@ -15,7 +15,7 @@
    - 3-Ways 출제 모드(`refine` 기존 셀 변형 / `cross` 빈 셀 공략 / `bridge` 2차 성취기준 융합) 모두 Stage A 패키징 및 MOO 검증 완료.
 3. **MOO 하이브리드 러너 (`BareLM Author + Gemini Web Subagent Orchestrator`) 고도화 완료:**
    - **핵심 파일:**
-     - [`experiments/moo_runner.py`](file:///c:/Data/experiments/moo_runner.py): Author + Algorithm Critic만 `barelm`(`gemini-4-hydrogen-low`, `concurrency=3`, `timeout=180s`, `retries=2`)으로 실행해 `f6`/`f7` 토큰·호출·핸드오프 정밀 계측 유지. `CA_08` 계약 문구 단원 범용화 완료.
+     - [`experiments/moo_runner.py`](file:///c:/Data/experiments/moo_runner.py): Author + Algorithm Critic만 `barelm`(`gemini-4-hydrogen-low`, `concurrency=3`, `timeout=180s`, `retries=2`)으로 실행해 `f6`/`f7` 토큰·호출·핸드오프 정밀 계측 유지. `SP_08` 계약 문구 단원 범용화 완료.
      - [`experiments/web_eval_bridge.py`](file:///c:/Data/experiments/web_eval_bridge.py): 단일 세션 오케스트레이터 지시서 **`GEMINI_WEB_ORCHESTRATOR.md`** 자동 생성 (모든 Gemini Web 평가 모델 표기 = **`neon medium`**). 부모 세션이 배치 원문을 읽지 않고 배치별 독립 Subagent(`Blind-Solve Auditor Batch N`, `Pairwise KICE Judge Batch N`)를 병렬 실행해 교차 오염을 0으로 차단. (기존 2-채팅 `GEMINI_WEB_BLIND_SOLVE.md` / `GEMINI_WEB_JUDGE.md`는 수동 폴백 유지.)
      - [`experiments/moo_configs.json`](file:///c:/Data/experiments/moo_configs.json): `barelm_defaults` + `web_eval_defaults` (`provider: gemini_web`, `model: neon medium`) + Gen 0 (`C00`~`C11`, 12개) + Gen 1 (`C12`~`C15`, 4개).
      - [`experiments/moo_eval.py`](file:///c:/Data/experiments/moo_eval.py) · [`tests/test_moo_eval.py`](file:///c:/Data/tests/test_moo_eval.py) · [`tests/test_moo_runner_validators.py`](file:///c:/Data/tests/test_moo_runner_validators.py) (`pytest` **9/9 PASS**).
@@ -24,12 +24,12 @@
      - `JUDGE_QUALITY_FLOOR`: `f5 < 0.35` 즉시 탈락 (효율만으로 저품질 설정이 Rank 1에 남는 왜곡 차단).
      - `topic_keyword_hit_count`: `standards_enriched.json` 리스트 구조 파싱 버그 수정으로 주제 이탈 시 `f3 = 0.0` 정상 작동.
    - **벤치마크 4셀 사전 패키징 완료:**
-     - 탐색용 2셀 (`screening`): `stage_a/runs/C13_CA_04_refine/`, `stage_a/runs/C13_CA_08_cross/`
-     - 홀드아웃 2셀 (`holdout`): `stage_a/runs/C17_CA_11_refine/` (`hops=3`), `stage_a/runs/C18_CA_07_bridge/` (`hops=2`)
+     - 탐색용 2셀 (`screening`): `stage_a/runs/DCI_13_SP_04_refine/`, `stage_a/runs/DCI_13_SP_08_cross/`
+     - 홀드아웃 2셀 (`holdout`): `stage_a/runs/DCI_17_SP_11_refine/` (`hops=3`), `stage_a/runs/DCI_18_SP_07_bridge/` (`hops=2`)
 4. **현재 누적 결과 현황 ([`experiments/moo_results.jsonl`](file:///c:/Data/experiments/moo_results.jsonl), 총 40건 — 동일 Goodhart 기준선 소급 재채점 완료):**
    - Gen 0 (`C00`~`C11`, 24건, `claude-sonnet-5-5-low`) + Gen 1 (`C12`~`C15`, 8건, `neon medium`) + Gen 2 Holdout (`C04, C05, C12, C13` × `holdout`, 8건, `neon medium`).
-   - **`C13` (`trap_first_reverse + explicit_boundary + tier_boost_3 + blind_solve`) 압도적 1위**: 4셀 중 3셀 통과(**75%**, 차순위 `C12`는 25%), `f1=0.979`, `f2=1.000`, `f3=0.731`, `f4=1.000`, `f5=0.664` (`CA_04`: 0.875, `CA_08`: 0.750, `CA_07 bridge`: **1.000**), `f6=0.516`, `f7=0.863`, `UtopiaDist=0.662`. 4대 축 주효과 모두 `C13` 조합이 1위.
-   - **유일한 미해결 병목**: **`C17_CA_11_refine`(고난도 3홉 복합 퍼즐)**은 `C04, C05, C12, C13` 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락. (원인: 3단계 제약 전파 퍼즐 대신 1~2홉 단순 대조 문항으로 타협.)
+   - **`C13` (`trap_first_reverse + explicit_boundary + tier_boost_3 + blind_solve`) 압도적 1위**: 4셀 중 3셀 통과(**75%**, 차순위 `C12`는 25%), `f1=0.979`, `f2=1.000`, `f3=0.731`, `f4=1.000`, `f5=0.664` (`SP_04`: 0.875, `SP_08`: 0.750, `SP_07 bridge`: **1.000**), `f6=0.516`, `f7=0.863`, `UtopiaDist=0.662`. 4대 축 주효과 모두 `C13` 조합이 1위.
+   - **유일한 미해결 병목**: **`DCI_17_SP_11_refine`(고난도 3홉 복합 퍼즐)**은 `C04, C05, C12, C13` 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락. (원인: 3단계 제약 전파 퍼즐 대신 1~2홉 단순 대조 문항으로 타협.)
 5. **Coverage-Tiered 31개 성취기준 스펙 정제 및 파이프라인 무절단 연결 완료 (`standards_distill/`):**
    - **원본 백업(Read-Only 유지):** `Archive/standards_enriched_backup_20261212.json` (원본 `02_curriculum/standards/standards_enriched.json` SHA-256 100% 일치).
    - **최종 정제 산출물:** [`standards_distill/standards_tiered_31_llm_refined.json`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined.json) (`543,729 → 139,062자`, **`74.42%↓`**, 단원당 평균 `4,485.9자`, Hard Gate `31/31 PASS`, LLM 5축 평가 `31/31 PASS`) 및 육안 검수본 [`standards_tiered_31_llm_refined_review.md`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined_review.md) (`3,582줄`).
@@ -44,7 +44,7 @@
      - `experiments/moo_runner.py` · `experiments/web_eval_bridge.py`: 기존 `[:800]`/`[:1000]`/`[:2000]` 절단 제거 → **무절단(Full)** 주입.
    - **아키텍처 결정 기록 (2026-12-12):**
      - **Block A(`K=22` + TF-IDF) 동결 유지:** `pool_ingest.py`는 이미 신규 문항에 `block_a_centroids[target_row]`를 사용하며 표면 중복은 `lexical_check`가 분리 처리함. Block A V4 개혁은 `generated_pool` 50~100문항+ 누적 또는 2022 개정 신설 기출 대량 유입 시점에 일괄 진행.
-     - **MOO 운영 전략:** 16개 조합 전체 재탐색 대신 **`C13`(기존 vs Tiered JSON) 4셀 1:1 A/B 회귀 검증** 후, 확보된 13K자 컨텍스트 여유를 `CA_11` 3홉 제약 퍼즐 돌파·`example_pool` 4단원 검증 등 **Warm-Start Gen 2 부분 MOO**에 투입.
+     - **MOO 운영 전략:** 16개 조합 전체 재탐색 대신 **`C13`(기존 vs Tiered JSON) 4셀 1:1 A/B 회귀 검증** 후, 확보된 13K자 컨텍스트 여유를 `SP_11` 3홉 제약 퍼즐 돌파·`example_pool` 4단원 검증 등 **Warm-Start Gen 2 부분 MOO**에 투입.
 
 ---
 
@@ -61,7 +61,7 @@
    - `--import-web-eval` 완료 직후 다음 세대로 바로 넘어가지 않고, **해당 세대에서 생성된 모든 최종 문항(`b2_draft.json`)의 전문(제시문·`figure_specs`·발문·`<보기>`·선지·정답) + 자동 지표(`f1..f7`) + Judge 평을 사용자에게 전부 출력**한다.
    - 사용자가 직접 전 문항을 리뷰하고 정성 평가(출제 가능성, 오답 매력도, 난이도 체감, 결함)를 기록한다.
 4. **인간 피드백 기반 다음 세대 변이·교배 설계**:
-   - 자동 지표(`f1..f7`)와 사용자 직접 평가 피드백을 결합해 다음 세대 설정(`C16~`, 예: `CA_11` 3홉 제약 전파 퍼즐 전용 변이, 상위 추론 모델 라우팅, 3-Ways 확장)을 `moo_configs.json`에 추가하고 반복한다.
+   - 자동 지표(`f1..f7`)와 사용자 직접 평가 피드백을 결합해 다음 세대 설정(`C16~`, 예: `SP_11` 3홉 제약 전파 퍼즐 전용 변이, 상위 추론 모델 라우팅, 3-Ways 확장)을 `moo_configs.json`에 추가하고 반복한다.
 
 #### 즉시 실행 예시 (다음 세대 확장 시)
 ```powershell
@@ -108,7 +108,7 @@ python experiments/moo_runner.py --gen 2 --cell-group holdout
   - `O3_Dist_Consistency`: **0.9701** (`mocks2022` JSD 유사도 0.985, `kice2028` 0.926)
   - `O4_V2_Migration_Fidelity`: **0.9006** (`v2` 공유 시각 6축 평균 $\kappa=0.938$, `hops` $\kappa=0.734$, `v2 concept` 정합 분해율 99.3%)
   - `O5_Cluster_Quality`: **0.8164** (287문항 `E_G1_12` K=10: `Sil_cos=0.590`, `Pur_C6=0.976`, `R²=0.844`, `Bal=0.859`)
-  - `O6_Orthogonality_A`: **0.7911** (`NMI(Block A, CA) = 0.209`)
+  - `O6_Orthogonality_A`: **0.7911** (`NMI(Block A, SP) = 0.209`)
   - `O7_Batch_Stability`: **0.9440** (9개 배치 동질성 $\chi^2$ 검정 5/5 통과; 단 `cross`가 $p=0.0600$으로 경계선 → 원인 파악 결과 `batch_04` 45.8% 고비율 vs `batch_05` 8.3% 저비율)
 
 ### 2.2 이상치 확장 계층화 (`phase4_tier_anomalies.py` → `phase4_tiered_anomalies.md`)
@@ -145,23 +145,23 @@ python experiments/moo_runner.py --gen 2 --cell-group holdout
 
 ---
 
-## 3. Phase 5 완료: `CA` 열 축(`K=11`) 확정 · 91문항 LLM 전수조사 · 2축 매트릭스 구축 (`C:\Data\ca_eval\`)
+## 3. Phase 5 완료: `SP` 열 축(`K=11`) 확정 · 91문항 LLM 전수조사 · 2축 매트릭스 구축 (`C:\Data\sp_eval\`)
 
-### 3.1 287문항 전체 `CA` 8대 목적함수 병렬 + 4세대 진화 MOO (`run_moo_ca.py`)
+### 3.1 287문항 전체 `SP` 8대 목적함수 병렬 + 4세대 진화 MOO (`run_moo_sp.py`)
 - **설계 원칙**: 고정 기준 공간(`v3_19d` `B30:C70`) + 가변 후보 공간 이중 평가로 가중치 축소 치팅 방지, 8대 목적함수(`O1_Sil_canon`, `O2_Sil_cand`, `O3_Pur_C6`, `O4_Coh_B`, `O5_Orth_A`, `O6_Mat_Dens`, `O7_Clean`, `O8_Bal_Fair`), 6개 알고리즘 패밀리(Ward, CosAvg, CosComp, Spherical K-Means, PAM, Spectral) + Family-Balanced Consensus(Phase A 41건) + 4세대 진화 탐색(Phase B 64회 평가, 총 75개 유효 고유 분할, 파레토 전선 57개).
 - **확정 챔피언**: **`E_G4_15_sphe_K11`** (`K=11`, `Spherical K-Means + Swap`, TOPSIS `0.7435` #1, Exclusive HV `0.0201` #1)
   - 서브가중치: `w_b=0.235` (`w_c=0.765`), `w_pat=1.393`, `w_hops=0.775`, `w_multi_panel=0.062`, `w_cross=0.023`, `w_mask=0.017`.
-  - 열 축 구성 (`CA_01~CA_11`, 6대 추론 원형 순도 **100%**): `CA_01` 인과·메커니즘(2~3홉), `CA_02` 직접개념·지문/대화(1홉), `CA_03` 개체매칭·표/복합(2홉), `CA_04` 개체매칭·공간모형(2홉), `CA_05` 직접개념·공간모형(1홉), `CA_06` 직접개념·사진/표(1홉), `CA_07` 정량계산(2~3홉), `CA_08` 자료경향·그래프(2~3홉), `CA_09` 직접개념·과정도식(1홉), `CA_10` 탐구설계·실험/표(2~3홉), `CA_11` 고난도 복합 개체 퍼즐(3홉).
+  - 열 축 구성 (`SP_01~SP_11`, 6대 추론 원형 순도 **100%**): `SP_01` 인과·메커니즘(2~3홉), `SP_02` 직접개념·지문/대화(1홉), `SP_03` 개체매칭·표/복합(2홉), `SP_04` 개체매칭·공간모형(2홉), `SP_05` 직접개념·공간모형(1홉), `SP_06` 직접개념·사진/표(1홉), `SP_07` 정량계산(2~3홉), `SP_08` 자료경향·그래프(2~3홉), `SP_09` 직접개념·과정도식(1홉), `SP_10` 탐구설계·실험/표(2~3홉), `SP_11` 고난도 복합 개체 퍼즐(3홉).
 
-### 3.2 이상치 Tier 1/2/3 분류 및 91문항 독립 LLM 전수조사 (`audit_ca_anomalies.py` · `llm_audit_91/`)
+### 3.2 이상치 Tier 1/2/3 분류 및 91문항 독립 LLM 전수조사 (`audit_sp_anomalies.py` · `llm_audit_91/`)
 - **이상치 계층화**: Tier 1(Critical) 20건 · Tier 2(Boundary/Conflict) 29건 · Tier 3(Mild/Minority) 42건 · Clean 196건(68.3%).
-- **91문항 4-배치 병렬 LLM 전수조사 결과 (`ca_llm_audit_91_report.md`)**:
-  - **OK 65건(71.4%) · MINOR_BOUNDARY 19건(20.9%) · `REASSIGN_CA` 0건(0.0%) · `TAG_ERROR` 7건(7.7%)** (Tier 1: 5건, Tier 2: 2건, Tier 3: **0건**).
+- **91문항 4-배치 병렬 LLM 전수조사 결과 (`sp_llm_audit_91_report.md`)**:
+  - **OK 65건(71.4%) · MINOR_BOUNDARY 19건(20.9%) · `REASSIGN_SP` 0건(0.0%) · `TAG_ERROR` 7건(7.7%)** (Tier 1: 5건, Tier 2: 2건, Tier 3: **0건**).
 - **7건 패치 반영 및 전체 산출물 재생성 (`apply_phase5_7patches.py`)**:
-  - `kice-2028-draft-02` (`pat→entity_matching`, `CA_05→CA_04`), `mock-2026-03-g2-20` (`hops 2→1`), `mock-2026-10-g2-08` (`hops 2→1, cross 1→0`), `mock-2025-09-g1-02` (`b_model_spatial` 제거, `CA_05→CA_02`), `mock-2026-10-g2-07` (`pat→direct_concept, hops 2→1`, `CA_03→CA_02`), `mock-2026-06-g1-22` & `mock-2026-09-g1-21` (`pat→entity_matching`, `CA_01→CA_11`).
+  - `kice-2028-draft-02` (`pat→entity_matching`, `SP_05→SP_04`), `mock-2026-03-g2-20` (`hops 2→1`), `mock-2026-10-g2-08` (`hops 2→1, cross 1→0`), `mock-2025-09-g1-02` (`b_model_spatial` 제거, `SP_05→SP_02`), `mock-2026-10-g2-07` (`pat→direct_concept, hops 2→1`, `SP_03→SP_02`), `mock-2026-06-g1-22` & `mock-2026-09-g1-21` (`pat→entity_matching`, `SP_01→SP_11`).
   - **최종 지표**: `O1_Sil_canon=0.4362`(+0.031), `O2_Sil_cand=0.6361`(+0.018), `O3_Pur_C6=1.000`, `O4_Coh_B=0.5602`, `O7_Clean=0.9826`, `O8_Bal_Fair=0.8812`, `INV-1~5` 위반 **0/287**, 중심 재투영 일치율 **287/287 (100.00%)**.
-  - **2축 교차 매트릭스 (`Block A 22행 × CA 11열 = 242셀`)**: 활성 104셀(밀집 ≥3: 39셀, 201/287=70.0% 커버 · 희소 1~2: 65셀 · 공백: 138셀), `NMI=0.3758`(직교성 `0.6242`).
-  - **다중 연결(Soft) 검토 결론**: `CA`는 추론 원형 100% Hard 유지, 별도 진화 MOO는 가성비 낮아 스킵하고 Stage A CLI 조회 시 규칙 기반 `[복합 표상 참고]`(동일 행·동일 추론 원형·핵심 `b_tags` 겹침)로 경량 보강하기로 확정.
+  - **2축 교차 매트릭스 (`Block A 22행 × SP 11열 = 242셀`)**: 활성 104셀(밀집 ≥3: 39셀, 201/287=70.0% 커버 · 희소 1~2: 65셀 · 공백: 138셀), `NMI=0.3758`(직교성 `0.6242`).
+  - **다중 연결(Soft) 검토 결론**: `SP`는 추론 원형 100% Hard 유지, 별도 진화 MOO는 가성비 낮아 스킵하고 Stage A CLI 조회 시 규칙 기반 `[복합 표상 참고]`(동일 행·동일 추론 원형·핵심 `b_tags` 겹침)로 경량 보강하기로 확정.
 
 ---
 
@@ -177,31 +177,31 @@ python experiments/moo_runner.py --gen 2 --cell-group holdout
    - `vector_toolkit/vector_recipes.json`
 3. **Stage A → Stage B 입출력 샘플**
    - `stage_a/runs/rendered_inspection/README_STAGE_A_TO_B_OVERVIEW.md`
-   - `stage_a/runs/C13_CA_04_refine/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
-   - `stage_a/runs/C13_CA_08_cross/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
+   - `stage_a/runs/DCI_13_SP_04_refine/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
+   - `stage_a/runs/DCI_13_SP_08_cross/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
 4. **기반 레퍼런스 (Read-Only, 필요 시 발췌 조회)**
-   - `ca_eval/block_a_x_ca_matrix.md`
+   - `sp_eval/dci_x_sp_matrix.md`
    - `02_curriculum/standards/standards_enriched.json`
 
-### [완료] `CA` 명칭 통일 · `SPEC.md` V3 개정 · `vector_toolkit/` · Stage A V3 패키저
-- `ca_prime_eval/` → `ca_eval/` 및 36개 활성 파일 전면 교체 완료(사전 백업: `Archive/ca_prime_backup_20261212/`).
-- `vector_toolkit/` (`vector_recipes.json`, `abc_query.py`, `vector_guide.md`): `self-test` 287/287 `CA` 재투영 일치 100%, 7종 프리셋(`ca_axis` 포함) 통과.
+### [완료] `SP` 명칭 통일 · `SPEC.md` V3 개정 · `vector_toolkit/` · Stage A V3 패키저
+- `ca_prime_eval/` → `sp_eval/` 및 36개 활성 파일 전면 교체 완료(사전 백업: `Archive/ca_prime_backup_20261212/`).
+- `vector_toolkit/` (`vector_recipes.json`, `abc_query.py`, `vector_guide.md`): `self-test` 287/287 `SP` 재투영 일치 100%, 7종 프리셋(`sp_axis` 포함) 통과.
 - `stage_a/stage_a_packager.py` V3: `refine`/`cross`/`bridge`/`auto` 4개 케이스 검증 완료(Anti-G1 Anchor Override·가중 밀도·도너 `question_json` 단일화·`target_hops` 자동 상속, 1개 성취기준 기준 `b1=6,209자 / b2=1,133자 / audit=1,455자`).
-- `stage_b/verify_draft.py` V3: B1/B2 초안 대상 `INV-1~5`, 목표 `CA` 재투영(`>= 0.85`), 골디락스 밴드(`0.50~0.82`), 텍스트 바이그램 중복 검사 및 텔레메트리 카드 출력 CLI 구현·검증 완료.
+- `stage_b/verify_draft.py` V3: B1/B2 초안 대상 `INV-1~5`, 목표 `SP` 재투영(`>= 0.85`), 골디락스 밴드(`0.50~0.82`), 텍스트 바이그램 중복 검사 및 텔레메트리 카드 출력 CLI 구현·검증 완료.
 
 ---
 
-## 5. Phase 4~5 주요 산출물 인벤토리 (`block_bc_audit/` · `ca_eval/`)
+## 5. Phase 4~5 주요 산출물 인벤토리 (`block_bc_audit/` · `sp_eval/`)
 
 | 파일 경로 | 설명 |
 |---|---|
-| `ca_eval/ca_final_clusters.json` | 확정 `CA` `K=11`(`E_G4_15_sphe_K11` + 7건 패치) 287문항 배정·메타·`secondary_hint` |
-| `ca_eval/ca_centroids.json` | L2 정규화 `11×19` 중심 벡터 및 `projection_spec` (재투영 일치율 287/287) |
-| `ca_eval/block_a_x_ca_matrix.json` · `.md` | `Block A(22행) × CA(11열)` 242셀 교차 매트릭스 (셀별 Medoid·KICE 앵커·희소 셀·Secondary 연결) |
-| `ca_eval/run_moo_ca.py` · `moo_ca_report.json` | 8대 목적함수 병렬+진화 MOO 스크립트 및 파레토 리포트 |
-| `ca_eval/audit_ca_anomalies.py` · `ca_tiered_anomalies.md` | `CA` 이상치 Tier 1/2/3 분류 스크립트 및 리포트 |
-| `ca_eval/llm_audit_91/ca_llm_audit_91_report.md` · `.json` | 91문항 독립 LLM 전수조사 종합 리포트 (`OK 65 / BOUNDARY 19 / REASSIGN 0 / TAG_ERROR 7`) |
-| `ca_eval/apply_phase5_7patches.py` · `finalize_ca.py` | 7건 태그 패치·DB 재빌드·산출물 동결 자동화 스크립트 |
+| `sp_eval/sp_final_clusters.json` | 확정 `SP` `K=11`(`E_G4_15_sphe_K11` + 7건 패치) 287문항 배정·메타·`secondary_hint` |
+| `sp_eval/sp_centroids.json` | L2 정규화 `11×19` 중심 벡터 및 `projection_spec` (재투영 일치율 287/287) |
+| `sp_eval/dci_x_sp_matrix.json` · `.md` | `Block A(22행) × SP(11열)` 242셀 교차 매트릭스 (셀별 Medoid·KICE 앵커·희소 셀·Secondary 연결) |
+| `sp_eval/run_moo_sp.py` · `moo_sp_report.json` | 8대 목적함수 병렬+진화 MOO 스크립트 및 파레토 리포트 |
+| `sp_eval/audit_sp_anomalies.py` · `sp_tiered_anomalies.md` | `SP` 이상치 Tier 1/2/3 분류 스크립트 및 리포트 |
+| `sp_eval/llm_audit_91/sp_llm_audit_91_report.md` · `.json` | 91문항 독립 LLM 전수조사 종합 리포트 (`OK 65 / BOUNDARY 19 / REASSIGN 0 / TAG_ERROR 7`) |
+| `sp_eval/apply_phase5_7patches.py` · `finalize_sp.py` | 7건 태그 패치·DB 재빌드·산출물 동결 자동화 스크립트 |
 | `01_datasets/vectors/v3/fair_vectors_v3_287.json` · `unified_v3_287.db` | 7건 패치 반영 최종 `v3_839d` 벡터 JSON 및 SQLite DB (`FK=0`, 유니크 287/287) |
 | `block_bc_audit/master_287_v3_19d.json` | 287문항 통합 `v3_19d` 최종 마스터 (Phase 4 패치 8건 + Phase 5 패치 7건, `INV-1~5` 0위반) |
 

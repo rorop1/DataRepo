@@ -1,6 +1,6 @@
 [
   {
-    "task_key": "C14::C13_CA_04_refine",
+    "task_key": "C14::DCI_13_SP_04_refine",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -16,7 +16,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C14::C13_CA_08_cross",
+    "task_key": "C14::DCI_13_SP_08_cross",
     "solved_answer": 3,
     "ambiguity_flags": [
       "원소 X, Y가 각각 수소, 헬륨이라는 조건이 지문에 명시되지 않아 파장 지식 또는 흡수선 세기 추정에 의존함"
@@ -34,7 +34,7 @@
     "positive_directive": "원소 X, Y가 수소와 헬륨 중 하나임을 지문에 명시하고 흡수선 세기-질량비 관계를 짧게 보완하면 추론이 더욱 명확해진다."
   },
   {
-    "task_key": "C15::C13_CA_04_refine",
+    "task_key": "C15::DCI_13_SP_04_refine",
     "solved_answer": 3,
     "ambiguity_flags": [
       "별 S 스펙트럼에서 A와 B의 흡수선 세기(굵기) 차이가 제시되지 않아 A=수소 판별이 발머선 파장 지식에 의존함"
@@ -51,7 +51,7 @@
     "positive_directive": "별 S 스펙트럼에 A의 흡수선이 B보다 굵게 나타난다는 시각 단서를 추가하면 발머선 암기 없이도 (가)의 3:1 질량비와 연계해 판별할 수 있다."
   },
   {
-    "task_key": "C15::C13_CA_08_cross",
+    "task_key": "C15::DCI_13_SP_08_cross",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "data_trend",

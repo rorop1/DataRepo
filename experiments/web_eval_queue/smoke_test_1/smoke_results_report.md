@@ -12,7 +12,7 @@
 
 ## 2. 설정별 7D 지표 & 4D 핵심 파레토 판정 (`f5, f3, f6, f7` / 안전·정합성은 Hard Gate)
 
-| Config | Gen | Cells | Feasible | Rank1 | f1(CA) | f2(Solve) | f3(Nov) | f4(Safe) | f5(Judge) | f6(Eff) | f7(Ctx) | UtopiaDist |
+| Config | Gen | Cells | Feasible | Rank1 | f1(SP) | f2(Solve) | f3(Nov) | f4(Safe) | f5(Judge) | f6(Eff) | f7(Ctx) | UtopiaDist |
 |---|---:|---:|:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `C13` | 1 | 1 | PASS | **KNEE** | 1.000 | 1.000 | 0.882 | 1.000 | 0.094 | 0.509 | 0.776 | 1.061 |
 

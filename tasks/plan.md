@@ -3,7 +3,7 @@
 Source spec: `SPEC-algo-v31.md` (reconciled after Doubt-Driven Cycle 1 & Cycle 2)
 
 ## Overview
-확정된 Read-Only V3 벡터 자산(`Block A K=22`, `CA K=11`, `v3_839d`) 위에서 `stage-a-packager` → `stage-b-verifier` → `stage-b-prompts` 3개 모듈을 TDD(Red→Green→Refactor)로 순차 구현하고, `C13 × CA_04 (refine)` 및 `C13 × CA_08 (cross)` 2건 HITL 파일럿 완주와 최종 멀티축 리뷰로 마감한다.
+확정된 Read-Only V3 벡터 자산(`Block A K=22`, `SP K=11`, `v3_839d`) 위에서 `stage-a-packager` → `stage-b-verifier` → `stage-b-prompts` 3개 모듈을 TDD(Red→Green→Refactor)로 순차 구현하고, `C13 × SP_04 (refine)` 및 `C13 × SP_08 (cross)` 2건 HITL 파일럿 완주와 최종 멀티축 리뷰로 마감한다.
 
 ## Architecture Decisions
 - **Python stdlib-only 유지:** 모든 CLI 및 테스트(`unittest`)는 외부 패키지 의존성 0으로 유지한다.
@@ -30,7 +30,7 @@ Read-Only V3 Assets + vector_toolkit (existing)
 
 ### Checkpoint 1: Stage A V3.1
 - [ ] `python -m unittest tests/test_stage_a_packager.py -v` 100% PASS
-- [ ] `C13 × CA_04 (refine)` · `C13 × CA_08 (cross)` 재패키징 및 `--lock-hitl` 수동 확인
+- [ ] `C13 × SP_04 (refine)` · `C13 × SP_08 (cross)` 재패키징 및 `--lock-hitl` 수동 확인
 
 ### Phase 2: `stage-b-verifier` (Stage B V3.1 Verifier & Pool Ingest)
 - [ ] Task 4: `verify_draft.py` B1/B2 JSON 스키마, 재귀 자가 태깅 차단, `--blind-tags-json` 강제, `self.data_root` 격리
@@ -48,7 +48,7 @@ Read-Only V3 Assets + vector_toolkit (existing)
 - [ ] 전체 단위·회귀·계약 테스트 100% PASS
 
 ### Phase 4: Pilot Verification & Final Review
-- [ ] Task 8: 실제 문항 2건(`C13 × CA_04 refine` + `C13 × CA_08 cross`) HITL 파일럿 완주 및 `generated_pool/` 적재 검증
+- [ ] Task 8: 실제 문항 2건(`C13 × SP_04 refine` + `C13 × SP_08 cross`) HITL 파일럿 완주 및 `generated_pool/` 적재 검증
 - [ ] Task 9: `review-addy` 멀티축 리뷰, `code-simplification`, `SPEC.md` V3.1 반영 및 `handoff.md` 갱신
 
 ### Checkpoint 4: Complete

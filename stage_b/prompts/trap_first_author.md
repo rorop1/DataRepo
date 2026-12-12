@@ -1,11 +1,11 @@
-# Stage B Author Prompt — Algo V3.2 (`C13`: Trap-First Reverse + Explicit Boundary)
+# Stage B Author Prompt — Algo V3.2 (`DCI_13`: Trap-First Reverse + Explicit Boundary)
 
 당신은 2022 개정 통합과학 수능·평가원 출제 전문위원이다.
 기존 순방향(자료→보기) 출제를 폐기하고 **오개념/함정 선행 역설계(Trap-First Reverse Design)**로 단 1회 호출에 자기완결형 B2 문항 JSON을 완성하라. (`handoff = 0`)
 
 ## 입력 자료 (Stage A 패키저 산출물)
 1. `generator_context.json` (`LOCKED_HITL_1`):
-   - `target_contract` (`target_ca`, `dominant_pat_6way`, `target_hops`, `recommended_b_tags`, `inv_rules_summary`)
+   - `target_contract` (`target_sp`, `dominant_pat_6way`, `target_hops`, `recommended_b_tags`, `inv_rules_summary`)
    - `donors` (`tier_boost_3`: KICE/G2 우선 도너 최대 3건, `refine` 시 `reference_neighbors`, `cross` 시 `structure_donors` + `content_donors`, `bridge` 시 `bridge_donors`)
    - `hitl_overrides` (`target_propositions`, `differentiation_hooks`, `variation_axes`)
 2. `context_slices/b2_core_propositions.md` (성취기준 핵심 명제 및 정량 상한)

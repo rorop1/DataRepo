@@ -1,6 +1,6 @@
 [
   {
-    "task_key": "C12::C13_CA_04_refine",
+    "task_key": "C12::DCI_13_SP_04_refine",
     "solved_answer": 3,
     "ambiguity_flags": [
       "흡수선 세기와 원소 질량비의 비례 관계가 지문에 명시되지 않음"
@@ -18,7 +18,7 @@
     "positive_directive": "별 S 스펙트럼에서 흡수선 세기와 원소 함량(질량비)의 관계를 지문에 한 줄 명시하면 교과서 편차 없이 완벽한 판별이 가능하다."
   },
   {
-    "task_key": "C12::C13_CA_08_cross",
+    "task_key": "C12::DCI_13_SP_08_cross",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "data_trend",
@@ -34,7 +34,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C13::C13_CA_04_refine",
+    "task_key": "C13::DCI_13_SP_04_refine",
     "solved_answer": 2,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -50,7 +50,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C13::C13_CA_08_cross",
+    "task_key": "C13::DCI_13_SP_08_cross",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "data_trend",

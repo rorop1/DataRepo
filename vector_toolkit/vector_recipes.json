@@ -8,14 +8,23 @@
     "vectors_db": "01_datasets/vectors/v3/unified_v3_287.db",
     "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
     "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
-    "ca_clusters": "ca_eval/ca_final_clusters.json",
-    "ca_centroids": "ca_eval/ca_centroids.json",
-    "matrix_json": "ca_eval/block_a_x_ca_matrix.json"
+    "sp_clusters": "sp_eval/sp_final_clusters.json",
+    "sp_centroids": "sp_eval/sp_centroids.json",
+    "matrix_json": "sp_eval/dci_x_sp_matrix.json"
   },
   "slices": {
-    "block_a": [0, 820],
-    "block_b": [820, 828],
-    "block_c": [828, 839]
+    "block_a": [
+      0,
+      820
+    ],
+    "block_b": [
+      820,
+      828
+    ],
+    "block_c": [
+      828,
+      839
+    ]
   },
   "block_a_sub_weights": {
     "tfidf_v31": 0.6,
@@ -54,7 +63,7 @@
     "c_cross_panel_link",
     "c_hidden_masking"
   ],
-  "ca_projection_spec": {
+  "sp_projection_spec": {
     "source_model": "E_G4_15_sphe_K11",
     "K": 11,
     "reprojection_agreement": "287/287 (100.00%)",
@@ -71,44 +80,72 @@
   },
   "presets": {
     "default": {
-      "weights": [0.40, 0.30, 0.30],
-      "use_ca_subweights": false,
+      "weights": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": false,
       "purpose": "단원·제시자료·추론 방식을 고루 반영하는 종합 유사 기출 검색 (v3 기본값)"
     },
     "block_a_axis": {
-      "weights": [1.00, 0.00, 0.00],
-      "use_ca_subweights": false,
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": false,
-      "purpose": "교과 내용·성취기준 행 축(C00~C21) 기준 동일 개념 기출 검색"
+      "purpose": "교과 내용·성취기준 행 축(DCI_00~DCI_21) 기준 동일 개념 기출 검색"
     },
-    "ca_axis": {
-      "weights": [0.00, 0.235, 0.765],
-      "use_ca_subweights": true,
+    "sp_axis": {
+      "weights": [
+        0.0,
+        0.235,
+        0.765
+      ],
+      "use_sp_subweights": true,
       "b_core_7d_only": false,
-      "purpose": "확정 열 축(CA_01~CA_11, E_G4_15_sphe_K11) 공간 투영 및 단원 횡단 동일 추론·표상 뼈대 검색"
+      "purpose": "확정 열 축(SP_01~SP_11, E_G4_15_sphe_K11) 공간 투영 및 단원 횡단 동일 추론·표상 뼈대 검색"
     },
     "same_std_variant": {
-      "weights": [0.00, 0.40, 0.60],
-      "use_ca_subweights": false,
+      "weights": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": false,
       "purpose": "같은 성취기준/단원 내 변형 문항의 제시자료·추론 구조 비교"
     },
     "cross_unit_structure": {
-      "weights": [0.00, 0.30, 0.70],
-      "use_ca_subweights": false,
+      "weights": [
+        0.0,
+        0.3,
+        0.7
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": false,
       "purpose": "v3 고정 기준 공간(B30:C70)에서 타 단원 유사 풀이 구조 문항 탐색"
     },
     "solving_only": {
-      "weights": [0.00, 0.00, 1.00],
-      "use_ca_subweights": false,
+      "weights": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": false,
       "purpose": "단원·자료 형태와 무관하게 순수 추론·인지 구조(Block C')만 비교"
     },
     "stimulus_only": {
-      "weights": [0.00, 1.00, 0.00],
-      "use_ca_subweights": false,
+      "weights": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "use_sp_subweights": false,
       "b_core_7d_only": true,
       "purpose": "b_multi_panel을 제외한 핵심 7D 제시자료(표/그래프/모형/실험/지문) 순수 형태 비교"
     }
@@ -123,6 +160,6 @@
   "manual_tuning_rules": [
     "블록 결합 시 원시 값이 아니라 L2 정규화 블록에 sqrt(wA), sqrt(wB), sqrt(wC)를 곱해야 코사인 유사도 에너지가 wA:wB:wC 비율을 유지함.",
     "구조·군집화 목적에서는 보조 3축(b_multi_panel, c_cross_panel_link, c_hidden_masking) 가중치를 0.06 이하로 억제하고, 필요 시 스칼라 필터로 분리.",
-    "CA 공간(w_c=0.765)은 동일 추론 원형 내 기본 유사도가 높으므로, 복합 표상 경계 판별은 stimulus_only(핵심 7D) 유사도나 secondary_hint.margin으로 확인."
+    "SP 공간(w_c=0.765)은 동일 추론 원형 내 기본 유사도가 높으므로, 복합 표상 경계 판별은 stimulus_only(핵심 7D) 유사도나 secondary_hint.margin으로 확인."
   ]
 }

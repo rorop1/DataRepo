@@ -1,6 +1,6 @@
 [
   {
-    "task_key": "C12::C17_CA_11_refine",
+    "task_key": "C12::DCI_17_SP_11_refine",
     "solved_answer": 4,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -16,7 +16,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C12::C18_CA_07_bridge",
+    "task_key": "C12::DCI_18_SP_07_bridge",
     "solved_answer": 4,
     "ambiguity_flags": [],
     "pat_6way": "quant_calc",
@@ -32,7 +32,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C13::C17_CA_11_refine",
+    "task_key": "C13::DCI_17_SP_11_refine",
     "solved_answer": 4,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -48,7 +48,7 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C13::C18_CA_07_bridge",
+    "task_key": "C13::DCI_18_SP_07_bridge",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "quant_calc",

@@ -2637,7 +2637,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9042,
+        "margin": 0.0369
+      }
     },
     {
       "id": "kice-2028-draft-02",
@@ -4382,7 +4390,20 @@
       "v3_repairs": [
         "phase5_llm91: direct_concept -> entity_matching (2-hop spectrum cross-match)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_11",
+          "weight": 0.3494
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1654
+      }
     },
     {
       "id": "kice-2028-draft-03",
@@ -6126,7 +6147,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7933,
+        "margin": 0.0945
+      }
     },
     {
       "id": "kice-2028-draft-04",
@@ -7869,7 +7898,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.2544,
+        "margin": 0.6077
+      }
     },
     {
       "id": "kice-2028-draft-05",
@@ -9614,7 +9651,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3002,
+        "margin": 0.6239
+      }
     },
     {
       "id": "kice-2028-draft-06",
@@ -11358,7 +11403,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2897,
+        "margin": 0.5877
+      }
     },
     {
       "id": "kice-2028-draft-07",
@@ -13102,7 +13155,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_08",
+        "sim": 0.309,
+        "margin": 0.5621
+      }
     },
     {
       "id": "kice-2028-draft-08",
@@ -14846,7 +14907,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_01",
+        "sim": 0.2647,
+        "margin": 0.5843
+      }
     },
     {
       "id": "kice-2028-draft-09",
@@ -16590,7 +16659,20 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_18",
+          "weight": 0.3949
+        }
+      ],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3199,
+        "margin": 0.657
+      }
     },
     {
       "id": "kice-2028-draft-10",
@@ -18334,7 +18416,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2432,
+        "margin": 0.6705
+      }
     },
     {
       "id": "kice-2028-draft-11",
@@ -20078,7 +20168,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7966,
+        "margin": 0.0784
+      }
     },
     {
       "id": "kice-2028-draft-12",
@@ -21822,7 +21920,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3246,
+        "margin": 0.6303
+      }
     },
     {
       "id": "kice-2028-sample-01",
@@ -23564,7 +23670,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "kice-2028-sample-02",
@@ -25306,7 +25420,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-3",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "kice-2028-sample-03",
@@ -27048,7 +27170,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "kice-2028-sample-04",
@@ -28792,7 +28922,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.403
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8542,
+        "margin": 0.0931
+      }
     },
     {
       "id": "kice-2028-sample-05",
@@ -30535,7 +30678,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "kice-2028-sample-06",
@@ -32277,7 +32428,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2413,
+        "margin": 0.7289
+      }
     },
     {
       "id": "kice-2028-sample-07",
@@ -34019,7 +34178,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2286,
+        "margin": 0.682
+      }
     },
     {
       "id": "kice-2028-sample-08",
@@ -35763,7 +35930,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_01",
+        "sim": 0.2366,
+        "margin": 0.701
+      }
     },
     {
       "id": "kice-2028-sample-09",
@@ -37506,7 +37681,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2043,
+        "margin": 0.6335
+      }
     },
     {
       "id": "kice-2028-sample-10",
@@ -39248,7 +39431,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3432,
+        "margin": 0.5618
+      }
     },
     {
       "id": "kice-2028-sample-11",
@@ -40990,7 +41181,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "kice-2028-sample-12",
@@ -42733,7 +42932,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.4914
+      }
     },
     {
       "id": "kice-2028-sample-13",
@@ -44477,7 +44684,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8632,
+        "margin": 0.0807
+      }
     },
     {
       "id": "kice-2028-sample-14",
@@ -46221,7 +46436,20 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.4619
+        }
+      ],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7518,
+        "margin": 0.1902
+      }
     },
     {
       "id": "kice-2028-sample-15",
@@ -47965,7 +48193,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7899,
+        "margin": 0.1581
+      }
     },
     {
       "id": "kice-2028-sample-16",
@@ -49707,7 +49943,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2348,
+        "margin": 0.6483
+      }
     },
     {
       "id": "kice-2028-sample-17",
@@ -51450,7 +51694,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1653
+      }
     },
     {
       "id": "kice-2028-sample-18",
@@ -53194,7 +53446,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-4,CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2559,
+        "margin": 0.6961
+      }
     },
     {
       "id": "kice-2028-sample-19",
@@ -54938,7 +55198,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.4386
+        }
+      ],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3452,
+        "margin": 0.595
+      }
     },
     {
       "id": "kice-2028-sample-20",
@@ -56682,7 +56955,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3419,
+        "margin": 0.5205
+      }
     },
     {
       "id": "kice-2028-sample-21",
@@ -58426,7 +58707,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_11",
+          "weight": 0.4547
+        }
+      ],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.6878,
+        "margin": 0.1794
+      }
     },
     {
       "id": "kice-2028-sample-22",
@@ -60168,7 +60462,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5284
+      }
     },
     {
       "id": "kice-2028-sample-23",
@@ -61911,7 +62213,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_00",
+          "weight": 0.4783
+        }
+      ],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.3099,
+        "margin": 0.4975
+      }
     },
     {
       "id": "kice-2028-sample-24",
@@ -63654,7 +63969,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1,CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2836,
+        "margin": 0.5747
+      }
     },
     {
       "id": "kice-2028-sample-25",
@@ -65396,7 +65719,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2036,
+        "margin": 0.6339
+      }
     },
     {
       "id": "mock-2025-06-g1-01",
@@ -67138,7 +67469,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-06-g1-02",
@@ -68881,7 +69220,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2025-06-g1-03",
@@ -70623,7 +70970,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-06-g1-04",
@@ -72367,7 +72722,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9196,
+        "margin": 0.0276
+      }
     },
     {
       "id": "mock-2025-06-g1-05",
@@ -74109,7 +74472,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.3791
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-06-g1-06",
@@ -75851,7 +76227,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-06-g1-07",
@@ -77594,7 +77978,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7942,
+        "margin": 0.0794
+      }
     },
     {
       "id": "mock-2025-06-g1-08",
@@ -79337,7 +79729,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.9315,
+        "margin": 0.0085
+      }
     },
     {
       "id": "mock-2025-06-g1-09",
@@ -81081,7 +81481,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8542,
+        "margin": 0.0931
+      }
     },
     {
       "id": "mock-2025-06-g1-10",
@@ -82823,7 +83231,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-06-g1-11",
@@ -84567,7 +84983,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4748
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8632,
+        "margin": 0.0807
+      }
     },
     {
       "id": "mock-2025-06-g1-12",
@@ -86309,7 +86738,20 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.371
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2025-06-g1-13",
@@ -88053,7 +88495,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.382
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8542,
+        "margin": 0.0931
+      }
     },
     {
       "id": "mock-2025-06-g1-14",
@@ -89796,7 +90251,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7848,
+        "margin": 0.0823
+      }
     },
     {
       "id": "mock-2025-06-g1-15",
@@ -91539,7 +92002,20 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.3706
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1654
+      }
     },
     {
       "id": "mock-2025-06-g1-16",
@@ -93282,7 +93758,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1654
+      }
     },
     {
       "id": "mock-2025-06-g1-17",
@@ -95024,7 +95508,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2025-06-g1-18",
@@ -96769,7 +97261,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.4126
+        }
+      ],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7377,
+        "margin": 0.1916
+      }
     },
     {
       "id": "mock-2025-06-g1-19",
@@ -98511,7 +99016,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-06-g1-20",
@@ -100253,7 +100766,20 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.4026
+        }
+      ],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2025-06-g1-21",
@@ -101996,7 +102522,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-06-g1-22",
@@ -103740,7 +104274,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7899,
+        "margin": 0.1581
+      }
     },
     {
       "id": "mock-2025-06-g1-23",
@@ -105482,7 +106024,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2025-06-g1-24",
@@ -107224,7 +107774,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-06-g1-25",
@@ -108966,7 +109524,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-09-g1-01",
@@ -110708,7 +111274,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-09-g1-02",
@@ -112453,7 +113027,15 @@
       "v3_repairs": [
         "phase5_llm91: remove b_model_spatial (simple auxiliary illustration)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2025-09-g1-03",
@@ -114197,7 +114779,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8318,
+        "margin": 0.0928
+      }
     },
     {
       "id": "mock-2025-09-g1-04",
@@ -115939,7 +116529,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2025-09-g1-05",
@@ -117681,7 +118279,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2025-09-g1-06",
@@ -119423,7 +120029,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-09-g1-07",
@@ -121165,7 +121779,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.3731
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2025-09-g1-08",
@@ -122907,7 +123534,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-09-g1-09",
@@ -124649,7 +125284,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2025-09-g1-10",
@@ -126393,7 +127036,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8586,
+        "margin": 0.0787
+      }
     },
     {
       "id": "mock-2025-09-g1-11",
@@ -128135,7 +128786,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-09-g1-12",
@@ -129877,7 +130536,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2025-09-g1-13",
@@ -131620,7 +132287,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_12",
+          "weight": 0.3744
+        }
+      ],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.0349
+      }
     },
     {
       "id": "mock-2025-09-g1-14",
@@ -133362,7 +134042,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2025-09-g1-15",
@@ -135104,7 +135792,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2413,
+        "margin": 0.7289
+      }
     },
     {
       "id": "mock-2025-09-g1-16",
@@ -136847,7 +137543,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8139,
+        "margin": 0.1777
+      }
     },
     {
       "id": "mock-2025-09-g1-17",
@@ -138590,7 +139294,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2264,
+        "margin": 0.6884
+      }
     },
     {
       "id": "mock-2025-09-g1-18",
@@ -140332,7 +141044,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4022,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2025-09-g1-19",
@@ -142074,7 +142794,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-09-g1-20",
@@ -143816,7 +144544,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3319,
+        "margin": 0.6402
+      }
     },
     {
       "id": "mock-2025-09-g1-21",
@@ -145558,7 +146294,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-09-g1-22",
@@ -147302,7 +148046,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7525,
+        "margin": 0.2251
+      }
     },
     {
       "id": "mock-2025-09-g1-23",
@@ -149046,7 +149798,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_01",
+        "sim": 0.2366,
+        "margin": 0.701
+      }
     },
     {
       "id": "mock-2025-09-g1-24",
@@ -150788,7 +151548,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2025-09-g1-25",
@@ -152530,7 +153298,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3432,
+        "margin": 0.5105
+      }
     },
     {
       "id": "mock-2025-10-g1-01",
@@ -154273,7 +155049,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-1,CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-10-g1-02",
@@ -156015,7 +156799,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-10-g1-03",
@@ -157757,7 +158549,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "mock-2025-10-g1-04",
@@ -159499,7 +160299,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2025-10-g1-05",
@@ -161241,7 +162049,20 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.3644
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.7925,
+        "margin": 0.0412
+      }
     },
     {
       "id": "mock-2025-10-g1-06",
@@ -162984,7 +163805,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2025-10-g1-07",
@@ -164728,7 +165557,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-3",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9196,
+        "margin": 0.0344
+      }
     },
     {
       "id": "mock-2025-10-g1-08",
@@ -166470,7 +167307,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2025-10-g1-09",
@@ -168214,7 +169059,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7933,
+        "margin": 0.0653
+      }
     },
     {
       "id": "mock-2025-10-g1-10",
@@ -169956,7 +170809,20 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_19",
+          "weight": 0.4698
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2025-10-g1-11",
@@ -171700,7 +172566,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2432,
+        "margin": 0.6705
+      }
     },
     {
       "id": "mock-2025-10-g1-12",
@@ -173442,7 +174316,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-2,CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2062,
+        "margin": 0.6691
+      }
     },
     {
       "id": "mock-2025-10-g1-13",
@@ -175187,7 +176069,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9403,
+        "margin": 0.0201
+      }
     },
     {
       "id": "mock-2025-10-g1-14",
@@ -176931,7 +177821,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.79,
+        "margin": 0.1618
+      }
     },
     {
       "id": "mock-2025-10-g1-15",
@@ -178673,7 +179571,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_08",
+        "sim": 0.3273,
+        "margin": 0.5416
+      }
     },
     {
       "id": "mock-2025-10-g1-16",
@@ -180415,7 +181321,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2025-10-g1-17",
@@ -182157,7 +183071,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3319,
+        "margin": 0.6401
+      }
     },
     {
       "id": "mock-2025-10-g1-18",
@@ -183900,7 +184822,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8793,
+        "margin": 0.0644
+      }
     },
     {
       "id": "mock-2025-10-g1-19",
@@ -185643,7 +186573,20 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4371
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1653
+      }
     },
     {
       "id": "mock-2025-10-g1-20",
@@ -187386,7 +188329,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5286
+      }
     },
     {
       "id": "mock-2025-10-g1-21",
@@ -189130,7 +190081,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_08",
+        "sim": 0.2875,
+        "margin": 0.5968
+      }
     },
     {
       "id": "mock-2025-10-g1-22",
@@ -190874,7 +191833,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3519,
+        "margin": 0.6022
+      }
     },
     {
       "id": "mock-2025-10-g1-23",
@@ -192618,7 +193585,15 @@
       "v3_repairs": [
         "LLM_EVAL_ERROR:pat:quant_calc->causal_mech"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3432,
+        "margin": 0.5302
+      }
     },
     {
       "id": "mock-2025-10-g1-24",
@@ -194360,7 +195335,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.6658,
+        "margin": 0.2631
+      }
     },
     {
       "id": "mock-2025-10-g1-25",
@@ -196104,7 +197087,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3485,
+        "margin": 0.5645
+      }
     },
     {
       "id": "mock-2026-03-g2-01",
@@ -197846,7 +198837,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-03-g2-02",
@@ -199589,7 +200588,20 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_13",
+          "weight": 0.3499
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7942,
+        "margin": 0.0794
+      }
     },
     {
       "id": "mock-2026-03-g2-03",
@@ -201331,7 +202343,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-03-g2-04",
@@ -203074,7 +204094,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_06",
+          "weight": 0.3692
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-03-g2-05",
@@ -204817,7 +205850,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8139,
+        "margin": 0.1777
+      }
     },
     {
       "id": "mock-2026-03-g2-06",
@@ -206559,7 +207600,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2026-03-g2-07",
@@ -208301,7 +209350,20 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_07",
+          "weight": 0.3941
+        }
+      ],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2286,
+        "margin": 0.682
+      }
     },
     {
       "id": "mock-2026-03-g2-08",
@@ -210043,7 +211105,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2286,
+        "margin": 0.682
+      }
     },
     {
       "id": "mock-2026-03-g2-09",
@@ -211787,7 +212857,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3199,
+        "margin": 0.657
+      }
     },
     {
       "id": "mock-2026-03-g2-10",
@@ -213530,7 +214608,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8139,
+        "margin": 0.1828
+      }
     },
     {
       "id": "mock-2026-03-g2-11",
@@ -215272,7 +216358,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-03-g2-12",
@@ -217014,7 +218108,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4486
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-03-g2-13",
@@ -218757,7 +219864,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.4417
+      }
     },
     {
       "id": "mock-2026-03-g2-14",
@@ -220501,7 +221616,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3486,
+        "margin": 0.5991
+      }
     },
     {
       "id": "mock-2026-03-g2-15",
@@ -222245,7 +223368,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3155,
+        "margin": 0.5792
+      }
     },
     {
       "id": "mock-2026-03-g2-16",
@@ -223989,7 +225120,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3199,
+        "margin": 0.6571
+      }
     },
     {
       "id": "mock-2026-03-g2-17",
@@ -225733,7 +226872,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7933,
+        "margin": 0.0908
+      }
     },
     {
       "id": "mock-2026-03-g2-18",
@@ -227477,7 +228624,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3481,
+        "margin": 0.5312
+      }
     },
     {
       "id": "mock-2026-03-g2-19",
@@ -229221,7 +230376,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.827,
+        "margin": 0.108
+      }
     },
     {
       "id": "mock-2026-03-g2-20",
@@ -230967,7 +232130,15 @@
       "v3_repairs": [
         "phase5_llm91: hops 2->1 (1-hop direct_concept)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8279,
+        "margin": 0.108
+      }
     },
     {
       "id": "mock-2026-03-g2-21",
@@ -232711,7 +233882,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_12",
+          "weight": 0.4144
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9278,
+        "margin": 0.0451
+      }
     },
     {
       "id": "mock-2026-03-g2-22",
@@ -234455,7 +235639,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2858,
+        "margin": 0.4172
+      }
     },
     {
       "id": "mock-2026-03-g2-23",
@@ -236199,7 +237391,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3485,
+        "margin": 0.5645
+      }
     },
     {
       "id": "mock-2026-03-g2-24",
@@ -237943,7 +239143,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7525,
+        "margin": 0.2251
+      }
     },
     {
       "id": "mock-2026-03-g2-25",
@@ -239685,7 +240893,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.3095,
+        "margin": 0.5328
+      }
     },
     {
       "id": "mock-2026-06-g1-01",
@@ -241428,7 +242644,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-06-g1-02",
@@ -243170,7 +244394,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "mock-2026-06-g1-03",
@@ -244914,7 +246146,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2266,
+        "margin": 0.6884
+      }
     },
     {
       "id": "mock-2026-06-g1-04",
@@ -246656,7 +247896,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-3",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g1-05",
@@ -248398,7 +249646,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.4223
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g1-06",
@@ -250142,7 +251403,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_02",
+          "weight": 0.3663
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9278,
+        "margin": 0.0451
+      }
     },
     {
       "id": "mock-2026-06-g1-07",
@@ -251884,7 +253158,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-06-g1-08",
@@ -253626,7 +254908,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-06-g1-09",
@@ -255368,7 +256658,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-06-g1-10",
@@ -257110,7 +258408,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3319,
+        "margin": 0.6402
+      }
     },
     {
       "id": "mock-2026-06-g1-11",
@@ -258853,7 +260159,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8139,
+        "margin": 0.1777
+      }
     },
     {
       "id": "mock-2026-06-g1-12",
@@ -260595,7 +261909,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-06-g1-13",
@@ -262337,7 +263659,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7938,
+        "margin": 0.0795
+      }
     },
     {
       "id": "mock-2026-06-g1-14",
@@ -264079,7 +265409,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.7925,
+        "margin": 0.0412
+      }
     },
     {
       "id": "mock-2026-06-g1-15",
@@ -265823,7 +267161,20 @@
       "v3_repairs": [
         "REAUDIT_25_ERROR:pat:quant_calc->causal_mech"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4136
+        }
+      ],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2026-06-g1-16",
@@ -267568,7 +268919,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.4425
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.922,
+        "margin": 0.006
+      }
     },
     {
       "id": "mock-2026-06-g1-17",
@@ -269310,7 +270674,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-06-g1-18",
@@ -271054,7 +272426,15 @@
       "v3_source_batch": "pilot_75_gold(extra10)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7899,
+        "margin": 0.1618
+      }
     },
     {
       "id": "mock-2026-06-g1-19",
@@ -272796,7 +274176,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-06-g1-20",
@@ -274538,7 +275926,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "FIXED:CHK-6(INV-3)",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.4161
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g1-21",
@@ -276280,7 +277681,20 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_01",
+          "weight": 0.3666
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g1-22",
@@ -278027,7 +279441,20 @@
       "v3_repairs": [
         "phase5_llm91: causal_mech -> entity_matching (3-hop DNA base-pair puzzle)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.4106
+        }
+      ],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7377,
+        "margin": 0.1916
+      }
     },
     {
       "id": "mock-2026-06-g1-23",
@@ -279770,7 +281197,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.4368
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7895,
+        "margin": 0.1745
+      }
     },
     {
       "id": "mock-2026-06-g1-24",
@@ -281514,7 +282954,20 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_07",
+          "weight": 0.3435
+        }
+      ],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.6795,
+        "margin": 0.2643
+      }
     },
     {
       "id": "mock-2026-06-g1-25",
@@ -283256,7 +284709,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-06-g2-01",
@@ -285002,7 +286463,20 @@
       "v3_repairs": [
         "LLM_EVAL_MINOR:mask:0.0->0.5"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_11",
+          "weight": 0.3761
+        }
+      ],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.035
+      }
     },
     {
       "id": "mock-2026-06-g2-02",
@@ -286744,7 +288218,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-06-g2-03",
@@ -288486,7 +289968,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-06-g2-04",
@@ -290228,7 +291718,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_02",
+          "weight": 0.5014
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2026-06-g2-05",
@@ -291970,7 +293473,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g2-06",
@@ -293715,7 +295226,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9403,
+        "margin": 0.0201
+      }
     },
     {
       "id": "mock-2026-06-g2-07",
@@ -295457,7 +296976,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.4025
+        }
+      ],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-06-g2-08",
@@ -297199,7 +298731,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7938,
+        "margin": 0.0795
+      }
     },
     {
       "id": "mock-2026-06-g2-09",
@@ -298941,7 +300481,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-06-g2-10",
@@ -300683,7 +302231,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-06-g2-11",
@@ -302427,7 +303983,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1,CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3162,
+        "margin": 0.5867
+      }
     },
     {
       "id": "mock-2026-06-g2-12",
@@ -304171,7 +305735,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4511
+        }
+      ],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3452,
+        "margin": 0.5827
+      }
     },
     {
       "id": "mock-2026-06-g2-13",
@@ -305913,7 +307490,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-06-g2-14",
@@ -307657,7 +309242,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3481,
+        "margin": 0.5215
+      }
     },
     {
       "id": "mock-2026-06-g2-15",
@@ -309401,7 +310994,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3452,
+        "margin": 0.5827
+      }
     },
     {
       "id": "mock-2026-06-g2-16",
@@ -311143,7 +312744,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g2-17",
@@ -312887,7 +314496,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8632,
+        "margin": 0.0807
+      }
     },
     {
       "id": "mock-2026-06-g2-18",
@@ -314629,7 +316246,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.6658,
+        "margin": 0.2631
+      }
     },
     {
       "id": "mock-2026-06-g2-19",
@@ -316371,7 +317996,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-2",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2295,
+        "margin": 0.6439
+      }
     },
     {
       "id": "mock-2026-06-g2-20",
@@ -318115,7 +319748,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.79,
+        "margin": 0.1618
+      }
     },
     {
       "id": "mock-2026-06-g2-21",
@@ -319857,7 +321498,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-06-g2-22",
@@ -321601,7 +323250,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_20",
+          "weight": 0.3786
+        }
+      ],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2149,
+        "margin": 0.6354
+      }
     },
     {
       "id": "mock-2026-06-g2-23",
@@ -323343,7 +325005,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.3094,
+        "margin": 0.5328
+      }
     },
     {
       "id": "mock-2026-06-g2-24",
@@ -325085,7 +326755,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.2541,
+        "margin": 0.6076
+      }
     },
     {
       "id": "mock-2026-06-g2-25",
@@ -326828,7 +328506,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2418,
+        "margin": 0.7287
+      }
     },
     {
       "id": "mock-2026-09-g1-01",
@@ -328571,7 +330257,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8286,
+        "margin": 0.1565
+      }
     },
     {
       "id": "mock-2026-09-g1-02",
@@ -330313,7 +332007,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "mock-2026-09-g1-03",
@@ -332058,7 +333760,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9377,
+        "margin": 0.0062
+      }
     },
     {
       "id": "mock-2026-09-g1-04",
@@ -333800,7 +335510,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-09-g1-05",
@@ -335544,7 +337262,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-3",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.0113
+      }
     },
     {
       "id": "mock-2026-09-g1-06",
@@ -337286,7 +339012,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-09-g1-07",
@@ -339028,7 +340762,20 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.4658
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-09-g1-08",
@@ -340774,7 +342521,15 @@
       "v3_repairs": [
         "LLM_EVAL_ERROR:pat:causal_mech->entity_matching"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7518,
+        "margin": 0.1902
+      }
     },
     {
       "id": "mock-2026-09-g1-09",
@@ -342516,7 +344271,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8035,
+        "margin": 0.1029
+      }
     },
     {
       "id": "mock-2026-09-g1-10",
@@ -344260,7 +346023,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.79,
+        "margin": 0.1618
+      }
     },
     {
       "id": "mock-2026-09-g1-11",
@@ -346002,7 +347773,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-09-g1-12",
@@ -347744,7 +349523,20 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_21",
+          "weight": 0.3906
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-09-g1-13",
@@ -349489,7 +351281,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9377,
+        "margin": 0.0062
+      }
     },
     {
       "id": "mock-2026-09-g1-14",
@@ -351231,7 +353031,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-09-g1-15",
@@ -352975,7 +354783,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.827,
+        "margin": 0.108
+      }
     },
     {
       "id": "mock-2026-09-g1-16",
@@ -354719,7 +356535,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8793,
+        "margin": 0.0644
+      }
     },
     {
       "id": "mock-2026-09-g1-17",
@@ -356461,7 +358285,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-09-g1-18",
@@ -358203,7 +360035,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-2",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4022,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2026-09-g1-19",
@@ -359947,7 +361787,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3485,
+        "margin": 0.5645
+      }
     },
     {
       "id": "mock-2026-09-g1-20",
@@ -361691,7 +363539,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8875,
+        "margin": 0.0443
+      }
     },
     {
       "id": "mock-2026-09-g1-21",
@@ -363437,7 +365293,15 @@
       "v3_repairs": [
         "phase5_llm91: causal_mech -> entity_matching (3-hop DNA/codon puzzle)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7525,
+        "margin": 0.2251
+      }
     },
     {
       "id": "mock-2026-09-g1-22",
@@ -365179,7 +367043,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-09-g1-23",
@@ -366921,7 +368793,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-09-g1-24",
@@ -368663,7 +370543,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-09-g1-25",
@@ -370407,7 +372295,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-3",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.035
+      }
     },
     {
       "id": "mock-2026-09-g2-01",
@@ -372149,7 +374045,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2026-09-g2-02",
@@ -373891,7 +375795,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_01",
+        "sim": 0.2616,
+        "margin": 0.5673
+      }
     },
     {
       "id": "mock-2026-09-g2-03",
@@ -375633,7 +377545,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1833
+      }
     },
     {
       "id": "mock-2026-09-g2-04",
@@ -377375,7 +379295,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-09-g2-05",
@@ -379119,7 +381047,20 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_02",
+          "weight": 0.4979
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8287,
+        "margin": 0.1564
+      }
     },
     {
       "id": "mock-2026-09-g2-06",
@@ -380862,7 +382803,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2264,
+        "margin": 0.6884
+      }
     },
     {
       "id": "mock-2026-09-g2-07",
@@ -382606,7 +384555,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7999,
+        "margin": 0.1475
+      }
     },
     {
       "id": "mock-2026-09-g2-08",
@@ -384350,7 +386307,20 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_04",
+          "weight": 0.474
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.9272,
+        "margin": 0.0134
+      }
     },
     {
       "id": "mock-2026-09-g2-09",
@@ -386092,7 +388062,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2413,
+        "margin": 0.7289
+      }
     },
     {
       "id": "mock-2026-09-g2-10",
@@ -387836,7 +389814,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.3778
+        }
+      ],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.79,
+        "margin": 0.1618
+      }
     },
     {
       "id": "mock-2026-09-g2-11",
@@ -389578,7 +391569,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_18",
+          "weight": 0.3824
+        }
+      ],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_01",
+        "sim": 0.2616,
+        "margin": 0.5665
+      }
     },
     {
       "id": "mock-2026-09-g2-12",
@@ -391322,7 +393326,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9278,
+        "margin": 0.0451
+      }
     },
     {
       "id": "mock-2026-09-g2-13",
@@ -393066,7 +395078,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2267,
+        "margin": 0.6883
+      }
     },
     {
       "id": "mock-2026-09-g2-14",
@@ -394810,7 +396830,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3452,
+        "margin": 0.5827
+      }
     },
     {
       "id": "mock-2026-09-g2-15",
@@ -396554,7 +398582,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7525,
+        "margin": 0.2251
+      }
     },
     {
       "id": "mock-2026-09-g2-16",
@@ -398297,7 +400333,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2299,
+        "margin": 0.611
+      }
     },
     {
       "id": "mock-2026-09-g2-17",
@@ -400041,7 +402085,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_13",
+          "weight": 0.4384
+        }
+      ],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3162,
+        "margin": 0.6258
+      }
     },
     {
       "id": "mock-2026-09-g2-18",
@@ -401783,7 +403840,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7985,
+        "margin": 0.0619
+      }
     },
     {
       "id": "mock-2026-09-g2-19",
@@ -403527,7 +405592,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3481,
+        "margin": 0.5215
+      }
     },
     {
       "id": "mock-2026-09-g2-20",
@@ -405271,7 +407344,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.284,
+        "margin": 0.5745
+      }
     },
     {
       "id": "mock-2026-09-g2-21",
@@ -407015,7 +409096,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_08",
+        "sim": 0.2875,
+        "margin": 0.5968
+      }
     },
     {
       "id": "mock-2026-09-g2-22",
@@ -408759,7 +410848,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7933,
+        "margin": 0.0653
+      }
     },
     {
       "id": "mock-2026-09-g2-23",
@@ -410503,7 +412600,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-2",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_08",
+          "weight": 0.388
+        }
+      ],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2503,
+        "margin": 0.479
+      }
     },
     {
       "id": "mock-2026-09-g2-24",
@@ -412246,7 +414356,20 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.4116
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1653
+      }
     },
     {
       "id": "mock-2026-09-g2-25",
@@ -413989,7 +416112,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.4914
+      }
     },
     {
       "id": "mock-2026-10-g1-01",
@@ -415733,7 +417864,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9278,
+        "margin": 0.0451
+      }
     },
     {
       "id": "mock-2026-10-g1-02",
@@ -417475,7 +419614,20 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_07",
+          "weight": 0.4144
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2026-10-g1-03",
@@ -419218,7 +421370,20 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_19",
+          "weight": 0.4179
+        }
+      ],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9196,
+        "margin": 0.0345
+      }
     },
     {
       "id": "mock-2026-10-g1-04",
@@ -420960,7 +423125,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8137,
+        "margin": 0.1779
+      }
     },
     {
       "id": "mock-2026-10-g1-05",
@@ -422702,7 +424875,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2026-10-g1-06",
@@ -424446,7 +426627,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8548,
+        "margin": 0.0824
+      }
     },
     {
       "id": "mock-2026-10-g1-07",
@@ -426189,7 +428378,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_19",
+      "dci_secondary": [],
+      "sp_primary": "SP_09",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9196,
+        "margin": 0.0345
+      }
     },
     {
       "id": "mock-2026-10-g1-08",
@@ -427932,7 +430129,15 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.0349
+      }
     },
     {
       "id": "mock-2026-10-g1-09",
@@ -429676,7 +431881,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.9272,
+        "margin": 0.0134
+      }
     },
     {
       "id": "mock-2026-10-g1-10",
@@ -431418,7 +433631,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-10-g1-11",
@@ -433160,7 +435381,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2026-10-g1-12",
@@ -434903,7 +437132,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7848,
+        "margin": 0.077
+      }
     },
     {
       "id": "mock-2026-10-g1-13",
@@ -436646,7 +438883,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2066,
+        "margin": 0.669
+      }
     },
     {
       "id": "mock-2026-10-g1-14",
@@ -438389,7 +440634,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2264,
+        "margin": 0.6884
+      }
     },
     {
       "id": "mock-2026-10-g1-15",
@@ -440131,7 +442384,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8319,
+        "margin": 0.1658
+      }
     },
     {
       "id": "mock-2026-10-g1-16",
@@ -441874,7 +444135,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.3914
+        }
+      ],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.8139,
+        "margin": 0.1777
+      }
     },
     {
       "id": "mock-2026-10-g1-17",
@@ -443616,7 +445890,15 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_10",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.3319,
+        "margin": 0.6401
+      }
     },
     {
       "id": "mock-2026-10-g1-18",
@@ -445360,7 +447642,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2431,
+        "margin": 0.6706
+      }
     },
     {
       "id": "mock-2026-10-g1-19",
@@ -447102,7 +449392,15 @@
       "v3_source_batch": "phase4_batch_09",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2286,
+        "margin": 0.682
+      }
     },
     {
       "id": "mock-2026-10-g1-20",
@@ -448845,7 +451143,20 @@
       "v3_source_batch": "phase4_batch_01",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_15",
+          "weight": 0.3755
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-10-g1-21",
@@ -450590,7 +452901,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7365,
+        "margin": 0.2159
+      }
     },
     {
       "id": "mock-2026-10-g1-22",
@@ -452332,7 +454651,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-10-g1-23",
@@ -454076,7 +456403,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2841,
+        "margin": 0.5745
+      }
     },
     {
       "id": "mock-2026-10-g1-24",
@@ -455821,7 +458156,15 @@
       "v3_repairs": [
         "LLM_EVAL_ERROR:drop_b_graph,cross:1->0"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4022,
+        "margin": 0.5287
+      }
     },
     {
       "id": "mock-2026-10-g1-25",
@@ -457563,7 +459906,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4022,
+        "margin": 0.4911
+      }
     },
     {
       "id": "mock-2026-10-g2-01",
@@ -459305,7 +461656,20 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_02",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_19",
+          "weight": 0.3645
+        }
+      ],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8438,
+        "margin": 0.1196
+      }
     },
     {
       "id": "mock-2026-10-g2-02",
@@ -461049,7 +463413,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_10",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9196,
+        "margin": 0.0276
+      }
     },
     {
       "id": "mock-2026-10-g2-03",
@@ -462792,7 +465164,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_21",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_17",
+          "weight": 0.393
+        }
+      ],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1654
+      }
     },
     {
       "id": "mock-2026-10-g2-04",
@@ -464535,7 +466920,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_04",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3451,
+        "margin": 0.5827
+      }
     },
     {
       "id": "mock-2026-10-g2-05",
@@ -466277,7 +468670,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-10-g2-06",
@@ -468019,7 +470420,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_06",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2295,
+        "margin": 0.611
+      }
     },
     {
       "id": "mock-2026-10-g2-07",
@@ -469764,7 +472173,20 @@
       "v3_repairs": [
         "phase5_llm91: entity_matching->direct_concept, hops 2->1"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_18",
+          "weight": 0.4357
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-10-g2-08",
@@ -471510,7 +473932,15 @@
       "v3_repairs": [
         "phase5_llm91: hops 2->1, cross 1->0 (INV-4, 1-hop direct_concept)"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_13",
+      "dci_secondary": [],
+      "sp_primary": "SP_05",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.9287,
+        "margin": 0.035
+      }
     },
     {
       "id": "mock-2026-10-g2-09",
@@ -473252,7 +475682,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_15",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7891,
+        "margin": 0.1747
+      }
     },
     {
       "id": "mock-2026-10-g2-10",
@@ -474995,7 +477433,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_08",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4023,
+        "margin": 0.5286
+      }
     },
     {
       "id": "mock-2026-10-g2-11",
@@ -476739,7 +479185,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_01",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.7933,
+        "margin": 0.0908
+      }
     },
     {
       "id": "mock-2026-10-g2-12",
@@ -478482,7 +480936,20 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_12",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_06",
+          "weight": 0.3479
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-10-g2-13",
@@ -480226,7 +482693,15 @@
       "v3_source_batch": "phase4_batch_06",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.2858,
+        "margin": 0.5119
+      }
     },
     {
       "id": "mock-2026-10-g2-14",
@@ -481968,7 +484443,20 @@
       "v3_source_batch": "phase4_batch_07",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [
+        {
+          "cluster": "DCI_14",
+          "weight": 0.412
+        }
+      ],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_05",
+        "sim": 0.8318,
+        "margin": 0.158
+      }
     },
     {
       "id": "mock-2026-10-g2-15",
@@ -483710,7 +486198,15 @@
       "v3_source_batch": "phase4_batch_08",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_20",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.4022,
+        "margin": 0.5284
+      }
     },
     {
       "id": "mock-2026-10-g2-16",
@@ -485455,7 +487951,15 @@
       "v3_repairs": [
         "REAUDIT_25_MINOR:mask:0.0->0.5"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_02",
+      "sp_secondary_hint": {
+        "sp": "SP_06",
+        "sim": 0.9277,
+        "margin": 0.0452
+      }
     },
     {
       "id": "mock-2026-10-g2-17",
@@ -487199,7 +489703,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v1)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_05",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_10",
+        "sim": 0.3481,
+        "margin": 0.5311
+      }
     },
     {
       "id": "mock-2026-10-g2-18",
@@ -488945,7 +491457,15 @@
       "v3_repairs": [
         "LLM_EVAL_MINOR:mask:0.0->0.5"
       ],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_06",
+      "sp_secondary_hint": {
+        "sp": "SP_02",
+        "sim": 0.8287,
+        "margin": 0.1564
+      }
     },
     {
       "id": "mock-2026-10-g2-19",
@@ -490689,7 +493209,15 @@
       "v3_source_batch": "phase4_batch_02",
       "v3_chk": "FIXED:CHK-1",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_17",
+      "dci_secondary": [],
+      "sp_primary": "SP_11",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.7525,
+        "margin": 0.2251
+      }
     },
     {
       "id": "mock-2026-10-g2-20",
@@ -492433,7 +494961,15 @@
       "v3_source_batch": "phase4_batch_03",
       "v3_chk": "FIXED:CHK-5",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_11",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8542,
+        "margin": 0.0931
+      }
     },
     {
       "id": "mock-2026-10-g2-21",
@@ -494176,7 +496712,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_03",
+      "dci_secondary": [],
+      "sp_primary": "SP_08",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.2417,
+        "margin": 0.7288
+      }
     },
     {
       "id": "mock-2026-10-g2-22",
@@ -495920,7 +498464,15 @@
       "v3_source_batch": "phase4_batch_04",
       "v3_chk": "FIXED:CHK-4",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3486,
+        "margin": 0.5761
+      }
     },
     {
       "id": "mock-2026-10-g2-23",
@@ -497664,7 +500216,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_16",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_04",
+        "sim": 0.3485,
+        "margin": 0.5645
+      }
     },
     {
       "id": "mock-2026-10-g2-24",
@@ -499407,7 +501967,15 @@
       "v3_source_batch": "phase4_batch_05",
       "v3_chk": "OK",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_14",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "sp_secondary_hint": {
+        "sp": "SP_03",
+        "sim": 0.8323,
+        "margin": 0.1654
+      }
     },
     {
       "id": "mock-2026-10-g2-25",
@@ -501149,7 +503717,15 @@
       "v3_source_batch": "pilot_75_gold(p2_v2)",
       "v3_chk": "GOLD_ANCHOR",
       "v3_repairs": [],
-      "v3_inv_violations": []
+      "v3_inv_violations": [],
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "sp_secondary_hint": {
+        "sp": "SP_11",
+        "sim": 0.3095,
+        "margin": 0.5328
+      }
     }
   ]
 }

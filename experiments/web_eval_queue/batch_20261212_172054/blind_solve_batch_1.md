@@ -20,7 +20,7 @@
 ```json
 [
   {
-    "task_key": "C13::C17_CA_11_refine",
+    "task_key": "C13::DCI_17_SP_11_refine",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
@@ -36,7 +36,7 @@
 ```
 
 ---
-## Task `C04::C17_CA_11_refine` (목표 CA: `CA_11`)
+## Task `C04::DCI_17_SP_11_refine` (목표 SP: `SP_11`)
 
 ### 교과 이탈 감사 가드 (`audit_guards_5.md`)
 # [10통과1-03-06] 시스템과 상호작용 — 5. 검수 경계 (Audit/Gate Only)
@@ -83,7 +83,7 @@
 ```
 
 ---
-## Task `C04::C18_CA_07_bridge` (목표 CA: `CA_07`)
+## Task `C04::DCI_18_SP_07_bridge` (목표 SP: `SP_07`)
 
 ### 교과 이탈 감사 가드 (`audit_guards_5.md`)
 # [10통과2-01-04] 변화와 다양성 — 5. 검수 경계 (Audit/Gate Only)
@@ -126,7 +126,7 @@
 ```
 
 ---
-## Task `C05::C17_CA_11_refine` (목표 CA: `CA_11`)
+## Task `C05::DCI_17_SP_11_refine` (목표 SP: `SP_11`)
 
 ### 교과 이탈 감사 가드 (`audit_guards_5.md`)
 # [10통과1-03-06] 시스템과 상호작용 — 5. 검수 경계 (Audit/Gate Only)
@@ -175,7 +175,7 @@
 ```
 
 ---
-## Task `C05::C18_CA_07_bridge` (목표 CA: `CA_07`)
+## Task `C05::DCI_18_SP_07_bridge` (목표 SP: `SP_07`)
 
 ### 교과 이탈 감사 가드 (`audit_guards_5.md`)
 # [10통과2-01-04] 변화와 다양성 — 5. 검수 경계 (Audit/Gate Only)

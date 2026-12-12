@@ -6,8 +6,8 @@ Evaluates `master_287_v3_19d.json` (75 Gold + 212 Phase 4 E4_A) on:
   O2_CodeHint_Alignment  : Calibration alignment vs deterministic v3 code hints (212 vs 75 Gold)
   O3_Dist_Consistency    : Dataset-stratified JSD similarity (Gold 75 vs Phase 4 212)
   O4_V2_Migration_Fidel  : Continuity & expected decomposition fidelity vs v2_25d DB
-  O5_Cluster_Quality     : Downstream CA clustering (E_G1_12 MOO weights) on full 287 items
-  O6_Orthogonality_A     : Orthogonality between Block A (22 rows) and CA (10 cols)
+  O5_Cluster_Quality     : Downstream SP clustering (E_G1_12 MOO weights) on full 287 items
+  O6_Orthogonality_A     : Orthogonality between Block A (22 rows) and SP (10 cols)
   O7_Batch_Stability     : Homogeneity across 9 parallel subagent batches (subagent drift test)
 
 Outputs:
@@ -293,7 +293,7 @@ def main():
     O4 = 0.5 * float(np.mean(kappas_212)) + 0.25 * max(0.0, hops212_k) + 0.25 * concept_clean_212
 
     # =========================================================================
-    # O5 & O6: Downstream CA Clustering Quality (287 items) & Block A Orthogonality
+    # O5 & O6: Downstream SP Clustering Quality (287 items) & Block A Orthogonality
     # =========================================================================
     e_g1_12_weights = {
         "w_b": 0.15,
@@ -305,14 +305,14 @@ def main():
     }
     X_287 = build_weighted_v3_matrix(master, e_g1_12_weights)
     Z = linkage(X_287, method="ward")
-    labels_ca = fcluster(Z, t=10, criterion="maxclust")
+    labels_sp = fcluster(Z, t=10, criterion="maxclust")
 
-    sil_cos = float(silhouette_score(X_287, labels_ca, metric="cosine"))
+    sil_cos = float(silhouette_score(X_287, labels_sp, metric="cosine"))
     # Purity wrt 6-way pattern
     pat_list = [x["pat_6way"] for x in master]
     pur_num = 0
-    for c in set(labels_ca):
-        sub_pats = [pat_list[i] for i in range(len(master)) if labels_ca[i] == c]
+    for c in set(labels_sp):
+        sub_pats = [pat_list[i] for i in range(len(master)) if labels_sp[i] == c]
         pur_num += Counter(sub_pats).most_common(1)[0][1]
     pur_c6 = pur_num / len(master)
 
@@ -320,13 +320,13 @@ def main():
     grand_mean = X_287.mean(axis=0)
     tss = float(np.sum((X_287 - grand_mean) ** 2))
     bss = 0.0
-    for c in set(labels_ca):
-        sub = X_287[labels_ca == c]
+    for c in set(labels_sp):
+        sub = X_287[labels_sp == c]
         bss += len(sub) * float(np.sum((sub.mean(axis=0) - grand_mean) ** 2))
     r2_anova = bss / tss if tss > 0 else 0.0
 
     # Balance entropy
-    counts = np.array(list(Counter(labels_ca).values()), dtype=float)
+    counts = np.array(list(Counter(labels_sp).values()), dtype=float)
     probs = counts / counts.sum()
     bal_ent = float(-np.sum(probs * np.log(probs)) / math.log(len(counts)))
 
@@ -335,7 +335,7 @@ def main():
     # O6: Orthogonality with Block A (22 clusters)
     block_a_map = load_block_a_map()
     ba_labels = [block_a_map.get(x["id"], x.get("block_a", "UNK")) for x in master]
-    nmi_ba_ca = float(normalized_mutual_info_score(ba_labels, labels_ca))
+    nmi_ba_ca = float(normalized_mutual_info_score(ba_labels, labels_sp))
     O6 = 1.0 - nmi_ba_ca
 
     # =========================================================================
@@ -380,8 +380,8 @@ def main():
 
     # O7 = fraction of homogeneity tests passing p>=0.05 (0.6) + mean capped p-value stability (0.4)
     pass_frac = sum(1 for v in batch_tests.values() if v["pass_005"]) / len(batch_tests)
-    mean_p_cap = float(np.mean([min(1.0, p / 0.20) for p in pvals]))
-    O7 = 0.6 * pass_frac + 0.4 * mean_p_cap
+    mean_p_spp = float(np.mean([min(1.0, p / 0.20) for p in pvals]))
+    O7 = 0.6 * pass_frac + 0.4 * mean_p_spp
 
     # =========================================================================
     # Risk-Ranked Anomaly List for Next-Turn LLM Direct Eval
@@ -504,10 +504,10 @@ def main():
             "pur_c6": round(pur_c6, 4),
             "r2_anova": round(r2_anova, 4),
             "bal_ent": round(bal_ent, 4),
-            "ca_cluster_sizes": dict(sorted(Counter(int(c) for c in labels_ca).items())),
+            "ca_cluster_sizes": dict(sorted(Counter(int(c) for c in labels_sp).items())),
         },
         "O6_detail": {
-            "nmi_block_a_ca": round(nmi_ba_ca, 4),
+            "nmi_dci_sp": round(nmi_ba_ca, 4),
             "orthogonality_1_minus_nmi": round(O6, 4),
         },
         "O7_detail": {
@@ -536,7 +536,7 @@ def main():
         f"| `O3_Dist_Consistency` | 0.15 | **{O3:.4f}** | `mocks2022` JSD유사도 평균={js_sims[0][1]:.3f}, `kice2028` 평균={js_sims[1][1]:.3f} |",
         f"| `O4_V2_Migration_Fidelity` | 0.15 | **{O4:.4f}** | `v2` 공유시각 평균 κ={np.mean(kappas_212):.3f} (Gold75={np.mean(kappas_75):.3f}), `hops` κ={hops212_k:.3f}, `concept` 분해 정합={concept_clean_212*100:.1f}% |",
         f"| `O5_Cluster_Quality` | 0.15 | **{O5:.4f}** | 287문항 `E_G1_12` K=10: Sil={sil_cos:.3f}, Pur_C6={pur_c6:.3f}, R²={r2_anova:.3f}, Bal={bal_ent:.3f} |",
-        f"| `O6_Orthogonality_A` | 0.10 | **{O6:.4f}** | `NMI(Block A, CA)`={nmi_ba_ca:.3f} → 직교성 {O6:.3f} (Phase 3 Gold75=0.482 대비 대폭 개선) |",
+        f"| `O6_Orthogonality_A` | 0.10 | **{O6:.4f}** | `NMI(Block A, SP)`={nmi_ba_ca:.3f} → 직교성 {O6:.3f} (Phase 3 Gold75=0.482 대비 대폭 개선) |",
         f"| `O7_Batch_Stability` | 0.15 | **{O7:.4f}** | 9개 병렬 배치 동질성 검정(p≥0.05): {sum(1 for v in batch_tests.values() if v['pass_005'])}/{len(batch_tests)} 통과 |",
         "",
         "## 2. 세부 진단: 코드 힌트 캘리브레이션 (`O2`)",

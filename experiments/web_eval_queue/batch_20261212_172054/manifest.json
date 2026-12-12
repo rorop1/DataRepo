@@ -16,10 +16,10 @@
   ],
   "tasks": [
     {
-      "task_key": "C04::C17_CA_11_refine",
+      "task_key": "C04::DCI_17_SP_11_refine",
       "config_id": "C04",
       "generation": 0,
-      "cell_id": "C17_CA_11_refine",
+      "cell_id": "DCI_17_SP_11_refine",
       "axes": {
         "topology": "unified_oneshot",
         "guard_policy": "positive_envelope",
@@ -32,10 +32,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C04::C18_CA_07_bridge",
+      "task_key": "C04::DCI_18_SP_07_bridge",
       "config_id": "C04",
       "generation": 0,
-      "cell_id": "C18_CA_07_bridge",
+      "cell_id": "DCI_18_SP_07_bridge",
       "axes": {
         "topology": "unified_oneshot",
         "guard_policy": "positive_envelope",
@@ -48,10 +48,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C05::C17_CA_11_refine",
+      "task_key": "C05::DCI_17_SP_11_refine",
       "config_id": "C05",
       "generation": 0,
-      "cell_id": "C17_CA_11_refine",
+      "cell_id": "DCI_17_SP_11_refine",
       "axes": {
         "topology": "branch_expand",
         "guard_policy": "positive_envelope",
@@ -64,10 +64,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C05::C18_CA_07_bridge",
+      "task_key": "C05::DCI_18_SP_07_bridge",
       "config_id": "C05",
       "generation": 0,
-      "cell_id": "C18_CA_07_bridge",
+      "cell_id": "DCI_18_SP_07_bridge",
       "axes": {
         "topology": "branch_expand",
         "guard_policy": "positive_envelope",
@@ -80,10 +80,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C12::C17_CA_11_refine",
+      "task_key": "C12::DCI_17_SP_11_refine",
       "config_id": "C12",
       "generation": 1,
-      "cell_id": "C17_CA_11_refine",
+      "cell_id": "DCI_17_SP_11_refine",
       "axes": {
         "topology": "serial_patch",
         "guard_policy": "explicit_boundary",
@@ -96,10 +96,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C12::C18_CA_07_bridge",
+      "task_key": "C12::DCI_18_SP_07_bridge",
       "config_id": "C12",
       "generation": 1,
-      "cell_id": "C18_CA_07_bridge",
+      "cell_id": "DCI_18_SP_07_bridge",
       "axes": {
         "topology": "serial_patch",
         "guard_policy": "explicit_boundary",
@@ -112,10 +112,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C13::C17_CA_11_refine",
+      "task_key": "C13::DCI_17_SP_11_refine",
       "config_id": "C13",
       "generation": 1,
-      "cell_id": "C17_CA_11_refine",
+      "cell_id": "DCI_17_SP_11_refine",
       "axes": {
         "topology": "trap_first_reverse",
         "guard_policy": "explicit_boundary",
@@ -128,10 +128,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C13::C18_CA_07_bridge",
+      "task_key": "C13::DCI_18_SP_07_bridge",
       "config_id": "C13",
       "generation": 1,
-      "cell_id": "C18_CA_07_bridge",
+      "cell_id": "DCI_18_SP_07_bridge",
       "axes": {
         "topology": "trap_first_reverse",
         "guard_policy": "explicit_boundary",

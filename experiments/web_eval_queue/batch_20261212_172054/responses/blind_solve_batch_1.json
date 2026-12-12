@@ -1,11 +1,14 @@
 [
   {
-    "task_key": "C04::C17_CA_11_refine",
+    "task_key": "C04::DCI_17_SP_11_refine",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
     "hops": 2,
-    "b_tags": ["b_process_schema", "b_table"],
+    "b_tags": [
+      "b_process_schema",
+      "b_table"
+    ],
     "b_multi_panel": true,
     "cross_panel_link": true,
     "hidden_masking": 0.5,
@@ -13,12 +16,14 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C04::C18_CA_07_bridge",
+    "task_key": "C04::DCI_18_SP_07_bridge",
     "solved_answer": 5,
     "ambiguity_flags": [],
     "pat_6way": "quant_calc",
     "hops": 2,
-    "b_tags": ["b_table"],
+    "b_tags": [
+      "b_table"
+    ],
     "b_multi_panel": false,
     "cross_panel_link": false,
     "hidden_masking": 0.0,
@@ -26,12 +31,15 @@
     "positive_directive": ""
   },
   {
-    "task_key": "C05::C17_CA_11_refine",
+    "task_key": "C05::DCI_17_SP_11_refine",
     "solved_answer": 5,
     "ambiguity_flags": [],
     "pat_6way": "entity_matching",
     "hops": 3,
-    "b_tags": ["b_process_schema", "b_table"],
+    "b_tags": [
+      "b_process_schema",
+      "b_table"
+    ],
     "b_multi_panel": true,
     "cross_panel_link": true,
     "hidden_masking": 0.5,
@@ -41,12 +49,14 @@
     "positive_directive": "주형가닥·비주형가닥 구분 및 판정 요소를 제거하고, 전사에 쓰이는 DNA 가닥과 RNA를 직접 명시한 상태에서 단일 염기 치환에 따른 코돈표 대응과 단백질 변화만 추론하도록 수정하라."
   },
   {
-    "task_key": "C05::C18_CA_07_bridge",
+    "task_key": "C05::DCI_18_SP_07_bridge",
     "solved_answer": 3,
     "ambiguity_flags": [],
     "pat_6way": "quant_calc",
     "hops": 3,
-    "b_tags": ["b_table"],
+    "b_tags": [
+      "b_table"
+    ],
     "b_multi_panel": false,
     "cross_panel_link": false,
     "hidden_masking": 0.0,

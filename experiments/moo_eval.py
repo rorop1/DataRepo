@@ -353,13 +353,13 @@ def compute_trial_objectives(
         pool_dir=pool_dir,
     )
 
-    # f1: Structural Fidelity = I(INV pass) * min(1.0, max(0, target_ca_cos) / ca_min_fidelity)
-    # Saturated at goldilocks_thresholds.ca_axis_min_fidelity (0.85) to prevent Goodhart's Law
+    # f1: Structural Fidelity = I(INV pass) * min(1.0, max(0, target_sp_cos) / sp_min_fidelity)
+    # Saturated at goldilocks_thresholds.sp_axis_min_fidelity (0.85) to prevent Goodhart's Law
     inv_pass = bool(tel["invariants"]["passed"])
-    ca_cos = float(tel["ca_reprojection"]["target_ca_cos"])
-    ca_min = float((auditor_context.get("goldilocks_thresholds") or {}).get("ca_axis_min_fidelity", 0.85))
-    ca_min = max(0.5, min(1.0, ca_min))
-    f1 = (min(1.0, max(0.0, ca_cos) / ca_min) if inv_pass else 0.0)
+    sp_cos = float(tel["sp_reprojection"]["target_sp_cos"])
+    sp_min = float((auditor_context.get("goldilocks_thresholds") or {}).get("sp_axis_min_fidelity", 0.85))
+    sp_min = max(0.5, min(1.0, sp_min))
+    f1 = (min(1.0, max(0.0, sp_cos) / sp_min) if inv_pass else 0.0)
 
     # f2: Blind-Solve Validity & Unambiguity
     amb_flags = blind_critic.get("ambiguity_flags") or []
@@ -454,8 +454,8 @@ def compute_trial_objectives(
     infeasible_reasons: list[str] = []
     if not inv_pass:
         infeasible_reasons.append("INV_VIOLATION")
-    if ca_cos < 0.75:
-        infeasible_reasons.append(f"CA_SEVERE_DRIFT(cos={ca_cos:.3f})")
+    if sp_cos < 0.75:
+        infeasible_reasons.append(f"SP_SEVERE_DRIFT(cos={sp_cos:.3f})")
     if not ans_match:
         infeasible_reasons.append(f"BLIND_SOLVE_MISMATCH(author={ans},solved={solved})")
     if len(amb_flags) > 0:
@@ -483,9 +483,9 @@ def compute_trial_objectives(
         "diagnostics": {
             "inv_passed": inv_pass,
             "inv_violations": tel["invariants"]["violations"],
-            "assigned_ca": tel["ca_reprojection"]["assigned_ca"],
-            "target_ca": auditor_context["target_ca"],
-            "target_ca_cosine": round(ca_cos, 4),
+            "assigned_sp": tel["sp_reprojection"]["assigned_sp"],
+            "target_sp": auditor_context["target_sp"],
+            "target_sp_cosine": round(sp_cos, 4),
             "author_answer": ans,
             "solved_answer": solved,
             "ambiguity_flag_count": len(amb_flags),
@@ -634,7 +634,7 @@ def render_markdown_report(analysis: dict[str, Any]) -> str:
             "",
             "## 2. 설정별 7D 지표 & 4D 핵심 파레토 판정 (`f5, f3, f6, f7` / 안전·정합성은 Hard Gate)",
             "",
-            "| Config | Gen | Cells | Feasible | Rank1 | f1(CA) | f2(Solve) | f3(Nov) | f4(Safe) | f5(Judge) | f6(Eff) | f7(Ctx) | UtopiaDist |",
+            "| Config | Gen | Cells | Feasible | Rank1 | f1(SP) | f2(Solve) | f3(Nov) | f4(Safe) | f5(Judge) | f6(Eff) | f7(Ctx) | UtopiaDist |",
             "|---|---:|---:|:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
@@ -721,7 +721,7 @@ def main() -> int:
             draft=draft,
             blind_critic=critic,
             judge=judge,
-            calls_used=args.calls_used,
+            calls_used=args.splls_used,
             ktokens=args.ktokens,
             peak_prompt_chars=args.peak_prompt_chars,
             author_handoffs=args.author_handoffs,

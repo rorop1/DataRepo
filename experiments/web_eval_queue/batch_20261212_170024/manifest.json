@@ -5,10 +5,10 @@
   "runs_dir": "C:\\Data\\experiments\\runs",
   "tasks": [
     {
-      "task_key": "C12::C13_CA_04_refine",
+      "task_key": "C12::DCI_13_SP_04_refine",
       "config_id": "C12",
       "generation": 1,
-      "cell_id": "C13_CA_04_refine",
+      "cell_id": "DCI_13_SP_04_refine",
       "axes": {
         "topology": "serial_patch",
         "guard_policy": "explicit_boundary",
@@ -21,10 +21,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C12::C13_CA_08_cross",
+      "task_key": "C12::DCI_13_SP_08_cross",
       "config_id": "C12",
       "generation": 1,
-      "cell_id": "C13_CA_08_cross",
+      "cell_id": "DCI_13_SP_08_cross",
       "axes": {
         "topology": "serial_patch",
         "guard_policy": "explicit_boundary",
@@ -37,10 +37,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C13::C13_CA_04_refine",
+      "task_key": "C13::DCI_13_SP_04_refine",
       "config_id": "C13",
       "generation": 1,
-      "cell_id": "C13_CA_04_refine",
+      "cell_id": "DCI_13_SP_04_refine",
       "axes": {
         "topology": "trap_first_reverse",
         "guard_policy": "explicit_boundary",
@@ -53,10 +53,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C13::C13_CA_08_cross",
+      "task_key": "C13::DCI_13_SP_08_cross",
       "config_id": "C13",
       "generation": 1,
-      "cell_id": "C13_CA_08_cross",
+      "cell_id": "DCI_13_SP_08_cross",
       "axes": {
         "topology": "trap_first_reverse",
         "guard_policy": "explicit_boundary",
@@ -69,10 +69,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C14::C13_CA_04_refine",
+      "task_key": "C14::DCI_13_SP_04_refine",
       "config_id": "C14",
       "generation": 1,
-      "cell_id": "C13_CA_04_refine",
+      "cell_id": "DCI_13_SP_04_refine",
       "axes": {
         "topology": "unified_oneshot",
         "guard_policy": "explicit_boundary",
@@ -85,10 +85,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C14::C13_CA_08_cross",
+      "task_key": "C14::DCI_13_SP_08_cross",
       "config_id": "C14",
       "generation": 1,
-      "cell_id": "C13_CA_08_cross",
+      "cell_id": "DCI_13_SP_08_cross",
       "axes": {
         "topology": "unified_oneshot",
         "guard_policy": "explicit_boundary",
@@ -101,10 +101,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C15::C13_CA_04_refine",
+      "task_key": "C15::DCI_13_SP_04_refine",
       "config_id": "C15",
       "generation": 1,
-      "cell_id": "C13_CA_04_refine",
+      "cell_id": "DCI_13_SP_04_refine",
       "axes": {
         "topology": "branch_expand",
         "guard_policy": "explicit_boundary",
@@ -117,10 +117,10 @@
       "needs_judge": true
     },
     {
-      "task_key": "C15::C13_CA_08_cross",
+      "task_key": "C15::DCI_13_SP_08_cross",
       "config_id": "C15",
       "generation": 1,
-      "cell_id": "C13_CA_08_cross",
+      "cell_id": "DCI_13_SP_08_cross",
       "axes": {
         "topology": "branch_expand",
         "guard_policy": "explicit_boundary",

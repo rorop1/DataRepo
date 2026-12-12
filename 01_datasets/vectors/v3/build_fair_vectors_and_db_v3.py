@@ -25,6 +25,8 @@ DATA_ROOT = VECTORS_DIR.parent.parent
 V2_DB = VECTORS_DIR / "v2" / "unified_v2_287.db"
 V2_JSON = VECTORS_DIR / "v2" / "fair_vectors_v2_287.json"
 MASTER_V3_JSON = DATA_ROOT / "block_bc_audit" / "master_287_v3_19d.json"
+DCI_CLUSTERS_JSON = DATA_ROOT / "block_a_prime_eval" / "block_a_final_clusters.json"
+SP_CLUSTERS_JSON = DATA_ROOT / "sp_eval" / "sp_final_clusters.json"
 
 OUT_JSON = V3_DIR / "fair_vectors_v3_287.json"
 OUT_DB = V3_DIR / "unified_v3_287.db"
@@ -102,6 +104,10 @@ def build_v3() -> None:
     v2_item_map: dict[str, dict[str, Any]] = {it["id"]: it for it in v2_data["items"]}
     master_v3_list: list[dict[str, Any]] = json.loads(MASTER_V3_JSON.read_text(encoding="utf-8"))
     v3_map: dict[str, dict[str, Any]] = {it["id"]: it for it in master_v3_list}
+    dci_doc = json.loads(DCI_CLUSTERS_JSON.read_text(encoding="utf-8")) if DCI_CLUSTERS_JSON.exists() else {"items": {}, "cluster_meta": {}}
+    sp_doc = json.loads(SP_CLUSTERS_JSON.read_text(encoding="utf-8")) if SP_CLUSTERS_JSON.exists() else {"items": {}, "cluster_meta": {}}
+    dci_map: dict[str, dict[str, Any]] = dci_doc.get("items", {})
+    sp_map: dict[str, dict[str, Any]] = sp_doc.get("items", {})
 
     con_ro = sqlite3.connect(f"file:{V2_DB}?mode=ro", uri=True)
     con_ro.row_factory = sqlite3.Row
@@ -179,6 +185,10 @@ def build_v3() -> None:
                 "v3_chk": m3.get("chk", ""),
                 "v3_repairs": m3.get("repairs", []),
                 "v3_inv_violations": m3.get("inv_violations", []),
+                "dci_primary": dci_map.get(qid, {}).get("primary", ""),
+                "dci_secondary": dci_map.get(qid, {}).get("secondary", []),
+                "sp_primary": sp_map.get(qid, {}).get("primary", ""),
+                "sp_secondary_hint": sp_map.get(qid, {}).get("secondary_hint", {}),
             }
         )
 
@@ -265,7 +275,11 @@ def build_v3() -> None:
             v3_source_batch TEXT NOT NULL,
             v3_chk TEXT NOT NULL,
             v3_repairs_json TEXT NOT NULL,
-            v3_inv_violations_json TEXT NOT NULL
+            v3_inv_violations_json TEXT NOT NULL,
+            dci_primary TEXT NOT NULL DEFAULT '',
+            dci_secondary_json TEXT NOT NULL DEFAULT '[]',
+            sp_primary TEXT NOT NULL DEFAULT '',
+            sp_secondary_hint_json TEXT NOT NULL DEFAULT '{}'
         )
         """
     )
@@ -307,12 +321,16 @@ def build_v3() -> None:
             it["v3_chk"],
             json.dumps(it["v3_repairs"], ensure_ascii=False),
             json.dumps(it["v3_inv_violations"], ensure_ascii=False),
+            it["dci_primary"],
+            json.dumps(it["dci_secondary"], ensure_ascii=False),
+            it["sp_primary"],
+            json.dumps(it["sp_secondary_hint"], ensure_ascii=False),
         )
         for it in items_out
     ]
 
     con.executemany(
-        f"INSERT INTO fair_vectors VALUES ({','.join('?' * 35)})",
+        f"INSERT INTO fair_vectors VALUES ({','.join('?' * 39)})",
         fv_rows,
     )
 
@@ -323,6 +341,20 @@ def build_v3() -> None:
     con.execute("CREATE INDEX idx_fv3_multi_panel ON fair_vectors(b_multi_panel)")
     con.execute("CREATE INDEX idx_fv3_cross ON fair_vectors(cross_panel_link)")
     con.execute("CREATE INDEX idx_fv3_mask ON fair_vectors(hidden_masking)")
+    con.execute("CREATE INDEX idx_fv3_dci_primary ON fair_vectors(dci_primary)")
+    con.execute("CREATE INDEX idx_fv3_sp_primary ON fair_vectors(sp_primary)")
+    con.execute("CREATE INDEX idx_fv3_dci_sp ON fair_vectors(dci_primary, sp_primary)")
+
+    con.execute("CREATE TABLE dci_clusters (dci_id TEXT PRIMARY KEY, meta_json TEXT NOT NULL)")
+    con.executemany(
+        "INSERT INTO dci_clusters (dci_id, meta_json) VALUES (?, ?)",
+        [(k, json.dumps(v, ensure_ascii=False)) for k, v in sorted(dci_doc.get("cluster_meta", {}).items())],
+    )
+    con.execute("CREATE TABLE sp_clusters (sp_id TEXT PRIMARY KEY, label_ko TEXT NOT NULL, meta_json TEXT NOT NULL)")
+    con.executemany(
+        "INSERT INTO sp_clusters (sp_id, label_ko, meta_json) VALUES (?, ?, ?)",
+        [(k, v.get("label_ko", ""), json.dumps(v, ensure_ascii=False)) for k, v in sorted(sp_doc.get("cluster_meta", {}).items())],
+    )
 
     con.execute(
         """
@@ -332,6 +364,10 @@ def build_v3() -> None:
             fv.primary_standard,
             fv.domain_num,
             fv.has_secondary_std,
+            fv.dci_primary,
+            fv.dci_secondary_json,
+            fv.sp_primary,
+            fv.sp_secondary_hint_json,
             fv.vector_schema,
             fv.vector_json,
             fv.block_a_json,

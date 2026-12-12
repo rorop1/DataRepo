@@ -16,7 +16,7 @@
 > - 따라서 본 실험은 두 상충 가치를 **목적함수 $f_7$ (컨텍스트·핸드오프 건전성)**으로 명시적 수치화해 $f_1 \dots f_6$과 함께 파레토 최적화한다.
 
 ### 절대 불변 경계 (Read-Only / 금지 사항)
-- **수정 금지:** `01_datasets/`, `02_curriculum/`, `block_a_prime_eval/`, `ca_eval/`, `v3_19d` 스키마(`INV-1~5`).
+- **수정 금지:** `01_datasets/`, `02_curriculum/`, `block_a_prime_eval/`, `sp_eval/`, `v3_19d` 스키마(`INV-1~5`).
 - **조회 금지 (Old/New 함정):** `01_datasets/vectors/v3/unified_v3_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 절대 사용 금지(`fair_vectors.primary_standard` / `tk.items`만 사용). `Archive/` 참조 금지.
 - **외부 의존성 금지:** Python stdlib만 사용 (`moo_eval.py`, `verify_draft.py`, `stage_a_packager.py`).
 
@@ -73,7 +73,7 @@
 ### 하드 실행가능성 게이트 (Hard Feasibility Gate) & 4D 핵심 파레토 (Goodhart's Law 방어 강화)
 - **Hard Gate (`feasible = false` 즉시 탈락):**
   - `INV-1~5` 위반 (`f1 == 0`)
-  - 심각한 CA 이탈 (`ca_cos < 0.75`)
+  - 심각한 SP 이탈 (`ca_cos < 0.75`)
   - 블라인드 풀이 오답 (`solved_answer != author_answer`)
   - **모호성 플래그 발생 (`ambiguity_flag_count > 0`, `BLIND_SOLVE_AMBIGUITY`)**
   - 표절 (`max_bigram_jaccard >= 0.45`)
@@ -88,18 +88,18 @@
 ## 4. 벤치마크 셀 구성 (과적합 방지)
 
 - **Gen 0 ~ Gen 1 (탐색용 2셀 — 모든 설정 공통):**
-  1. `C13_CA_04_refine`: 성취기준 `1-02-01` · `CA_04`(개체매칭·공간모형, `hops=2`, `refine`) — 기존 `stage_a/runs/C13_CA_04_refine/` 활용
-  2. `C13_CA_08_cross`: 성취기준 `1-02-01` · `CA_08`(자료경향·그래프, `hops=2`, `cross`) — 기존 `stage_a/runs/C13_CA_08_cross/` 활용
+  1. `DCI_13_SP_04_refine`: 성취기준 `1-02-01` · `SP_04`(개체매칭·공간모형, `hops=2`, `refine`) — 기존 `stage_a/runs/DCI_13_SP_04_refine/` 활용
+  2. `DCI_13_SP_08_cross`: 성취기준 `1-02-01` · `SP_08`(자료경향·그래프, `hops=2`, `cross`) — 기존 `stage_a/runs/DCI_13_SP_08_cross/` 활용
 - **Gen 2 (홀드아웃 일반화 검증 2셀 추가 — 미지 단원·극단 난이도):**
-  3. `C17_CA_11_refine`: 성취기준 `1-03-06` · `CA_11`(고난도 복합 개체 퍼즐, `hops=3`, `refine`) — `python stage_a/stage_a_packager.py --topic C17 --ca CA_11 --mode refine --hops 3`
-  4. `C18_CA_07_bridge`: 성취기준 `2-01-04` · `CA_07`(정량계산, `hops=2`, `bridge`) — `python stage_a/stage_a_packager.py --topic C18 --ca CA_07 --mode bridge --hops 2`
+  3. `DCI_17_SP_11_refine`: 성취기준 `1-03-06` · `SP_11`(고난도 복합 개체 퍼즐, `hops=3`, `refine`) — `python stage_a/stage_a_packager.py --topic DCI_17 --ca SP_11 --mode refine --hops 3`
+  4. `DCI_18_SP_07_bridge`: 성취기준 `2-01-04` · `SP_07`(정량계산, `hops=2`, `bridge`) — `python stage_a/stage_a_packager.py --topic DCI_18 --ca SP_07 --mode bridge --hops 2`
 
 ---
 
 ## 5. 3세대 진화형 실험 매트릭스 (총 16개 설정 = 16+회 테스트)
 
 ### Generation 0 — 병렬 직교 스크리닝 (12개 설정: `C00` ~ `C11`, 총 24 Trial)
-각 설정을 위 탐색용 2셀(`C13_CA_04_refine`, `C13_CA_08_cross`)에서 실행한다. (Stage A 프롬프트 슬림화 + `figure_specs` 축·단위·핵심수치·대소관계 명시 규칙 전 설정 공통 적용.)
+각 설정을 위 탐색용 2셀(`DCI_13_SP_04_refine`, `DCI_13_SP_08_cross`)에서 실행한다. (Stage A 프롬프트 슬림화 + `figure_specs` 축·단위·핵심수치·대소관계 명시 규칙 전 설정 공통 적용.)
 
 | Config ID | `topology` | `guard_policy` | `donor_policy` | `critic_mode` | 설계 의도 |
 |---|---|---|---|---|---|
@@ -124,15 +124,15 @@
 - `C14` (`unified_oneshot + explicit_boundary + contrastive_1 + blind_solve`, `max_rev=0`): 효율 특화 변이 (`f5=0.109`로 Hard Gate 탈락)
 - `C15` (`branch_expand + explicit_boundary + tier_boost_3 + blind_solve`): 취약점 보완 변이 (`f5=0.172`로 Hard Gate 탈락)
 
-### Generation 2a — 홀드아웃 스트레스 테스트 (완료: `C04, C05, C12, C13` × `C17_CA_11_refine, C18_CA_07_bridge`, `neon medium`)
-- **`C18_CA_07_bridge` (`bridge` 모드 첫 실증)**: 4개 설정 모두 `f5=1.000` 통과. 특히 `C13`은 `calls=2, handoffs=0, f5=1.000, f6=0.517, f7=1.000` 달성. (`C05`는 `zero_donor`로 인해 `kw_hits=0 → f3=0.000` 적발.)
-- **`C17_CA_11_refine` (3홉 복합 퍼즐)**: 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락 → **다음 진화 타깃 확정**.
+### Generation 2a — 홀드아웃 스트레스 테스트 (완료: `C04, C05, C12, C13` × `DCI_17_SP_11_refine, DCI_18_SP_07_bridge`, `neon medium`)
+- **`DCI_18_SP_07_bridge` (`bridge` 모드 첫 실증)**: 4개 설정 모두 `f5=1.000` 통과. 특히 `C13`은 `calls=2, handoffs=0, f5=1.000, f6=0.517, f7=1.000` 달성. (`C05`는 `zero_donor`로 인해 `kw_hits=0 → f3=0.000` 적발.)
+- **`DCI_17_SP_11_refine` (3홉 복합 퍼즐)**: 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락 → **다음 진화 타깃 확정**.
 
 ### Generation 2b+ — Human-Guided MOO 트랙 (매 세대 종료 시 전 문항 인간 직접 평가)
 앞으로 모든 추가 MOO 세대는 **세대 종료 → 전 문항 인간 평가 → 피드백 반영 다음 세대 변이** 루프로 진행한다:
 1. **세대 실행**: BareLM(`gemini-4-hydrogen-low`) Author + 단일 Gemini Web 세션(`GEMINI_WEB_ORCHESTRATOR.md`, `neon medium` 독립 Subagent 병렬 실행) → `--import-web-eval`.
 2. **전 문항 인간 Eval 게이트 (Mandatory)**: 세대 완료 직후 해당 세대의 **모든 최종 문항(`b2_draft.json`) 전문(제시문·`figure_specs`·발문·`<보기>`·선지·정답)과 자동 지표(`f1..f7`), Judge 근거를 사용자에게 전부 출력**하고 직접 평가를 받는다.
-3. **다음 세대 설계 반영**: 사용자의 실제 문항 평가(출제 가능성, 오답 매력도, 난이도 체감, 결함 지적)와 자동 지표를 결합해 다음 세대 변이 후보(`C16~`, 예: `CA_11` 3홉 제약 전파 퍼즐 전용 `puzzle_constraint_first`, 난이도별 모델 라우팅, 3-Ways 확장 셀)를 설계한다.
+3. **다음 세대 설계 반영**: 사용자의 실제 문항 평가(출제 가능성, 오답 매력도, 난이도 체감, 결함 지적)와 자동 지표를 결합해 다음 세대 변이 후보(`C16~`, 예: `SP_11` 3홉 제약 전파 퍼즐 전용 `puzzle_constraint_first`, 난이도별 모델 라우팅, 3-Ways 확장 셀)를 설계한다.
 
 ---
 
@@ -225,7 +225,7 @@ python experiments/moo_runner.py --configs C00,<top1>,<top2>,<top3> --cell-group
    *(필요 시 `topology` 정책에 따라 1회 수정 루프 수행 후, 최종본에 대해 Step 2를 다시 실행해 신선한 `blind_critic.json` 확보.)*
 
 ### Step 3. 독립 LLM-as-a-Judge 호출 (`lm.ask_json`)
-- **별도 무상태 `lm.ask_json` 호출**로 `b2_draft.json`과 `target_ca` / `target_hops` / 성취기준 설명만 투입 (**Config ID, 도너 ID, 생성 과정 일체 비공개**).
+- **별도 무상태 `lm.ask_json` 호출**로 `b2_draft.json`과 `target_sp` / `target_hops` / 성취기준 설명만 투입 (**Config ID, 도너 ID, 생성 과정 일체 비공개**).
 - 출력 저장: `experiments/runs/<config_id>/<cell_id>/judge.json`
   ```json
   {
@@ -240,11 +240,11 @@ python experiments/moo_runner.py --configs C00,<top1>,<top2>,<top3> --cell-group
 ### Step 4. 결정론적 채점 & JSONL 기록 (`moo_eval.py`)
 ```powershell
 python experiments/moo_eval.py record `
-  --config-id C01 --generation 0 --cell-id C13_CA_04_refine `
-  --run-dir stage_a/runs/C13_CA_04_refine `
-  --draft-json experiments/runs/C01/C13_CA_04_refine/b2_draft.json `
-  --blind-critic-json experiments/runs/C01/C13_CA_04_refine/blind_critic.json `
-  --judge-json experiments/runs/C01/C13_CA_04_refine/judge.json `
+  --config-id C01 --generation 0 --cell-id DCI_13_SP_04_refine `
+  --run-dir stage_a/runs/DCI_13_SP_04_refine `
+  --draft-json experiments/runs/C01/DCI_13_SP_04_refine/b2_draft.json `
+  --blind-critic-json experiments/runs/C01/DCI_13_SP_04_refine/blind_critic.json `
+  --judge-json experiments/runs/C01/DCI_13_SP_04_refine/judge.json `
   --topology serial_patch --guard-policy strict_hidden --donor-policy tier_boost_3 --critic-mode blind_solve `
   --calls-used 4 --ktokens 12.5
 ```

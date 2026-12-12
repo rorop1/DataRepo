@@ -16,7 +16,7 @@
 | `O3_Hops_Acc` | 0.15 | 추론 홉(`1/2/3`) 정확 일치율 |
 | `O4_Aux_Struct` | 0.10 | `0.5 × Acc(c_cross_panel_link) + 0.5 × (1 - MAE(c_hidden_masking))` |
 | `O5_Inv_Clean` | 0.15 | 후처리 전(Raw) LLM 출력의 `INV-1~5` 무결성 비율 |
-| `O6_Downstream_CA` | 0.15 | 예측 `v3_19d` 벡터 기반 하류 `CA` 클러스터링 품질 (`0.5 × Gold Purity + 0.5 × Norm Cos Sil`, `E_G1_12` 가중치) |
+| `O6_Downstream_CA` | 0.15 | 예측 `v3_19d` 벡터 기반 하류 `SP` 클러스터링 품질 (`0.5 × Gold Purity + 0.5 × Norm Cos Sil`, `E_G1_12` 가중치) |
 
 ---
 
@@ -60,7 +60,7 @@
 
 ### 4.1 `v3_19d` 태그 개수 고정 확정
 - Gold 24문항 채점 결과, 축소·병합 예외 조건(특정 태그 F1 < 0.60 및 `O6_Downstream_CA` 순도 붕괴)에 해당하는 태그는 **0건**(`c_pat` 6종 F1 `1.0000`, `Block B'` 8종 F1 `1.0000`, `O3_Hop` `1.0000`, `O6_CA` `0.8188~0.8190`).
-- **결정:** `v3_19d`(19차원) 스키마를 그대로 고정하고 Phase 4에서 전 차원을 추출·보존하며, Phase 5 `CA` 클러스터링 단계에서만 보조 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제한다.
+- **결정:** `v3_19d`(19차원) 스키마를 그대로 고정하고 Phase 4에서 전 차원을 추출·보존하며, Phase 5 `SP` 클러스터링 단계에서만 보조 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제한다.
 
 ### 4.2 최종 채택 아키텍처: `E4_A` (`E4_A_Champ_SelfCritique_PerFig_MaskV4`)
 - **채택 사유 (`E4_A` vs `E3_B`):** TOPSIS는 사실상 동률(`0.9381` vs `0.9382`)이나, `E4_A`가 **19D 완전 일치 문항 수 우위(22/24 vs 21/24)**, Stage B1·Phase 5 핵심축 **4관왕 `1.0000` 달성(`O1_Pat`, `O2_B8` 192/192셀, `O3_Hop`, `O5_Inv`)**, `mask_mae` 절반(`0.0208` vs `0.0417`)을 기록. 유일한 `cross` 1건 오차는 표 셀 내부 소형 그림을 독립 패널에서 제외하는 `E3_B`의 보수적 `cross` 체크를 병합해 보완한다.

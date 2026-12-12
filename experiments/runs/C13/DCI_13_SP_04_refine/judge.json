@@ -1,0 +1,19 @@
+{
+  "winner": "A",
+  "scores_a": {
+    "coherence": 5,
+    "distractor": 5,
+    "depth": 5,
+    "polish": 5
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 3,
+    "polish": 5
+  },
+  "rationale": "문항 A는 질량비로 ㉠·㉡을 추론하고 스펙트럼 선의 '일부 일치(㉢)' 함정과 '질량비 vs 원자 개수비' 오개념까지 정교하게 결합해 CA_04의 2홉 추론과 변별력이 모두 최상급이다. 문항 B도 깔끔하지만 개체 매칭 추론 요소와 오답 매력도에서 문항 A에 미치지 못한다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-draft-02",
+  "eval_model": "neon medium"
+}

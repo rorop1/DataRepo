@@ -70,4 +70,4 @@ Stage B2의 발문·선지·오답 메커니즘 핵심 인지 뼈대를 정의�
 ## 4. Phase 4·5 실행 기준선
 
 - **Phase 4 (287문항 전면 태깅):** `phase35_code_hints_v3.py`(`extract_code_hints_v3` → `E4_A` 6-Point Self-Critique + `fewshot_6_anchors.json` → `repair_prediction_v3`)로 19D 전 차원을 추출·보존한다.
-- **Phase 5 (`CA` 열 축 클러스터링):** 19D 마스터를 벡터 DB에 반영하고, 핵심 추론·홉 가중치(`w_pat`, `w_hops`)를 강화하며 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제하는 서브가중치 MOO(`E_G1_12` 계열)를 287문항 전체에 최적화 적용한다.
+- **Phase 5 (`SP` 열 축 클러스터링):** 19D 마스터를 벡터 DB에 반영하고, 핵심 추론·홉 가중치(`w_pat`, `w_hops`)를 강화하며 보조 복잡도 3차원(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`) 가중치를 `0.0~0.3`으로 억제하는 서브가중치 MOO(`E_G1_12` 계열)를 287문항 전체에 최적화 적용한다.

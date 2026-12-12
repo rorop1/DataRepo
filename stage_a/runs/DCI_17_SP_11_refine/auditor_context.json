@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "schema_version": "stage_a_v3",
+    "spec_baseline": "SPEC.md V3 (Vector-Native Closed-Loop HITL, DCI 22 x SP 11)",
+    "generated_at": "2026-12-12T21:13:51",
+    "query": {
+      "topic": "DCI_17",
+      "standard": null,
+      "sp_filter": "SP_11",
+      "hops_filter": null,
+      "requested_mode": "refine"
+    },
+    "resolved_dci_row": "DCI_17",
+    "resolved_target_sp": "SP_11",
+    "resolved_sp_label": "고난도 복합 개체 퍼즐 (3홉)",
+    "resolved_mode": "refine",
+    "primary_standard": "10통과1-03-06",
+    "secondary_standards": [
+      "10통과1-02-05"
+    ],
+    "row_total_items": 15,
+    "standards_source": "tiered_31_llm_refined"
+  },
+  "target_sp": "SP_11",
+  "target_sp_centroid_19d": [
+    0.24421098,
+    0.02584168,
+    0.0,
+    0.04221279,
+    0.24931803,
+    0.0211064,
+    0.14557953,
+    0.01834545,
+    0.0,
+    0.80734029,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.44916635,
+    0.01142563,
+    0.00985268
+  ],
+  "goldilocks_thresholds": {
+    "sp_axis_min_fidelity": 0.85,
+    "default_40_30_30_band": [
+      0.5,
+      0.82
+    ],
+    "plagiarism_warning_above": 0.88,
+    "drift_warning_below": 0.35
+  },
+  "nearest_existing_baseline_top5": [
+    {
+      "id": "mock-2026-09-g2-15",
+      "similarity": 0.9664,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "dci_row": "DCI_17",
+      "sp_col": "SP_11",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_process_schema",
+        "b_multi_panel"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 1.0437
+    },
+    {
+      "id": "mock-2026-03-g2-24",
+      "similarity": 0.9193,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "dci_row": "DCI_17",
+      "sp_col": "SP_11",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_process_schema",
+        "b_multi_panel"
+      ],
+      "source_tier": "g2",
+      "tier_boosted_score": 0.9928
+    },
+    {
+      "id": "mock-2026-09-g1-21",
+      "similarity": 0.9774,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "dci_row": "DCI_17",
+      "sp_col": "SP_11",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_process_schema",
+        "b_multi_panel"
+      ],
+      "source_tier": "g1",
+      "tier_boosted_score": 0.9285
+    },
+    {
+      "id": "mock-2025-09-g1-22",
+      "similarity": 0.9108,
+      "dataset": "mocks2022_250",
+      "primary_standard": "10통과1-03-06",
+      "dci_row": "DCI_17",
+      "sp_col": "SP_11",
+      "pat_6way": "c_pat_entity_matching",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_process_schema",
+        "b_multi_panel"
+      ],
+      "source_tier": "g1",
+      "tier_boosted_score": 0.8653
+    },
+    {
+      "id": "kice-2028-sample-23",
+      "similarity": 0.6899,
+      "dataset": "kice2028_37",
+      "primary_standard": "10통과1-03-06",
+      "dci_row": "DCI_17",
+      "sp_col": "SP_10",
+      "pat_6way": "c_pat_inquiry_design",
+      "hops": 3,
+      "b_tags": [
+        "b_table",
+        "b_multi_panel"
+      ],
+      "source_tier": "kice",
+      "tier_boosted_score": 0.8279
+    }
+  ],
+  "target_curriculum_keywords": [
+    "생명 시스템",
+    "세포",
+    "세포 내 정보의 흐름",
+    "DNA",
+    "유전자",
+    "유전물질",
+    "RNA",
+    "전사",
+    "번역",
+    "염기서열",
+    "아미노산서열",
+    "단백질",
+    "염기",
+    "아미노산",
+    "지각",
+    "생명체",
+    "물질",
+    "기본 단위체",
+    "결합",
+    "규산염 광물",
+    "Si–O 사면체",
+    "규소",
+    "산소",
+    "배열",
+    "구조",
+    "기능",
+    "핵산",
+    "뉴클레오타이드",
+    "DNA 모형",
+    "규칙성"
+  ],
+  "audit_guards_slice": "context_slices/audit_guards_5.md"
+}

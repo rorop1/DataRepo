@@ -12,7 +12,7 @@
 ## 실행 순서 (단일 세션 + 격리 Subagent)
 1. **Stage A 패키징 & HITL #1 잠금**:
    ```powershell
-   python stage_a/stage_a_packager.py --topic <TOPIC> --ca <CA> --mode <refine|cross|bridge> --hops <1|2|3>
+   python stage_a/stage_a_packager.py --topic <TOPIC> --sp <SP> --mode <refine|cross|bridge> --hops <1|2|3>
    python stage_a/stage_a_packager.py --lock-hitl stage_a/runs/<RUN_ID>/generator_context.json
    ```
 2. **Call 1 — Author (`trap_first_author.md`)**:
@@ -31,4 +31,4 @@
    - `neon medium` 독립 Subagent로 해당 셀 기출 앵커와 블라인드 A/B 비교해 `f5 >= 0.35` 확인.
 7. **인간 최종 승인 후 `generated_pool/` 적재** (`verify_draft.py` 통과 문항만 적재).
 
-> **주의 (`CA_11` 3홉 복합 퍼즐 한계)**: 현재 `gemini-4-hydrogen-low` 기반 `C13`은 1~2홉·정량·브릿지(`CA_04`, `CA_07`, `CA_08`)에서 기출 동급~상회를 달성했으나, 3홉 고난도 퍼즐(`CA_11`)은 별도 제약 전파 설계 또는 상위 추론 모델 라우팅이 필요하다.
+> **주의 (`SP_11` 3홉 복합 퍼즐 한계)**: 현재 `gemini-4-hydrogen-low` 기반 `C13`은 1~2홉·정량·브릿지(`SP_04`, `SP_07`, `SP_08`)에서 기출 동급~상회를 달성했으나, 3홉 고난도 퍼즐(`SP_11`)은 별도 제약 전파 설계 또는 상위 추론 모델 라우팅이 필요하다.

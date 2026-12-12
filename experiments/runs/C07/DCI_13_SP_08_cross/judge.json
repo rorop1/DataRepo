@@ -1,0 +1,18 @@
+{
+  "winner": "B",
+  "scores_a": {
+    "coherence": 3,
+    "distractor": 2,
+    "depth": 2,
+    "polish": 3
+  },
+  "scores_b": {
+    "coherence": 4,
+    "distractor": 4,
+    "depth": 4,
+    "polish": 4
+  },
+  "rationale": "문항 B는 원그래프와 스펙트럼 비교를 결합해 원소를 판별한 뒤 형성 시기와 기원까지 추론하게 하므로 목표 CA_08과 2~3홉에 부합하고, ㄷ은 S에 추가 흡수선이 있다는 점을 이용한 매력적인 오답이다. 문항 A는 스펙트럼 소재가 없고 온도 감소(ㄱ)와 질량비 일정(ㄷ)이 자명해 변별력이 낮으며, 그래프 자료도 서술이 과도하게 안내적이다.",
+  "cand_slot": "A",
+  "benchmark_id": "kice-2028-sample-13"
+}

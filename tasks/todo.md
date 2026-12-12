@@ -9,7 +9,7 @@
 **Description:** `StageAPackagerV3`의 경로 상수를 `self.data_root` 기반으로 격리하고, `CA_ALLOWED_HOPS` 검증, `question_json` 재귀 경로 정제, `target_dci`/`radicals` → `target_propositions`/`differentiation_hooks` 교체, `refine` 이웃의 `reference_neighbors` 분리(`human_brief.md` 포함), 리터럴 `"audit_guards"` 제거를 TDD로 구현한다.
 
 **Acceptance criteria:**
-- [ ] `package()`가 `CA_ALLOWED_HOPS` 위반 조합(예: `(CA_04, hops=3)`, `(CA_02, hops=2)`)에 `ValueError`를 발생시킨다.
+- [ ] `package()`가 `CA_ALLOWED_HOPS` 위반 조합(예: `(SP_04, hops=3)`, `(SP_02, hops=2)`)에 `ValueError`를 발생시킨다.
 - [ ] `generator_context.json` 내 `question_image`/`image_path`/`source_file`/`page`, `target_dci`, `"audit_guards"`가 모두 0건이다.
 - [ ] `human_brief.md`에 `P1, P2...` 핵심 명제 목록과 `refine` 모드의 `reference_neighbors`가 렌더링된다.
 
@@ -51,7 +51,7 @@
 
 ## Task 3: Stage A 초기 옵션 정렬 & `--lock-hitl` CLI 구현
 
-**Description:** 초기 `package()`의 `selected_option`을 실제 `resolved_mode`/`resolved_target_ca`에 자동 정렬하고, Option 2 `base_item_id` 추가 및 `--lock-hitl` CLI(옵션 전환 우선순위, `CA_ALLOWED_HOPS` 검증, In-Place 전체 재동기화, 멱등성)를 TDD로 구현한다.
+**Description:** 초기 `package()`의 `selected_option`을 실제 `resolved_mode`/`resolved_target_sp`에 자동 정렬하고, Option 2 `base_item_id` 추가 및 `--lock-hitl` CLI(옵션 전환 우선순위, `CA_ALLOWED_HOPS` 검증, In-Place 전체 재동기화, 멱등성)를 TDD로 구현한다.
 
 **Acceptance criteria:**
 - [ ] `cross` 모드 초기 패키징 후 변경 없이 `--lock-hitl` 실행 시 `refine`으로 덮어쓰지 않고 `cross`를 유지한다.
@@ -60,7 +60,7 @@
 
 **Verification:**
 - [ ] Tests pass: `python -m unittest tests/test_stage_a_packager.py -v`
-- [ ] Manual check: `C13 × CA_04 (refine)` 및 `C13 × CA_08 (cross)` 재패키징 후 `--lock-hitl` 테스트
+- [ ] Manual check: `C13 × SP_04 (refine)` 및 `C13 × SP_08 (cross)` 재패키징 후 `--lock-hitl` 테스트
 
 **Dependencies:** Task 2
 
@@ -74,7 +74,7 @@
 
 ## Checkpoint 1: After Tasks 1–3
 - [ ] `python -m unittest tests/test_stage_a_packager.py -v` 100% PASS
-- [ ] `C13 × CA_04 (refine)` · `C13 × CA_08 (cross)` 산출물 무결성 확인
+- [ ] `C13 × SP_04 (refine)` · `C13 × SP_08 (cross)` 산출물 무결성 확인
 
 ---
 
@@ -186,12 +186,12 @@
 
 ## Phase 4: Pilot Verification & Final Review
 
-## Task 8: 실제 문항 2건 HITL 파일럿 완주 (`C13 × CA_04 refine` + `C13 × CA_08 cross`)
+## Task 8: 실제 문항 2건 HITL 파일럿 완주 (`C13 × SP_04 refine` + `C13 × SP_08 cross`)
 
-**Description:** 개선된 Stage A(`--lock-hitl`) + Stage B 프롬프트 + 격리 Blind Critic + `verify_draft.py` + `pool_ingest.py`로 `C13 × CA_04 (refine)` 1건과 `C13 × CA_08 (cross)` 1건을 각각 `<= 8회` 호출 범위 내에서 HITL 완주하고 `generated_pool/`에 적재 검증한다.
+**Description:** 개선된 Stage A(`--lock-hitl`) + Stage B 프롬프트 + 격리 Blind Critic + `verify_draft.py` + `pool_ingest.py`로 `C13 × SP_04 (refine)` 1건과 `C13 × SP_08 (cross)` 1건을 각각 `<= 8회` 호출 범위 내에서 HITL 완주하고 `generated_pool/`에 적재 검증한다.
 
 **Acceptance criteria:**
-- [ ] 두 문항 모두 `INV-1~5` 위반 0건, `ca_axis >= 0.85`, `GOLDILOCKS_PASS`/`STRUCTURAL_NOVELTY_PASS`, `LEXICAL_PASS`, `topic_keyword_hits >= 1`, `guard_hits` 미해소 0건.
+- [ ] 두 문항 모두 `INV-1~5` 위반 0건, `sp_axis >= 0.85`, `GOLDILOCKS_PASS`/`STRUCTURAL_NOVELTY_PASS`, `LEXICAL_PASS`, `topic_keyword_hits >= 1`, `guard_hits` 미해소 0건.
 - [ ] 인간 블라인드 검수 4기준 통과 및 `generated_pool/` 적재 후 2번째 문항 검증 시 정상 공존 확인.
 
 **Verification:**
@@ -201,8 +201,8 @@
 **Dependencies:** Task 7
 
 **Files likely touched:**
-- `stage_a/runs/C13_CA_04_refine/*`
-- `stage_a/runs/C13_CA_08_cross/*`
+- `stage_a/runs/DCI_13_SP_04_refine/*`
+- `stage_a/runs/DCI_13_SP_08_cross/*`
 - `generated_pool/*`
 
 **Estimated scope:** Medium (run artifacts)
