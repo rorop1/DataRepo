@@ -8,7 +8,7 @@
 
 ### 1.1 행 축 (`Block A`, 확정 완료)
 - **성취기준·다중 교과 마스터 (287문항):** `retag_pilot/retagged_287_v23.json`
-- **820D 벡터 반영 DB:** `01_datasets/vectors/v2/unified_v2_287.db` (`fair_vectors_v2_287.json`)
+- **839D 통합 벡터 DB (`v3`):** `01_datasets/vectors/v3/unified_v3_287.db` (`fair_vectors_v3_287.json`)
 - **확정 클러스터 (`K=22` Primary + 56건 Secondary):** `block_a_prime_eval/block_a_final_clusters.json` (신규 배정용 중심 벡터: `block_a_centroids_k22_h3.json`)
 
 ### 1.2 열 축 스키마 & Phase 4 전면 태깅 완료 (`v3_19d` + `E4_A`)
@@ -115,6 +115,6 @@
 | `01_datasets/vectors/v3/fair_vectors_v3_287.json` · `unified_v3_287.db` | 7건 패치 반영 최종 `v3_839d` 벡터 JSON 및 SQLite DB (`FK=0`, 유니크 287/287) |
 | `block_bc_audit/master_287_v3_19d.json` | 287문항 통합 `v3_19d` 최종 마스터 (Phase 4 패치 8건 + Phase 5 패치 7건, `INV-1~5` 0위반) |
 
-## 5. 운영 원칙
+## 6. 운영 원칙
 - `01_datasets/`, `02_curriculum/` 원천 자산은 Read-Only로 유지하고 신규 산출물은 별도 경로에 저장한다.
-- 모든 파이프라인 설계는 [`SPEC.md`](file:///C:/Data/SPEC.md) V2 기준선과 `04_docs_refs/guides/git_tracking_policy.md`를 따른다.
+- 모든 파이프라인 설계는 [`SPEC.md`](file:///C:/Data/SPEC.md) V3 기준선과 `04_docs_refs/guides/git_tracking_policy.md`를 따른다.
