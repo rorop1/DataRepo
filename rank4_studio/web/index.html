@@ -642,10 +642,12 @@
         const rVal = rankMap[s];
         const flag = d.flags[s];
         const ansShown = d.showAnswer[s];
-        const imgShown = !sess.images_locked && d.showImage[s] && card.image_url;
+        const imgShown = !sess.images_locked && d.showImage[s] && Boolean(card.image_url);
         const imgBtnHtml = sess.images_locked
           ? `<button class="btn" data-testid="img-btn-${s}" disabled title="mixed31 모드에서는 제출 후 공개됩니다">🔒 원본 이미지</button>`
-          : `<button class="btn" data-testid="img-btn-${s}" onclick="toggleCardImage('${s}')">${imgShown ? "🖼️ 이미지 숨기기" : "🖼️ 원본 이미지"}</button>`;
+          : (card.image_url
+              ? `<button class="btn" data-testid="img-btn-${s}" onclick="toggleCardImage('${s}')">${imgShown ? "🖼️ 이미지 숨기기" : "🖼️ 원본 이미지"}</button>`
+              : `<button class="btn" data-testid="img-btn-${s}" disabled title="원본 이미지 URL 없음 (구버전 서버 실행 중이면 서버를 재시작하세요)">⚠️ 이미지 없음</button>`);
         return `
           <article class="card ${rVal != null ? "ranked" : ""}" data-slot="${s}">
             <div class="card-header">
@@ -694,7 +696,7 @@
             <select id="dciSelect" onchange="changeDci(this.value)">${dciOpts}</select>
           </div>
           <div class="toolbar-group">
-            ${sess.images_locked ? "" : `<button class="btn" id="btnToggleAllImages" onclick="toggleAllImages()">🖼️ 원본 PNG 모두 토글</button>`}
+            ${sess.images_locked ? "" : `<button class="btn" id="btnToggleAllImages" onclick="toggleAllImages()">${SLOTS.every(s => d.showImage[s]) ? "🖼️ 원본 PNG 모두 숨기기" : "🖼️ 원본 PNG 모두 보기"}</button>`}
             <button class="btn tie-btn ${d.tieNext ? "tie-on" : ""}" id="btnTie" onclick="toggleTieNext()" ${d.rankOrder.length === 0 ? "disabled" : ""}>
               = 다음 클릭 동점 처리 ${d.tieNext ? "(ON)" : ""}
             </button>
@@ -721,8 +723,25 @@
     }
 
     function toggleAnswer(slot) { state.draft.showAnswer[slot] = !state.draft.showAnswer[slot]; renderPlayView(); }
-    function toggleCardImage(slot) { state.draft.showImage[slot] = !state.draft.showImage[slot]; renderPlayView(); }
+    function toggleCardImage(slot) {
+      const sess = state.activeSession;
+      if (!sess || sess.images_locked) return;
+      const card = (sess.cards || []).find(c => c.slot === slot);
+      if (!card || !card.image_url) {
+        showToast("원본 이미지 URL이 없습니다. 서버를 최신 버전으로 재시작하세요.");
+        return;
+      }
+      state.draft.showImage[slot] = !state.draft.showImage[slot];
+      renderPlayView();
+    }
     function toggleAllImages() {
+      const sess = state.activeSession;
+      if (!sess || sess.images_locked) return;
+      const hasAnyUrl = (sess.cards || []).some(c => Boolean(c.image_url));
+      if (!hasAnyUrl) {
+        showToast("원본 이미지 URL이 없습니다. 서버를 최신 버전으로 재시작하세요.");
+        return;
+      }
       const anyHidden = SLOTS.some(s => !state.draft.showImage[s]);
       SLOTS.forEach(s => { state.draft.showImage[s] = anyHidden; });
       renderPlayView();

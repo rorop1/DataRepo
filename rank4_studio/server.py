@@ -9,6 +9,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
+import os
 from pathlib import Path
 import random
 import re
@@ -1032,7 +1033,12 @@ def create_http_server(app: StudioApp, host: str = "127.0.0.1", port: int = 8765
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"})
 
-    return ThreadingHTTPServer((host, port), Handler)
+    class _StudioHTTPServer(ThreadingHTTPServer):
+        # On Windows, SO_REUSEADDR lets a second server silently bind the same port while
+        # an older stale server keeps receiving traffic. Disable it on Windows so port conflicts fail loudly.
+        allow_reuse_address = os.name != "nt"
+
+    return _StudioHTTPServer((host, port), Handler)
 
 
 def main() -> None:

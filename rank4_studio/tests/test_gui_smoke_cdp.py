@@ -183,20 +183,36 @@ def test_full_gui_smoke_all_buttons_real_chromium(tmp_path: Path) -> None:
                 # 1) Initial past4 4 cards loaded
                 await cdp.wait_for("document.querySelectorAll('.card[data-slot]').length === 4")
 
-                # 2) Inspect & 2-card side-by-side compare modal
+                # 2) Inspect & 2-card side-by-side compare modal (including unlocked past4 PNGs)
                 await cdp.click('[data-testid="inspect-A"]')
                 await cdp.wait_for("document.querySelector('#compareSelect')")
+                await cdp.wait_for(
+                    "document.querySelector('#inspectContent .reveal-img')?.complete && document.querySelector('#inspectContent .reveal-img').naturalWidth > 0"
+                )
                 await cdp.eval(
                     "(() => { const s=document.querySelector('#compareSelect'); s.value='B'; s.dispatchEvent(new Event('change')); })()"
                 )
                 await cdp.wait_for("document.querySelectorAll('.compare-grid .card').length === 2")
                 await cdp.click("#btnCloseModal")
-                await cdp.wait_for("!document.querySelector('#inspectModal').classList.contains('open')")
+                await cdp.wait_for("!document.querySelector('#inspectModal').classList.contains('open') && document.querySelector('#inspectContent').innerHTML === ''")
 
-                # 3) Answer toggle, unlocked past4 image toggle, gem/trash flags, report checkbox, 1-line review
+                # 3) Answer toggle, unlocked past4 image toggle (single + toggle-off + all-4 toggle), gem/trash flags, report checkbox, 1-line review
                 await cdp.click('[data-testid="img-btn-A"]')
                 await cdp.wait_for("document.querySelector('.card[data-slot=\"A\"] .reveal-img')?.complete && document.querySelector('.card[data-slot=\"A\"] .reveal-img').naturalWidth > 0")
+                assert "숨기기" in await cdp.eval("document.querySelector('[data-testid=\"img-btn-A\"]').innerText")
                 await cdp.click('[data-testid="img-btn-A"]')
+                await cdp.wait_for("!document.querySelector('.card[data-slot=\"A\"] .reveal-img')")
+                assert "원본 이미지" in await cdp.eval("document.querySelector('[data-testid=\"img-btn-A\"]').innerText")
+
+                # Toggle ALL 4 PNGs ON and then OFF
+                await cdp.click("#btnToggleAllImages")
+                await cdp.wait_for(
+                    "document.querySelectorAll('.card[data-slot] .reveal-img').length === 4 && Array.from(document.querySelectorAll('.card[data-slot] .reveal-img')).every(img => img.complete && img.naturalWidth > 0)"
+                )
+                assert "모두 숨기기" in await cdp.eval("document.querySelector('#btnToggleAllImages').innerText")
+                await cdp.click("#btnToggleAllImages")
+                await cdp.wait_for("document.querySelectorAll('.card[data-slot] .reveal-img').length === 0")
+                assert "모두 보기" in await cdp.eval("document.querySelector('#btnToggleAllImages').innerText")
                 await cdp.click('[data-testid="answer-A"]')
                 assert "정답:" in await cdp.eval("document.querySelector('[data-testid=\"answer-A\"]').innerText")
                 await cdp.click('[data-testid="answer-A"]')
