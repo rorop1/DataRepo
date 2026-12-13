@@ -1,17 +1,17 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-13 20:25 (**`Rank4 Studio`(`rank4_studio/`) 구축 및 Doubt-Driven Development 교차 검증(A~G 전 항목 수정·단순화) 완료 · `pytest rank4_studio/tests` 28/28 + `tests/test_canonical_item.py` 통과 · `C:\Data` 루트 정리 및 레거시·중간 산출물 `Archive/` 이관 완료**)
+> **최종 업데이트:** 2026-12-14 00:20 (**`Rank4 Studio`(`rank4_studio/`) 구축 · Doubt-Driven Development 교차 검증(A~G 전 항목 수정) · Windows `SO_REUSEADDR` 구버전 서버 포트 점유 버그 수정 및 라이브 `8765` Chromium CDP 전체 GUI 스모크 통과 · `pytest` 32/32 PASS · `C:\Data` 루트 정리 및 레거시 `Archive/` 이관 완료**)
 
 ---
 
-## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-13 20:25)
+## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 00:20)
 
 ### 0.0 현재 활성 시스템 (`C:\Data\rank4_studio\`)
-1. **구현 및 교차 검증 완료 (`pytest rank4_studio/tests -v` 28/28 PASS, 실제 Chromium CDP 스모크 포함):**
+1. **구현 및 교차 검증 완료 (`pytest tests rank4_studio/tests -q` 32/32 PASS + 라이브 `127.0.0.1:8765` Chromium CDP GUI 스모크 통과):**
    - **블라인드 격리·무결성:** `sanitize_blind_canonical` 5키 화이트리스트(`stem`, `stimulus`, `figure_specs`, `bogi`, `choices`) 고정(`extra_fields` 블라인드 노출 차단), `answer_key` `①~⑤` 정규화, 단일 `active_session` 단순화, `submit_session` 사전 전수 검증 후 트랜잭션 기록, `skip_session` 신고 보존 및 기출 불량 시 AI 세트 큐 뒤로 회전.
    - **Bradley-Terry & 샘플러:** 대칭 사전분포(`2 * prior / (s + 1)`, `prior=0.5`) + 연결 컴포넌트별 독립 풀이 + 1회성 AI 문항 제외(`include_ai=False`), 크로스-단원 Donor 버킷 우선순위(개인 상위 BT ≥ 1000 → 미평가 KICE → 미평가 G2/G1 → 개인 하위 BT), 명시적 교과 차원(`disc_*`) 매핑.
    - **에이전트 브리지 & 플레이북:** `enqueue` `blind_solve` 통과 게이트(3항목 진단 불일치는 기록 전용), `dump-reviews` → `apply-playbook` 오프셋 기반 커서 전진(중간 신규 리뷰 유실 차단), PID+UUID 고유 임시파일 원자적 저장.
-   - **UI & 런처:** `default_mode` 초기 반영, `<보기>` 마크다운 표 렌더링, 선지 번호 정규식·표 구분선 수정, 카드 스크롤 보존, `S` 확인창·한글 IME(`isComposing`) 가드, `start_rank4_studio.bat` `/api/settings` 준비 폴링 후 Chrome 실행.
+   - **UI & 런처·서버 안정화 (`c97baf2`):** `default_mode` 초기 반영, `<보기>` 마크다운 표 렌더링, 선지 번호 정규식·표 구분선 수정, 카드 스크롤 보존, `S` 확인창·한글 IME(`isComposing`) 가드, `card.image_url` 누락 시 침묵 실패 차단(`⚠️ 이미지 없음` 비활성 + 토스트 안내) 및 `#btnToggleAllImages` 상태 문구 토글. `_StudioHTTPServer`에서 Windows `allow_reuse_address = False`로 구버전 서버 이중 바인딩 차단, `start_rank4_studio.bat` 실행 시 기존 `rank4_studio\server.py` 자동 종료 후 `/api/settings` 준비 폴링으로 Chrome 실행. `test_gui_smoke_cdp.py`에 개별/전체 이미지 ON·OFF 및 확대 모달 PNG 검증 보강.
 2. **워크스페이스 정리 완료 (`2026-12-13`):**
    - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
    - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.
