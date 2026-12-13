@@ -1,0 +1,465 @@
+"""Tests for server.py: blind leak prevention, image 403 gate, submit/skip/reveal lifecycle."""
+
+from __future__ import annotations
+
+import json
+import sys
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+STUDIO_ROOT = Path(r"C:\Data\rank4_studio")
+if str(STUDIO_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDIO_ROOT))
+
+import core_store
+import server
+
+
+FORBIDDEN_BLIND_KEYS = {
+    "item_id",
+    "source_tier",
+    "is_ai",
+    "image_path",
+    "image_url",
+    "db_image_path",
+    "processedimages",
+    "sp_primary",
+    "block_a",
+    "block_b",
+    "block_c",
+    "block_bc",
+    "hops",
+    "pat_6way",
+    "b_tags",
+    "sub_source",
+    "dataset",
+    "ai_diagnostics",
+}
+
+
+def _collect_keys(obj: object) -> set[str]:
+    keys: set[str] = set()
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            keys.add(str(k))
+            keys.update(_collect_keys(v))
+    elif isinstance(obj, list):
+        for item in obj:
+            keys.update(_collect_keys(item))
+    return keys
+
+
+@pytest.fixture()
+def live_server(tmp_path: Path):
+    store = core_store.CoreStore.load()
+    app = server.StudioApp(store=store, data_dir=tmp_path / "data")
+    httpd = server.create_http_server(app, host="127.0.0.1", port=0)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{port}", app, tmp_path / "data"
+    httpd.shutdown()
+    httpd.server_close()
+
+
+def _http_json(url: str, method: str = "GET", body: dict | None = None) -> tuple[int, dict]:
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        raw = err.read().decode("utf-8")
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            payload = {"raw": raw}
+        return err.code, payload
+
+
+def _http_raw(url: str) -> tuple[int, bytes, str]:
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return resp.status, resp.read(), resp.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as err:
+        return err.code, err.read(), err.headers.get("Content-Type", "")
+
+
+def test_session_next_past4_unlocks_image_while_keeping_meta_blind(live_server) -> None:
+    base_url, _app, _data_dir = live_server
+
+    status, payload = _http_json(f"{base_url}/api/session/next?mode=past4")
+    assert status == 200
+    assert payload["mode"] == "past4"
+    assert payload["images_locked"] is False
+    assert len(payload["cards"]) == 4
+    assert [c["slot"] for c in payload["cards"]] == ["A", "B", "C", "D"]
+
+    all_keys = _collect_keys(payload)
+    # In past4, image_url (/api/image/<sid>/<slot>) is allowed; source/item_id/filesystem paths remain forbidden
+    leaked = all_keys & (FORBIDDEN_BLIND_KEYS - {"image_url"})
+    assert leaked == set(), f"Blind payload leaked forbidden keys: {leaked}"
+
+    raw_cards_str = json.dumps(payload["cards"], ensure_ascii=False)
+    for forbidden_token in ("kice-2028", "mock-2025", "mock-2026", "processed", ".png", "KICE"):
+        assert forbidden_token not in raw_cards_str
+
+    session_id = payload["session_id"]
+
+    # In past4, image endpoint MUST be unlocked (HTTP 200 PNG) BEFORE submit
+    img_status, img_bytes, content_type = _http_raw(f"{base_url}/api/image/{session_id}/A")
+    assert img_status == 200
+    assert "image/png" in content_type
+    assert img_bytes.startswith(b"\x89PNG")
+
+    # Reveal endpoint MUST still return 403 before submit (source/meta remain blind)
+    rev_status, _ = _http_json(f"{base_url}/api/reveal/{session_id}")
+    assert rev_status == 403
+
+
+def test_mixed31_strictly_locks_images_until_submit(live_server, tmp_path: Path) -> None:
+    base_url, app, data_dir = live_server
+    import agent_bridge
+
+    bundle = agent_bridge.prepare_batch(app.store, data_dir=data_dir, count=1, dci="DCI_02", seed=3)
+    slot0 = bundle["slots"][0]
+    draft_path = tmp_path / "draft_mix.json"
+    draft_path.write_text(
+        json.dumps(
+            [
+                {
+                    "dci_id": slot0["dci_id"],
+                    "past_item_ids": slot0["eval_past_item_ids"],
+                    "prompt_version": "v1",
+                    "model_id": "gemini-test",
+                    "ai_item": {
+                        "item_id": "ai_lock_test",
+                        "stem": "테스트 발문",
+                        "choices": ["① 1", "② 2", "③ 3", "④ 4", "⑤ 5"],
+                        "answer": "①",
+                    },
+                    "blind_solve": {
+                        "passed": True,
+                        "predicted_answer": "①",
+                        "answer_match": True,
+                        "ambiguity_free": True,
+                        "forbidden_ok": True,
+                    },
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    agent_bridge.enqueue_batch(app.store, data_dir=data_dir, input_path=draft_path)
+
+    status, payload = _http_json(f"{base_url}/api/session/next?mode=mixed31")
+    assert status == 200
+    assert payload["images_locked"] is True
+    all_keys = _collect_keys(payload)
+    assert (all_keys & FORBIDDEN_BLIND_KEYS) == set()
+
+    sid = payload["session_id"]
+    # In mixed31, image endpoint MUST return 403 before submit
+    img_status, _, _ = _http_raw(f"{base_url}/api/image/{sid}/A")
+    assert img_status == 403
+
+
+def test_submit_locks_session_persists_jsonl_and_unlocks_image_and_reveal(live_server) -> None:
+    base_url, _app, data_dir = live_server
+
+    status, sess = _http_json(f"{base_url}/api/session/next?mode=past4&dci=DCI_02")
+    assert status == 200
+    sid = sess["session_id"]
+
+    submit_body = {
+        "session_id": sid,
+        "rankings": {"A": 1, "B": 2, "C": 2, "D": 4},
+        "flags": {"A": "gem", "B": None, "C": None, "D": "trash"},
+        "reviews": {"A": "자료 해석이 깔끔함", "B": "", "C": "", "D": "선지가 단순함"},
+        "reported_slots": ["C"],
+    }
+    sub_status, reveal = _http_json(f"{base_url}/api/session/submit", method="POST", body=submit_body)
+    assert sub_status == 200
+    assert reveal["session_id"] == sid
+    assert reveal["status"] == "submitted"
+    assert len(reveal["cards"]) == 4
+
+    # Tie normalization: B and C tied for 2nd -> average rank 2.5
+    ranks_by_slot = {c["slot"]: c["rank"] for c in reveal["cards"]}
+    assert ranks_by_slot == {"A": 1.0, "B": 2.5, "C": 2.5, "D": 4.0}
+    assert all(c["source_tier"] in ("KICE", "G2", "G1") for c in reveal["cards"])
+    assert all(c["has_image"] is True and c["image_url"] for c in reveal["cards"])
+
+    # Image endpoint MUST now return 200 with PNG bytes
+    img_status, img_bytes, content_type = _http_raw(f"{base_url}/api/image/{sid}/A")
+    assert img_status == 200
+    assert "image/png" in content_type
+    assert img_bytes.startswith(b"\x89PNG")
+
+    # Reveal endpoint MUST now return 200 (for Chrome back/forward revisit)
+    rev_status, rev_payload = _http_json(f"{base_url}/api/reveal/{sid}")
+    assert rev_status == 200
+    assert rev_payload["session_id"] == sid
+
+    # Re-submitting MUST be blocked (immutable lock)
+    dup_status, _ = _http_json(f"{base_url}/api/session/submit", method="POST", body=submit_body)
+    assert dup_status == 409
+
+    # Persistent append-only JSONL files written
+    sessions_log = core_store.read_jsonl(data_dir / "sessions.jsonl")
+    reviews_log = core_store.read_jsonl(data_dir / "raw_reviews.jsonl")
+    flagged_log = core_store.read_jsonl(data_dir / "flagged_items.jsonl")
+    assert len(sessions_log) == 1
+    assert sessions_log[0]["session_id"] == sid
+    assert len(reviews_log) == 2  # A and D had non-empty reviews
+    assert len(flagged_log) == 1
+    assert flagged_log[0]["slot"] == "C"
+
+
+def test_skip_session_logs_skipped_and_index_html_served(live_server) -> None:
+    base_url, _app, data_dir = live_server
+
+    html_status, html_bytes, html_ct = _http_raw(f"{base_url}/")
+    assert html_status == 200
+    assert "text/html" in html_ct
+    assert b"Rank4 Studio" in html_bytes
+
+    _, sess = _http_json(f"{base_url}/api/session/next?mode=past4")
+    sid = sess["session_id"]
+    skip_status, skip_res = _http_json(
+        f"{base_url}/api/session/skip",
+        method="POST",
+        body={"session_id": sid, "reason": "skip test"},
+    )
+    assert skip_status == 200
+    assert skip_res["ok"] is True
+
+    sessions_log = core_store.read_jsonl(data_dir / "sessions.jsonl")
+    assert len(sessions_log) == 1
+    assert sessions_log[0]["status"] == "skipped"
+
+
+def test_leaderboard_history_post_notes_settings_and_notifications(live_server) -> None:
+    base_url, _app, data_dir = live_server
+
+    # Submit 2 sessions and skip 1 session
+    _, s1 = _http_json(f"{base_url}/api/session/next?mode=past4&dci=DCI_02")
+    _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": s1["session_id"],
+            "rankings": {"A": 1, "B": 2, "C": 2, "D": 4},
+            "flags": {"A": "gem", "B": None, "C": None, "D": "trash"},
+            "reviews": {"A": "핵심 개념 추론 우수", "B": "", "C": "", "D": ""},
+            "reported_slots": [],
+        },
+    )
+
+    _, s2 = _http_json(f"{base_url}/api/session/next?mode=past4&dci=DCI_05")
+    _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": s2["session_id"],
+            "rankings": {"A": 1, "B": 2, "C": 3, "D": 4},
+            "flags": {"A": None, "B": None, "C": None, "D": None},
+            "reviews": {"A": "무난한 기출", "B": "", "C": "", "D": ""},
+            "reported_slots": [],
+        },
+    )
+
+    # Create an active (unsubmitted) session to verify /api/history/<active_id> is 403
+    _, s_active = _http_json(f"{base_url}/api/session/next?mode=past4")
+    h_block_status, _ = _http_json(f"{base_url}/api/history/{s_active['session_id']}")
+    assert h_block_status == 403
+
+    # Leaderboard endpoint
+    lb_status, lb = _http_json(f"{base_url}/api/leaderboard")
+    assert lb_status == 200
+    assert len(lb["past_rankings"]) >= 4
+    assert "ai_scorecard" in lb
+
+    # History list & filters
+    h_status, hist = _http_json(f"{base_url}/api/history?dci=DCI_02&flag=gem")
+    assert h_status == 200
+    assert len(hist["sessions"]) == 1
+    assert hist["sessions"][0]["session_id"] == s1["session_id"]
+
+    # History detail (read-only reveal)
+    hd_status, detail = _http_json(f"{base_url}/api/history/{s1['session_id']}")
+    assert hd_status == 200
+    assert detail["session_id"] == s1["session_id"]
+    assert detail["post_notes"] == []
+
+    # Post-reveal note appends ONLY to post_reveal_notes.jsonl, never alters sessions.jsonl
+    sessions_before = (data_dir / "sessions.jsonl").read_text(encoding="utf-8")
+    pn_status, pn_res = _http_json(
+        f"{base_url}/api/session/post-note",
+        method="POST",
+        body={"session_id": s1["session_id"], "note": "공개 후 보니 KICE 문항이 확실히 좋음"},
+    )
+    assert pn_status == 200
+    assert len(pn_res["post_notes"]) == 1
+    assert (data_dir / "sessions.jsonl").read_text(encoding="utf-8") == sessions_before
+    notes_log = core_store.read_jsonl(data_dir / "post_reveal_notes.jsonl")
+    assert len(notes_log) == 1
+
+    # Settings GET/POST: during warmup (2 < 20, no mixed31 history), ai_queue_low is suppressed
+    st_status0, st_data0 = _http_json(
+        f"{base_url}/api/settings",
+        method="POST",
+        body={"review_nudge_threshold": 1, "ai_queue_low_threshold": 1},
+    )
+    assert st_status0 == 200
+    assert st_data0["hud"]["warmup_done"] is False
+    notif_types0 = {n["type"] for n in st_data0["notifications"]}
+    assert "review_nudge" in notif_types0
+    assert "ai_queue_low" not in notif_types0
+
+    # Disabling warmup_sessions_target immediately activates ai_queue_low notification
+    st_status, st_data = _http_json(
+        f"{base_url}/api/settings",
+        method="POST",
+        body={"review_nudge_threshold": 1, "ai_queue_low_threshold": 1, "warmup_sessions_target": 0},
+    )
+    assert st_status == 200
+    assert st_data["settings"]["review_nudge_threshold"] == 1
+    notif_types = {n["type"] for n in st_data["notifications"]}
+    assert "review_nudge" in notif_types
+    assert "ai_queue_low" in notif_types
+    assert all(n.get("copy_prompt") for n in st_data["notifications"])
+
+    # Playbook & Flagged endpoints
+    pb_status, pb_data = _http_json(f"{base_url}/api/playbook")
+    assert pb_status == 200
+    assert "current_md" in pb_data
+    assert pb_data["hud"]["quick_prompts"]["ai_batch"]
+    assert pb_data["hud"]["quick_prompts"]["playbook_update"]
+
+    fl_status, fl_data = _http_json(f"{base_url}/api/flagged")
+    assert fl_status == 200
+    assert fl_data["total_reports"] == 0
+
+
+def test_mixed31_queue_preserved_until_submit_and_blind_solve_revealed(live_server, tmp_path: Path) -> None:
+    base_url, app, data_dir = live_server
+    import agent_bridge
+
+    bundle = agent_bridge.prepare_batch(app.store, data_dir=data_dir, count=1, dci="DCI_02", seed=13)
+    slot0 = bundle["slots"][0]
+    draft_path = tmp_path / "draft_preserve.json"
+    draft_path.write_text(
+        json.dumps(
+            [
+                {
+                    "dci_id": slot0["dci_id"],
+                    "past_item_ids": slot0["eval_past_item_ids"],
+                    "model_id": "gemini-preserve",
+                    "ai_item": {
+                        "item_id": "ai_preserve_01",
+                        "stem": "보존 테스트 발문",
+                        "choices": ["① 1", "② 2", "③ 3", "④ 4", "⑤ 5"],
+                        "answer": "②",
+                    },
+                    "blind_solve": {
+                        "passed": True,
+                        "predicted_answer": "②",
+                        "answer_match": True,
+                        "ambiguity_free": True,
+                        "forbidden_ok": True,
+                    },
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    agent_bridge.enqueue_batch(app.store, data_dir=data_dir, input_path=draft_path)
+
+    # Fetch mixed31 twice without submitting (simulating browser refresh) -> queue MUST NOT be lost!
+    s1_code, s1 = _http_json(f"{base_url}/api/session/next?mode=mixed31")
+    assert s1_code == 200
+    assert len(json.loads((data_dir / "ai_queue.json").read_text(encoding="utf-8"))) == 1
+
+    s2_code, s2 = _http_json(f"{base_url}/api/session/next?mode=mixed31")
+    assert s2_code == 200
+    assert len(json.loads((data_dir / "ai_queue.json").read_text(encoding="utf-8"))) == 1
+
+    # Submitting consumes the queue item and reveals blind_solve
+    sub_code, reveal = _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": s2["session_id"],
+            "rankings": {"A": 1, "B": 2, "C": 3, "D": 4},
+            "flags": {},
+            "reviews": {},
+            "reported_slots": [],
+        },
+    )
+    assert sub_code == 200
+    assert len(json.loads((data_dir / "ai_queue.json").read_text(encoding="utf-8"))) == 0
+    ai_card = next(c for c in reveal["cards"] if c["is_ai"])
+    assert ai_card["blind_solve"]["passed"] is True
+    assert ai_card["blind_solve"]["forbidden_ok"] is True
+
+
+def test_skip_preserves_reported_slots_and_submit_is_transactional_and_numeric_playbook_sort(live_server) -> None:
+    base_url, app, data_dir = live_server
+
+    # 1) Submit with invalid flag on slot D MUST NOT leave partial reviews/flags for slots A-C
+    _, s1 = _http_json(f"{base_url}/api/session/next?mode=past4")
+    bad_code, _ = _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": s1["session_id"],
+            "rankings": {"A": 1, "B": 2, "C": 3, "D": 4},
+            "flags": {"A": "gem", "D": "INVALID_FLAG"},
+            "reviews": {"A": "이 리뷰는 롤백되어야 함"},
+            "reported_slots": ["B"],
+        },
+    )
+    assert bad_code == 400
+    assert core_store.read_jsonl(data_dir / "raw_reviews.jsonl") == []
+    assert core_store.read_jsonl(data_dir / "flagged_items.jsonl") == []
+    assert core_store.read_jsonl(data_dir / "sessions.jsonl") == []
+
+    # 2) Skip session MUST persist reported_slots to flagged_items.jsonl
+    skip_code, skip_res = _http_json(
+        f"{base_url}/api/session/skip",
+        method="POST",
+        body={"session_id": s1["session_id"], "reason": "bad_fig", "reported_slots": ["C"]},
+    )
+    assert skip_code == 200
+    assert skip_res["reported_count"] == 1
+    flagged = core_store.read_jsonl(data_dir / "flagged_items.jsonl")
+    assert len(flagged) == 1
+    assert flagged[0]["slot"] == "C"
+    assert flagged[0]["session_status"] == "skipped"
+
+    # 3) Playbook snapshots MUST sort numerically (v10 > v9 > v2)
+    hist_dir = data_dir / "playbook_history"
+    hist_dir.mkdir(parents=True, exist_ok=True)
+    for v in (1, 2, 9, 10):
+        (hist_dir / f"v{v}.md").write_text(f"# v{v}", encoding="utf-8")
+    pb_code, pb_payload = _http_json(f"{base_url}/api/playbook")
+    assert pb_code == 200
+    assert [s["version"] for s in pb_payload["snapshots"]] == ["v10", "v9", "v2", "v1"]
+
+    # 4) Strict settings validation rejects bool("false"), ai_batch_size=0, and null ints
+    for bad_payload in (
+        {"empty_review_warning": "false"},
+        {"ai_batch_size": 0},
+        {"review_nudge_threshold": None},
+    ):
+        code, _ = _http_json(f"{base_url}/api/settings", method="POST", body=bad_payload)
+        assert code == 400

@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rank4 Studio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1f2431;
+      --border: #2c3345;
+      --text: #e8ecf5;
+      --muted: #98a2b8;
+      --accent: #6aa6ff;
+      --accent-soft: rgba(106, 166, 255, 0.16);
+      --gem: #f5b942;
+      --trash: #f26c6c;
+      --ok: #4fd18b;
+      --warn: #f59e0b;
+      --kice: #8b5cf6;
+      --g2: #3b82f6;
+      --g1: #64748b;
+      --ai: #ec4899;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, select, input, textarea { font-family: inherit; color: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(15, 17, 23, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-left, .nav-tabs, .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; margin-left: 4px; }
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .btn:hover:not(:disabled) { background: #293042; border-color: #44506d; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hud-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .hud-pill b { color: var(--text); }
+    .notif-bar {
+      max-width: 1480px;
+      margin: 10px auto 0;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notif-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .notif-item.warn { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.1); }
+    .notif-item.info { border-color: rgba(106, 166, 255, 0.5); background: rgba(106, 166, 255, 0.1); }
+    .container { max-width: 1480px; margin: 0 auto; padding: 14px 18px 40px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dci-badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 980px) { .grid-4 { grid-template-columns: 1fr; } }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: border-color 0.18s, transform 0.18s;
+      min-height: 420px;
+    }
+    .card.ranked { border-color: #3b5998; }
+    .card.reveal-enter { animation: revealPop 0.25s ease-out; }
+    @keyframes revealPop {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .slot-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+    .rank-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .rank-chip.assigned { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .card-body { flex: 1; overflow-y: auto; max-height: 440px; padding-right: 4px; font-size: 14px; }
+    .stem { font-weight: 600; margin-bottom: 10px; white-space: pre-wrap; }
+    .stimulus-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .bogi-box {
+      border: 1px dashed #475569;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .choices-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+    .choices-list.circled { list-style: none; padding-left: 4px; }
+    .choices-list li { margin-bottom: 4px; }
+    table.stim-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12.5px;
+      background: var(--bg);
+    }
+    table.stim-table th, table.stim-table td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: center;
+    }
+    table.stim-table th { background: rgba(106, 166, 255, 0.1); color: var(--text); font-weight: 700; }
+    .playbook-pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      max-height: 360px;
+      overflow-y: auto;
+      margin: 0;
+    }
+    .hud-pill.clickable { cursor: pointer; }
+    .hud-pill.clickable:hover { border-color: var(--accent); color: var(--text); }
+    .card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .action-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .flag-btn.gem-on { background: rgba(245, 185, 66, 0.2); border-color: var(--gem); color: var(--gem); }
+    .flag-btn.trash-on { background: rgba(242, 108, 108, 0.2); border-color: var(--trash); color: var(--trash); }
+    .tie-btn.tie-on { background: rgba(79, 209, 139, 0.2); border-color: var(--ok); color: var(--ok); }
+    .review-input { width: 100%; background: var(--bg); }
+    .report-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+    .submit-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .shortcuts-hint { font-size: 12px; color: var(--muted); }
+    .tier-badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
+    .tier-KICE { background: var(--kice); }
+    .tier-G2 { background: var(--g2); }
+    .tier-G1 { background: var(--g1); }
+    .tier-AI { background: var(--ai); }
+    .reveal-meta {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    .reveal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: zoom-in;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 15px; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.data-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    table.data-table tr.clickable { cursor: pointer; }
+    table.data-table tr.clickable:hover { background: var(--surface-2); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 1280px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .placeholder-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-left">
+      <button class="btn" id="btnBack" title="뒤로 (Alt+←)">←</button>
+      <button class="btn" id="btnForward" title="앞으로 (Alt+→)">→</button>
+      <span class="brand">Rank4 Studio</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="btn btn-tab" data-route="#/play">⚔️ 평가</button>
+      <button class="btn btn-tab" data-route="#/history">🕘 방문기록</button>
+      <button class="btn btn-tab" data-route="#/leaderboard">🏆 리더보드</button>
+      <button class="btn btn-tab" data-route="#/playbook">📖 플레이북</button>
+      <button class="btn btn-tab" data-route="#/settings">⚙️ 설정</button>
+    </nav>
+    <div class="hud" id="hudBar">
+      <span class="hud-pill" id="hudWarmupPill" style="display:none">워밍업 <b id="hudWarmup">0/20</b></span>
+      <span class="hud-pill">세션 <b id="hudSessions">0</b></span>
+      <span class="hud-pill">커버리지 <b id="hudCoverage">0/287</b></span>
+      <span class="hud-pill">AI큐 <b id="hudQueue">0</b></span>
+      <span class="hud-pill clickable" onclick="window.location.hash='#/playbook'" title="플레이북 및 채팅 요청 문구 보기">플레이북 <b id="hudPlaybook">v0</b> (<span id="hudReviews">0/12</span>)</span>
+    </div>
+  </header>
+
+  <section class="notif-bar" id="notifBar"></section>
+  <main class="container" id="appRoot"></main>
+
+  <div class="modal-backdrop" id="inspectModal">
+    <div class="modal-box" id="inspectContent"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SLOTS = ["A", "B", "C", "D"];
+    const state = {
+      activeSession: null,
+      draft: null,
+      fetchSeq: 0,
+      selectedMode: null,
+      selectedDci: "",
+      revealCache: {},
+      notifications: [],
+      hud: { completed_sessions: 0, covered_items: 0, total_items: 287, unapplied_reviews: 0, review_nudge_threshold: 12, ai_queue_remaining: 0, playbook_version: "v0" },
+      historyFilters: { mode: "", dci: "", flag: "", has_ai: "", status: "all", q: "" },
+    };
+
+    function createEmptyDraft() {
+      return {
+        rankOrder: [],
+        tieNext: false,
+        flags: { A: null, B: null, C: null, D: null },
+        reviews: { A: "", B: "", C: "", D: "" },
+        reported: { A: false, B: false, C: false, D: false },
+        showAnswer: { A: false, B: false, C: false, D: false },
+        showImage: { A: false, B: false, C: false, D: false },
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function updateHudAndNotifications(hud, notifications) {
+      if (hud) {
+        state.hud = hud;
+        document.getElementById("hudSessions").textContent = hud.completed_sessions;
+        document.getElementById("hudCoverage").textContent = `${hud.covered_items}/${hud.total_items}`;
+        document.getElementById("hudQueue").textContent = hud.ai_queue_remaining ?? 0;
+        document.getElementById("hudPlaybook").textContent = hud.playbook_version || "v0";
+        document.getElementById("hudReviews").textContent = `${hud.unapplied_reviews}/${hud.review_nudge_threshold}`;
+        const wp = document.getElementById("hudWarmupPill");
+        const wTarget = Number(hud.warmup_target ?? 0);
+        if (wp) {
+          if (wTarget > 0 && !hud.warmup_done) {
+            wp.style.display = "inline-flex";
+            document.getElementById("hudWarmup").textContent = `${hud.completed_sessions}/${wTarget}`;
+          } else {
+            wp.style.display = "none";
+          }
+        }
+      }
+      if (Array.isArray(notifications)) {
+        state.notifications = notifications;
+        const bar = document.getElementById("notifBar");
+        bar.innerHTML = notifications.map((n, idx) => `
+          <div class="notif-item ${escapeHtml(n.severity || "info")}" data-notif-type="${escapeHtml(n.type)}">
+            <span>${escapeHtml(n.message)}</span>
+            <button class="btn" onclick="copyNotifPrompt(${idx})">📋 요청 문구 복사</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function copyTextWithToast(text, toastMsg) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(toastMsg || "클립보드에 복사했습니다.");
+    }
+
+    async function copyNotifPrompt(idx) {
+      const item = state.notifications[idx];
+      if (!item || !item.copy_prompt) return;
+      await copyTextWithToast(item.copy_prompt, "Web Gemini / Antigravity 요청 문구를 복사했습니다.");
+    }
+
+    async function copyQuickPrompt(kind) {
+      const qp = (state.hud && state.hud.quick_prompts) || {};
+      const text = qp[kind];
+      if (!text) return;
+      const label = kind === "ai_batch" ? "AI 소배치 생성" : "취향 지침 업데이트";
+      await copyTextWithToast(text, `${label} 요청 문구를 복사했습니다.`);
+    }
+
+    function getRankMap(draft) {
+      const map = {};
+      let pos = 1;
+      for (const group of draft.rankOrder) {
+        const avg = (pos + (pos + group.length - 1)) / 2;
+        for (const s of group) map[s] = avg;
+        pos += group.length;
+      }
+      return map;
+    }
+
+    function formatRankLabel(val) {
+      if (val == null) return "순위";
+      return Number.isInteger(val) ? `${val}위` : `${val}위(=)`;
+    }
+
+    function toggleSlotRank(slot) {
+      const d = state.draft;
+      if (!d) return;
+      for (let i = 0; i < d.rankOrder.length; i++) {
+        const idx = d.rankOrder[i].indexOf(slot);
+        if (idx !== -1) {
+          d.rankOrder[i].splice(idx, 1);
+          if (d.rankOrder[i].length === 0) d.rankOrder.splice(i, 1);
+          d.tieNext = false;
+          renderPlayView();
+          return;
+        }
+      }
+      if (d.tieNext && d.rankOrder.length > 0) {
+        d.rankOrder[d.rankOrder.length - 1].push(slot);
+        d.tieNext = false;
+      } else {
+        d.rankOrder.push([slot]);
+      }
+      renderPlayView();
+    }
+
+    function renderRichStimulus(text) {
+      const lines = String(text ?? "").split(/\r?\n/);
+      const out = [];
+      let i = 0;
+      const isPipeRow = (ln) => /\|/.test(ln) && ln.trim().length >= 3;
+      const isSepRow = (ln) => /^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(ln);
+      const splitCells = (ln) => ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+
+      while (i < lines.length) {
+        if (i + 1 < lines.length && isPipeRow(lines[i]) && isSepRow(lines[i + 1])) {
+          const headers = splitCells(lines[i]);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && isPipeRow(lines[i]) && !isSepRow(lines[i])) {
+            bodyRows.push(splitCells(lines[i]));
+            i++;
+          }
+          const ths = headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+          const trs = bodyRows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+          out.push(`<table class="stim-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`);
+        } else {
+          const textBuf = [];
+          while (i < lines.length && !(i + 1 < lines.length && isPipeRow(lines[i]) && isSepRow(lines[i + 1]))) {
+            textBuf.push(lines[i]);
+            i++;
+          }
+          const joined = textBuf.join("\n").trim();
+          if (joined) out.push(`<div>${escapeHtml(joined)}</div>`);
+        }
+      }
+      return out.join("");
+    }
+
+    function renderCanonicalBody(canon) {
+      const parts = [];
+      if (canon.stem) parts.push(`<div class="stem">${escapeHtml(canon.stem)}</div>`);
+      for (const s of (canon.stimulus || [])) parts.push(`<div class="stimulus-box">${renderRichStimulus(s)}</div>`);
+      for (const f of (canon.figure_specs || [])) parts.push(`<div class="stimulus-box"><b>[자료 설명]</b>\n${renderRichStimulus(f)}</div>`);
+      if (canon.bogi && canon.bogi.length) {
+        parts.push(`<div class="bogi-box"><b>&lt;보기&gt;</b>${canon.bogi.map(renderRichStimulus).join("")}</div>`);
+      }
+      if (canon.choices && canon.choices.length) {
+        const choicePrefixRe = /^(?:[①②③④⑤]|\(\d\)|\d[.)])\s*/;
+        const hasPrefix = canon.choices.every(c => choicePrefixRe.test(String(c || "").trim()));
+        if (hasPrefix) {
+          parts.push(`<ul class="choices-list circled">${canon.choices.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`);
+        } else {
+          parts.push(`<ol class="choices-list">${canon.choices.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ol>`);
+        }
+      }
+      return parts.join("");
+    }
+
+    async function fetchNextSession(forceNew = false) {
+      if (!forceNew && state.activeSession) {
+        renderPlayView();
+        return;
+      }
+      const seq = ++state.fetchSeq;
+      const root = document.getElementById("appRoot");
+      root.innerHTML = `<div class="placeholder-box">블라인드 4문항 세트를 불러오는 중...</div>`;
+      if (state.selectedMode === null) {
+        try {
+          const sResp = await fetch("/api/settings");
+          if (sResp.ok) {
+            const sData = await sResp.json();
+            state.selectedMode = (sData.settings && sData.settings.default_mode) || "past4";
+            updateHudAndNotifications(sData.hud, sData.notifications);
+          } else {
+            state.selectedMode = "past4";
+          }
+        } catch (_e) {
+          state.selectedMode = "past4";
+        }
+      }
+      if (seq !== state.fetchSeq) return;
+      const qs = new URLSearchParams({ mode: state.selectedMode });
+      if (state.selectedDci) qs.set("dci", state.selectedDci);
+      const resp = await fetch(`/api/session/next?${qs.toString()}`);
+      const data = await resp.json();
+      if (seq !== state.fetchSeq) return;
+      if (!resp.ok) {
+        updateHudAndNotifications(data.hud, data.notifications);
+        root.innerHTML = `
+          <div class="placeholder-box">
+            <p>${escapeHtml(data.error || "세션 로드 실패")}</p>
+            <button class="btn btn-primary" onclick="changeMode('past4')">past4 모드로 전환</button>
+          </div>`;
+        return;
+      }
+      state.activeSession = data;
+      state.draft = createEmptyDraft();
+      updateHudAndNotifications(data.hud, data.notifications);
+      renderPlayView();
+    }
+
+    function renderPlayView() {
+      const root = document.getElementById("appRoot");
+      const sess = state.activeSession;
+      if (!sess) {
+        fetchNextSession(true);
+        return;
+      }
+      const savedScrolls = {};
+      for (const s of SLOTS) {
+        const bodyEl = root.querySelector(`.card[data-slot="${s}"] .card-body`);
+        if (bodyEl) savedScrolls[s] = bodyEl.scrollTop;
+      }
+      const d = state.draft;
+      const rankMap = getRankMap(d);
+      const allRanked = SLOTS.every(s => rankMap[s] != null);
+
+      const dciOpts = [
+        `<option value="">전체 DCI (Active Sampling)</option>`,
+        ...(sess.dci_options || []).map(o =>
+          `<option value="${escapeHtml(o.dci_id)}" ${state.selectedDci === o.dci_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+
+      const cardsHtml = sess.cards.map((card, idx) => {
+        const s = card.slot;
+        const rVal = rankMap[s];
+        const flag = d.flags[s];
+        const ansShown = d.showAnswer[s];
+        const imgShown = !sess.images_locked && d.showImage[s] && card.image_url;
+        const imgBtnHtml = sess.images_locked
+          ? `<button class="btn" data-testid="img-btn-${s}" disabled title="mixed31 모드에서는 제출 후 공개됩니다">🔒 원본 이미지</button>`
+          : `<button class="btn" data-testid="img-btn-${s}" onclick="toggleCardImage('${s}')">${imgShown ? "🖼️ 이미지 숨기기" : "🖼️ 원본 이미지"}</button>`;
+        return `
+          <article class="card ${rVal != null ? "ranked" : ""}" data-slot="${s}">
+            <div class="card-header">
+              <div class="slot-title">
+                <span>카드 ${s}</span>
+                <button class="rank-chip ${rVal != null ? "assigned" : ""}" data-testid="rank-${s}" onclick="toggleSlotRank('${s}')" title="클릭-투-랭크 (단축키 ${idx + 1})">
+                  ${formatRankLabel(rVal)}
+                </button>
+              </div>
+              <div class="toolbar-group">
+                <button class="btn" data-testid="inspect-${s}" onclick="openInspect('${s}')">🔍 확대/비교</button>
+                <button class="btn" data-testid="answer-${s}" onclick="toggleAnswer('${s}')">${ansShown ? `정답: ${escapeHtml(card.answer_key)}` : "정답 보기"}</button>
+                ${imgBtnHtml}
+              </div>
+            </div>
+            <div class="card-body">
+              ${imgShown ? `<img class="reveal-img" style="margin-top:0;margin-bottom:10px" src="${card.image_url}" alt="원본 PNG" onclick="openImageZoom('${card.image_url}')" />` : ""}
+              ${renderCanonicalBody(card.canonical)}
+            </div>
+            <div class="card-footer">
+              <div class="action-row">
+                <div class="toolbar-group">
+                  <button class="btn flag-btn ${flag === "gem" ? "gem-on" : ""}" data-testid="gem-${s}" onclick="toggleFlag('${s}','gem')">★ 명품</button>
+                  <button class="btn flag-btn ${flag === "trash" ? "trash-on" : ""}" data-testid="trash-${s}" onclick="toggleFlag('${s}','trash')">✕ 폐기급</button>
+                </div>
+                <label class="report-label">
+                  <input type="checkbox" data-testid="report-${s}" ${d.reported[s] ? "checked" : ""} onchange="toggleReport('${s}', this.checked)" />
+                  텍스트/그림 설명 부족 신고
+                </label>
+              </div>
+              <input class="review-input" type="text" data-testid="review-${s}" placeholder="선택형 1줄평 (왜 이 순위인지 간단히 메모)"
+                     value="${escapeHtml(d.reviews[s])}" oninput="updateReview('${s}', this.value)" />
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <section class="toolbar">
+          <div class="toolbar-group">
+            <span class="dci-badge">${escapeHtml(sess.dci_label)}</span>
+            <select id="modeSelect" onchange="changeMode(this.value)">
+              <option value="past4" ${state.selectedMode === "past4" ? "selected" : ""}>past4 (순수 기출 4문항)</option>
+              <option value="mixed31" ${state.selectedMode === "mixed31" ? "selected" : ""}>mixed31 (기출 3 + AI 1)</option>
+            </select>
+            <select id="dciSelect" onchange="changeDci(this.value)">${dciOpts}</select>
+          </div>
+          <div class="toolbar-group">
+            ${sess.images_locked ? "" : `<button class="btn" id="btnToggleAllImages" onclick="toggleAllImages()">🖼️ 원본 PNG 모두 토글</button>`}
+            <button class="btn tie-btn ${d.tieNext ? "tie-on" : ""}" id="btnTie" onclick="toggleTieNext()" ${d.rankOrder.length === 0 ? "disabled" : ""}>
+              = 다음 클릭 동점 처리 ${d.tieNext ? "(ON)" : ""}
+            </button>
+            <button class="btn" id="btnResetRanks" onclick="resetRanks()">순위 초기화</button>
+            <button class="btn" id="btnSkip" onclick="skipCurrentSession()">이 세션 건너뛰기 (S)</button>
+          </div>
+        </section>
+        <section class="grid-4">${cardsHtml}</section>
+        <section class="submit-bar">
+          <div class="shortcuts-hint">
+            단축키: <b>1~4</b> 랭크 · <b>A</b> 정답 토글 · <b>S</b> 건너뛰기(확인) · <b>X</b> 모달 닫기 · <b>Enter</b> 제출 · <b>Alt+←/→</b> 히스토리
+          </div>
+          <button class="btn btn-primary" id="btnSubmit" onclick="submitCurrentSession()" ${allRanked ? "" : "disabled"}>
+            ${allRanked ? "순위 확정 및 출처·원본 공개 (Enter)" : `4개 카드 순위를 모두 지정하세요 (${Object.keys(rankMap).length}/4)`}
+          </button>
+        </section>
+      `;
+      for (const s of SLOTS) {
+        if (savedScrolls[s] != null) {
+          const bodyEl = root.querySelector(`.card[data-slot="${s}"] .card-body`);
+          if (bodyEl) bodyEl.scrollTop = savedScrolls[s];
+        }
+      }
+    }
+
+    function toggleAnswer(slot) { state.draft.showAnswer[slot] = !state.draft.showAnswer[slot]; renderPlayView(); }
+    function toggleCardImage(slot) { state.draft.showImage[slot] = !state.draft.showImage[slot]; renderPlayView(); }
+    function toggleAllImages() {
+      const anyHidden = SLOTS.some(s => !state.draft.showImage[s]);
+      SLOTS.forEach(s => { state.draft.showImage[s] = anyHidden; });
+      renderPlayView();
+    }
+    function toggleFlag(slot, val) { state.draft.flags[slot] = state.draft.flags[slot] === val ? null : val; renderPlayView(); }
+    function toggleReport(slot, checked) { state.draft.reported[slot] = checked; }
+    function updateReview(slot, text) { state.draft.reviews[slot] = text; }
+    function toggleTieNext() {
+      if (!state.draft || state.draft.rankOrder.length === 0) return;
+      state.draft.tieNext = !state.draft.tieNext;
+      renderPlayView();
+    }
+    function resetRanks() { state.draft.rankOrder = []; state.draft.tieNext = false; renderPlayView(); }
+    function changeMode(val) { state.selectedMode = val; state.activeSession = null; fetchNextSession(true); }
+    function changeDci(val) { state.selectedDci = val; state.activeSession = null; fetchNextSession(true); }
+
+    async function submitCurrentSession() {
+      const sess = state.activeSession;
+      const d = state.draft;
+      if (!sess || !d) return;
+      const rankMap = getRankMap(d);
+      if (!SLOTS.every(s => rankMap[s] != null)) return;
+
+      const allEmpty = SLOTS.every(s => !d.reviews[s].trim());
+      if (allEmpty && sess.settings_summary && sess.settings_summary.empty_review_warning) {
+        if (!window.confirm("1줄평이 모두 비어 있습니다. 그대로 제출하고 출처를 공개할까요?")) return;
+      }
+
+      const resp = await fetch("/api/session/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: sess.session_id,
+          rankings: rankMap,
+          flags: d.flags,
+          reviews: d.reviews,
+          reported_slots: SLOTS.filter(s => d.reported[s]),
+        }),
+      });
+      const reveal = await resp.json();
+      if (!resp.ok) { alert(reveal.error || "제출 실패"); return; }
+      state.revealCache[reveal.session_id] = reveal;
+      state.activeSession = null;
+      state.draft = null;
+      updateHudAndNotifications(reveal.hud, reveal.notifications);
+      window.location.hash = `#/reveal/${reveal.session_id}`;
+    }
+
+    async function skipCurrentSession(requireConfirm = false) {
+      const sess = state.activeSession;
+      const d = state.draft;
+      if (!sess) return;
+      if (requireConfirm && !window.confirm("이 세션을 건너뛸까요? (통계에서 제외되며, 체크한 신고는 저장됩니다.)")) {
+        return;
+      }
+      const reportedSlots = d ? SLOTS.filter(s => d.reported[s]) : [];
+      state.activeSession = null;
+      state.draft = null;
+      document.getElementById("appRoot").innerHTML = `<div class="placeholder-box">세션을 건너뛰고 새 세트를 불러오는 중...</div>`;
+      await fetch("/api/session/skip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: sess.session_id,
+          reason: "user_skip",
+          reported_slots: reportedSlots,
+        }),
+      });
+      showToast(reportedSlots.length ? `세션을 건너뛰었습니다 (신고 ${reportedSlots.length}건 저장).` : "세션을 건너뛰었습니다 (통계 제외).");
+      fetchNextSession(true);
+    }
+
+    function renderAiDiagnosticsHtml(diag, blindSolve) {
+      const bs = blindSolve || (diag && diag.blind_solve) || null;
+      const parts = [];
+      if (bs && typeof bs === "object") {
+        const passLabel = bs.passed === false ? "실패" : (bs.passed === true ? "통과" : "-");
+        const ansMatch = bs.answer_match === true ? "일치" : (bs.answer_match === false ? "불일치" : "-");
+        const ambFree = bs.ambiguity_free === true ? "모호성 0" : (bs.ambiguity_free === false ? "모호성 있음" : "-");
+        const forbOk = bs.forbidden_ok === true ? "교과 이탈 없음" : (bs.forbidden_ok === false ? "이탈 감지" : "-");
+        parts.push(`
+          <div class="reveal-meta" data-testid="blind-solve-box">
+            <b>Blind-Solve 검증 결과:</b> ${escapeHtml(passLabel)}
+            · 예측 답안: ${escapeHtml(bs.predicted_answer ?? "-")} (${escapeHtml(ansMatch)})
+            · ${escapeHtml(ambFree)} · ${escapeHtml(forbOk)}
+            ${bs.notes ? `<div style="margin-top:4px">${escapeHtml(bs.notes)}</div>` : ""}
+          </div>
+        `);
+      }
+      if (diag) {
+        const a = diag.author_intent || {};
+        const b = diag.blind_solve_pred || {};
+        parts.push(`
+          <div class="reveal-meta">
+            <b>AI 3항목 진단 비교 (Author 의도 vs Blind-Solve 예측)</b>
+            <table class="data-table" style="margin-top:6px">
+              <thead><tr><th>항목</th><th>Author 의도</th><th>Blind-Solve 예측</th></tr></thead>
+              <tbody>
+                <tr><td>hops</td><td>${escapeHtml(a.hops ?? "-")}</td><td>${escapeHtml(b.hops ?? "-")}</td></tr>
+                <tr><td>reasoning_type</td><td>${escapeHtml(a.reasoning_type ?? "-")}</td><td>${escapeHtml(b.reasoning_type ?? "-")}</td></tr>
+                <tr><td>stimulus_type</td><td>${escapeHtml(a.stimulus_type ?? "-")}</td><td>${escapeHtml(b.stimulus_type ?? "-")}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `);
+      }
+      return parts.join("");
+    }
+
+    async function renderRevealView(sessionId, fromHistory = false) {
+      const root = document.getElementById("appRoot");
+      root.innerHTML = `<div class="placeholder-box">공개 결과를 불러오는 중...</div>`;
+      const endpoint = fromHistory ? `/api/history/${encodeURIComponent(sessionId)}` : `/api/reveal/${encodeURIComponent(sessionId)}`;
+      const resp = await fetch(endpoint);
+      const reveal = await resp.json();
+      if (!resp.ok) {
+        root.innerHTML = `<div class="placeholder-box">${escapeHtml(reveal.error || "조회할 수 없는 세션입니다.")}</div>`;
+        return;
+      }
+      state.revealCache[sessionId] = reveal;
+      updateHudAndNotifications(reveal.hud, reveal.notifications);
+
+      const cardsHtml = reveal.cards.map(c => {
+        const tierClass = `tier-${c.source_tier || "G1"}`;
+        const flagBadge = c.flag === "gem" ? "★ 명품" : (c.flag === "trash" ? "✕ 폐기급" : "");
+        const imgHtml = c.has_image && c.image_url
+          ? `<img class="reveal-img" src="${c.image_url}" alt="원본 PNG" onclick="openImageZoom('${c.image_url}')" />`
+          : `<div class="reveal-meta">${c.is_ai ? "AI 생성 문항 — 원본 이미지 없음" : "원본 이미지 없음"}</div>`;
+        const m = c.meta || {};
+        return `
+          <article class="card reveal-enter">
+            <div class="card-header">
+              <div class="slot-title">
+                <span>카드 ${c.slot}</span>
+                <span class="rank-chip assigned">${formatRankLabel(c.rank)}</span>
+                <span class="tier-badge ${tierClass}">${escapeHtml(c.source_tier)}</span>
+                ${flagBadge ? `<span class="hud-pill">${flagBadge}</span>` : ""}
+              </div>
+              <span style="font-size:12px;color:var(--muted)">${escapeHtml(c.item_id)}</span>
+            </div>
+            <div class="card-body">
+              ${renderCanonicalBody(c.canonical || {})}
+              ${imgHtml}
+              <div class="reveal-meta">
+                <div><b>출처:</b> ${escapeHtml(c.sub_source || c.source_tier)} · <b>정답:</b> ${escapeHtml(c.answer_key)}</div>
+                ${m.sp_primary ? `<div><b>메타:</b> Block A [${escapeHtml(m.dci_primary)}${(m.dci_secondary && m.dci_secondary.length) ? ` (+${escapeHtml(m.dci_secondary.join(", "))})` : ""}${m.primary_standard ? ` · ${escapeHtml(m.primary_standard)}` : ""}] · SP ${escapeHtml(m.sp_primary)} (${escapeHtml(m.sp_label_ko || "")}) · Block C [${m.hops}홉 · ${escapeHtml(m.pat_6way)}]${(m.b_tags && m.b_tags.length) ? ` · Block B [${escapeHtml(m.b_tags.join(", "))}]` : ""}</div>` : ""}
+                ${c.review_text ? `<div><b>내 1줄평 (불변):</b> ${escapeHtml(c.review_text)}</div>` : ""}
+              </div>
+              ${c.is_ai ? renderAiDiagnosticsHtml(c.ai_diagnostics, c.blind_solve) : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const notesHtml = (reveal.post_notes || []).map(n =>
+        `<div class="reveal-meta"><b>${escapeHtml(n.created_at)}</b> — ${escapeHtml(n.note)}</div>`
+      ).join("") || `<div style="font-size:12px;color:var(--muted)">아직 등록된 공개 후 메모가 없습니다.</div>`;
+
+      root.innerHTML = `
+        <section class="toolbar">
+          <div class="toolbar-group">
+            <span class="dci-badge">${fromHistory ? "방문기록 재열람" : "공개 결과"} · ${escapeHtml(reveal.dci_label)}</span>
+            <span class="hud-pill">${escapeHtml(reveal.mode)}</span>
+            <span class="hud-pill">${escapeHtml(reveal.session_id)}</span>
+            <span class="hud-pill">읽기 전용 (블라인드 기록 불변)</span>
+          </div>
+          <div class="toolbar-group">
+            ${fromHistory ? `<button class="btn" onclick="window.location.hash='#/history'">← 방문기록 목록</button>` : ""}
+            <button class="btn btn-primary" id="btnNextSession" onclick="window.location.hash='#/play'">
+              ${state.activeSession ? "진행 중인 블라인드 평가로 복귀 →" : "다음 블라인드 세션 시작 →"}
+            </button>
+          </div>
+        </section>
+        <section class="grid-4">${cardsHtml}</section>
+        <section class="panel" style="margin-top:16px">
+          <h3>📝 공개 후 메모 (별도 post_reveal_notes.jsonl에 분리 저장)</h3>
+          <div class="toolbar-group" style="margin-bottom:10px">
+            <input type="text" id="postNoteInput" style="flex:1;min-width:280px" placeholder="출처·원본 이미지 확인 후 추가로 느낀 점을 메모하세요..." />
+            <button class="btn btn-primary" id="btnSavePostNote" onclick="savePostNote('${escapeHtml(reveal.session_id)}', ${fromHistory})">메모 추가</button>
+          </div>
+          <div id="postNotesList">${notesHtml}</div>
+        </section>
+      `;
+    }
+
+    async function savePostNote(sessionId, fromHistory) {
+      const inp = document.getElementById("postNoteInput");
+      const note = (inp.value || "").trim();
+      if (!note) return;
+      const resp = await fetch("/api/session/post-note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, note }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) { alert(data.error || "메모 저장 실패"); return; }
+      inp.value = "";
+      showToast("공개 후 메모를 저장했습니다.");
+      renderRevealView(sessionId, fromHistory);
+    }
+
+    async function renderHistoryView() {
+      const root = document.getElementById("appRoot");
+      const f = state.historyFilters;
+      const qs = new URLSearchParams();
+      for (const [k, v] of Object.entries(f)) {
+        if (v) qs.set(k, v);
+      }
+      const resp = await fetch(`/api/history?${qs.toString()}`);
+      const data = await resp.json();
+      updateHudAndNotifications(data.hud, data.notifications);
+
+      const dciOpts = [
+        `<option value="">전체 DCI</option>`,
+        ...(data.dci_options || []).map(o => `<option value="${escapeHtml(o.dci_id)}" ${f.dci === o.dci_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`)
+      ].join("");
+
+      const rowsHtml = (data.sessions || []).map(s => `
+        <tr class="${s.status === "submitted" ? "clickable" : ""}" data-sid="${s.status === "submitted" ? escapeHtml(s.session_id) : ""}">
+          <td>${escapeHtml((s.submitted_at || "").replace("T", " ").slice(0, 19))}</td>
+          <td><span class="hud-pill">${escapeHtml(s.mode)}</span></td>
+          <td>${escapeHtml(s.dci_label)}</td>
+          <td>${escapeHtml(s.rank_summary)}</td>
+          <td>${s.gem_count ? `★${s.gem_count} ` : ""}${s.trash_count ? `✕${s.trash_count}` : ""}</td>
+          <td>${escapeHtml(s.review_preview || "-")}</td>
+          <td>${s.post_note_count || 0}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted)">조건에 맞는 방문기록이 없습니다.</td></tr>`;
+
+      root.innerHTML = `
+        <section class="toolbar">
+          <div class="toolbar-group">
+            <select id="hfMode" onchange="updateHistoryFilter('mode', this.value)">
+              <option value="" ${f.mode === "" ? "selected" : ""}>전체 모드</option>
+              <option value="past4" ${f.mode === "past4" ? "selected" : ""}>past4</option>
+              <option value="mixed31" ${f.mode === "mixed31" ? "selected" : ""}>mixed31</option>
+            </select>
+            <select id="hfDci" onchange="updateHistoryFilter('dci', this.value)">${dciOpts}</select>
+            <select id="hfFlag" onchange="updateHistoryFilter('flag', this.value)">
+              <option value="" ${f.flag === "" ? "selected" : ""}>전체 깃발</option>
+              <option value="gem" ${f.flag === "gem" ? "selected" : ""}>★ 명품 포함</option>
+              <option value="trash" ${f.flag === "trash" ? "selected" : ""}>✕ 폐기급 포함</option>
+            </select>
+            <select id="hfAi" onchange="updateHistoryFilter('has_ai', this.value)">
+              <option value="" ${f.has_ai === "" ? "selected" : ""}>AI/기출 전체</option>
+              <option value="1" ${f.has_ai === "1" ? "selected" : ""}>AI 포함만</option>
+              <option value="0" ${f.has_ai === "0" ? "selected" : ""}>기출만</option>
+            </select>
+            <select id="hfStatus" onchange="updateHistoryFilter('status', this.value)">
+              <option value="all" ${f.status === "all" ? "selected" : ""}>전체 상태</option>
+              <option value="submitted" ${f.status === "submitted" ? "selected" : ""}>제출 완료</option>
+              <option value="skipped" ${f.status === "skipped" ? "selected" : ""}>건너뜀</option>
+            </select>
+            <input type="text" id="hfQuery" placeholder="DCI·문항ID·1줄평 검색" value="${escapeHtml(f.q)}" onkeydown="if(event.key==='Enter') updateHistoryFilter('q', this.value)" />
+            <button class="btn" id="btnHistorySearch" onclick="updateHistoryFilter('q', document.getElementById('hfQuery').value)">검색</button>
+            <button class="btn" id="btnHistoryReset" onclick="resetHistoryFilters()">초기화</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h3>🕘 방문기록 (${(data.sessions || []).length}건 — 행 클릭 시 읽기 전용 공개 화면으로 이동)</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>시각</th><th>모드</th><th>단원 (DCI)</th><th>순위 요약</th><th>깃발</th><th>1줄평 미리보기</th><th>후속 메모</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function updateHistoryFilter(key, val) { state.historyFilters[key] = val; renderHistoryView(); }
+    function resetHistoryFilters() { state.historyFilters = { mode: "", dci: "", flag: "", has_ai: "", status: "all", q: "" }; renderHistoryView(); }
+
+    async function renderLeaderboardView() {
+      const root = document.getElementById("appRoot");
+      const resp = await fetch("/api/leaderboard");
+      const data = await resp.json();
+      updateHudAndNotifications(data.hud, data.notifications);
+
+      const aiRows = (data.ai_scorecard || []).map(r => `
+        <tr>
+          <td><b>${escapeHtml(r.prompt_version)}</b></td>
+          <td>${escapeHtml(r.model_id)}</td>
+          <td>${r.n_sessions}</td>
+          <td>${r.avg_rank.toFixed(2)}위</td>
+          <td>${(r.top2_rate * 100).toFixed(1)}%</td>
+          <td>${(r.vs_past_win_rate * 100).toFixed(1)}%</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">아직 mixed31 AI 평가 기록이 없습니다.</td></tr>`;
+
+      const pastRows = (data.past_rankings || []).map((r, idx) => `
+        <tr>
+          <td><b>${idx + 1}</b></td>
+          <td>${escapeHtml(r.item_id)}</td>
+          <td><span class="tier-badge tier-${escapeHtml(r.source_tier)}">${escapeHtml(r.source_tier)}</span></td>
+          <td>${escapeHtml(r.dci_primary)}</td>
+          <td><b>${r.bt_score.toFixed(1)}</b></td>
+          <td>${r.avg_rank.toFixed(2)}위</td>
+          <td>${r.exposures}</td>
+          <td>${r.gem_count ? `★${r.gem_count}` : "-"}</td>
+          <td>${r.trash_count ? `✕${r.trash_count}` : "-"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--muted)">아직 제출된 평가 세션이 없습니다.</td></tr>`;
+
+      root.innerHTML = `
+        <section class="panel">
+          <h3>🤖 버전별 AI 성적표 (건너뛴 세션 제외)</h3>
+          <table class="data-table">
+            <thead><tr><th>프롬프트 버전</th><th>모델 ID</th><th>세션 수</th><th>평균 등수</th><th>1~2등 진입률</th><th>기출 격파율</th></tr></thead>
+            <tbody>${aiRows}</tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h3>🏆 기출 Bradley-Terry 서열 (동점 0.5승 반영 · 총 ${(data.past_rankings || []).length}문항 평가됨)</h3>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>문항 ID</th><th>출처</th><th>DCI</th><th>BT 점수</th><th>평균 등수</th><th>노출</th><th>★ 명품</th><th>✕ 폐기급</th></tr></thead>
+            <tbody>${pastRows}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    async function renderPlaybookView() {
+      const root = document.getElementById("appRoot");
+      const [pbResp, flResp] = await Promise.all([fetch("/api/playbook"), fetch("/api/flagged")]);
+      const pb = await pbResp.json();
+      const fl = await flResp.json();
+      updateHudAndNotifications(pb.hud, pb.notifications);
+
+      const snapshots = pb.snapshots || [];
+      window.__pbSnapshots = snapshots;
+      const snapOpts = [
+        `<option value="__current__">현재 활성 taste_playbook.md (${escapeHtml(pb.hud?.playbook_version || "v0")})</option>`,
+        ...snapshots.map((s, idx) => `<option value="${idx}">${escapeHtml(s.version)}.md (스냅샷)</option>`),
+      ].join("");
+
+      const flaggedRows = (fl.items || []).map(it => {
+        const sessLinks = (it.sessions && it.sessions.length ? it.sessions : (it.session_ids || []).map(sid => ({ session_id: sid, status: "submitted" })))
+          .map(s => s.status === "submitted"
+            ? `<a href="#/history/${encodeURIComponent(s.session_id)}" style="color:var(--accent);margin-right:6px">${escapeHtml(s.session_id.slice(-6))}</a>`
+            : `<span class="hud-pill" style="margin-right:4px">${escapeHtml(s.session_id.slice(-6))} (건너뜀)</span>`
+          ).join("");
+        return `
+        <tr>
+          <td><b>${escapeHtml(it.item_id)}</b></td>
+          <td><span class="tier-badge tier-${escapeHtml(it.source_tier || "G1")}">${escapeHtml(it.source_tier || "-")}</span></td>
+          <td>${escapeHtml(it.dci_primary || "-")}</td>
+          <td>${it.report_count}회</td>
+          <td>${escapeHtml((it.last_reported_at || "").replace("T", " ").slice(0, 19))}</td>
+          <td>${sessLinks}</td>
+        </tr>
+      `;
+      }).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">신고된 문항이 없습니다.</td></tr>`;
+
+      root.innerHTML = `
+        <section class="panel">
+          <h3>💬 채팅 에이전트 수동 요청 (임계치와 무관하게 언제든 복사 가능)</h3>
+          <div class="toolbar-group">
+            <button class="btn btn-primary" id="btnCopyAiPrompt" onclick="copyQuickPrompt('ai_batch')">🤖 AI 소배치 생성 요청 문구 복사</button>
+            <button class="btn" id="btnCopyPlaybookPrompt" onclick="copyQuickPrompt('playbook_update')">📝 취향 지침 단일 Diff 업데이트 요청 복사</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="action-row" style="margin-bottom:10px">
+            <h3 style="margin:0">📖 취향 지침 (taste_playbook.md · ${escapeHtml(pb.hud?.playbook_version || "v0")})</h3>
+            <select id="pbVersionSelect" onchange="switchPlaybookSnapshot(this.value)">${snapOpts}</select>
+          </div>
+          <pre class="playbook-pre" id="pbContentBox">${escapeHtml(pb.current_md || "(아직 승인된 취향 지침이 없습니다. 1줄평이 쌓이면 위 버튼으로 단일 Diff 정제를 요청하세요.)")}</pre>
+        </section>
+        <section class="panel">
+          <h3>🚩 텍스트/그림 설명 부족 신고 목록 (${fl.total_reports || 0}건 누적 · ${(fl.items || []).length}문항)</h3>
+          <table class="data-table">
+            <thead><tr><th>문항 ID</th><th>출처</th><th>DCI</th><th>신고 횟수</th><th>최근 신고 시각</th><th>세션 재열람</th></tr></thead>
+            <tbody>${flaggedRows}</tbody>
+          </table>
+        </section>
+      `;
+      window.__pbCurrentMd = pb.current_md || "(아직 승인된 취향 지침이 없습니다.)";
+    }
+
+    function switchPlaybookSnapshot(val) {
+      const box = document.getElementById("pbContentBox");
+      if (!box) return;
+      if (val === "__current__") {
+        box.textContent = window.__pbCurrentMd || "";
+      } else {
+        const snap = (window.__pbSnapshots || [])[Number(val)];
+        box.textContent = snap ? snap.content : "";
+      }
+    }
+
+    async function renderSettingsView() {
+      const root = document.getElementById("appRoot");
+      const resp = await fetch("/api/settings");
+      const data = await resp.json();
+      updateHudAndNotifications(data.hud, data.notifications);
+      const s = data.settings;
+
+      root.innerHTML = `
+        <section class="panel">
+          <h3>⚙️ Rank4 Studio 설정 (data/settings.json 즉시 반영)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="setAiLow">AI 대기열 보충 알림 기준 (ai_queue_low_threshold)</label>
+              <input type="number" id="setAiLow" min="0" value="${s.ai_queue_low_threshold}" />
+            </div>
+            <div class="field">
+              <label for="setRevNudge">미반영 1줄평 플레이북 알림 기준 (review_nudge_threshold)</label>
+              <input type="number" id="setRevNudge" min="0" value="${s.review_nudge_threshold}" />
+            </div>
+            <div class="field">
+              <label for="setBatch">소배치 생성 개수 (ai_batch_size)</label>
+              <input type="number" id="setBatch" min="1" value="${s.ai_batch_size}" />
+            </div>
+            <div class="field">
+              <label for="setWarmup">초기 순수 기출 워밍업 목표 세션 (warmup_sessions_target, 0=해제)</label>
+              <input type="number" id="setWarmup" min="0" value="${s.warmup_sessions_target ?? 20}" />
+            </div>
+            <div class="field">
+              <label for="setReeval">Active Sampling 재등장 비율 (reeval_ratio, 0~1)</label>
+              <input type="number" id="setReeval" min="0" max="1" step="0.05" value="${s.reeval_ratio}" />
+            </div>
+            <div class="field">
+              <label for="setAvoid">직전 N세션 연속 노출 회피 (avoid_prev_sessions)</label>
+              <input type="number" id="setAvoid" min="0" value="${s.avoid_prev_sessions}" />
+            </div>
+            <div class="field">
+              <label for="setDefMode">기본 시작 모드 (default_mode)</label>
+              <select id="setDefMode">
+                <option value="past4" ${s.default_mode === "past4" ? "selected" : ""}>past4</option>
+                <option value="mixed31" ${s.default_mode === "mixed31" ? "selected" : ""}>mixed31</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>
+                <input type="checkbox" id="setEmptyWarn" ${s.empty_review_warning ? "checked" : ""} />
+                1줄평 미입력 시 제출 전 확인 경고 표시 (empty_review_warning)
+              </label>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="setImgDirs">원본 이미지 Fallback 폴더 (한 줄에 하나씩, processed_image_dirs)</label>
+              <textarea id="setImgDirs" rows="3">${escapeHtml((s.processed_image_dirs || []).join("\n"))}</textarea>
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <button class="btn btn-primary" id="btnSaveSettings" onclick="saveSettingsForm()">설정 저장</button>
+          </div>
+        </section>
+      `;
+    }
+
+    async function saveSettingsForm() {
+      const payload = {
+        ai_queue_low_threshold: Number(document.getElementById("setAiLow").value),
+        review_nudge_threshold: Number(document.getElementById("setRevNudge").value),
+        ai_batch_size: Number(document.getElementById("setBatch").value),
+        warmup_sessions_target: Number(document.getElementById("setWarmup").value),
+        reeval_ratio: Number(document.getElementById("setReeval").value),
+        avoid_prev_sessions: Number(document.getElementById("setAvoid").value),
+        default_mode: document.getElementById("setDefMode").value,
+        empty_review_warning: document.getElementById("setEmptyWarn").checked,
+        processed_image_dirs: document.getElementById("setImgDirs").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
+      };
+      const resp = await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+      if (!resp.ok) { alert(data.error || "설정 저장 실패"); return; }
+      if (state.activeSession && state.activeSession.settings_summary) {
+        state.activeSession.settings_summary.empty_review_warning = Boolean(data.settings.empty_review_warning);
+        state.activeSession.settings_summary.default_mode = String(data.settings.default_mode || "past4");
+      }
+      updateHudAndNotifications(data.hud, data.notifications);
+      showToast("설정이 settings.json에 저장되었습니다.");
+    }
+
+    function openInspect(slot, compareSlot = "") {
+      const sess = state.activeSession;
+      if (!sess) return;
+      const cardA = sess.cards.find(c => c.slot === slot);
+      const cardB = compareSlot ? sess.cards.find(c => c.slot === compareSlot) : null;
+      const otherOptions = SLOTS.filter(s => s !== slot)
+        .map(s => `<option value="${s}" ${compareSlot === s ? "selected" : ""}>카드 ${s}와 나란히 비교</option>`)
+        .join("");
+
+      const renderInspectCard = (card) => {
+        const imgHtml = (!sess.images_locked && card.image_url)
+          ? `<img class="reveal-img" style="margin-top:0;margin-bottom:10px" src="${card.image_url}" alt="원본 PNG" onclick="openImageZoom('${card.image_url}')" />`
+          : "";
+        return `<div class="card"><div class="card-header"><b>카드 ${card.slot}</b></div><div>${imgHtml}${renderCanonicalBody(card.canonical)}</div></div>`;
+      };
+      const modal = document.getElementById("inspectModal");
+      const content = document.getElementById("inspectContent");
+      content.innerHTML = `
+        <div class="action-row" style="margin-bottom:10px">
+          <b>🔍 카드 확대 인스펙트 (${slot}${compareSlot ? " vs " + compareSlot : ""})</b>
+          <div class="toolbar-group">
+            <select id="compareSelect" onchange="openInspect('${slot}', this.value)">
+              <option value="">단독 확대 보기</option>
+              ${otherOptions}
+            </select>
+            <button class="btn" id="btnCloseModal" onclick="closeModal()">닫기 (X)</button>
+          </div>
+        </div>
+        ${cardB
+          ? `<div class="compare-grid">${renderInspectCard(cardA)}${renderInspectCard(cardB)}</div>`
+          : renderInspectCard(cardA)
+        }
+      `;
+      modal.classList.add("open");
+    }
+
+    function openImageZoom(url) {
+      const modal = document.getElementById("inspectModal");
+      const content = document.getElementById("inspectContent");
+      content.innerHTML = `
+        <div class="action-row" style="margin-bottom:10px">
+          <b>원본 PNG 확대</b>
+          <button class="btn" id="btnCloseModal" onclick="closeModal()">닫기 (X)</button>
+        </div>
+        <img src="${url}" style="width:100%;background:#fff;border-radius:8px;" />
+      `;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("inspectModal").classList.remove("open");
+      document.getElementById("inspectContent").innerHTML = "";
+    }
+
+    function renderRoute() {
+      const hash = window.location.hash || "#/play";
+      document.querySelectorAll(".btn-tab").forEach(btn => {
+        const target = btn.getAttribute("data-route");
+        const isActive =
+          hash === target ||
+          (target === "#/play" && hash.startsWith("#/reveal/")) ||
+          (target === "#/history" && hash.startsWith("#/history/"));
+        btn.classList.toggle("active", isActive);
+      });
+
+      if (hash.startsWith("#/reveal/")) {
+        renderRevealView(decodeURIComponent(hash.slice("#/reveal/".length)), false);
+      } else if (hash.startsWith("#/history/")) {
+        renderRevealView(decodeURIComponent(hash.slice("#/history/".length)), true);
+      } else if (hash === "#/history") {
+        renderHistoryView();
+      } else if (hash === "#/leaderboard") {
+        renderLeaderboardView();
+      } else if (hash === "#/playbook") {
+        renderPlaybookView();
+      } else if (hash === "#/settings") {
+        renderSettingsView();
+      } else {
+        renderPlayView();
+      }
+    }
+
+    document.getElementById("btnBack").addEventListener("click", () => window.history.back());
+    document.getElementById("btnForward").addEventListener("click", () => window.history.forward());
+    document.querySelectorAll(".btn-tab").forEach(btn => {
+      btn.addEventListener("click", () => { window.location.hash = btn.getAttribute("data-route"); });
+    });
+    document.getElementById("inspectModal").addEventListener("click", (e) => {
+      if (e.target.id === "inspectModal") closeModal();
+    });
+
+    document.getElementById("appRoot").addEventListener("click", (e) => {
+      const row = e.target.closest("tr.clickable[data-sid]");
+      if (row && row.dataset.sid) {
+        window.location.hash = `#/history/${encodeURIComponent(row.dataset.sid)}`;
+      }
+    });
+
+    window.addEventListener("hashchange", renderRoute);
+    window.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); window.history.back(); return; }
+      if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); window.history.forward(); return; }
+      const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+      if (e.key === "Escape" || (e.key.toLowerCase() === "x" && !inInput)) {
+        if (document.getElementById("inspectModal").classList.contains("open")) { closeModal(); return; }
+      }
+      if (inInput) return;
+      const hash = window.location.hash || "#/play";
+      if (hash !== "#/play" || !state.activeSession) return;
+      if (["1", "2", "3", "4"].includes(e.key)) toggleSlotRank(SLOTS[Number(e.key) - 1]);
+      else if (e.key.toLowerCase() === "a") {
+        const anyHidden = SLOTS.some(s => !state.draft.showAnswer[s]);
+        SLOTS.forEach(s => { state.draft.showAnswer[s] = anyHidden; });
+        renderPlayView();
+      } else if (e.key.toLowerCase() === "s") skipCurrentSession(true);
+      else if (e.key === "Enter") submitCurrentSession();
+    });
+
+    if (!window.location.hash) window.location.hash = "#/play";
+    else renderRoute();
+  </script>
+</body>
+</html>

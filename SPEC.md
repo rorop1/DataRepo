@@ -1,5 +1,6 @@
 # SPEC: 기출 벡터 기반 2축 매트릭스 폐루프 HITL 문항 생성 파이프라인 (V3 — Vector-Native)
 
+> **문서 상태:** 역사적 기준선 (V3 2축 매트릭스 `Block A × SP` 설계 기록). 현재 활성 애플리케이션 명세는 [`rank4_studio/SPEC.md`](file:///C:/Data/rank4_studio/SPEC.md)를 참조하며, 구세대 V3.1/V3.2/V4 파이프라인 코드는 `Archive/old_v32/` 및 `Archive/old_v4_heavy/`에 격리 보관되어 있습니다.
 > **기준선 버전:** V3 (2026-12-12 개정) — 확정된 `Block A(K=22)` · `SP(K=11)` · `v3_839d` 연속 벡터 공간 및 `vector_toolkit/`을 전 단계에 능동 결합한 폐루프(Closed-Loop) 설계.
 
 ---

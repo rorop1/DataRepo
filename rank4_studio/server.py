@@ -1,0 +1,1056 @@
+"""Lightweight local HTTP server for Rank4 Studio (zero LLM calls, strict blind gate)."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+from pathlib import Path
+import random
+import re
+import sys
+import threading
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+import uuid
+
+STUDIO_ROOT = Path(__file__).resolve().parent
+if str(STUDIO_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDIO_ROOT))
+
+import core_store  # noqa: E402
+import ranking  # noqa: E402
+import sampler  # noqa: E402
+
+SLOTS: tuple[str, ...] = ("A", "B", "C", "D")
+
+
+def normalize_ranks_with_ties(raw_rankings: Any) -> dict[str, float]:
+    """Convert raw slot ranks (e.g. {'A':1,'B':2,'C':2,'D':4}) into average ranks (1.0, 2.5, 2.5, 4.0)."""
+    if not isinstance(raw_rankings, dict) or set(raw_rankings.keys()) != set(SLOTS):
+        raise ValueError("rankings must specify all four slots A, B, C, D")
+    parsed: list[tuple[str, float]] = []
+    for slot in SLOTS:
+        raw_val = raw_rankings[slot]
+        if isinstance(raw_val, bool) or raw_val is None:
+            raise ValueError(f"rank for slot {slot} must be a number between 1 and 4")
+        try:
+            val = float(raw_val)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"rank for slot {slot} must be a number between 1 and 4") from exc
+        if not math.isfinite(val) or not (1.0 <= val <= 4.0):
+            raise ValueError(f"rank for slot {slot} must be finite and between 1 and 4")
+        parsed.append((slot, val))
+
+    parsed.sort(key=lambda pair: pair[1])
+    out: dict[str, float] = {}
+    idx = 0
+    while idx < len(parsed):
+        end = idx + 1
+        while end < len(parsed) and abs(parsed[end][1] - parsed[idx][1]) < 1e-9:
+            end += 1
+        avg_rank = sum(range(idx + 1, end + 1)) / (end - idx)
+        for k in range(idx, end):
+            out[parsed[k][0]] = float(avg_rank)
+        idx = end
+    return out
+
+
+def _version_sort_key(path: Path) -> tuple[int, str]:
+    m = re.match(r"^v(\d+)$", path.stem, re.IGNORECASE)
+    return (int(m.group(1)) if m else -1, path.name)
+
+
+class StudioApp:
+    """Single-user stateful local application backing the Rank4 Studio HTTP API."""
+
+    def __init__(
+        self,
+        *,
+        store: core_store.CoreStore | None = None,
+        data_dir: Path = core_store.DEFAULT_DATA_DIR,
+        web_dir: Path | None = None,
+        rng: random.Random | None = None,
+    ) -> None:
+        self.data_dir = Path(data_dir)
+        core_store.ensure_data_files(self.data_dir)
+        settings = core_store.load_settings(self.data_dir)
+        self.store = store or core_store.CoreStore.load(
+            processed_image_dirs=settings.get("processed_image_dirs")
+        )
+        self.web_dir = web_dir or (STUDIO_ROOT / "web")
+        self.rng = rng or random.Random()
+        self._lock = threading.Lock()
+
+        # Single-user local studio: hold at most ONE unsubmitted active session at a time.
+        self.active_session: dict[str, Any] | None = None
+        self.sessions_by_id: dict[str, dict[str, Any]] = {}
+        self.session_order: list[str] = []
+        self._load_existing_sessions()
+
+    def _load_existing_sessions(self) -> None:
+        records = core_store.read_jsonl(self.data_dir / "sessions.jsonl")
+        for rec in records:
+            sid = rec.get("session_id")
+            if sid:
+                self.sessions_by_id[sid] = rec
+                self.session_order.append(sid)
+
+    def _load_ai_queue(self) -> list[dict[str, Any]]:
+        q_path = self.data_dir / "ai_queue.json"
+        if not q_path.exists():
+            return []
+        raw = json.loads(q_path.read_text(encoding="utf-8"))
+        if isinstance(raw, list):
+            return raw
+        if isinstance(raw, dict) and isinstance(raw.get("items"), list):
+            return raw["items"]
+        return []
+
+    def _save_ai_queue(self, queue_items: list[dict[str, Any]]) -> None:
+        core_store.save_json_atomic(self.data_dir / "ai_queue.json", queue_items)
+
+    def _consume_queue_entry(self, queue_id: str | None) -> None:
+        if not queue_id:
+            return
+        queue = self._load_ai_queue()
+        updated = [entry for entry in queue if entry.get("queue_id") != queue_id]
+        if len(updated) != len(queue):
+            self._save_ai_queue(updated)
+
+    def _rotate_queue_entry_to_back(self, queue_id: str | None) -> None:
+        if not queue_id:
+            return
+        queue = self._load_ai_queue()
+        target = [entry for entry in queue if entry.get("queue_id") == queue_id]
+        if not target or len(queue) <= 1:
+            return
+        rest = [entry for entry in queue if entry.get("queue_id") != queue_id]
+        self._save_ai_queue(rest + target)
+
+    def _get_post_notes(self, session_id: str) -> list[dict[str, Any]]:
+        all_notes = core_store.read_jsonl(self.data_dir / "post_reveal_notes.jsonl")
+        return [n for n in all_notes if n.get("session_id") == session_id]
+
+    def _compute_exposure_and_recent(self, avoid_prev_sessions: int) -> tuple[Counter[str], set[str]]:
+        exposure: Counter[str] = Counter()
+        recent_ids: set[str] = set()
+        submitted_records = [
+            self.sessions_by_id[sid]
+            for sid in self.session_order
+            if self.sessions_by_id[sid].get("status") == "submitted"
+        ]
+        for rec in submitted_records:
+            for card in rec.get("cards", []):
+                iid = card.get("item_id")
+                if iid and not card.get("is_ai"):
+                    exposure[iid] += 1
+        if avoid_prev_sessions > 0:
+            for rec in submitted_records[-avoid_prev_sessions:]:
+                for card in rec.get("cards", []):
+                    iid = card.get("item_id")
+                    if iid:
+                        recent_ids.add(iid)
+        return exposure, recent_ids
+
+    def _build_hud_and_notifications(
+        self, settings: dict[str, Any], *, dci_hint: str | None = None, force_ai_nudge: bool = False
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        exposure, _ = self._compute_exposure_and_recent(0)
+        completed_sessions = sum(
+            1 for s in self.sessions_by_id.values() if s.get("status") == "submitted"
+        )
+        reviews = core_store.read_jsonl(self.data_dir / "raw_reviews.jsonl")
+        pb_meta = core_store.load_playbook_meta(self.data_dir)
+        pb_version = int(pb_meta.get("version", 0))
+        last_cnt = int(pb_meta.get("last_applied_review_count", 0))
+        unapplied_reviews = max(0, len(reviews) - last_cnt)
+        review_threshold = int(settings.get("review_nudge_threshold", 12))
+
+        ai_queue = self._load_ai_queue()
+        ai_remaining = len(ai_queue)
+        ai_low_threshold = int(settings.get("ai_queue_low_threshold", 1))
+        ai_batch_size = int(settings.get("ai_batch_size", 4))
+        warmup_target = int(settings.get("warmup_sessions_target", 20))
+        warmup_done = completed_sessions >= warmup_target
+
+        has_mixed31_history = any(
+            s.get("mode") == "mixed31" for s in self.sessions_by_id.values()
+        ) or (self.active_session is not None and self.active_session.get("mode") == "mixed31")
+
+        dci_arg = dci_hint if dci_hint else "AUTO"
+        ai_batch_prompt = (
+            f"C:\\Data\\rank4_studio\\agent_bridge.py prepare-batch --count {ai_batch_size} --dci {dci_arg} "
+            f"실행 후, 번들의 standardrefined + 타 단원 도너 2문항 + taste_playbook.md만 참고해 "
+            f"AI 문항 {ai_batch_size}개를 생성하고 1-Shot Blind-Solve 검증까지 통과시켜 "
+            f"agent_bridge.py enqueue로 ai_queue.json에 적재해 줘."
+        )
+        playbook_update_prompt = (
+            "C:\\Data\\rank4_studio\\agent_bridge.py dump-reviews --since-last-version "
+            "실행해서 신규 1줄평과 공개 후 메모, 현재 taste_playbook.md를 확인한 뒤, "
+            "지시문화·중복 압축·망각·Pink Elephant 정리를 반영한 단일 Diff만 제안해 줘. "
+            "승인 전에는 파일에 반영하지 마 (승인 시 dump의 end_review_count 기준으로 apply-playbook 실행)."
+        )
+
+        hud = {
+            "completed_sessions": completed_sessions,
+            "covered_items": len(exposure),
+            "total_items": len(self.store.items),
+            "unapplied_reviews": unapplied_reviews,
+            "review_nudge_threshold": review_threshold,
+            "ai_queue_remaining": ai_remaining,
+            "playbook_version": f"v{pb_version}" if pb_version > 0 else "v0 (초기)",
+            "warmup_target": warmup_target,
+            "warmup_done": warmup_done,
+            "quick_prompts": {
+                "ai_batch": ai_batch_prompt,
+                "playbook_update": playbook_update_prompt,
+            },
+        }
+
+        notifications: list[dict[str, Any]] = []
+        suppress_ai_nudge = (
+            warmup_target > 0
+            and not warmup_done
+            and not has_mixed31_history
+            and not force_ai_nudge
+        )
+        if (ai_remaining <= ai_low_threshold or force_ai_nudge) and not suppress_ai_nudge:
+            notifications.append(
+                {
+                    "type": "ai_queue_low",
+                    "severity": "info",
+                    "message": f"AI 대기열 잔여 {ai_remaining}세트 (기준 ≤ {ai_low_threshold}). 소배치 {ai_batch_size}문항 보충이 필요합니다.",
+                    "copy_prompt": ai_batch_prompt,
+                }
+            )
+        if unapplied_reviews >= review_threshold and review_threshold > 0:
+            notifications.append(
+                {
+                    "type": "review_nudge",
+                    "severity": "warn",
+                    "message": f"마지막 플레이북 승인 이후 신규 1줄평 {unapplied_reviews}건 누적 (기준 ≥ {review_threshold}). taste_playbook.md 단일 Diff 정제를 권장합니다.",
+                    "copy_prompt": playbook_update_prompt,
+                }
+            )
+        return hud, notifications
+
+    def get_empty_queue_error_payload(self, message: str, dci_filter: str | None = None) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            hud, notifications = self._build_hud_and_notifications(
+                settings, dci_hint=dci_filter, force_ai_nudge=True
+            )
+            return {"error": message, "hud": hud, "notifications": notifications}
+
+    def create_next_session(self, *, mode: str | None = None, dci_filter: str | None = None) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            effective_mode = mode or settings.get("default_mode", "past4")
+            if effective_mode not in ("past4", "mixed31"):
+                raise ValueError(f"Unsupported mode: {effective_mode}")
+
+            session_id = f"sess_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+            internal_cards: list[dict[str, Any]] = []
+            blind_cards: list[dict[str, Any]] = []
+            selected_queue_id: str | None = None
+
+            if effective_mode == "mixed31":
+                queue = self._load_ai_queue()
+                matching_indices = [
+                    idx
+                    for idx, entry in enumerate(queue)
+                    if not dci_filter or entry.get("dci_id") == dci_filter
+                ]
+                if not matching_indices:
+                    raise LookupError(
+                        "AI 대기열(ai_queue.json)에 조건에 맞는 세트가 없습니다. past4 모드를 사용하거나 소배치를 생성하세요."
+                    )
+
+                # Do NOT pop from ai_queue.json yet; consume only on submit (or AI-flagged skip)
+                q_entry = queue[matching_indices[0]]
+                selected_queue_id = str(q_entry.get("queue_id") or "")
+
+                target_dci = q_entry["dci_id"]
+                dci_label = self.store.dci_meta.get(target_dci, {}).get("label", target_dci)
+                past_ids = [pid for pid in list(q_entry.get("past_item_ids") or []) if pid in self.store.items]
+                if len(past_ids) < 3:
+                    raise LookupError("AI 대기열 세트의 기출 3문항 ID가 손상되었습니다.")
+
+                ai_item = q_entry["ai_item"]
+                ai_diag = q_entry.get("ai_diagnostics")
+                blind_solve = q_entry.get("blind_solve")
+                if blind_solve is None and isinstance(ai_diag, dict):
+                    blind_solve = ai_diag.get("blind_solve")
+
+                # Always enforce strict 5-key allowlist & normalized answer key on AI card
+                raw_canon = ai_item.get("canonical") if isinstance(ai_item.get("canonical"), dict) else core_store.to_blind_dict(ai_item)
+                ai_canonical = core_store.sanitize_blind_canonical(raw_canon)
+                ai_answer = core_store.normalize_answer_key(ai_item.get("answer_key") or ai_item.get("answer") or "")
+                fallback_pv = core_store.active_prompt_version(self.data_dir)
+                prompt_ver = str(q_entry.get("prompt_version") or fallback_pv)
+
+                raw_entries: list[dict[str, Any]] = [
+                    {
+                        "item_id": str(ai_item.get("item_id") or selected_queue_id or f"ai_{uuid.uuid4().hex[:8]}"),
+                        "is_ai": True,
+                        "source_tier": "AI",
+                        "sub_source": f"AI ({prompt_ver} · {q_entry.get('model_id', 'unknown')})",
+                        "prompt_version": prompt_ver,
+                        "model_id": str(q_entry.get("model_id") or "unknown"),
+                        "answer_key": ai_answer,
+                        "canonical": ai_canonical,
+                        "ai_diagnostics": ai_diag,
+                        "blind_solve": blind_solve,
+                    }
+                ]
+                for pid in past_ids[:3]:
+                    p_item = self.store.items[pid]
+                    raw_entries.append(
+                        {
+                            "item_id": p_item.item_id,
+                            "is_ai": False,
+                            "source_tier": p_item.source_tier,
+                            "sub_source": p_item.sub_source,
+                            "answer_key": p_item.answer_key,
+                            "canonical": p_item.canonical,
+                            "ai_diagnostics": None,
+                        }
+                    )
+                self.rng.shuffle(raw_entries)
+                for slot, entry in zip(SLOTS, raw_entries):
+                    internal_cards.append({"slot": slot, **entry})
+                    blind_cards.append(
+                        {
+                            "slot": slot,
+                            "canonical": core_store.sanitize_blind_canonical(entry["canonical"]),
+                            "answer_key": entry["answer_key"],
+                        }
+                    )
+            else:
+                avoid_n = int(settings.get("avoid_prev_sessions", 1))
+                reeval_ratio = float(settings.get("reeval_ratio", 0.15))
+                exposure, recent_ids = self._compute_exposure_and_recent(avoid_n)
+                bt_scores = ranking.compute_bradley_terry(self.sessions_by_id.values(), include_ai=False)
+
+                sampled = sampler.sample_past_set(
+                    self.store,
+                    count=4,
+                    dci_filter=dci_filter or None,
+                    exposure_counts=exposure,
+                    bt_scores=bt_scores,
+                    recent_item_ids=recent_ids,
+                    reeval_ratio=reeval_ratio,
+                    rng=self.rng,
+                )
+                target_dci = sampled.dci_id
+                dci_label = sampled.dci_label
+
+                for slot, item_id in zip(SLOTS, sampled.item_ids):
+                    item = self.store.items[item_id]
+                    internal_cards.append(
+                        {
+                            "slot": slot,
+                            "item_id": item.item_id,
+                            "is_ai": False,
+                            "source_tier": item.source_tier,
+                            "sub_source": item.sub_source,
+                            "answer_key": item.answer_key,
+                            "canonical": item.canonical,
+                            "ai_diagnostics": None,
+                        }
+                    )
+                    blind_cards.append(
+                        {
+                            "slot": slot,
+                            "canonical": core_store.sanitize_blind_canonical(item.canonical),
+                            "answer_key": item.answer_key,
+                            "image_url": f"/api/image/{session_id}/{slot}",
+                        }
+                    )
+
+            # Replace any previous abandoned active session cleanly (single-user local model)
+            self.active_session = {
+                "session_id": session_id,
+                "mode": effective_mode,
+                "queue_id": selected_queue_id,
+                "dci_id": target_dci,
+                "dci_label": dci_label,
+                "created_at": core_store.now_iso(),
+                "cards": internal_cards,
+            }
+
+            dci_options = [
+                {"dci_id": did, "label": meta.get("label", did)}
+                for did, meta in sorted(self.store.dci_meta.items())
+            ]
+            hud, notifications = self._build_hud_and_notifications(settings, dci_hint=dci_filter)
+
+            return {
+                "session_id": session_id,
+                "mode": effective_mode,
+                "images_locked": effective_mode == "mixed31",
+                "dci_label": dci_label,
+                "cards": blind_cards,
+                "hud": hud,
+                "notifications": notifications,
+                "settings_summary": {
+                    "empty_review_warning": bool(settings.get("empty_review_warning", True)),
+                    "default_mode": str(settings.get("default_mode", "past4")),
+                },
+                "dci_options": dci_options,
+            }
+
+    def _build_reveal_payload(self, session_record: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+        sid = session_record["session_id"]
+        image_dirs = settings.get("processed_image_dirs")
+        reveal_cards: list[dict[str, Any]] = []
+        for card in session_record.get("cards", []):
+            slot = card["slot"]
+            item_id = card["item_id"]
+            is_ai = bool(card.get("is_ai", False))
+            item = None if is_ai else self.store.items.get(item_id)
+            img_path = None if is_ai else self.store.resolve_item_image(item_id, image_dirs)
+            has_image = bool(img_path and img_path.exists())
+
+            meta: dict[str, Any] = {}
+            canonical = card.get("canonical")
+            if item is not None:
+                canonical = canonical or item.canonical
+                meta = {
+                    "dci_primary": item.dci_primary,
+                    "dci_secondary": list(item.dci_secondary),
+                    "sp_primary": item.sp_primary,
+                    "sp_label_ko": item.sp_label_ko,
+                    "primary_standard": item.primary_standard,
+                    "standard_ids": list(item.standard_ids),
+                    "hops": item.hops,
+                    "pat_6way": item.pat_6way,
+                    "b_tags": list(item.b_tags),
+                }
+
+            reveal_cards.append(
+                {
+                    "slot": slot,
+                    "item_id": item_id,
+                    "source_tier": card.get("source_tier", "AI" if is_ai else "G1"),
+                    "sub_source": card.get("sub_source", ""),
+                    "is_ai": is_ai,
+                    "prompt_version": card.get("prompt_version"),
+                    "model_id": card.get("model_id"),
+                    "canonical": canonical or {},
+                    "answer_key": card.get("answer_key", ""),
+                    "rank": card.get("rank"),
+                    "flag": card.get("flag"),
+                    "review_text": card.get("review_text", ""),
+                    "reported": bool(card.get("reported", False)),
+                    "has_image": has_image,
+                    "image_url": f"/api/image/{sid}/{slot}" if has_image else None,
+                    "meta": meta,
+                    "ai_diagnostics": card.get("ai_diagnostics"),
+                    "blind_solve": card.get("blind_solve"),
+                }
+            )
+
+        hud, notifications = self._build_hud_and_notifications(settings)
+        return {
+            "session_id": sid,
+            "mode": session_record.get("mode", "past4"),
+            "dci_id": session_record.get("dci_id", ""),
+            "dci_label": session_record.get("dci_label", ""),
+            "status": session_record.get("status", "submitted"),
+            "submitted_at": session_record.get("submitted_at", ""),
+            "cards": reveal_cards,
+            "post_notes": self._get_post_notes(sid),
+            "hud": hud,
+            "notifications": notifications,
+        }
+
+    def submit_session(self, body: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            if not isinstance(body, dict):
+                raise ValueError("Request body must be a JSON object")
+            sid = str(body.get("session_id") or "").strip()
+            if not sid:
+                raise ValueError("session_id is required")
+            if sid in self.sessions_by_id:
+                raise PermissionError("Session already finalized and locked")
+            active = self.active_session if (self.active_session and self.active_session["session_id"] == sid) else None
+            if active is None:
+                raise KeyError(f"Active session not found: {sid}")
+
+            # 1) Validate EVERYTHING in memory before touching disk
+            ranks = normalize_ranks_with_ties(body.get("rankings"))
+            flags_in = body.get("flags") or {}
+            reviews_in = body.get("reviews") or {}
+            reported_raw = body.get("reported_slots") or []
+            if not isinstance(flags_in, dict) or not isinstance(reviews_in, dict) or not isinstance(reported_raw, list):
+                raise ValueError("flags and reviews must be objects, reported_slots must be a list")
+            reported_slots = set(str(s) for s in reported_raw)
+            now = core_store.now_iso()
+
+            final_cards: list[dict[str, Any]] = []
+            review_records: list[dict[str, Any]] = []
+            flagged_records: list[dict[str, Any]] = []
+
+            for card in active["cards"]:
+                slot = card["slot"]
+                flag_val = flags_in.get(slot)
+                if flag_val not in (None, "", "gem", "trash"):
+                    raise ValueError(f"Invalid flag for slot {slot}: {flag_val}")
+                flag_norm = flag_val if flag_val in ("gem", "trash") else None
+                review_text = str(reviews_in.get(slot) or "").strip()
+                reported = slot in reported_slots
+
+                final_card: dict[str, Any] = {
+                    "slot": slot,
+                    "item_id": card["item_id"],
+                    "is_ai": card["is_ai"],
+                    "source_tier": card["source_tier"],
+                    "sub_source": card.get("sub_source", ""),
+                    "answer_key": card.get("answer_key", ""),
+                    "rank": ranks[slot],
+                    "flag": flag_norm,
+                    "review_text": review_text,
+                    "reported": reported,
+                }
+                if card["is_ai"]:
+                    final_card["canonical"] = card.get("canonical")
+                    final_card["prompt_version"] = card.get("prompt_version")
+                    final_card["model_id"] = card.get("model_id")
+                    final_card["ai_diagnostics"] = card.get("ai_diagnostics")
+                    final_card["blind_solve"] = card.get("blind_solve")
+                final_cards.append(final_card)
+
+                if review_text:
+                    review_records.append(
+                        {
+                            "session_id": sid,
+                            "slot": slot,
+                            "item_id": card["item_id"],
+                            "is_ai": card["is_ai"],
+                            "rank": ranks[slot],
+                            "flag": flag_norm,
+                            "review_text": review_text,
+                            "created_at": now,
+                        }
+                    )
+
+                if reported:
+                    flagged_records.append(
+                        {
+                            "session_id": sid,
+                            "slot": slot,
+                            "item_id": card["item_id"],
+                            "is_ai": card["is_ai"],
+                            "session_status": "submitted",
+                            "created_at": now,
+                        }
+                    )
+
+            session_record = {
+                "session_id": sid,
+                "mode": active["mode"],
+                "dci_id": active["dci_id"],
+                "dci_label": active["dci_label"],
+                "status": "submitted",
+                "created_at": active["created_at"],
+                "submitted_at": now,
+                "cards": final_cards,
+            }
+
+            # 2) Persist cleanly after all validation succeeded
+            core_store.append_jsonl(self.data_dir / "sessions.jsonl", session_record)
+            for rec in review_records:
+                core_store.append_jsonl(self.data_dir / "raw_reviews.jsonl", rec)
+            for rec in flagged_records:
+                core_store.append_jsonl(self.data_dir / "flagged_items.jsonl", rec)
+
+            self._consume_queue_entry(active.get("queue_id"))
+            self.active_session = None
+            self.sessions_by_id[sid] = session_record
+            self.session_order.append(sid)
+
+            settings = core_store.load_settings(self.data_dir)
+            return self._build_reveal_payload(session_record, settings)
+
+    def skip_session(self, body: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            if not isinstance(body, dict):
+                raise ValueError("Request body must be a JSON object")
+            sid = str(body.get("session_id") or "").strip()
+            if not sid:
+                raise ValueError("session_id is required")
+            if sid in self.sessions_by_id:
+                raise PermissionError("Session already finalized")
+            active = self.active_session if (self.active_session and self.active_session["session_id"] == sid) else None
+            if active is None:
+                raise KeyError(f"Active session not found: {sid}")
+
+            reported_raw = body.get("reported_slots") or []
+            if not isinstance(reported_raw, list):
+                raise ValueError("reported_slots must be a list")
+            reported_slots = set(str(s) for s in reported_raw)
+            now = core_store.now_iso()
+
+            flagged_records: list[dict[str, Any]] = []
+            ai_reported = False
+            for c in active["cards"]:
+                if c["slot"] in reported_slots:
+                    if c.get("is_ai"):
+                        ai_reported = True
+                    flagged_records.append(
+                        {
+                            "session_id": sid,
+                            "slot": c["slot"],
+                            "item_id": c["item_id"],
+                            "is_ai": bool(c.get("is_ai", False)),
+                            "session_status": "skipped",
+                            "created_at": now,
+                        }
+                    )
+
+            record = {
+                "session_id": sid,
+                "mode": active["mode"],
+                "dci_id": active["dci_id"],
+                "dci_label": active["dci_label"],
+                "status": "skipped",
+                "reason": str(body.get("reason") or "").strip(),
+                "created_at": active["created_at"],
+                "submitted_at": now,
+                "cards": [
+                    {
+                        "slot": c["slot"],
+                        "item_id": c["item_id"],
+                        "is_ai": c["is_ai"],
+                        "source_tier": c["source_tier"],
+                        "reported": c["slot"] in reported_slots,
+                    }
+                    for c in active["cards"]
+                ],
+            }
+            core_store.append_jsonl(self.data_dir / "sessions.jsonl", record)
+            for rec in flagged_records:
+                core_store.append_jsonl(self.data_dir / "flagged_items.jsonl", rec)
+
+            # In mixed31: consume AI queue entry if AI card was flagged or no past card was flagged;
+            # if only past card(s) were flagged as broken, preserve the innocent AI set by rotating it to back.
+            if active.get("queue_id"):
+                past_only_flagged = bool(flagged_records) and not ai_reported
+                if past_only_flagged:
+                    self._rotate_queue_entry_to_back(active.get("queue_id"))
+                else:
+                    self._consume_queue_entry(active.get("queue_id"))
+
+            self.active_session = None
+            self.sessions_by_id[sid] = record
+            self.session_order.append(sid)
+            return {
+                "ok": True,
+                "session_id": sid,
+                "status": "skipped",
+                "reported_count": len(flagged_records),
+            }
+
+    def add_post_note(self, body: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            if not isinstance(body, dict):
+                raise ValueError("Request body must be a JSON object")
+            sid = str(body.get("session_id") or "").strip()
+            note = str(body.get("note") or "").strip()
+            if not sid or not note:
+                raise ValueError("session_id and non-empty note are required")
+            if self.active_session and self.active_session["session_id"] == sid:
+                raise PermissionError("Cannot add post-reveal note before submission")
+            rec = self.sessions_by_id.get(sid)
+            if rec is None or rec.get("status") != "submitted":
+                raise KeyError(f"Submitted session not found: {sid}")
+            entry = {"session_id": sid, "note": note, "created_at": core_store.now_iso()}
+            core_store.append_jsonl(self.data_dir / "post_reveal_notes.jsonl", entry)
+            return {"ok": True, "session_id": sid, "post_notes": self._get_post_notes(sid)}
+
+    def get_reveal(self, session_id: str) -> dict[str, Any]:
+        with self._lock:
+            if self.active_session and self.active_session["session_id"] == session_id:
+                raise PermissionError("Session is not submitted yet (blind lock active)")
+            rec = self.sessions_by_id.get(session_id)
+            if rec is None or rec.get("status") != "submitted":
+                raise KeyError(f"Submitted session not found: {session_id}")
+            settings = core_store.load_settings(self.data_dir)
+            return self._build_reveal_payload(rec, settings)
+
+    def get_history_list(self, filters: dict[str, str]) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            all_notes = core_store.read_jsonl(self.data_dir / "post_reveal_notes.jsonl")
+            notes_by_sid: dict[str, list[str]] = {}
+            for n in all_notes:
+                notes_by_sid.setdefault(n.get("session_id", ""), []).append(n.get("note", ""))
+
+            mode_f = filters.get("mode", "").strip()
+            dci_f = filters.get("dci", "").strip()
+            flag_f = filters.get("flag", "").strip()
+            has_ai_f = filters.get("has_ai", "").strip()
+            status_f = filters.get("status", "all").strip() or "all"
+            q_f = filters.get("q", "").strip().lower()
+
+            rows: list[dict[str, Any]] = []
+            for sid in reversed(self.session_order):
+                rec = self.sessions_by_id[sid]
+                status = rec.get("status", "submitted")
+                if status_f != "all" and status != status_f:
+                    continue
+                if mode_f and rec.get("mode") != mode_f:
+                    continue
+                if dci_f and rec.get("dci_id") != dci_f:
+                    continue
+
+                cards = rec.get("cards", [])
+                has_ai = any(c.get("is_ai") for c in cards)
+                if has_ai_f == "1" and not has_ai:
+                    continue
+                if has_ai_f == "0" and has_ai:
+                    continue
+
+                flags_present = [c.get("flag") for c in cards if c.get("flag")]
+                if flag_f and flag_f not in flags_present:
+                    continue
+
+                reviews = [c.get("review_text", "") for c in cards if c.get("review_text")]
+                post_notes = notes_by_sid.get(sid, [])
+                if q_f:
+                    haystack = " ".join(
+                        [
+                            sid,
+                            rec.get("dci_id", ""),
+                            rec.get("dci_label", ""),
+                            " ".join(c.get("item_id", "") for c in cards),
+                            " ".join(reviews),
+                            " ".join(post_notes),
+                        ]
+                    ).lower()
+                    if q_f not in haystack:
+                        continue
+
+                rank_summary = "건너뜀"
+                if status == "submitted":
+                    sorted_cards = sorted(cards, key=lambda c: float(c.get("rank", 99)))
+                    rank_summary = " · ".join(
+                        f"{int(c['rank']) if float(c['rank']).is_integer() else c['rank']}위 {c.get('source_tier', '')}"
+                        for c in sorted_cards
+                    )
+
+                rows.append(
+                    {
+                        "session_id": sid,
+                        "mode": rec.get("mode", "past4"),
+                        "dci_id": rec.get("dci_id", ""),
+                        "dci_label": rec.get("dci_label", ""),
+                        "status": status,
+                        "submitted_at": rec.get("submitted_at", ""),
+                        "has_ai": has_ai,
+                        "rank_summary": rank_summary,
+                        "gem_count": flags_present.count("gem"),
+                        "trash_count": flags_present.count("trash"),
+                        "review_preview": reviews[0][:80] if reviews else "",
+                        "post_note_count": len(post_notes),
+                    }
+                )
+
+            hud, notifications = self._build_hud_and_notifications(settings)
+            dci_options = [
+                {"dci_id": did, "label": meta.get("label", did)}
+                for did, meta in sorted(self.store.dci_meta.items())
+            ]
+            return {
+                "sessions": rows,
+                "dci_options": dci_options,
+                "hud": hud,
+                "notifications": notifications,
+            }
+
+    def get_leaderboard(self) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            sessions = list(self.sessions_by_id.values())
+            item_stats = ranking.compute_item_stats(sessions)
+            ai_scorecard = ranking.compute_ai_scorecard(sessions)
+
+            past_rows: list[dict[str, Any]] = []
+            for iid, st in item_stats.items():
+                if st["is_ai"]:
+                    continue
+                item = self.store.items.get(iid)
+                past_rows.append(
+                    {
+                        **st,
+                        "dci_primary": item.dci_primary if item else "",
+                        "sp_primary": item.sp_primary if item else "",
+                        "sub_source": item.sub_source if item else "",
+                    }
+                )
+            past_rows.sort(key=lambda r: (r["bt_score"], r["exposures"]), reverse=True)
+
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {
+                "past_rankings": past_rows,
+                "ai_scorecard": ai_scorecard,
+                "hud": hud,
+                "notifications": notifications,
+            }
+
+    def get_settings_payload(self) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {"settings": settings, "hud": hud, "notifications": notifications}
+
+    def update_settings_payload(self, updates: Any) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.save_settings(self.data_dir, updates)
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {"settings": settings, "hud": hud, "notifications": notifications}
+
+    def get_playbook_payload(self) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            meta = core_store.load_playbook_meta(self.data_dir)
+            pb_path = self.data_dir / "taste_playbook.md"
+            current_md = pb_path.read_text(encoding="utf-8") if pb_path.exists() else ""
+            hist_dir = self.data_dir / "playbook_history"
+            snapshots: list[dict[str, Any]] = []
+            if hist_dir.exists():
+                for p in sorted(hist_dir.glob("v*.md"), key=_version_sort_key, reverse=True):
+                    snapshots.append({"version": p.stem, "content": p.read_text(encoding="utf-8")})
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {
+                "current_md": current_md,
+                "meta": meta,
+                "snapshots": snapshots,
+                "hud": hud,
+                "notifications": notifications,
+            }
+
+    def get_flagged_payload(self) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            agg = core_store.aggregate_flagged_items(
+                self.data_dir, store=self.store, sessions_by_id=self.sessions_by_id
+            )
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {
+                "total_reports": agg["total_reports"],
+                "items": agg["items"],
+                "hud": hud,
+                "notifications": notifications,
+            }
+
+    def get_image_bytes(self, session_id: str, slot: str) -> bytes:
+        with self._lock:
+            if self.active_session and self.active_session["session_id"] == session_id:
+                if self.active_session.get("mode") == "mixed31":
+                    raise PermissionError("Images are locked in mixed31 mode until session submission")
+                rec = self.active_session
+            else:
+                rec = self.sessions_by_id.get(session_id)
+                if rec is None or rec.get("status") != "submitted":
+                    raise KeyError(f"Submitted session not found: {session_id}")
+            target = next((c for c in rec.get("cards", []) if c.get("slot") == slot), None)
+            if target is None or target.get("is_ai"):
+                raise FileNotFoundError("No original image for this slot")
+            settings = core_store.load_settings(self.data_dir)
+            img_path = self.store.resolve_item_image(
+                target["item_id"], settings.get("processed_image_dirs")
+            )
+            if img_path is None or not img_path.exists():
+                raise FileNotFoundError("Image file not found on disk")
+            return img_path.read_bytes()
+
+
+def create_http_server(app: StudioApp, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, status: int, payload: dict[str, Any]) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _send_bytes(self, status: int, data: bytes, content_type: str) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def _read_json_body(self) -> Any:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length) if length > 0 else b"{}"
+            return json.loads(raw.decode("utf-8"))
+
+        def do_GET(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            path = parsed.path
+            qs = parse_qs(parsed.query)
+
+            if path in ("/", "/index.html"):
+                index_file = app.web_dir / "index.html"
+                if not index_file.exists():
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": "index.html not found"})
+                    return
+                self._send_bytes(HTTPStatus.OK, index_file.read_bytes(), "text/html; charset=utf-8")
+                return
+
+            if path == "/api/session/next":
+                mode = (qs.get("mode") or [None])[0]
+                dci = (qs.get("dci") or [None])[0]
+                try:
+                    data = app.create_next_session(mode=mode, dci_filter=dci)
+                    self._send_json(HTTPStatus.OK, data)
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                except LookupError as exc:
+                    self._send_json(
+                        HTTPStatus.CONFLICT,
+                        app.get_empty_queue_error_payload(str(exc), dci_filter=dci),
+                    )
+                return
+
+            if path == "/api/leaderboard":
+                self._send_json(HTTPStatus.OK, app.get_leaderboard())
+                return
+
+            if path == "/api/history":
+                flat_filters = {k: (v[0] if v else "") for k, v in qs.items()}
+                self._send_json(HTTPStatus.OK, app.get_history_list(flat_filters))
+                return
+
+            if path.startswith("/api/history/") or path.startswith("/api/reveal/"):
+                prefix = "/api/history/" if path.startswith("/api/history/") else "/api/reveal/"
+                sid = path.split(prefix, 1)[1].strip("/")
+                try:
+                    data = app.get_reveal(sid)
+                    self._send_json(HTTPStatus.OK, data)
+                except PermissionError as exc:
+                    self._send_json(HTTPStatus.FORBIDDEN, {"error": str(exc)})
+                except KeyError as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
+            if path == "/api/settings":
+                self._send_json(HTTPStatus.OK, app.get_settings_payload())
+                return
+
+            if path == "/api/playbook":
+                self._send_json(HTTPStatus.OK, app.get_playbook_payload())
+                return
+
+            if path == "/api/flagged":
+                self._send_json(HTTPStatus.OK, app.get_flagged_payload())
+                return
+
+            if path.startswith("/api/image/"):
+                parts = path.split("/api/image/", 1)[1].strip("/").split("/")
+                if len(parts) != 2:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid image path"})
+                    return
+                sid, slot = parts[0], parts[1].upper()
+                try:
+                    img_bytes = app.get_image_bytes(sid, slot)
+                    self._send_bytes(HTTPStatus.OK, img_bytes, "image/png")
+                except PermissionError as exc:
+                    self._send_json(HTTPStatus.FORBIDDEN, {"error": str(exc)})
+                except (KeyError, FileNotFoundError) as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"})
+
+        def do_POST(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            path = parsed.path
+            try:
+                body = self._read_json_body()
+            except (json.JSONDecodeError, ValueError):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON body"})
+                return
+
+            if path == "/api/session/submit":
+                try:
+                    data = app.submit_session(body)
+                    self._send_json(HTTPStatus.OK, data)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                except PermissionError as exc:
+                    self._send_json(HTTPStatus.CONFLICT, {"error": str(exc)})
+                except KeyError as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
+            if path == "/api/session/skip":
+                try:
+                    data = app.skip_session(body)
+                    self._send_json(HTTPStatus.OK, data)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                except PermissionError as exc:
+                    self._send_json(HTTPStatus.CONFLICT, {"error": str(exc)})
+                except KeyError as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
+            if path == "/api/session/post-note":
+                try:
+                    data = app.add_post_note(body)
+                    self._send_json(HTTPStatus.OK, data)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                except PermissionError as exc:
+                    self._send_json(HTTPStatus.FORBIDDEN, {"error": str(exc)})
+                except KeyError as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
+            if path == "/api/settings":
+                try:
+                    data = app.update_settings_payload(body)
+                    self._send_json(HTTPStatus.OK, data)
+                except (ValueError, TypeError) as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"})
+
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Rank4 Studio Local Blind Evaluation Server")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+
+    app = StudioApp()
+    httpd = create_http_server(app, host=args.host, port=args.port)
+    print(f"Rank4 Studio listening on http://{args.host}:{args.port} (287 items loaded)")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+
+
+if __name__ == "__main__":
+    main()

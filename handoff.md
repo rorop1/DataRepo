@@ -1,104 +1,34 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-13 02:56 (**287문항 DB ↔ 원본 PNG 멀티모달 전수조사 및 패치 완료(`KEEP` 281 · `MAJOR_FIX` 2 · `MINOR_PATCH` 4 · `mocks2022_250` `figure_refs` 276건 경로 정규화 · `Dangling Symbol` 0건 · `pytest tests -q` 19/19 PASS · 최종 감사본 `experiments/data_integrity_audit_287.json`) · 무손실 단일 문항 모듈 `stage_b/canonical_item.py`(`extraction_notes` 메타 제외 추가) · MOO V2 개혁안([`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)) 착수 준비 완료**)
+> **최종 업데이트:** 2026-12-13 20:25 (**`Rank4 Studio`(`rank4_studio/`) 구축 및 Doubt-Driven Development 교차 검증(A~G 전 항목 수정·단순화) 완료 · `pytest rank4_studio/tests` 28/28 + `tests/test_canonical_item.py` 통과 · `C:\Data` 루트 정리 및 레거시·중간 산출물 `Archive/` 이관 완료**)
 
 ---
 
-## 0. 다음 독립 세션 / Gemini Web 즉시 착수 가이드 (2026-12-13 최신 상태)
+## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-13 20:25)
 
-### 0.0 이번 세션 완료 내역 & 다음 독립 세션 우선 착수 TODO
-1. **완료된 코드/데이터 수정 (`pytest tests -q` 19/19 PASS, `--dry-run` 검증 완료):**
-   - **단일 무손실 문항 직렬화 모듈 신설 (`stage_b/canonical_item.py`)**: 쓸모없는 DB/파일 메타(`META_DROP_KEYS`)는 항상 제외하고, `include_answer=False` 및 `exclude_fields=(...)`로 용도별 마스킹하되 **의미 있는 모든 문항 본문(`stem`, `stimuli`/`stimulus_blocks`의 `text`·표 `rows`·대화 `lines`, `figure_description`/`figure_specs`, `bogi`, `choices`, 미등록 키 `extra_fields`)을 100% 무손실 보존**.
-   - **참조처 일괄 연결 & 누락 버그 6건 수정**:
-     - `experiments/moo_eval.py`: `normalize_item_for_blind_judge`를 `to_blind_dict`로 교체(`kice-2028-draft-06` 표 2개 증발 해결, `stim_blocks: 1 → 3`).
-     - `experiments/moo_runner.py`: `_compact_donor_card`/`_extract_donors_snippet`을 `to_donor_dict`로 교체(도너 `stimuli` 100% 복구 + `[:240]`/`[:1050]`/`[:2400]` JSON 중간 절단 제거), 기본 `critic_provider="gemini_web"`로 전환해 내부 `BareLM(hydrogen-low)` `algo_critic` 오판 경로 제거.
-     - `experiments/web_eval_bridge.py`: `audit_guards_5.md`의 `[:2000]` 절단 제거 → 무절단 주입 복구.
-     - `stage_b/verify_draft.py`: `_flatten_question_json`을 `to_plain_text`로 교체(dict 키 오염 제거).
-     - `stage_a/stage_a_packager.py`: `render_b2_core_propositions`에 누락됐던 Tier 2 `visual_tasks`, Tier 3 `propositions`/`visual_tasks` 복구.
-     - `tests/test_canonical_item.py`: 287문항 전수 무손실 테스트 + `kice-2028-draft-06` 기호 보존 + catch-all 테스트 4건 추가.
-   - **Tier 1~3 용어·모드·설명 전수 동기화**: `standards_tiered_31_llm_refined.json`, `_review.md`, `compile_tiered.py`, `prompts/semantic_distill_v1.md`, `stage_a_packager.py`, `stage_a/runs/*/context_slices/*.md`(18개), `handoff.md` 전체를 `The Core` / `Selective Variation` / `Occasional Variation(occasional_variation)` / `Occasional Example Pools(occasional_example_pool)`로 통일.
-   - **287문항 DB ↔ 원본 PNG 멀티모달 전수조사 및 정화 완료 (`experiments/data_integrity_audit_287.json`, 원본 백업 `Archive/unified_v3_287_backup_20261213.db`):**
-     - 1단계 코드 정밀 진단(`experiments/audit_287_stage1.py`) + 2단계 원본 PNG 287/287 전수 대조(`experiments/run_audit_287_vision.py`, `gemini-4-hydrogen-low` 29청크, 160.7s, 실패 0) + 3단계 패턴 역추적(자모 오인식 전수 스캔 · 24개 원본 PDF `[N~M]` 세트 문항 전수 스캔) 완료.
-     - **최종 판정 (`KEEP` 281 · `MAJOR_FIX` 2 · `MINOR_PATCH` 4)**:
-       - `MAJOR_FIX` 2건 패치: `mock-2025-10-g1-08`, `mock-2025-10-g1-09` — 24개 PDF 중 유일한 `[8~9]` 공통 주기율표(`A=H, B=He, C=B, D=Si, E=P`) `stimuli[0]` 및 `raw_text` 복원.
-       - `MINOR_PATCH` 4건 패치: `mock-2026-03-g2-04` (`ㄷ`→`㉢` 2곳), `mock-2026-09-g1-13` (`ㄷ을`→`㉢을`), `mock-2026-09-g2-13` (`중 ㄷ은`→`중 ㉢은`), `mock-2026-06-g1-07` (스펙트럼 흡수선 `9개`→`10개`).
-       - 메타·코드 정리: `stage_b/canonical_item.py` `META_DROP_KEYS`에 `"extraction_notes"` 추가, `mocks2022_250` `figure_refs` 276건 경로 정규화(`figures/<파일명>`).
-     - **패치 후 1단계 재검증**: `question_image` 287/287 `EXACT_OK`, `mocks2022_250` `figure_refs` 276/276 `EXACT_OK` (경로 불일치 0건), `DANGLING_SYMBOL_IN_QUERY` **0건**, `pytest tests -q` **19/19 PASS**.
-2. **다음 독립 세션 즉시 착수 TODO (우선순위 순):**
-   - **TODO 1 — MOO V2 Reform (`SPEC-algo-v33`) 구현 및 Gen 2 1회 실행**:
-     - 상세 확정 방향은 [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md) 참조 (`moo_results_v2.jsonl` 분리, 2부류 목적함수 $J_{\text{semantic}}$ + $J_{\text{efficiency}}$, 하이브리드 2단계 Eval, `SP_11` `agy Neon low` + 1-Shot 원칙, `KICE/G2/G1` 가중합 도너 샘플러, 시드 과적합 방어 2안 중 택1).
+### 0.0 현재 활성 시스템 (`C:\Data\rank4_studio\`)
+1. **구현 및 교차 검증 완료 (`pytest rank4_studio/tests -v` 28/28 PASS, 실제 Chromium CDP 스모크 포함):**
+   - **블라인드 격리·무결성:** `sanitize_blind_canonical` 5키 화이트리스트(`stem`, `stimulus`, `figure_specs`, `bogi`, `choices`) 고정(`extra_fields` 블라인드 노출 차단), `answer_key` `①~⑤` 정규화, 단일 `active_session` 단순화, `submit_session` 사전 전수 검증 후 트랜잭션 기록, `skip_session` 신고 보존 및 기출 불량 시 AI 세트 큐 뒤로 회전.
+   - **Bradley-Terry & 샘플러:** 대칭 사전분포(`2 * prior / (s + 1)`, `prior=0.5`) + 연결 컴포넌트별 독립 풀이 + 1회성 AI 문항 제외(`include_ai=False`), 크로스-단원 Donor 버킷 우선순위(개인 상위 BT ≥ 1000 → 미평가 KICE → 미평가 G2/G1 → 개인 하위 BT), 명시적 교과 차원(`disc_*`) 매핑.
+   - **에이전트 브리지 & 플레이북:** `enqueue` `blind_solve` 통과 게이트(3항목 진단 불일치는 기록 전용), `dump-reviews` → `apply-playbook` 오프셋 기반 커서 전진(중간 신규 리뷰 유실 차단), PID+UUID 고유 임시파일 원자적 저장.
+   - **UI & 런처:** `default_mode` 초기 반영, `<보기>` 마크다운 표 렌더링, 선지 번호 정규식·표 구분선 수정, 카드 스크롤 보존, `S` 확인창·한글 IME(`isComposing`) 가드, `start_rank4_studio.bat` `/api/settings` 준비 폴링 후 Chrome 실행.
+2. **워크스페이스 정리 완료 (`2026-12-13`):**
+   - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
+   - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.
+   - **불변 코어 (Read-Only 유지):**
+     - `01_datasets/vectors/v3/unified_v3_287.db` · `fair_vectors_v3_287.json` (287/287 PNG 멀티모달 감사 및 6건 패치 완료본, 원본 백업 `Archive/unified_v3_287_backup_20261213.db`)
+     - `01_datasets/kice2028_37/processed/` · `01_datasets/mocks2022_250/processed/`
+     - `standards_distill/standards_tiered_31_llm_refined.json` (31개 성취기준 Coverage-Tiered LLM 강정제 스펙, `74.42%↓`, 원본 백업 `Archive/standards_enriched_backup_20261212.json`)
+     - `stage_b/canonical_item.py` (단일 무손실 문항 직렬화 모듈, `tests/test_canonical_item.py` 통과)
+   - **주의(DB 함정):** `01_datasets/vectors/v3/unified_v3_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 **절대 조회 금지**(`fair_vectors.primary_standard`만 사용).
+3. **다음 실행 TODO:**
+   - `C:\Data\rank4_studio\start_rank4_studio.bat` 실행 → 초기 20~30세션 `past4` 블라인드 워밍업 평가로 개인 Bradley-Terry 서열 및 `raw_reviews.jsonl` 누적.
+   - 누적 후 앱 상단 복사 버튼 → `agent_bridge.py dump-reviews` → 단일 Diff 승인(`apply-playbook`)으로 `taste_playbook.md` `v1` 구축, `prepare-batch` → AI 문항 생성·Blind-Solve → `enqueue` → `mixed31` 실전 평가 루프 가동.
 
-### 0.1 현재 아키텍처 및 검증 완료 상태
-1. **Old vs New 데이터 정합성 전수 감사 완료:**
-   - 활성 코드(`stage_a/`, `stage_b/`, `vector_toolkit/`) 내 `Archive/` · `v2` 벡터 · `trends_legacy` · `ca_prime` 참조 **0건**, 287문항 5대 마스터 교차 정합성 **0 불일치**.
-   - **주의(DB 함정):** `01_datasets/vectors/v3/unified_v3_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 **절대 조회 금지**(`fair_vectors.primary_standard` / `tk.items`만 사용).
-2. **Algo V3.2 승격 & 실전 프롬프트 세트 구축 완료:**
-   - [`SPEC-algo-v32.md`](file:///c:/Data/SPEC-algo-v32.md) (baseline: `SPEC-algo-v31.md`), 실전 프롬프트 `stage_b/prompts/` (`trap_first_author.md`, `blind_solve_critic.md`, `revise_b2.md`, `orchestration_v32.md`) 생성 완료.
-   - 3-Ways 출제 모드(`refine` 기존 셀 변형 / `cross` 빈 셀 공략 / `bridge` 2차 성취기준 융합) 모두 Stage A 패키징 및 MOO 검증 완료.
-3. **MOO 하이브리드 러너 (`BareLM Author + Gemini Web Subagent Orchestrator`) 고도화 완료:**
-   - **핵심 파일:**
-     - [`experiments/moo_runner.py`](file:///c:/Data/experiments/moo_runner.py): Author + Algorithm Critic만 `barelm`(`gemini-4-hydrogen-low`, `concurrency=3`, `timeout=180s`, `retries=2`)으로 실행해 `f6`/`f7` 토큰·호출·핸드오프 정밀 계측 유지. `SP_08` 계약 문구 단원 범용화 완료.
-     - [`experiments/web_eval_bridge.py`](file:///c:/Data/experiments/web_eval_bridge.py): 단일 세션 오케스트레이터 지시서 **`GEMINI_WEB_ORCHESTRATOR.md`** 자동 생성 (모든 Gemini Web 평가 모델 표기 = **`neon medium`**). 부모 세션이 배치 원문을 읽지 않고 배치별 독립 Subagent(`Blind-Solve Auditor Batch N`, `Pairwise KICE Judge Batch N`)를 병렬 실행해 교차 오염을 0으로 차단. (기존 2-채팅 `GEMINI_WEB_BLIND_SOLVE.md` / `GEMINI_WEB_JUDGE.md`는 수동 폴백 유지.)
-     - [`experiments/moo_configs.json`](file:///c:/Data/experiments/moo_configs.json): `barelm_defaults` + `web_eval_defaults` (`provider: gemini_web`, `model: neon medium`) + Gen 0 (`C00`~`C11`, 12개) + Gen 1 (`C12`~`C15`, 4개).
-     - [`experiments/moo_eval.py`](file:///c:/Data/experiments/moo_eval.py) · [`tests/test_moo_eval.py`](file:///c:/Data/tests/test_moo_eval.py) · [`tests/test_moo_runner_validators.py`](file:///c:/Data/tests/test_moo_runner_validators.py) (`pytest` **9/9 PASS**).
-   - **Goodhart's Law 방어 게이트 적용 완료 (`moo_eval.py`):**
-     - `BLIND_SOLVE_AMBIGUITY`: `ambiguity_flag_count > 0` 즉시 탈락.
-     - `JUDGE_QUALITY_FLOOR`: `f5 < 0.35` 즉시 탈락 (효율만으로 저품질 설정이 Rank 1에 남는 왜곡 차단).
-     - `topic_keyword_hit_count`: `standards_enriched.json` 리스트 구조 파싱 버그 수정으로 주제 이탈 시 `f3 = 0.0` 정상 작동.
-   - **벤치마크 4셀 사전 패키징 완료:**
-     - 탐색용 2셀 (`screening`): `stage_a/runs/DCI_13_SP_04_refine/`, `stage_a/runs/DCI_13_SP_08_cross/`
-     - 홀드아웃 2셀 (`holdout`): `stage_a/runs/DCI_17_SP_11_refine/` (`hops=3`), `stage_a/runs/DCI_18_SP_07_bridge/` (`hops=2`)
-4. **현재 누적 결과 현황 ([`experiments/moo_results.jsonl`](file:///c:/Data/experiments/moo_results.jsonl), 총 40건 — 동일 Goodhart 기준선 소급 재채점 완료):**
-   - Gen 0 (`C00`~`C11`, 24건, `claude-sonnet-5-5-low`) + Gen 1 (`C12`~`C15`, 8건, `neon medium`) + Gen 2 Holdout (`C04, C05, C12, C13` × `holdout`, 8건, `neon medium`).
-   - **`C13` (`trap_first_reverse + explicit_boundary + tier_boost_3 + blind_solve`) 압도적 1위**: 4셀 중 3셀 통과(**75%**, 차순위 `C12`는 25%), `f1=0.979`, `f2=1.000`, `f3=0.731`, `f4=1.000`, `f5=0.664` (`SP_04`: 0.875, `SP_08`: 0.750, `SP_07 bridge`: **1.000**), `f6=0.516`, `f7=0.863`, `UtopiaDist=0.662`. 4대 축 주효과 모두 `C13` 조합이 1위.
-   - **유일한 미해결 병목**: **`DCI_17_SP_11_refine`(고난도 3홉 복합 퍼즐)**은 `C04, C05, C12, C13` 4개 설정 전원 `f5=0.031~0.125`로 `JUDGE_QUALITY_FLOOR` 탈락. (원인: 3단계 제약 전파 퍼즐 대신 1~2홉 단순 대조 문항으로 타협.)
-5. **Coverage-Tiered 31개 성취기준 스펙 정제 및 파이프라인 무절단 연결 완료 (`standards_distill/`):**
-   - **원본 백업(Read-Only 유지):** `Archive/standards_enriched_backup_20261212.json` (원본 `02_curriculum/standards/standards_enriched.json` SHA-256 100% 일치).
-   - **최종 정제 산출물:** [`standards_distill/standards_tiered_31_llm_refined.json`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined.json) (`543,729 → 139,062자`, **`74.42%↓`**, 단원당 평균 `4,485.9자`, Hard Gate `31/31 PASS`, LLM 5축 평가 `31/31 PASS`) 및 육안 검수본 [`standards_tiered_31_llm_refined_review.md`](file:///c:/Data/standards_distill/standards_tiered_31_llm_refined_review.md) (`3,582줄`).
-   - **Tier 1~3 통일 멘트 & 안 1 확정 (`compile_tiered.py` + `prompts/semantic_distill_v1.md`):**
-     - `Tier 1 — The Core (4~5종)`: `The Core (필수 핵심) — 4~5종 교과서 공통 핵심으로, 본문과 문항의 중심 뼈대로 반드시 사용한다.`
-     - `Tier 2 — Selective Variation (3종)`: `Selective Variation (선택 변주) — 3종 교과서 채택 항목으로, 변별력 강화나 보조 변주가 필요할 때 선택적으로 활용한다.`
-     - `Tier 3 — Occasional Example Pools (mode="occasional_example_pool", 4건)`: `10통과1-01-03`, `10통과1-01-04`, `10통과2-03-02`, `10통과2-03-04` (`len(t1) < 5 or (len(t1) <= 12 and len(t3) >= 2.0 * len(t1))`) — `Occasional Example Pools (가끔의 예시 풀) — 교과서마다 다른 예시를 쓰는 단원이므로, 가끔의 변주나 원리 설명 예시로 1~2개만 골라 활용한다(전체 암기·단독 출제 금지).`
-     - `Tier 3 — Occasional Variation (mode="occasional_variation", 27건)`: `Occasional Variation (가끔의 변주) — 1~2종 교과서에 나온 항목으로, 가끔의 변주로 사용할 수 있지만 단독 출제하거나 핵심 개념처럼 다루지 않는다.`
-   - **파이프라인 연결 & 테스트 통과 (`pytest` 15/15 PASS):**
-     - `stage_a/stage_a_packager.py`: 기본 소스를 `standards_tiered_31_llm_refined.json`으로 전환(`--standards-source tiered|enriched` 지원), Tier 1~3 슬라이스 및 `avoid` 회피 용어·`target_curriculum_keywords` 주입.
-     - `stage_b/verify_draft.py` · `experiments/moo_eval.py`: Tiered JSON `keywords` 우선 파싱 및 `--generator-safe` 리포트 `matched_keywords` 금지어 누출 차단.
-     - `experiments/moo_runner.py` · `experiments/web_eval_bridge.py`: 기존 `[:800]`/`[:1000]`/`[:2000]` 절단 제거 → **무절단(Full)** 주입.
-   - **아키텍처 결정 기록 (2026-12-12):**
-     - **Block A(`K=22` + TF-IDF) 동결 유지:** `pool_ingest.py`는 이미 신규 문항에 `block_a_centroids[target_row]`를 사용하며 표면 중복은 `lexical_check`가 분리 처리함. Block A V4 개혁은 `generated_pool` 50~100문항+ 누적 또는 2022 개정 신설 기출 대량 유입 시점에 일괄 진행.
-     - **MOO 운영 전략 (2026-12-12 23:15 개혁 확정, [`experiments/MOO_V2_REFORM_IDEA.md`](file:///c:/Data/experiments/MOO_V2_REFORM_IDEA.md)):** Stage A 레거시(`b1`/`b2`/`audit` 3분할 등)를 전면 폐지하고 `standardrefined` + 초반 `forbidden` + `KICE>G2>G1` 확률적 유사 기출 2문제(`KICE/G2 >= 1`, 참고 부위 명시 강제) 단일 번들로 재구축. 1-Champion 전제로 기존 7D(`f1..f7`)·1:1 단일 앵커 맞대결을 폐기하고, **블라인드 다자 리그(`R_league`) + 인간 1:1 Active Arena(8~12회 근사 서열) + 3축 차등 채점 + 4대 가시성 Diff**로 Gen 2+를 운영.
-
----
-
-### 0.2 Human-Guided MOO 표준 실행 플레이북 (단일 세션 Subagent + 매 세대 전 문항 인간 Eval)
-
-앞으로 모든 추가 MOO 세대(Gen 2+ / Gen 3...)는 아래 **4단계 폐루프**로 운영한다:
-1. **Author 실행 + Eval 큐 Export (BareLM — `f6/f7` 정밀 계측)**:
-   `python experiments/moo_runner.py ...` → 완료 Trial 자동 스킵, 미완료 건만 BareLM(`gemini-4-hydrogen-low`) 실행 후 `experiments/web_eval_queue/batch_<timestamp>/GEMINI_WEB_ORCHESTRATOR.md` 생성 (`status=AWAITING_WEB_EVAL`).
-2. **단일 Gemini Web 세션 실행 (`neon medium` 독립 Subagent 병렬 처리)**:
-   `@WindowsPCAgent C:\Data\experiments\web_eval_queue\batch_<timestamp>\GEMINI_WEB_ORCHESTRATOR.md 읽고 실행해`
-   - 부모 세션은 배치 원문·`manifest.json`을 읽지 않고, 각 배치 파일을 **독립 Subagent**에 1:1 병렬 위임.
-   - 모든 `responses/*.json` 저장 완료 후 부모 세션이 `python experiments/moo_runner.py --import-web-eval "<queue_dir>"`를 실행해 검증·채점·`moo_report.md` 갱신까지 완료.
-3. **세대 종료 시 전 문항 인간 평가 (Mandatory Human-in-the-Loop Gate)**:
-   - `--import-web-eval` 완료 직후 다음 세대로 바로 넘어가지 않고, **해당 세대에서 생성된 모든 최종 문항(`b2_draft.json`)의 전문(제시문·`figure_specs`·발문·`<보기>`·선지·정답) + 자동 지표(`f1..f7`) + Judge 평을 사용자에게 전부 출력**한다.
-   - 사용자가 직접 전 문항을 리뷰하고 정성 평가(출제 가능성, 오답 매력도, 난이도 체감, 결함)를 기록한다.
-4. **인간 피드백 기반 다음 세대 변이·교배 설계**:
-   - 자동 지표(`f1..f7`)와 사용자 직접 평가 피드백을 결합해 다음 세대 설정(`C16~`, 예: `SP_11` 3홉 제약 전파 퍼즐 전용 변이, 상위 추론 모델 라우팅, 3-Ways 확장)을 `moo_configs.json`에 추가하고 반복한다.
-
-#### 즉시 실행 예시 (다음 세대 확장 시)
-```powershell
-# 1) 드라이런 확인 (LLM 호출 0회)
-python experiments/moo_runner.py --gen 2 --cell-group holdout --dry-run
-
-# 2) Author 실행 + 단일 세션 Subagent 큐 Export
-python experiments/moo_runner.py --gen 2 --cell-group holdout
-
-# 3) Gemini Web 단일 채팅에서 실행:
-#    @WindowsPCAgent C:\Data\experiments\web_eval_queue\batch_<timestamp>\GEMINI_WEB_ORCHESTRATOR.md 읽고 실행해
-# 4) 자동 채점 완료 후, 해당 세대 전 문항(b2_draft.json)을 사용자에게 출력해 Human Eval 수집
-```
-
-*(수동 2-채팅 폴백이 필요할 때만 `GEMINI_WEB_BLIND_SOLVE.md` / `GEMINI_WEB_JUDGE.md`를 별도 채팅으로 분리 실행한다.)*
+### 0.1 과거 287문항 감사 및 Tiered 성취기준 정제 기록 (요약)
+- **287문항 DB ↔ 원본 PNG 멀티모달 전수조사 (`Archive/audit_287_tmp_20261213/data_integrity_audit_287.json`):** `KEEP` 281 · `MAJOR_FIX` 2 (`mock-2025-10-g1-08/09` 공통 주기율표 복원) · `MINOR_PATCH` 4 (`ㄷ→㉢` 3건, 흡수선 `9→10개` 1건), `mocks2022_250` `figure_refs` 276/276 경로 정규화 완료.
+- **31개 성취기준 Tiered 정제 (`standards_distill/standards_tiered_31_llm_refined.json`):** `543,729 → 139,062자`(`74.42%↓`), Hard Gate 31/31 & LLM 5축 31/31 PASS. Tier 1(`The Core`) · Tier 2(`Selective Variation`) · Tier 3(`Occasional Variation` 27건 / `Occasional Example Pools` 4건: `10통과1-01-03`, `10통과1-01-04`, `10통과2-03-02`, `10통과2-03-04`).
+- **구세대 파이프라인 격리:** Algo V3.1/V3.2 (`SPEC-algo-v31/32`, `stage_a`, `stage_b/verify_draft.py`, `pool_ingest.py`, `tasks/`) → `Archive/old_v32/`, Algo V4 (`algo_v4/`, `test_algo_v4.py`) → `Archive/old_v4_heavy/`.
 
 ---
 
@@ -187,29 +117,22 @@ python experiments/moo_runner.py --gen 2 --cell-group holdout
 
 ---
 
-## 4. 다음 독립 세션 필독 파일 (파이프라인 Algo: Code + LLM + Prompt)
+## 4. 핵심 참조 파일 (활성 `Rank4 Studio` + Read-Only 기준선)
 
-1. **명세·스키마**
-   - `SPEC.md`
-   - `block_bc_audit/phase3_schema_v3.md`
-2. **파이프라인 실행 코드**
-   - `stage_a/stage_a_packager.py`
-   - `stage_b/verify_draft.py`
-   - `vector_toolkit/abc_query.py`
-   - `vector_toolkit/vector_recipes.json`
-3. **Stage A → Stage B 입출력 샘플**
-   - `stage_a/runs/rendered_inspection/README_STAGE_A_TO_B_OVERVIEW.md`
-   - `stage_a/runs/DCI_13_SP_04_refine/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
-   - `stage_a/runs/DCI_13_SP_08_cross/` (`human_brief.md`, `generator_context.json`, `auditor_context.json`, `context_slices/*`)
-4. **기반 레퍼런스 (Read-Only, 필요 시 발췌 조회)**
-   - `sp_eval/dci_x_sp_matrix.md`
+1. **활성 애플리케이션 (`rank4_studio/`)**
+   - `rank4_studio/SPEC.md` · `rank4_studio/tasks/plan.md` · `rank4_studio/tasks/todo.md`
+   - `rank4_studio/core_store.py` · `sampler.py` · `ranking.py` · `schema_gate.py` · `agent_bridge.py` · `server.py` · `web/index.html` · `start_rank4_studio.bat`
+2. **공유 직렬화 및 벡터 유틸리티**
+   - `stage_b/canonical_item.py` (`tests/test_canonical_item.py`)
+   - `vector_toolkit/abc_query.py` · `vector_toolkit/vector_recipes.json` · `vector_toolkit/vector_guide.md`
+3. **기반 레퍼런스 (Read-Only, 필요 시 발췌 조회)**
+   - `01_datasets/vectors/v3/unified_v3_287.db` · `fair_vectors_v3_287.json`
+   - `standards_distill/standards_tiered_31_llm_refined.json` · `standards_tiered_31_llm_refined_review.md`
+   - `block_bc_audit/phase3_schema_v3.md` · `block_bc_audit/master_287_v3_19d.json`
+   - `sp_eval/dci_x_sp_matrix.md` · `sp_eval/sp_final_clusters.json` · `sp_eval/sp_centroids.json`
    - `02_curriculum/standards/standards_enriched.json`
 
-### [완료] `SP` 명칭 통일 · `SPEC.md` V3 개정 · `vector_toolkit/` · Stage A V3 패키저
-- `ca_prime_eval/` → `sp_eval/` 및 36개 활성 파일 전면 교체 완료(사전 백업: `Archive/ca_prime_backup_20261212/`).
-- `vector_toolkit/` (`vector_recipes.json`, `abc_query.py`, `vector_guide.md`): `self-test` 287/287 `SP` 재투영 일치 100%, 7종 프리셋(`sp_axis` 포함) 통과.
-- `stage_a/stage_a_packager.py` V3: `refine`/`cross`/`bridge`/`auto` 4개 케이스 검증 완료(Anti-G1 Anchor Override·가중 밀도·도너 `question_json` 단일화·`target_hops` 자동 상속, 1개 성취기준 기준 `b1=6,209자 / b2=1,133자 / audit=1,455자`).
-- `stage_b/verify_draft.py` V3: B1/B2 초안 대상 `INV-1~5`, 목표 `SP` 재투영(`>= 0.85`), 골디락스 밴드(`0.50~0.82`), 텍스트 바이그램 중복 검사 및 텔레메트리 카드 출력 CLI 구현·검증 완료.
+*(구세대 Stage A/B 패키저·검증기 및 MOO 실행 스크립트는 `Archive/old_v32/` · `Archive/old_v4_heavy/` · `Archive/sp_eval_history/` · `Archive/block_bc_audit_history/`에 격리 보관되어 있습니다.)*
 
 ---
 
