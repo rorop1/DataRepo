@@ -37,7 +37,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "reeval_ratio": 0.15,
     "avoid_prev_sessions": 1,
     "empty_review_warning": True,
-    "default_mode": "past4",
+    "default_mode": "blind_search",
     "processed_image_dirs": list(DEFAULT_PROCESSED_IMAGE_DIRS),
 }
 
@@ -313,8 +313,8 @@ def save_settings(data_dir: Path = DEFAULT_DATA_DIR, updates: dict[str, Any] | N
                 raise ValueError("empty_review_warning must be a boolean")
             merged[key] = val
         elif key == "default_mode":
-            if val not in ("past4", "mixed31"):
-                raise ValueError("default_mode must be 'past4' or 'mixed31'")
+            if val not in ("past4", "mixed31", "blind_search"):
+                raise ValueError("default_mode must be 'past4', 'mixed31', or 'blind_search'")
             merged[key] = str(val)
         elif key == "processed_image_dirs":
             if not isinstance(val, list) or not all(isinstance(x, str) for x in val):
@@ -447,9 +447,10 @@ class CoreStore:
                 meta["label_ko"] = row["label_ko"] or meta.get("label_ko", row["sp_id"])
                 sp_meta[row["sp_id"]] = meta
 
-            std_domain_map: dict[str, str] = {}
-            for row in cur.execute("SELECT id, domain_name, standard_text FROM standards").fetchall():
-                std_domain_map[row["id"]] = row["domain_name"] or ""
+            std_domain_map: dict[str, str] = {
+                sid: str(entry.get("domain") or "")
+                for sid, entry in standards_refined.items()
+            }
 
             dci_meta: dict[str, dict[str, Any]] = {}
             for row in cur.execute("SELECT dci_id, meta_json FROM dci_clusters ORDER BY dci_id").fetchall():

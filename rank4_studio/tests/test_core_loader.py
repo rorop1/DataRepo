@@ -33,7 +33,7 @@ def test_default_settings_created_and_atomic_update(tmp_path: Path) -> None:
     assert loaded["reeval_ratio"] == pytest.approx(0.15)
     assert loaded["avoid_prev_sessions"] == 1
     assert loaded["empty_review_warning"] is True
-    assert loaded["default_mode"] == "past4"
+    assert loaded["default_mode"] == "blind_search"
     assert len(loaded["processed_image_dirs"]) == 2
 
     updated = core_store.save_settings(

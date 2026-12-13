@@ -463,3 +463,255 @@ def test_skip_preserves_reported_slots_and_submit_is_transactional_and_numeric_p
     ):
         code, _ = _http_json(f"{base_url}/api/settings", method="POST", body=bad_payload)
         assert code == 400
+
+
+def test_v2_skipped_session_reopenable_in_history_with_full_metadata_and_image(live_server) -> None:
+    base_url, _app, _data_dir = live_server
+
+    code, sess = _http_json(f"{base_url}/api/session/next?mode=past4&dci=DCI_02")
+    assert code == 200
+    sid = sess["session_id"]
+
+    skip_code, _ = _http_json(
+        f"{base_url}/api/session/skip",
+        method="POST",
+        body={"session_id": sid, "reason": "user_skip", "reported_slots": []},
+    )
+    assert skip_code == 200
+
+    # Skipped session MUST be reopenable via /api/history/<sid>, /api/reveal/<sid>, /api/image/<sid>/A, and accept post-notes
+    h_code, rev = _http_json(f"{base_url}/api/history/{sid}")
+    assert h_code == 200
+    assert rev["status"] == "skipped"
+    assert len(rev["cards"]) == 4
+    c0 = rev["cards"][0]
+    assert c0["item_id"]
+    assert c0["canonical"]["stem"]
+    assert c0["meta"]["dci_primary"]
+    assert c0["meta"]["sp_primary"]
+    assert "block_a" in c0["meta"]
+    assert "block_b" in c0["meta"]
+    assert "block_c" in c0["meta"]
+    assert "standards_distill" in c0["meta"]
+    assert isinstance(c0["meta"]["standards_distill"], list) and len(c0["meta"]["standards_distill"]) >= 1
+
+    img_code, img_bytes, _ = _http_raw(f"{base_url}/api/image/{sid}/A")
+    assert img_code == 200
+    assert img_bytes.startswith(b"\x89PNG")
+
+    note_code, note_res = _http_json(
+        f"{base_url}/api/session/post-note",
+        method="POST",
+        body={"session_id": sid, "note": "건너뛴 세션 후속 메모"},
+    )
+    assert note_code == 200
+    assert any(n["note"] == "건너뛴 세션 후속 메모" for n in note_res["post_notes"])
+
+
+def test_v2_blind_search_mode_early_open_optional_ranking_and_3field_reviews(live_server) -> None:
+    base_url, _app, data_dir = live_server
+
+    # 1) past4 MUST still forbid /api/session/open before submit (strict blind gate)
+    _, p4 = _http_json(f"{base_url}/api/session/next?mode=past4")
+    p4_open_code, _ = _http_json(f"{base_url}/api/session/open?session_id={p4['session_id']}&slot=A")
+    assert p4_open_code == 403
+
+    # 2) blind_search starts blind, unlocks /api/session/open per-card & ALL, returns rich metadata + standards_distill
+    code, bs = _http_json(f"{base_url}/api/session/next?mode=blind_search&dci=DCI_02")
+    assert code == 200
+    assert bs["mode"] == "blind_search"
+    assert bs["can_open_cards"] is True
+    assert bs["images_locked"] is False
+    sid = bs["session_id"]
+
+    open_code, opened_a = _http_json(f"{base_url}/api/session/open?session_id={sid}&slot=A")
+    assert open_code == 200
+    assert opened_a["card"]["slot"] == "A"
+    assert opened_a["card"]["item_id"]
+    meta = opened_a["card"]["meta"]
+    assert meta["dci_primary"]
+    assert meta["sp_primary"]
+    assert meta["block_a"]
+    assert meta["block_b"]
+    assert meta["block_c"]
+    assert isinstance(meta["standards_distill"], list) and len(meta["standards_distill"]) >= 1
+
+    open_all_code, opened_all = _http_json(f"{base_url}/api/session/open?session_id={sid}&slot=ALL")
+    assert open_all_code == 200
+    assert len(opened_all["cards"]) == 4
+
+    # 3) blind_search submit allows empty/partial rankings AND structured 3-field reviews (pos/neg/neu)
+    sub_code, reveal = _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": sid,
+            "rankings": {},
+            "flags": {"A": "gem"},
+            "reviews": {
+                "A": {"pos": "기출변형 원형으로 최고", "neg": "계산 약간 길다", "neu": "3홉 중화"},
+                "B": {"pos": "", "neg": "선지 단순", "neu": ""},
+            },
+            "reported_slots": [],
+        },
+    )
+    assert sub_code == 200
+    assert reveal["mode"] == "blind_search"
+    card_a = next(c for c in reveal["cards"] if c["slot"] == "A")
+    assert card_a["rank"] is None
+    assert card_a["review_pos"] == "기출변형 원형으로 최고"
+    assert card_a["review_neg"] == "계산 약간 길다"
+    assert card_a["review_neu"] == "3홉 중화"
+    assert "[긍정]" in card_a["review_text"] and "[부정]" in card_a["review_text"] and "[중립]" in card_a["review_text"]
+
+    # raw_reviews.jsonl preserves mode + 3 fields
+    raw_reviews = core_store.read_jsonl(data_dir / "raw_reviews.jsonl")
+    assert len(raw_reviews) == 2
+    assert raw_reviews[0]["mode"] == "blind_search"
+    assert raw_reviews[0]["review_pos"] == "기출변형 원형으로 최고"
+
+    # 4) settings accepts default_mode = "blind_search"
+    set_code, set_res = _http_json(f"{base_url}/api/settings", method="POST", body={"default_mode": "blind_search"})
+    assert set_code == 200
+    assert set_res["settings"]["default_mode"] == "blind_search"
+
+
+def test_v3_deferred_session_resume_preserves_draft_and_submits_cleanly(live_server) -> None:
+    base_url, app, data_dir = live_server
+
+    # 1) Create a past4 session and defer (유보) it with partial flags/reviews
+    code, sess = _http_json(f"{base_url}/api/session/next?mode=past4&dci=DCI_02")
+    assert code == 200
+    sid = sess["session_id"]
+
+    skip_code, _ = _http_json(
+        f"{base_url}/api/session/skip",
+        method="POST",
+        body={
+            "session_id": sid,
+            "reason": "user_defer",
+            "flags": {"A": "gem"},
+            "reviews": {"A": {"pos": "유보 전 메모", "neg": "", "neu": "다시 볼 것"}},
+            "reported_slots": ["B"],
+        },
+    )
+    assert skip_code == 200
+
+    # History list uses "유보" label instead of "건너뜀"
+    h_code, hist = _http_json(f"{base_url}/api/history")
+    assert h_code == 200
+    row = next(r for r in hist["sessions"] if r["session_id"] == sid)
+    assert row["status"] == "skipped"
+    assert row["rank_summary"] == "유보"
+
+    # 2) Resume the deferred session via POST /api/session/resume
+    res_code, resumed = _http_json(
+        f"{base_url}/api/session/resume",
+        method="POST",
+        body={"session_id": sid},
+    )
+    assert res_code == 200
+    assert resumed["session_id"] == sid
+    assert resumed["mode"] == "past4"
+    assert len(resumed["cards"]) == 4
+    assert resumed["saved_draft"]["flags"]["A"] == "gem"
+    assert resumed["saved_draft"]["reviews"]["A"]["pos"] == "유보 전 메모"
+    assert resumed["saved_draft"]["reviews"]["A"]["neu"] == "다시 볼 것"
+    assert resumed["saved_draft"]["reported_slots"] == ["B"]
+
+    # While resumed & active, blind lock applies again
+    rev_block_code, _ = _http_json(f"{base_url}/api/reveal/{sid}")
+    assert rev_block_code == 403
+
+    # 3) Can re-defer a resumed session cleanly without duplicating history entries
+    re_skip_code, _ = _http_json(
+        f"{base_url}/api/session/skip",
+        method="POST",
+        body={
+            "session_id": sid,
+            "reason": "user_defer_again",
+            "flags": {"A": "gem", "D": "trash"},
+            "reviews": {"A": {"pos": "유보 재저장", "neg": "", "neu": ""}},
+            "reported_slots": [],
+        },
+    )
+    assert re_skip_code == 200
+    _, hist2 = _http_json(f"{base_url}/api/history")
+    assert sum(1 for r in hist2["sessions"] if r["session_id"] == sid) == 1
+
+    # 4) Resume again and submit for real
+    res_code2, resumed2 = _http_json(
+        f"{base_url}/api/session/resume",
+        method="POST",
+        body={"session_id": sid},
+    )
+    assert res_code2 == 200
+    assert resumed2["saved_draft"]["reviews"]["A"]["pos"] == "유보 재저장"
+
+    sub_code, reveal = _http_json(
+        f"{base_url}/api/session/submit",
+        method="POST",
+        body={
+            "session_id": sid,
+            "rankings": {"A": 1, "B": 2, "C": 3, "D": 4},
+            "flags": {"A": "gem"},
+            "reviews": {"A": {"pos": "유보 후 최종 완료", "neg": "", "neu": ""}},
+            "reported_slots": [],
+        },
+    )
+    assert sub_code == 200
+    assert reveal["status"] == "submitted"
+
+    # History has exactly 1 entry for sid, now submitted
+    _, hist3 = _http_json(f"{base_url}/api/history")
+    matching = [r for r in hist3["sessions"] if r["session_id"] == sid]
+    assert len(matching) == 1
+    assert matching[0]["status"] == "submitted"
+
+    # Submitting locks the session: resuming a submitted session MUST fail with 409
+    bad_resume_code, _ = _http_json(
+        f"{base_url}/api/session/resume",
+        method="POST",
+        body={"session_id": sid},
+    )
+    assert bad_resume_code == 409
+
+    # Reloading StudioApp from append-only sessions.jsonl deduplicates session_order cleanly
+    reloaded = server.StudioApp(store=app.store, data_dir=data_dir)
+    assert reloaded.session_order.count(sid) == 1
+    assert reloaded.sessions_by_id[sid]["status"] == "submitted"
+
+
+def test_v3_standards_distill_db_and_dci_secondary_formatting(live_server) -> None:
+    import sqlite3
+
+    _base_url, app, _data_dir = live_server
+
+    # 1) unified_v3_287.db standards table must be migrated to standards_distill schema
+    conn = sqlite3.connect(f"file:{core_store.IMMUTABLE_DB_PATH.as_posix()}?mode=ro", uri=True)
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(standards)").fetchall()}
+        assert "tier1_core_4to5_json" in cols
+        assert "forbidden_json" in cols
+        assert "enrichment_meta_json" not in cols
+        assert "ring_concepts_json" not in cols
+        assert conn.execute("SELECT COUNT(*) FROM standards").fetchone()[0] == 31
+        view_cnt = conn.execute(
+            "SELECT COUNT(*) FROM v_items_full WHERE standard_domain_name IS NOT NULL AND standard_domain_name != ''"
+        ).fetchone()[0]
+        assert view_cnt == 287
+    finally:
+        conn.close()
+
+    # 2) dci_secondary metadata entries include human-readable label (not raw unformatted objects)
+    item = app.store.items["kice-2028-sample-19"]
+    meta = app._build_item_meta(item)
+    assert len(meta["dci_secondary"]) >= 1
+    first_sec = meta["dci_secondary"][0]
+    assert isinstance(first_sec, dict)
+    assert first_sec["cluster"] == "DCI_21"
+    assert "DCI_21" in first_sec["label"]
+    assert isinstance(first_sec["weight"], float)
+
+
+

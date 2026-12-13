@@ -5,7 +5,7 @@
   "reeval_ratio": 0.15,
   "avoid_prev_sessions": 1,
   "empty_review_warning": true,
-  "default_mode": "past4",
+  "default_mode": "blind_search",
   "processed_image_dirs": [
     "C:\\Data\\01_datasets\\kice2028_37\\processed",
     "C:\\Data\\01_datasets\\mocks2022_250\\processed"

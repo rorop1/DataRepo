@@ -229,3 +229,17 @@ Plan: `C:\Data\rank4_studio\tasks\plan.md`
 - [x] `pytest C:\Data\rank4_studio\tests -q` 전수 통과
 - [x] `past4`·`mixed31`·`←/→` 히스토리·`🕘 방문기록`·`⚙️ 설정` 탭·리더보드/성적표·`agent_bridge.py` 4개 명령 E2E 확인
 - [x] `SPEC.md`의 모든 Success Criteria 충족 확인
+
+---
+
+## Phase 4: V2/V3 탐색·복사 워크벤치 확장 (`2026-12-14`)
+
+### Task 10: `blind n search` 기본 모드, 이미지 우선 표시, `유보` 재작업, 속성 블록 다중 문항 복사 & `standards_distill` DB 이관
+- [x] `default_mode`를 `blind_search`로 전환하고 모드 선택 드롭다운 최상단에 배치 (`core_store.py`, `data/settings.json`, `server.py`, `web/index.html`)
+- [x] `blind_search`·`past4`에서 원본 PNG 이미지를 기본 표시하고 텍스트는 개별/전체 토글 버튼(`📝 텍스트 보기`/`📝 텍스트 모두 보기`)으로 전환 (`mixed31`은 기존 이미지 잠금·텍스트 기본 유지)
+- [x] `건너뛰기`/`건너뜀` 문구를 `유보`로 전면 통일하고 `POST /api/session/resume` + `#/resume/<sid>` 라우트로 방문기록·뒤로가기에서 유보 세션 이어서 작업(재유보·최종 제출, 중복 제거) 지원
+- [x] 3개 모드 공통 3칸 고정 라벨 1줄평(`긍정`/`부정`/`중립`) 및 Notion/Obsidian 스타일 속성 블록(`question_text` 최상단 단일 Key JSON + 정답 번호, `item_id` 한글 제거, `source_tier` 행 제거, `dci_secondary` 라벨+가중치 포맷) 구현
+- [x] 각 카드 복사 툴바 및 지정 모드 배너에 `대상: [1·A] [2·B] [3·C] [4·D] [모두]` 일괄 복사 선택 칩 + 영속 복사 히스토리 구현
+- [x] `unified_v3_287.db` `standards` 테이블을 `standards_tiered_31_llm_refined.json` 스키마로 이관(원본 백업 `Archive/unified_v3_287_backup_enriched_20261214.db`, `v_items_full` 287/287 호환 유지) 및 `core_store.py` `standards_distill` 단독 참조 통일
+- [x] **Verification:** `pytest tests rank4_studio/tests -q` **38 passed in 26.15s** (실제 Chromium CDP GUI 스모크 테스트 2종 포함, JS/콘솔 에러 0건)
+

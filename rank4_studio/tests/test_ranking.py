@@ -169,3 +169,33 @@ def test_bradley_terry_symmetric_prior_excludes_ai_and_validates_ranks() -> None
         ),
     ]
     assert ranking.compute_bradley_terry(bad_sess) == {}
+
+
+def test_bradley_terry_and_item_stats_exclude_blind_search_mode() -> None:
+    sessions = [
+        _make_session(
+            "p1",
+            [
+                {"slot": "A", "item_id": "item_a", "is_ai": False, "source_tier": "KICE", "rank": 1.0},
+                {"slot": "B", "item_id": "item_b", "is_ai": False, "source_tier": "G2", "rank": 2.0},
+            ],
+            mode="past4",
+        ),
+        _make_session(
+            "bs1",
+            [
+                {"slot": "A", "item_id": "item_b", "is_ai": False, "source_tier": "G2", "rank": 1.0},
+                {"slot": "B", "item_id": "item_a", "is_ai": False, "source_tier": "KICE", "rank": 4.0},
+                {"slot": "C", "item_id": "item_only_search", "is_ai": False, "source_tier": "G1", "rank": 2.0},
+            ],
+            mode="blind_search",
+        ),
+    ]
+    scores = ranking.compute_bradley_terry(sessions)
+    assert "item_only_search" not in scores
+    assert scores["item_a"] > scores["item_b"]
+
+    stats = ranking.compute_item_stats(sessions)
+    assert "item_only_search" not in stats
+    assert stats["item_a"]["exposures"] == 1
+

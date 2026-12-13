@@ -32,6 +32,8 @@ def _extract_pairwise_graph(
     for sess in sessions:
         if sess.get("status") != "submitted":
             continue
+        if sess.get("mode") == "blind_search":
+            continue
         valid_cards: list[tuple[str, float]] = []
         seen_in_session: set[str] = set()
         duplicate_detected = False
@@ -165,6 +167,8 @@ def compute_item_stats(sessions: Iterable[dict[str, Any]]) -> dict[str, dict[str
     agg: dict[str, dict[str, Any]] = {}
     for sess in session_list:
         if sess.get("status") != "submitted":
+            continue
+        if sess.get("mode") == "blind_search":
             continue
         for card in sess.get("cards", []):
             iid = card.get("item_id")

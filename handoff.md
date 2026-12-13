@@ -1,17 +1,19 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-14 00:20 (**`Rank4 Studio`(`rank4_studio/`) 구축 · Doubt-Driven Development 교차 검증(A~G 전 항목 수정) · Windows `SO_REUSEADDR` 구버전 서버 포트 점유 버그 수정 및 라이브 `8765` Chromium CDP 전체 GUI 스모크 통과 · `pytest` 32/32 PASS · `C:\Data` 루트 정리 및 레거시 `Archive/` 이관 완료**)
+> **최종 업데이트:** 2026-12-14 02:18 (**`Rank4 Studio` V2/V3 확장 완료 — `blind_search` 기본 모드·이미지 우선 표시·유보 세션 재작업·`question_text` 단일 Key JSON 복사·다중 문항(`1~4`/`모두`) 복사 툴바·`unified_v3_287.db` `standards_distill` 전면 이관 · `pytest tests rank4_studio/tests -q` 38/38 PASS**)
 
 ---
 
-## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 00:20)
+## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 02:18)
 
 ### 0.0 현재 활성 시스템 (`C:\Data\rank4_studio\`)
-1. **구현 및 교차 검증 완료 (`pytest tests rank4_studio/tests -q` 32/32 PASS + 라이브 `127.0.0.1:8765` Chromium CDP GUI 스모크 통과):**
-   - **블라인드 격리·무결성:** `sanitize_blind_canonical` 5키 화이트리스트(`stem`, `stimulus`, `figure_specs`, `bogi`, `choices`) 고정(`extra_fields` 블라인드 노출 차단), `answer_key` `①~⑤` 정규화, 단일 `active_session` 단순화, `submit_session` 사전 전수 검증 후 트랜잭션 기록, `skip_session` 신고 보존 및 기출 불량 시 AI 세트 큐 뒤로 회전.
-   - **Bradley-Terry & 샘플러:** 대칭 사전분포(`2 * prior / (s + 1)`, `prior=0.5`) + 연결 컴포넌트별 독립 풀이 + 1회성 AI 문항 제외(`include_ai=False`), 크로스-단원 Donor 버킷 우선순위(개인 상위 BT ≥ 1000 → 미평가 KICE → 미평가 G2/G1 → 개인 하위 BT), 명시적 교과 차원(`disc_*`) 매핑.
-   - **에이전트 브리지 & 플레이북:** `enqueue` `blind_solve` 통과 게이트(3항목 진단 불일치는 기록 전용), `dump-reviews` → `apply-playbook` 오프셋 기반 커서 전진(중간 신규 리뷰 유실 차단), PID+UUID 고유 임시파일 원자적 저장.
-   - **UI & 런처·서버 안정화 (`c97baf2`):** `default_mode` 초기 반영, `<보기>` 마크다운 표 렌더링, 선지 번호 정규식·표 구분선 수정, 카드 스크롤 보존, `S` 확인창·한글 IME(`isComposing`) 가드, `card.image_url` 누락 시 침묵 실패 차단(`⚠️ 이미지 없음` 비활성 + 토스트 안내) 및 `#btnToggleAllImages` 상태 문구 토글. `_StudioHTTPServer`에서 Windows `allow_reuse_address = False`로 구버전 서버 이중 바인딩 차단, `start_rank4_studio.bat` 실행 시 기존 `rank4_studio\server.py` 자동 종료 후 `/api/settings` 준비 폴링으로 Chrome 실행. `test_gui_smoke_cdp.py`에 개별/전체 이미지 ON·OFF 및 확대 모달 PNG 검증 보강.
+1. **V2/V3 탐색·복사 워크벤치 확장 및 교차 검증 완료 (`pytest tests rank4_studio/tests -q` 38/38 PASS + Chromium CDP GUI 스모크 통과):**
+   - **기본 모드 & 이미지 우선 UX:** `default_mode`를 `blind_search`(`blind n search`)로 기본 설정하고 모드 선택란 최상단에 배치. `blind_search`와 `past4`에서는 처음부터 **원본 PNG 이미지**가 표시되고 텍스트는 `📝 텍스트 보기`/`📝 텍스트 모두 보기` 토글로 열도록 전환(`mixed31`은 이미지 잠금·텍스트 기본 유지).
+   - **유보(`skipped`) 세션 재작업:** UI 전반의 `건너뛰기`/`건너뜀` 문구를 **`유보`**로 통일하고 `POST /api/session/resume` + `#/resume/<sid>` 라우트 추가. 방문기록에서 `유보` 행을 클릭하거나 유보 직후 뒤로가기(`←`)를 누르면 이전 깃발·3칸 1줄평·신고 상태가 복원된 작업 가능 상태로 재개되며, 재유보·최종 제출 시 `sessions.jsonl` append-only 및 중복 제거 유지.
+   - **3칸 고정 라벨 1줄평 & 속성 블록 복사 워크벤치:** 모든 모드 카드에 왼쪽 고정 라벨(`긍정`/`부정`/`중립`) 3칸 입력 적용. 오픈된 카드에 Notion/Obsidian 스타일 속성 블록(`question_text`, `item_id`, `dci_sp`, `block_a/b/c`, `standards_distill`; `source_tier` 행 제거, `item_id` 순수 영문·숫자 유지)과 최상단 `question_text` 단일 Key JSON(`content` 한 덩어리 + `answer` 번호) 복사 제공. `dci_secondary` 객체 배열 `[object Object]` 버그 수정(라벨+가중치 포맷).
+   - **카드별·지정 툴바 다중 문항(`1~4`/`모두`) 복사 & 히스토리:** 각 카드 복사 툴바와 지정 모드 배너 양쪽에 `대상: [1·A] [2·B] [3·C] [4·D] [모두]` 선택 칩을 배치해 직전/과거/선택/전부 복사를 원하는 문항 조합에 일괄 적용(`blind_search` 미오픈 카드 자동 로드 포함), `localStorage` 기반 복사 히스토리 영속화.
+   - **DB `standards_distill` 전면 이관:** `unified_v3_287.db`의 `standards` 테이블(31행)을 `standards_tiered_31_llm_refined.json` 스키마로 교체(`v_items_full` 287/287 호환 유지, 원본 백업 `Archive/unified_v3_287_backup_enriched_20261214.db`), `core_store.py`도 `standards_distill` 단독 참조로 통일.
+   - **기존 V1 코어 불변식 유지:** `sanitize_blind_canonical` 5키 화이트리스트, `answer_key` `①~⑤` 정규화, `submit_session` 트랜잭션 기록, 대칭 사전분포 Bradley-Terry(`blind_search`·`skipped` 제외), Windows `allow_reuse_address = False` 및 `start_rank4_studio.bat` 자동 재기동.
 2. **워크스페이스 정리 완료 (`2026-12-13`):**
    - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
    - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.
