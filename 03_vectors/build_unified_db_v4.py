@@ -1,0 +1,293 @@
+"""Build slim unified_v4_287.db from unified_v3_287.db and standards_enriched.json.
+
+Changes from v3 -> v4:
+- `standards` (31 rows): sourced from `02_curriculum/standards/standards_enriched.json`
+  with structured columns (no `raw_distill_json` dump, no duplicate `domain_name`).
+- `questions` (287 rows): slimmed from 21 -> 14 columns (removes constant/null/duplicate
+  columns: `item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`,
+  `source_meta_json`, `legacy_db_id`).
+- `fair_vectors` (287 rows): slimmed from 39 -> 14 columns (removes `vector_json` 1.2 MB
+  concatenation, `v3_*` build audit artifacts, 4x duplicated Block B/C columns, and
+  unused flags; retains `block_a_json`, `block_b_json`, `block_c_json` for runtime
+  weighted combination).
+- `dci_clusters` (22 rows) & `sp_clusters` (11 rows): preserved verbatim.
+- `v_items_full`: recreated against v4 columns (`s.domain AS standard_domain`).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+
+DATA_ROOT = Path(r"C:\Data")
+V3_DB = DATA_ROOT / "03_vectors" / "unified_v3_287.db"
+ARCHIVE_BACKUP_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
+STANDARDS_ENRICHED_JSON = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
+OUT_DB = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
+
+
+def _j(val: object) -> str:
+    return json.dumps(val, ensure_ascii=False, separators=(",", ":"))
+
+
+def build_v4_db(
+    *,
+    src_db: Path = V3_DB,
+    standards_path: Path = STANDARDS_ENRICHED_JSON,
+    out_db: Path = OUT_DB,
+    backup_path: Path | None = ARCHIVE_BACKUP_DB,
+) -> dict[str, object]:
+    if not src_db.exists():
+        raise FileNotFoundError(f"Source v3 DB not found: {src_db}")
+    if not standards_path.exists():
+        raise FileNotFoundError(f"standards_enriched.json not found: {standards_path}")
+
+    if backup_path is not None and not backup_path.exists():
+        backup_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_db, backup_path)
+
+    standards_list = json.loads(standards_path.read_text(encoding="utf-8"))
+    if not isinstance(standards_list, list) or len(standards_list) != 31:
+        raise ValueError(f"Expected 31 standards in {standards_path}, got {len(standards_list)}")
+
+    tmp_db = out_db.with_suffix(".db.tmp")
+    if tmp_db.exists():
+        tmp_db.unlink()
+
+    src_conn = sqlite3.connect(f"file:{src_db.as_posix()}?mode=ro", uri=True)
+    src_conn.row_factory = sqlite3.Row
+    dst_conn = sqlite3.connect(str(tmp_db))
+    try:
+        dst_conn.execute("PRAGMA foreign_keys = ON;")
+
+        # 1. Schema
+        dst_conn.executescript(
+            """
+            CREATE TABLE standards (
+                id TEXT PRIMARY KEY,
+                subject TEXT NOT NULL,
+                parent_id TEXT NOT NULL,
+                domain TEXT NOT NULL,
+                standard_text TEXT NOT NULL,
+                explanation TEXT,
+                explanation_shared_with_json TEXT NOT NULL,
+                inquiry_activities_json TEXT NOT NULL,
+                achievement_levels_json TEXT NOT NULL,
+                core_indicators_json TEXT NOT NULL,
+                ring_concepts_json TEXT NOT NULL,
+                consensus_semi_verbs_json TEXT NOT NULL,
+                generation_scope_json TEXT NOT NULL,
+                audit_guards_json TEXT NOT NULL
+            );
+
+            CREATE TABLE questions (
+                id TEXT PRIMARY KEY,
+                dataset TEXT NOT NULL,
+                sub_source TEXT,
+                exam_id TEXT,
+                q_num INTEGER,
+                source_pdf TEXT,
+                score REAL,
+                image_path TEXT,
+                standard_ids_json TEXT NOT NULL,
+                secondary_standard_ids_json TEXT NOT NULL,
+                question_json TEXT NOT NULL,
+                answer_json TEXT,
+                intent TEXT,
+                explanation TEXT
+            );
+
+            CREATE TABLE fair_vectors (
+                id TEXT PRIMARY KEY REFERENCES questions(id),
+                primary_standard TEXT REFERENCES standards(id),
+                domain_num INTEGER,
+                block_a_json TEXT NOT NULL,
+                block_b_json TEXT NOT NULL,
+                block_c_json TEXT NOT NULL,
+                dci_primary TEXT NOT NULL DEFAULT '',
+                dci_secondary_json TEXT NOT NULL DEFAULT '[]',
+                sp_primary TEXT NOT NULL DEFAULT '',
+                hops INTEGER NOT NULL,
+                pat_6way TEXT NOT NULL,
+                b_tags_json TEXT NOT NULL,
+                cross_panel_link INTEGER NOT NULL,
+                hidden_masking REAL NOT NULL
+            );
+
+            CREATE TABLE dci_clusters (
+                dci_id TEXT PRIMARY KEY,
+                meta_json TEXT NOT NULL
+            );
+
+            CREATE TABLE sp_clusters (
+                sp_id TEXT PRIMARY KEY,
+                label_ko TEXT NOT NULL,
+                meta_json TEXT NOT NULL
+            );
+
+            CREATE INDEX idx_fv4_primary_std ON fair_vectors(primary_standard);
+            CREATE INDEX idx_fv4_dci_primary ON fair_vectors(dci_primary);
+            CREATE INDEX idx_fv4_sp_primary ON fair_vectors(sp_primary);
+            CREATE INDEX idx_fv4_dci_sp ON fair_vectors(dci_primary, sp_primary);
+            CREATE INDEX idx_fv4_pat ON fair_vectors(pat_6way);
+            CREATE INDEX idx_fv4_hops ON fair_vectors(hops);
+            CREATE INDEX idx_fv4_cross ON fair_vectors(cross_panel_link);
+            CREATE INDEX idx_fv4_mask ON fair_vectors(hidden_masking);
+
+            CREATE VIEW v_items_full AS
+            SELECT
+                q.*,
+                fv.primary_standard,
+                fv.domain_num,
+                fv.dci_primary,
+                fv.dci_secondary_json,
+                fv.sp_primary,
+                fv.block_a_json,
+                fv.block_b_json,
+                fv.block_c_json,
+                fv.b_tags_json,
+                fv.pat_6way,
+                fv.hops,
+                fv.cross_panel_link,
+                fv.hidden_masking,
+                s.domain AS standard_domain,
+                s.standard_text AS standard_description
+            FROM questions q
+            JOIN fair_vectors fv ON q.id = fv.id
+            LEFT JOIN standards s ON fv.primary_standard = s.id;
+            """
+        )
+
+        # 2. Populate standards from standards_enriched.json
+        dst_conn.executemany(
+            """
+            INSERT INTO standards (
+                id, subject, parent_id, domain, standard_text,
+                explanation, explanation_shared_with_json,
+                inquiry_activities_json, achievement_levels_json,
+                core_indicators_json, ring_concepts_json,
+                consensus_semi_verbs_json, generation_scope_json,
+                audit_guards_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    s["id"],
+                    s["subject"],
+                    s["parent_id"],
+                    s["domain_name"],
+                    s["standard_text"],
+                    s.get("explanation"),
+                    _j(s.get("explanation_shared_with") or []),
+                    _j(s.get("inquiry_activities") or []),
+                    _j(s.get("achievement_levels") or {}),
+                    _j(s.get("core_indicators") or {}),
+                    _j(s.get("ring_concepts") or []),
+                    _j(s.get("consensus_semi_verbs") or []),
+                    _j(s.get("generation_scope") or {}),
+                    _j(s.get("audit_guards") or {}),
+                )
+                for s in standards_list
+            ],
+        )
+
+        # 3. Populate questions (slimmed)
+        q_rows = src_conn.execute(
+            """
+            SELECT id, dataset, sub_source, exam_id, q_num, source_pdf,
+                   score, image_path, standard_ids_json,
+                   secondary_standard_ids_json, question_json,
+                   answer_json, intent, explanation
+            FROM questions
+            ORDER BY id
+            """
+        ).fetchall()
+        dst_conn.executemany(
+            """
+            INSERT INTO questions (
+                id, dataset, sub_source, exam_id, q_num, source_pdf,
+                score, image_path, standard_ids_json,
+                secondary_standard_ids_json, question_json,
+                answer_json, intent, explanation
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [tuple(r) for r in q_rows],
+        )
+
+        # 4. Populate fair_vectors (slimmed)
+        fv_rows = src_conn.execute(
+            """
+            SELECT id, primary_standard, domain_num,
+                   block_a_json, block_b_json, block_c_json,
+                   dci_primary, dci_secondary_json, sp_primary,
+                   hops, pat_6way, b_tags_json,
+                   cross_panel_link, hidden_masking
+            FROM fair_vectors
+            ORDER BY id
+            """
+        ).fetchall()
+        dst_conn.executemany(
+            """
+            INSERT INTO fair_vectors (
+                id, primary_standard, domain_num,
+                block_a_json, block_b_json, block_c_json,
+                dci_primary, dci_secondary_json, sp_primary,
+                hops, pat_6way, b_tags_json,
+                cross_panel_link, hidden_masking
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [tuple(r) for r in fv_rows],
+        )
+
+        # 5. Populate dci_clusters and sp_clusters
+        dci_rows = src_conn.execute("SELECT dci_id, meta_json FROM dci_clusters ORDER BY dci_id").fetchall()
+        dst_conn.executemany("INSERT INTO dci_clusters (dci_id, meta_json) VALUES (?, ?)", [tuple(r) for r in dci_rows])
+
+        sp_rows = src_conn.execute("SELECT sp_id, label_ko, meta_json FROM sp_clusters ORDER BY sp_id").fetchall()
+        dst_conn.executemany(
+            "INSERT INTO sp_clusters (sp_id, label_ko, meta_json) VALUES (?, ?, ?)",
+            [tuple(r) for r in sp_rows],
+        )
+
+        dst_conn.commit()
+
+        # 6. Integrity & FK checks
+        fk_errors = dst_conn.execute("PRAGMA foreign_key_check;").fetchall()
+        if fk_errors:
+            raise RuntimeError(f"Foreign key violations in v4 DB: {fk_errors[:5]}")
+        integrity = dst_conn.execute("PRAGMA integrity_check;").fetchone()[0]
+        if integrity != "ok":
+            raise RuntimeError(f"Integrity check failed: {integrity}")
+
+        dst_conn.execute("VACUUM;")
+
+        counts = {
+            tbl: dst_conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+            for tbl in ("standards", "questions", "fair_vectors", "dci_clusters", "sp_clusters", "v_items_full")
+        }
+    finally:
+        src_conn.close()
+        dst_conn.close()
+
+    if out_db.exists():
+        out_db.unlink()
+    tmp_db.replace(out_db)
+
+    src_size = src_db.stat().st_size
+    out_size = out_db.stat().st_size
+    reduction_pct = (1.0 - out_size / src_size) * 100.0
+    return {
+        "out_db": str(out_db),
+        "backup_db": str(backup_path) if backup_path else None,
+        "counts": counts,
+        "v3_bytes": src_size,
+        "v4_bytes": out_size,
+        "reduction_pct": round(reduction_pct, 2),
+    }
+
+
+if __name__ == "__main__":
+    summary = build_v4_db()
+    print(json.dumps(summary, ensure_ascii=False, indent=2))

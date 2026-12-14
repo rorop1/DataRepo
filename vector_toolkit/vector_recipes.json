@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
-  "updated_at": "2026-12-12",
-  "schema": "v3_839d",
-  "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) vector presets, sub-weights, and projection specs for manual querying and new-item assignment.",
+  "version": "2.0.0",
+  "updated_at": "2026-12-14",
+  "schema": "v4_block_abc_839d",
+  "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) runtime-combined vector presets, sub-weights, and projection specs for manual querying and new-item assignment (v4 DB stores block_a/b/c_json without redundant vector_json).",
   "paths": {
     "vectors_json": "03_vectors/fair_vectors_v3_287.json",
-    "vectors_db": "03_vectors/unified_v3_287.db",
+    "vectors_db": "03_vectors/unified_v4_287.db",
     "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
     "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
     "sp_clusters": "sp_eval/sp_final_clusters.json",
@@ -79,6 +79,36 @@
     "formula": "L2(Xb * b_w) * sqrt(w_b) || L2(Xc * c_w) * sqrt(1 - w_b), then global L2"
   },
   "presets": {
+    "balanced": {
+      "weights": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "use_sp_subweights": false,
+      "b_core_7d_only": false,
+      "purpose": "단원·제시자료·추론 방식을 균형 반영하는 기본 종합 유사 기출 검색 (40:30:30)"
+    },
+    "concept": {
+      "weights": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "use_sp_subweights": false,
+      "b_core_7d_only": false,
+      "purpose": "교과 개념·성취기준(Block A') 비중을 높인 단원 중심 유사 기출 검색 (60:20:20)"
+    },
+    "structure": {
+      "weights": [
+        0.2,
+        0.4,
+        0.4
+      ],
+      "use_sp_subweights": false,
+      "b_core_7d_only": false,
+      "purpose": "제시자료·추론 구조(Block B'/C') 비중을 높인 구조 중심 유사 기출 검색 (20:40:40)"
+    },
     "default": {
       "weights": [
         0.4,
@@ -87,7 +117,7 @@
       ],
       "use_sp_subweights": false,
       "b_core_7d_only": false,
-      "purpose": "단원·제시자료·추론 방식을 고루 반영하는 종합 유사 기출 검색 (v3 기본값)"
+      "purpose": "balanced(40:30:30) 호환 별칭 — 단원·제시자료·추론 방식을 고루 반영하는 종합 유사 기출 검색"
     },
     "block_a_axis": {
       "weights": [

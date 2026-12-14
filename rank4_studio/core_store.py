@@ -20,9 +20,58 @@ DATA_ROOT = Path(r"C:\Data")
 STUDIO_ROOT = DATA_ROOT / "rank4_studio"
 DEFAULT_DATA_DIR = STUDIO_ROOT / "data"
 
-IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v3_287.db"
+IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
 IMMUTABLE_VECTORS_PATH = DATA_ROOT / "03_vectors" / "fair_vectors_v3_287.json"
 IMMUTABLE_STANDARDS_PATH = DATA_ROOT / "standards_distill" / "standards_tiered_31_llm_refined.json"
+VECTOR_RECIPES_PATH = DATA_ROOT / "vector_toolkit" / "vector_recipes.json"
+
+DEFAULT_VECTOR_PRESETS: dict[str, tuple[float, float, float]] = {
+    "balanced": (0.4, 0.3, 0.3),
+    "concept": (0.6, 0.2, 0.2),
+    "structure": (0.2, 0.4, 0.4),
+}
+
+
+def load_vector_presets(recipes_path: Path = VECTOR_RECIPES_PATH) -> dict[str, tuple[float, float, float]]:
+    """Load Block A/B/C weight presets from vector_recipes.json with safe defaults."""
+    presets = dict(DEFAULT_VECTOR_PRESETS)
+    if recipes_path.exists():
+        raw = json.loads(recipes_path.read_text(encoding="utf-8"))
+        for name, spec in (raw.get("presets") or {}).items():
+            w = spec.get("weights") if isinstance(spec, dict) else None
+            if isinstance(w, list) and len(w) == 3:
+                presets[str(name)] = (float(w[0]), float(w[1]), float(w[2]))
+    return presets
+
+
+def combine_block_vectors(
+    block_a: np.ndarray,
+    block_b: np.ndarray,
+    block_c: np.ndarray,
+    weights: tuple[float, float, float] = (0.4, 0.3, 0.3),
+) -> np.ndarray:
+    """Combine L2-normalized Block A/B/C vectors using sqrt(w) energy weighting."""
+    w_a, w_b, w_c = (float(weights[0]), float(weights[1]), float(weights[2]))
+    if w_a < 0.0 or w_b < 0.0 or w_c < 0.0:
+        raise ValueError(f"Block weights must be non-negative, got {weights}")
+    w_sum = w_a + w_b + w_c
+    if w_sum <= 0.0:
+        raise ValueError(f"Sum of block weights must be positive, got {weights}")
+    w_a, w_b, w_c = w_a / w_sum, w_b / w_sum, w_c / w_sum
+
+    def _l2(arr: np.ndarray) -> np.ndarray:
+        n = float(np.linalg.norm(arr))
+        return arr / n if n > 0.0 else arr
+
+    combined = np.concatenate(
+        [
+            _l2(block_a) * math.sqrt(w_a),
+            _l2(block_b) * math.sqrt(w_b),
+            _l2(block_c) * math.sqrt(w_c),
+        ]
+    )
+    norm = float(np.linalg.norm(combined))
+    return combined / norm if norm > 0.0 else combined
 
 DEFAULT_PROCESSED_IMAGE_DIRS: list[str] = [
     r"C:\Data\01_datasets\kice2028_37\processed",
@@ -392,6 +441,21 @@ class PastItem:
     pat_6way: str
     b_tags: tuple[str, ...]
 
+    def combined_vector(
+        self,
+        *,
+        preset: str = "balanced",
+        weights: tuple[float, float, float] | None = None,
+        presets_map: dict[str, tuple[float, float, float]] | None = None,
+    ) -> np.ndarray:
+        """Return runtime-combined 839D vector for a named preset or custom (w_a, w_b, w_c)."""
+        if weights is None:
+            table = presets_map if presets_map is not None else DEFAULT_VECTOR_PRESETS
+            if preset not in table:
+                raise ValueError(f"Unknown vector preset: {preset!r}")
+            weights = table[preset]
+        return combine_block_vectors(self.block_a, self.block_b, self.block_c, weights)
+
 
 class CoreStore:
     """In-memory read-only view of the immutable 287-item core dataset."""
@@ -419,7 +483,7 @@ class CoreStore:
     ) -> "CoreStore":
         image_dirs = list(processed_image_dirs or DEFAULT_PROCESSED_IMAGE_DIRS)
 
-        # Load fair_vectors_v3_287.json (read-only) for explicit discipline dimension indices & vector verification
+        # Load fair_vectors_v3_287.json (read-only) for explicit discipline dimension indices
         fv_raw = json.loads(vectors_path.read_text(encoding="utf-8"))
         dim_names: list[str] = fv_raw.get("dim_names", [])
         disc_indices = [
@@ -427,7 +491,8 @@ class CoreStore:
             for i, name in enumerate(dim_names[:820])
             if name in _KNOWN_DISCIPLINE_DIMS or name.startswith("disc_")
         ]
-        fv_by_id = {entry["id"]: entry for entry in fv_raw.get("items", [])}
+        presets_map = load_vector_presets()
+        default_weights = presets_map.get("balanced", (0.4, 0.3, 0.3))
 
         # Load standards_tiered_31_llm_refined.json (read-only)
         st_list = json.loads(standards_path.read_text(encoding="utf-8"))
@@ -462,7 +527,7 @@ class CoreStore:
                 """
                 SELECT q.id, q.dataset, q.sub_source, q.image_path, q.standard_ids_json,
                        q.question_json, q.answer_json,
-                       f.primary_standard, f.domain_num, f.vector_json,
+                       f.primary_standard, f.domain_num,
                        f.block_a_json, f.block_b_json, f.block_c_json,
                        f.dci_primary, f.dci_secondary_json, f.sp_primary,
                        f.hops, f.pat_6way, f.b_tags_json
@@ -495,11 +560,7 @@ class CoreStore:
                 block_b = np.asarray(json.loads(row["block_b_json"]), dtype=np.float64)
                 block_c = np.asarray(json.loads(row["block_c_json"]), dtype=np.float64)
                 block_bc = np.concatenate([block_b, block_c])
-
-                if item_id in fv_by_id and "vector" in fv_by_id[item_id]:
-                    vec_839 = np.asarray(fv_by_id[item_id]["vector"], dtype=np.float64)
-                else:
-                    vec_839 = np.asarray(json.loads(row["vector_json"]), dtype=np.float64)
+                vec_839 = combine_block_vectors(block_a, block_b, block_c, default_weights)
 
                 discipline = f"domain_{row['domain_num']}"
                 if disc_indices:

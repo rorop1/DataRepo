@@ -110,3 +110,26 @@ def test_resolve_image_path_db_priority_and_fallback(tmp_path: Path) -> None:
     assert core_store.resolve_image_path("x", str(direct), [str(fb_dir)]) == direct
     assert core_store.resolve_image_path("x", "images/sample_Q01.png", [str(fb_dir)]) == fb_file
     assert core_store.resolve_image_path("x", "missing.png", [str(fb_dir)]) is None
+
+
+def test_runtime_block_vector_combination_presets_and_custom() -> None:
+    presets = core_store.load_vector_presets()
+    assert presets["balanced"] == pytest.approx((0.4, 0.3, 0.3))
+    assert presets["concept"] == pytest.approx((0.6, 0.2, 0.2))
+    assert presets["structure"] == pytest.approx((0.2, 0.4, 0.4))
+
+    store = core_store.CoreStore.load()
+    item = next(iter(store.items.values()))
+    v_bal = item.combined_vector(preset="balanced", presets_map=presets)
+    v_con = item.combined_vector(preset="concept", presets_map=presets)
+    v_str = item.combined_vector(preset="structure", presets_map=presets)
+    v_custom = item.combined_vector(weights=(0.0, 0.5, 0.5))
+
+    for v in (v_bal, v_con, v_str, v_custom):
+        assert v.shape == (839,)
+        assert np.linalg.norm(v) == pytest.approx(1.0, abs=1e-6)
+    assert np.allclose(v_bal, item.vector_839d, atol=1e-7)
+    assert float(np.linalg.norm(v_custom[:820])) == pytest.approx(0.0, abs=1e-9)
+    assert float(np.linalg.norm(v_con[:820]) ** 2) == pytest.approx(0.6, abs=1e-6)
+    assert float(np.linalg.norm(v_str[820:]) ** 2) == pytest.approx(0.8, abs=1e-6)
+

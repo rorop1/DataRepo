@@ -682,22 +682,31 @@ def test_v3_deferred_session_resume_preserves_draft_and_submits_cleanly(live_ser
     assert reloaded.sessions_by_id[sid]["status"] == "submitted"
 
 
-def test_v3_standards_distill_db_and_dci_secondary_formatting(live_server) -> None:
+def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> None:
     import sqlite3
 
     _base_url, app, _data_dir = live_server
 
-    # 1) unified_v3_287.db standards table must be migrated to standards_distill schema
+    # 1) unified_v4_287.db standards table must use slim standards_enriched schema & slim fair_vectors
     conn = sqlite3.connect(f"file:{core_store.IMMUTABLE_DB_PATH.as_posix()}?mode=ro", uri=True)
     try:
-        cols = {r[1] for r in conn.execute("PRAGMA table_info(standards)").fetchall()}
-        assert "tier1_core_4to5_json" in cols
-        assert "forbidden_json" in cols
-        assert "enrichment_meta_json" not in cols
-        assert "ring_concepts_json" not in cols
+        std_cols = {r[1] for r in conn.execute("PRAGMA table_info(standards)").fetchall()}
+        assert "domain" in std_cols
+        assert "ring_concepts_json" in std_cols
+        assert "generation_scope_json" in std_cols
+        assert "audit_guards_json" in std_cols
+        assert "raw_distill_json" not in std_cols
+        assert "domain_name" not in std_cols
+        assert "tier1_core_4to5_json" not in std_cols
         assert conn.execute("SELECT COUNT(*) FROM standards").fetchone()[0] == 31
+
+        fv_cols = {r[1] for r in conn.execute("PRAGMA table_info(fair_vectors)").fetchall()}
+        assert {"block_a_json", "block_b_json", "block_c_json"}.issubset(fv_cols)
+        assert "vector_json" not in fv_cols
+        assert "v3_chk" not in fv_cols
+
         view_cnt = conn.execute(
-            "SELECT COUNT(*) FROM v_items_full WHERE standard_domain_name IS NOT NULL AND standard_domain_name != ''"
+            "SELECT COUNT(*) FROM v_items_full WHERE standard_domain IS NOT NULL AND standard_domain != ''"
         ).fetchone()[0]
         assert view_cnt == 287
     finally:
