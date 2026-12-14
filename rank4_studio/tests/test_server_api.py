@@ -795,5 +795,33 @@ def test_standard_and_sp_filters_in_session_next(live_server) -> None:
     assert bad_code == 400
 
 
+def test_track2_role_split_meta_and_canonical_standards(live_server) -> None:
+    _base_url, app, _data_dir = live_server
+
+    # Known DB trap item: primary_standard='10통과1-01-01' (whereas stale standard_ids_json was '10통과1-01-03')
+    item = app.store.items["mock-2025-06-g1-04"]
+    meta = app._build_item_meta(item)
+    assert meta["primary_standard"] == "10통과1-01-01"
+    assert meta["standard_ids"][0] == "10통과1-01-01"
+    assert "cross_panel_link" in meta
+    assert "hidden_masking" in meta
+    assert "standards_enriched" in meta
+    assert "standards_gen" in meta
+    assert "standards_audit" in meta
+
+    assert len(meta["standards_gen"]) >= 1
+    assert len(meta["standards_audit"]) >= 1
+    assert "generation_scope" in meta["standards_gen"][0]
+    assert "audit_guards" not in meta["standards_gen"][0]
+    assert "audit_guards" in meta["standards_audit"][0]
+    assert "quant_ceiling" in meta["standards_audit"][0]
+    assert "explanation" in meta["standards_audit"][0]
+    assert "ring_concepts" not in meta["standards_audit"][0]
+
+    # Discipline labels loaded from vector_recipes.json without v3 JSON
+    assert item.discipline.startswith("disc_")
+
+
+
 
 

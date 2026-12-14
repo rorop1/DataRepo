@@ -1,63 +1,78 @@
-# Block A / B' / C' 수동 활용 치트시트 (`vector_guide.md`)
+# Vector Toolkit v4 가이드 (`unified_v4_287.db` SSOT · 2-Track)
 
-`C:\Data\vector_toolkit\`는 확정된 `v3_839d` 벡터(`Block A` 820D + `Block B'` 8D + `Block C'` 11D), 행 축(`Block A`, `K=22`), 열 축(`SP`, `K=11`, `E_G4_15_sphe_K11`)을 원천 데이터 수정 없이 직접 조회·재가중·투영하기 위한 경량 도구 모음입니다.
+> **단일 진실 공급원(SSOT):** `03_vectors/unified_v4_287.db` (읽기 전용, 287문항 · 31개 성취기준)  
+> **설정·프리셋:** `vector_toolkit/vector_recipes.json` (`v2.1.0`)  
+> **공통 검색 엔진:** `vector_toolkit/v4_search.py` (Track 1 CLI와 Track 2 Rank4 Studio가 동일 수식·프리셋·역할 투영 공유)
 
-## 1. 빠른 실행 명령어 (PowerShell, `C:\Data` 기준)
+---
 
+## 1. 벡터 구조 및 결합 원칙
+
+`unified_v4_287.db`의 `fair_vectors` 테이블은 3개 블록을 분리 저장하며, 검색 시 런타임에 블록별 L2 정규화 후 $\sqrt{w_A}, \sqrt{w_B}, \sqrt{w_C}$ 에너지 가중치로 결합합니다.
+
+- **Block A (`820D`):** 교과 개념(TF-IDF v3.1) + 성취기준 + 교과군 꼬리 5차원(`815..819`: `disc_물`, `disc_화`, `disc_생`, `disc_지`, `disc_2-03`)
+- **Block B' (`8D`):** 제시자료 표상(`b_table`, `b_graph`, `b_exp_setup`, `b_model_spatial`, `b_process_schema`, `b_photo_illust`, `b_text_narrative`, `b_multi_panel`)
+- **Block C' (`11D`):** 6대 추론 원형(`c_pat_*`) + 추론 홉(`c_hops_1..3`) + `c_cross_panel_link` + `c_hidden_masking`
+- **다중 시드(`--items A,B`) 결합:** 결합된 839D를 평균 내지 않고 **블록별로 먼저 평균 → 블록별 L2 정규화 → $\sqrt{w}$ 결합**해 이종 단원 시드에서도 요청한 `wA:wB:wC` 에너지 비율을 유지합니다.
+- **DB 불변식 주의:** `questions.standard_ids_json`은 리태깅 이전 원시값이므로 조회 금지. `v4_search.py`는 `fair_vectors.primary_standard` + `questions.secondary_standard_ids_json`만 사용합니다.
+
+---
+
+## 2. 주요 프리셋 (`vector_recipes.json`)
+
+| 프리셋 | 가중치 (`A:B:C`) | 특수 옵션 | 용도 |
+| :--- | :---: | :--- | :--- |
+| `balanced` (`default`) | `40 : 30 : 30` | - | 단원·제시자료·추론 방식 종합 유사 기출 검색 |
+| `concept` | `60 : 20 : 20` | - | 교과 개념·성취기준 중심 유사 기출 검색 |
+| `structure` | `20 : 40 : 40` | - | 제시자료·추론 구조 중심 변형/융합 기출 검색 |
+| `sp_axis` | `0 : 23.5 : 76.5` | `use_sp_subweights=true` | 확정 열 축(`SP_01~11`) 공간 기준 단원 횡단 구조 검색 |
+| `stimulus_only` | `0 : 100 : 0` | `b_core_7d_only=true` | `b_multi_panel` 제외 핵심 7D 제시자료 형태 비교 |
+| `block_a_axis` | `100 : 0 : 0` | - | 교과 내용(DCI) 축 기준 동일 개념 기출 검색 |
+| `solving_only` | `0 : 0 : 100` | - | 순수 추론·인지 구조(Block C') 비교 |
+
+*(임의 비율은 `--weights 0:50:50`처럼 지정 가능하며, 지정 시 프리셋 가중치를 덮어쓰고 서브가중치는 비활성화됩니다.)*
+
+---
+
+## 3. Track 1 — LLM 검색·출제·검수 CLI (`vector_toolkit/llm_search.py`)
+
+Windows PowerShell 5.1과 POSIX 셸 모두에서 안전하게 동작하도록 `--items`/`--stds`는 **따옴표 CSV(`"A,B"`)와 공백 분할(`A B`)을 모두 허용**하며, UTF-8 출력을 강제합니다. 숫자 벡터 배열(`block_a/b/c`)은 절대 출력하지 않습니다.
+
+### 3.1 유사 기출 탐색 (`neighbors`)
 ```powershell
-# 1) 검증된 7종 프리셋 확인
-python vector_toolkit\abc_query.py presets
+python vector_toolkit/llm_search.py neighbors `
+  --items "mock-2026-09-g2-07,kice-2028-draft-09" `
+  --preset structure --min-hops 2 --b-tag table --top-k 10 --format md
+```
+- 주요 필터: `--std "1-02-04"`(기본 `primary+secondary`, `--primary-only` 지원), `--exclude-seed-stds`, `--min-hops 2`, `--b-tag table,multi_panel`(AND 조건), `--cross-panel 1`, `--dataset kice2028`, `--with-text`, `--with-answer`.
+- 없는 ID·중복 ID·음수/`0:0:0` 가중치는 즉시 종료코드 `2`로 실패하며, 필터 결과 0건 시 묵시적으로 필터를 완화하지 않습니다.
 
-# 2) 프리셋 기반 유사 기출 Top-10 검색
-python vector_toolkit\abc_query.py similar --id kice-2028-sample-11 --preset sp_axis --top-k 10
+### 3.2 성취기준 역할 분리 조회 (`standards`)
+```powershell
+# 출제용 (generation_scope + ring_concepts + consensus_semi_verbs + explanation / audit_guards 제외)
+python vector_toolkit/llm_search.py standards --stds "10통과1-02-04,10통과1-03-05" --role generate
 
-# 3) 원하는 A:B':C' 비율을 직접 넣어 검색 (예: 내용 50% + 자료 20% + 추론 30%)
-python vector_toolkit\abc_query.py similar --id kice-2028-sample-11 --weights 0.5 0.2 0.3 --top-k 5
-
-# 4) 같은 단원(Block A 행) 안에서 순수 제시자료·추론 변형만 검색
-python vector_toolkit\abc_query.py similar --id kice-2028-sample-11 --preset same_std_variant --same-row
-
-# 5) 신규 문항 태그만으로 확정 SP(K=11) 소속 및 최근접 기출 즉시 계산
-python vector_toolkit\abc_query.py assign-sp --pat quant_calc --hops 2 --b table,graph --multi-panel --cross --mask 0.5
-
-# 6) 2축 매트릭스 특정 셀 조회 (Primary + Block A Secondary + 복합 표상 참고 + 폴백)
-python vector_toolkit\abc_query.py cell --row DCI_02 --col SP_04
-
-# 7) 문항 메타데이터 전체 확인 / 287문항 무결성 자가 점검
-python vector_toolkit\abc_query.py info --id kice-2028-sample-11
-python vector_toolkit\abc_query.py self-test
+# 검수용 (audit_guards + quant_ceiling + explanation + core_indicators / 시각·주변개념 제외)
+python vector_toolkit/llm_search.py standards --stds "10통과1-02-04,10통과1-03-05" --role audit
 ```
 
-## 2. 상황별 프리셋 선택표 (`vector_recipes.json`)
-
-| 프리셋 | 블록 에너지 (`A : B' : C'`) | 세부 규칙 | 언제 쓰나? |
-|---|---|---|---|
-| `default` | `0.40 : 0.30 : 0.30` | 블록별 L2 정규화 후 $\sqrt{w}$ 결합 | 내용·자료·추론을 고루 고려한 일반 유사 문항 검색 |
-| `block_a_axis` | `1.00 : 0.00 : 0.00` | `Block A` 820D 단독 (`TF-IDF 0.6 : std 0.2 : disc 0.2`) | 동일 단원·성취기준 개념 문항 검색 |
-| `sp_axis` | `0.00 : 0.235 : 0.765` | `w_pat=1.393`, `w_hops=0.775`, 보조 3축 억제(`0.062/0.023/0.017`) | 확정 `SP` 열 축 기준 단원 횡단 동일 추론·자료 뼈대 검색 |
-| `same_std_variant` | `0.00 : 0.40 : 0.60` | `A` 제거, `B'` 비중 상향 | `--same-row`와 함께 같은 단원 내 변형 문항 비교 |
-| `cross_unit_structure` | `0.00 : 0.30 : 0.70` | `v3` 고정 기준 공간(`B30:C70`) | 타 단원에서 유사 풀이 구조 문항 발굴 |
-| `solving_only` | `0.00 : 0.00 : 1.00` | `Block C'` 11D 단독 | 순수 추론·인지 구조만 비교 |
-| `stimulus_only` | `0.00 : 1.00 : 0.00` | `b_multi_panel` 제외 핵심 7D 단독 | 단원·추론 무관하게 순수 제시자료 형태만 비교 |
-
-## 3. 수동 가중치 조정 시 주의할 3가지 규칙
-1. **$\sqrt{w}$ 에너지 스케일링 필수**: 블록별 L2 정규화 후 $\sqrt{w_A}, \sqrt{w_B}, \sqrt{w_C}$를 곱해야 코사인 유사도 기여도가 정확히 $w_A : w_B : w_C$가 됩니다(`abc_query.py`가 자동 처리).
-2. **보조 복잡도 3축 과가중 금지**: `b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking` 가중치가 `0.3`을 넘으면 추론 원형(`pat_6way`)과 핵심 표상 분별력이 흐려집니다. 구조 검색 시에는 `--use-sp-subweights`를 켜고, 난이도·복합도는 스칼라 필터로 분리하세요.
-3. **복합 표상 경계 판별**: `sp_axis`에서는 `w_c=0.765` 비중이 커서 같은 추론 원형끼리 기본 유사도가 높게 깔립니다. 표상이 겹친 경계 문항은 `stimulus_only` 프리셋이나 `secondary_hint.margin`(`< 0.03`이면 근접 경계)을 함께 확인하세요.
-
-## 4. 파이썬 스크립트에서 직접 불러 쓰기
-
-```python
-from vector_toolkit.abc_query import VectorToolkit
-
-tk = VectorToolkit()
-hits = tk.query_similar("kice-2028-sample-11", weights=(0.5, 0.2, 0.3), top_k=5)
-assigned = tk.assign_ca(pat="entity_matching", hops=2, b_tags=["table", "model_spatial"], multi_panel=True, mask=0.5)
+### 3.3 원샷 변형·융합 번들 (`fusion-pack`)
+```powershell
+python vector_toolkit/llm_search.py fusion-pack `
+  --items "mock-2026-09-g2-07,kice-2028-draft-09" `
+  --stds "10통과1-02-04,10통과1-03-05" `
+  --preset structure --role generate --top-k 8
 ```
+- 1~4개 `--items`와 타깃 `--stds`(생략 시 시드의 `primary_standard` 자동 사용)를 받아 **① 시드 문항 본문·구조 + ② 이웃 Top-K + ③ 출제용 성취기준 + ④ 후속 검수 커맨드(`audit_cmd`)**를 한 번에 출력합니다.
+- 독립 검수가 필요할 때는 새 세션(또는 별도 에이전트)에서 출력된 `audit_cmd`를 실행해 검수합니다.
 
-## 5. 신규 문항 태깅 5대 불변식 (`INV-1~5`)
-- **INV-1**: 핵심 표상 7D(`table`, `graph`, `exp_setup`, `model_spatial`, `process_schema`, `photo_illust`, `text_narrative`) 중 최소 1개 필수.
-- **INV-2**: 6대 추론 원형(`direct_concept`, `entity_matching`, `causal_mech`, `data_trend`, `quant_calc`, `inquiry_design`) 중 정확히 1개.
-- **INV-3**: 추론 홉(`1`, `2`, `3`) 중 정확히 1개 (`direct_concept`은 기본 1홉).
-- **INV-4**: `--cross` 사용 시 `--multi-panel` 및 `--hops >= 2` 필요.
-- **INV-5**: `--pat entity_matching` 사용 시 `--mask >= 0.5` 및 `--hops >= 2` 필요.
+---
+
+## 4. Track 2 — Rank4 Studio 연동 워크플로
+
+1. Rank4 Studio(`rank4_studio/start_rank4_studio.bat`)에서 기출 카드를 오픈/공개합니다.
+2. 카드 툴바에서 대상 문항(`1·A` ~ `4·D` / `모두`)을 선택한 뒤 **`🌱 Vector Seed 복사`**를 클릭합니다.
+   - 블라인드 안전: 이미 공개된 카드만 포함하며 미공개 카드를 자동 오픈하지 않습니다.
+   - `mixed31`의 AI 카드는 DB에 없으므로 자동 제외됩니다.
+3. 복사된 `[Rank4 Vector Seed]` 블록을 LLM 채팅에 붙여넣으면, 포함된 `next_cmd`(`fusion-pack --role generate`)와 `audit_cmd`(`standards --role audit`)로 바로 2단계 출제·검수를 이어갈 수 있습니다.
+4. 속성별 수동 복사가 필요할 때는 카드 속성 블록의 `standards_gen` / `standards_audit` 행을 사용합니다.

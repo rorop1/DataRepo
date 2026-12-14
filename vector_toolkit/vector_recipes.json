@@ -1,10 +1,9 @@
 {
-  "version": "2.0.0",
-  "updated_at": "2026-12-14",
+  "version": "2.1.0",
+  "updated_at": "2026-12-15",
   "schema": "v4_block_abc_839d",
-  "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) runtime-combined vector presets, sub-weights, and projection specs for manual querying and new-item assignment (v4 DB stores block_a/b/c_json without redundant vector_json).",
+  "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) runtime-combined vector presets, sub-weights, discipline dim labels, and projection specs for Track 1 (llm_search.py) and Track 2 (rank4_studio) over unified_v4_287.db.",
   "paths": {
-    "vectors_json": "03_vectors/fair_vectors_v3_287.json",
     "vectors_db": "03_vectors/unified_v4_287.db",
     "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
     "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
@@ -30,6 +29,13 @@
     "tfidf_v31": 0.6,
     "standard": 0.2,
     "discipline": 0.2
+  },
+  "block_a_discipline_dims": {
+    "815": "disc_물",
+    "816": "disc_화",
+    "817": "disc_생",
+    "818": "disc_지",
+    "819": "disc_2-03"
   },
   "block_b_dims": [
     "b_table",

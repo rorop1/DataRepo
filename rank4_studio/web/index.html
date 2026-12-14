@@ -588,6 +588,8 @@
       { key: "block_a", label: "Block A" },
       { key: "block_b", label: "Block B" },
       { key: "block_c", label: "Block C" },
+      { key: "standards_gen", label: "standards_gen (출제용)" },
+      { key: "standards_audit", label: "standards_audit (검수용)" },
       { key: "standards_enriched", label: "standards_enriched" },
     ];
 
@@ -725,6 +727,8 @@
         pat_6way: m.pat_6way || "",
       };
       const enriched = Array.isArray(m.standards_enriched) ? m.standards_enriched : [];
+      const stdGen = Array.isArray(m.standards_gen) ? m.standards_gen : [];
+      const stdAudit = Array.isArray(m.standards_audit) ? m.standards_audit : [];
       const enrichedKeys = enriched.map(s => s.id).filter(Boolean).join(", ") || m.primary_standard || "-";
       const blindText = buildBlindQuestionText(card.canonical || {});
       const answerNum = parseAnswerNumber(card.answer_key);
@@ -750,18 +754,32 @@
         block_a: {
           shortKey: `${ba.discipline || "-"} | ${ba.primary_standard || "-"}`,
           value: JSON.stringify(ba),
+          jsonValue: ba,
         },
         block_b: {
           shortKey: (bb.b_tags && bb.b_tags.length ? bb.b_tags.join(", ") : (bb.sp_primary || "-")),
           value: JSON.stringify(bb),
+          jsonValue: bb,
         },
         block_c: {
           shortKey: `${bc.hops ?? 0}hops | ${bc.pat_6way || "-"}`,
           value: JSON.stringify(bc),
+          jsonValue: bc,
+        },
+        standards_gen: {
+          shortKey: enrichedKeys,
+          value: stdGen.length ? JSON.stringify(stdGen) : JSON.stringify(m.standard_ids || []),
+          jsonValue: stdGen.length ? stdGen : (m.standard_ids || []),
+        },
+        standards_audit: {
+          shortKey: enrichedKeys,
+          value: stdAudit.length ? JSON.stringify(stdAudit) : JSON.stringify(m.standard_ids || []),
+          jsonValue: stdAudit.length ? stdAudit : (m.standard_ids || []),
         },
         standards_enriched: {
           shortKey: enrichedKeys,
           value: enriched.length ? JSON.stringify(enriched) : JSON.stringify(m.standard_ids || []),
+          jsonValue: enriched.length ? enriched : (m.standard_ids || []),
         },
       };
     }
@@ -791,6 +809,86 @@
         const header = `[${num}번 · 카드 ${c.slot} (${c.item_id || "-"})]`;
         return `${header}\n${buildCopyPayload(c, schema)}`;
       }).join("\n\n");
+    }
+
+    function buildVectorSeedPayload(cards) {
+      const dbCards = [];
+      const excludedAi = [];
+      for (const c of cards) {
+        const m = c && c.meta ? c.meta : {};
+        const isAi = Boolean(c && c.is_ai) || !m.primary_standard || String(c.item_id || "").startsWith("ai_");
+        if (isAi) {
+          excludedAi.push(c.item_id || `slot:${c.slot}`);
+        } else {
+          dbCards.push(c);
+        }
+      }
+      if (!dbCards.length) {
+        return { payload: "", dbCards, excludedAi };
+      }
+      const itemIds = [];
+      const stdIds = [];
+      const profileLines = [];
+      for (const c of dbCards) {
+        const m = c.meta || {};
+        if (c.item_id && !itemIds.includes(c.item_id)) itemIds.push(c.item_id);
+        const cardStds = Array.isArray(m.standard_ids) && m.standard_ids.length
+          ? m.standard_ids
+          : (m.primary_standard ? [m.primary_standard] : []);
+        for (const s of cardStds) {
+          if (s && !stdIds.includes(s)) stdIds.push(s);
+        }
+        const maskVal = m.hidden_masking != null ? Number(m.hidden_masking).toFixed(1) : "0.0";
+        const bTags = Array.isArray(m.b_tags) ? m.b_tags.join(",") : "";
+        profileLines.push(
+          `- ${c.item_id} | ${m.primary_standard || "-"} | ${m.dci_primary || "-"} | ${m.sp_primary || "-"} | ${m.hops ?? 0}hops | ${m.pat_6way || "-"} | mask=${maskVal} | ${bTags}`
+        );
+      }
+      const itemsCsv = itemIds.join(",");
+      const stdsCsv = stdIds.join(",");
+      const lines = [
+        "[Rank4 Vector Seed]",
+        `items: ${itemIds.join(", ")}`,
+        `standards: ${stdIds.join(", ")}`,
+        "profile:",
+        ...profileLines,
+        `next_cmd: python vector_toolkit/llm_search.py fusion-pack --items "${itemsCsv}" --stds "${stdsCsv}" --preset structure --role generate`,
+        `audit_cmd: python vector_toolkit/llm_search.py standards --stds "${stdsCsv}" --role audit`,
+      ];
+      if (excludedAi.length) {
+        lines.push(`# excluded_ai_cards: ${excludedAi.join(", ")}`);
+      }
+      return { payload: lines.join("\n"), dbCards, excludedAi };
+    }
+
+    async function executeVectorSeedCopy(cardKey, viewType, sessionId) {
+      const card = state.propCards[cardKey];
+      if (!card) return;
+      const ui = getPropUi(cardKey, card.slot);
+      const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
+      const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
+
+      // Blind-safe: NEVER auto-open unopened cards; only use already opened/revealed cards.
+      if (viewType === "reveal" && state.revealCache[sessionId]) {
+        for (const c of (state.revealCache[sessionId].cards || [])) {
+          state.propCards[`${sessionId}:${c.slot}`] = c;
+        }
+      }
+      const openedCards = finalTargets
+        .map(s => state.propCards[`${sessionId}:${s}`])
+        .filter(Boolean);
+      const skippedUnopened = finalTargets.length - openedCards.length;
+
+      const { payload, dbCards, excludedAi } = buildVectorSeedPayload(openedCards);
+      if (!payload) {
+        showToast("DB 기출 카드가 없어 Vector Seed를 생성할 수 없습니다 (AI 카드 제외).");
+        return;
+      }
+      const notes = [`${dbCards.length}문항`];
+      if (excludedAi.length) notes.push(`AI ${excludedAi.length}건 제외`);
+      if (skippedUnopened > 0) notes.push(`미공개 ${skippedUnopened}건 제외`);
+      await copyTextWithToast(payload, `✓ Vector Seed 복사됨 (${notes.join(", ")}, ${payload.length}자)`);
+      state.lastCopiedPayload = payload;
     }
 
     async function ensureTargetCardsLoaded(sessionId, targetSlots, viewType) {
@@ -1067,6 +1165,7 @@
               <button class="btn btn-xs btn-ok-soft" data-prop-action="last-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-copy-${slot}" ${hasHistory ? "" : "disabled"}>⚡ 직전 복사</button>
             </div>
             <div class="prop-toolbar-group">
+              <button class="btn btn-xs btn-ok-soft" data-prop-action="copy-vector-seed" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-vector-seed-${slot}" title="선택한 공개 기출 카드로 Track 1 LLM 검색 시드 + 실행 커맨드 복사">🌱 Vector Seed 복사</button>
               <button class="btn btn-xs" data-prop-action="copy-all" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-all-${slot}">📦 전부 복사</button>
               <button class="btn btn-xs ${ui.historyOpen ? "btn-accent-soft" : ""}" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-history-btn-${slot}">📋 히스토리 (${state.copyHistory.length})</button>
             </div>
@@ -2253,6 +2352,8 @@
           if (!schema.length) return;
           ui.selectMode = false;
           executePropertyCopy(cardKey, schema, `선택 ${schema.length}항목`, viewType, sid);
+        } else if (action === "copy-vector-seed") {
+          executeVectorSeedCopy(cardKey, viewType, sid);
         } else if (action === "copy-all") {
           const schema = PROP_DEFS.map(d => ({ fieldKey: d.key, mode: "full" }));
           executePropertyCopy(cardKey, schema, "전부 복사", viewType, sid);

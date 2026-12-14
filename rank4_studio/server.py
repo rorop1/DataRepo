@@ -20,12 +20,16 @@ from urllib.parse import parse_qs, urlparse
 import uuid
 
 STUDIO_ROOT = Path(__file__).resolve().parent
+DATA_ROOT = STUDIO_ROOT.parent
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
+if str(DATA_ROOT) not in sys.path:
+    sys.path.insert(0, str(DATA_ROOT))
 
 import core_store  # noqa: E402
 import ranking  # noqa: E402
 import sampler  # noqa: E402
+from vector_toolkit.v4_search import project_standard  # noqa: E402
 
 SLOTS: tuple[str, ...] = ("A", "B", "C", "D")
 
@@ -540,7 +544,8 @@ class StudioApp:
             }
 
     def _build_item_meta(self, item: core_store.PastItem) -> dict[str, Any]:
-        std_ids = list(item.standard_ids) if item.standard_ids else ([item.primary_standard] if item.primary_standard else [])
+        # Authoritative standards: fair_vectors.primary_standard + secondary_standard_ids_json
+        std_ids = list(item.canonical_standard_ids)
         enriched_list: list[dict[str, Any]] = []
         seen_std: set[str] = set()
         for sid in std_ids:
@@ -550,6 +555,8 @@ class StudioApp:
             ref = self.store.standards_enriched.get(sid)
             if ref is not None:
                 enriched_list.append(ref)
+        gen_list = [project_standard(s, "generate") for s in enriched_list]
+        audit_list = [project_standard(s, "audit") for s in enriched_list]
         dci_info = self.store.dci_meta.get(item.dci_primary, {})
         dci_secondary_enriched: list[dict[str, Any]] = []
         for sec in item.dci_secondary:
@@ -573,10 +580,13 @@ class StudioApp:
             "discipline": item.discipline,
             "domain_num": item.domain_num,
             "primary_standard": item.primary_standard,
+            "secondary_standards": list(item.secondary_standards),
             "standard_ids": std_ids,
             "hops": item.hops,
             "pat_6way": item.pat_6way,
             "b_tags": list(item.b_tags),
+            "cross_panel_link": item.cross_panel_link,
+            "hidden_masking": item.hidden_masking,
             "block_a": {
                 "discipline": item.discipline,
                 "domain_num": item.domain_num,
@@ -593,8 +603,12 @@ class StudioApp:
             "block_c": {
                 "hops": item.hops,
                 "pat_6way": item.pat_6way,
+                "cross_panel_link": item.cross_panel_link,
+                "hidden_masking": item.hidden_masking,
             },
             "standards_enriched": enriched_list,
+            "standards_gen": gen_list,
+            "standards_audit": audit_list,
         }
 
     def _build_reveal_card(

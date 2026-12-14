@@ -16,9 +16,18 @@ import uuid
 
 import numpy as np
 
-DATA_ROOT = Path(r"C:\Data")
+DATA_ROOT = Path(__file__).resolve().parent.parent
 STUDIO_ROOT = DATA_ROOT / "rank4_studio"
 DEFAULT_DATA_DIR = STUDIO_ROOT / "data"
+
+if str(DATA_ROOT) not in sys.path:
+    sys.path.insert(0, str(DATA_ROOT))
+
+from vector_toolkit.v4_search import (  # noqa: E402
+    combine_block_vectors as _v4_combine_block_vectors,
+    load_discipline_dims,
+    load_preset_specs,
+)
 
 IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
 IMMUTABLE_VECTORS_PATH = DATA_ROOT / "03_vectors" / "fair_vectors_v3_287.json"
@@ -33,14 +42,10 @@ DEFAULT_VECTOR_PRESETS: dict[str, tuple[float, float, float]] = {
 
 
 def load_vector_presets(recipes_path: Path = VECTOR_RECIPES_PATH) -> dict[str, tuple[float, float, float]]:
-    """Load Block A/B/C weight presets from vector_recipes.json with safe defaults."""
+    """Load Block A/B/C weight presets from vector_recipes.json (3-tuple view via v4_search)."""
     presets = dict(DEFAULT_VECTOR_PRESETS)
-    if recipes_path.exists():
-        raw = json.loads(recipes_path.read_text(encoding="utf-8"))
-        for name, spec in (raw.get("presets") or {}).items():
-            w = spec.get("weights") if isinstance(spec, dict) else None
-            if isinstance(w, list) and len(w) == 3:
-                presets[str(name)] = (float(w[0]), float(w[1]), float(w[2]))
+    for name, spec in load_preset_specs(recipes_path).items():
+        presets[name] = spec.weights
     return presets
 
 
@@ -50,28 +55,8 @@ def combine_block_vectors(
     block_c: np.ndarray,
     weights: tuple[float, float, float] = (0.4, 0.3, 0.3),
 ) -> np.ndarray:
-    """Combine L2-normalized Block A/B/C vectors using sqrt(w) energy weighting."""
-    w_a, w_b, w_c = (float(weights[0]), float(weights[1]), float(weights[2]))
-    if w_a < 0.0 or w_b < 0.0 or w_c < 0.0:
-        raise ValueError(f"Block weights must be non-negative, got {weights}")
-    w_sum = w_a + w_b + w_c
-    if w_sum <= 0.0:
-        raise ValueError(f"Sum of block weights must be positive, got {weights}")
-    w_a, w_b, w_c = w_a / w_sum, w_b / w_sum, w_c / w_sum
-
-    def _l2(arr: np.ndarray) -> np.ndarray:
-        n = float(np.linalg.norm(arr))
-        return arr / n if n > 0.0 else arr
-
-    combined = np.concatenate(
-        [
-            _l2(block_a) * math.sqrt(w_a),
-            _l2(block_b) * math.sqrt(w_b),
-            _l2(block_c) * math.sqrt(w_c),
-        ]
-    )
-    norm = float(np.linalg.norm(combined))
-    return combined / norm if norm > 0.0 else combined
+    """Combine L2-normalized Block A/B/C vectors using shared v4_search math."""
+    return _v4_combine_block_vectors(block_a, block_b, block_c, weights)
 
 DEFAULT_PROCESSED_IMAGE_DIRS: list[str] = [
     r"C:\Data\01_datasets\kice2028_37\processed",
@@ -440,6 +425,20 @@ class PastItem:
     hops: int
     pat_6way: str
     b_tags: tuple[str, ...]
+    secondary_standards: tuple[str, ...] = ()
+    cross_panel_link: int = 0
+    hidden_masking: float = 0.0
+
+    @property
+    def canonical_standard_ids(self) -> tuple[str, ...]:
+        """Authoritative standards: fair_vectors.primary_standard + secondary_standard_ids_json."""
+        out: list[str] = []
+        if self.primary_standard:
+            out.append(self.primary_standard)
+        for sid in self.secondary_standards:
+            if sid and sid not in out:
+                out.append(sid)
+        return tuple(out)
 
     def combined_vector(
         self,
@@ -487,14 +486,8 @@ class CoreStore:
     ) -> "CoreStore":
         image_dirs = list(processed_image_dirs or DEFAULT_PROCESSED_IMAGE_DIRS)
 
-        # Load fair_vectors_v3_287.json (read-only) for explicit discipline dimension indices
-        fv_raw = json.loads(vectors_path.read_text(encoding="utf-8"))
-        dim_names: list[str] = fv_raw.get("dim_names", [])
-        disc_indices = [
-            (i, name)
-            for i, name in enumerate(dim_names[:820])
-            if name in _KNOWN_DISCIPLINE_DIMS or name.startswith("disc_")
-        ]
+        # Load discipline dimension indices from vector_recipes.json (no v3 JSON dependency)
+        disc_indices = load_discipline_dims(VECTOR_RECIPES_PATH)
         presets_map = load_vector_presets()
         default_weights = presets_map.get("balanced", (0.4, 0.3, 0.3))
 
@@ -564,11 +557,12 @@ class CoreStore:
             q_rows = cur.execute(
                 """
                 SELECT q.id, q.dataset, q.sub_source, q.image_path, q.standard_ids_json,
-                       q.question_json, q.answer_json,
+                       q.secondary_standard_ids_json, q.question_json, q.answer_json,
                        f.primary_standard, f.domain_num,
                        f.block_a_json, f.block_b_json, f.block_c_json,
                        f.dci_primary, f.dci_secondary_json, f.sp_primary,
-                       f.hops, f.pat_6way, f.b_tags_json
+                       f.hops, f.pat_6way, f.b_tags_json,
+                       f.cross_panel_link, f.hidden_masking
                 FROM questions q
                 JOIN fair_vectors f ON q.id = f.id
                 ORDER BY q.id
@@ -581,6 +575,11 @@ class CoreStore:
                 item_id = row["id"]
                 q_json = json.loads(row["question_json"]) if row["question_json"] else {}
                 std_ids = tuple(json.loads(row["standard_ids_json"]) if row["standard_ids_json"] else [])
+                sec_std_ids = tuple(
+                    json.loads(row["secondary_standard_ids_json"])
+                    if row["secondary_standard_ids_json"]
+                    else []
+                )
                 dci_sec = tuple(json.loads(row["dci_secondary_json"]) if row["dci_secondary_json"] else [])
                 b_tags = tuple(json.loads(row["b_tags_json"]) if row["b_tags_json"] else [])
 
@@ -641,6 +640,9 @@ class CoreStore:
                     hops=int(row["hops"] or 0),
                     pat_6way=row["pat_6way"] or "",
                     b_tags=b_tags,
+                    secondary_standards=sec_std_ids,
+                    cross_panel_link=int(row["cross_panel_link"] or 0),
+                    hidden_masking=float(row["hidden_masking"] or 0.0),
                 )
 
             # Build compact DCI labels listing ONLY all achievement standard numbers in each DCI cluster
