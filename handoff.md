@@ -1,28 +1,28 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-14 02:18 (**`Rank4 Studio` V2/V3 확장 완료 — `blind_search` 기본 모드·이미지 우선 표시·유보 세션 재작업·`question_text` 단일 Key JSON 복사·다중 문항(`1~4`/`모두`) 복사 툴바·`unified_v3_287.db` `standards_distill` 전면 이관 · `pytest tests rank4_studio/tests -q` 38/38 PASS**)
+> **최종 업데이트:** 2026-12-14 23:15 (**`unified_v4_287.db` 슬림 마이그레이션 완료 — `standards_enriched.json` 31성취기준 복원·`vector_json` 제거 및 블록 A/B/C 런타임 결합 프리셋 3종(`balanced`/`concept`/`structure`) 적용 · 용량 `-33.02%` · `pytest tests rank4_studio/tests -q` 42/42 PASS**)
 
 ---
 
-## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 02:18)
+## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 23:15)
 
 ### 0.0 현재 활성 시스템 (`C:\Data\rank4_studio\`)
-1. **V2/V3 탐색·복사 워크벤치 확장 및 교차 검증 완료 (`pytest tests rank4_studio/tests -q` 38/38 PASS + Chromium CDP GUI 스모크 통과):**
+1. **V2/V3 탐색·복사 워크벤치 확장 및 `unified_v4_287.db` 전환 완료 (`pytest tests rank4_studio/tests -q` 42/42 PASS + Chromium CDP GUI 스모크 통과):**
    - **기본 모드 & 이미지 우선 UX:** `default_mode`를 `blind_search`(`blind n search`)로 기본 설정하고 모드 선택란 최상단에 배치. `blind_search`와 `past4`에서는 처음부터 **원본 PNG 이미지**가 표시되고 텍스트는 `📝 텍스트 보기`/`📝 텍스트 모두 보기` 토글로 열도록 전환(`mixed31`은 이미지 잠금·텍스트 기본 유지).
    - **유보(`skipped`) 세션 재작업:** UI 전반의 `건너뛰기`/`건너뜀` 문구를 **`유보`**로 통일하고 `POST /api/session/resume` + `#/resume/<sid>` 라우트 추가. 방문기록에서 `유보` 행을 클릭하거나 유보 직후 뒤로가기(`←`)를 누르면 이전 깃발·3칸 1줄평·신고 상태가 복원된 작업 가능 상태로 재개되며, 재유보·최종 제출 시 `sessions.jsonl` append-only 및 중복 제거 유지.
    - **3칸 고정 라벨 1줄평 & 속성 블록 복사 워크벤치:** 모든 모드 카드에 왼쪽 고정 라벨(`긍정`/`부정`/`중립`) 3칸 입력 적용. 오픈된 카드에 Notion/Obsidian 스타일 속성 블록(`question_text`, `item_id`, `dci_sp`, `block_a/b/c`, `standards_distill`; `source_tier` 행 제거, `item_id` 순수 영문·숫자 유지)과 최상단 `question_text` 단일 Key JSON(`content` 한 덩어리 + `answer` 번호) 복사 제공. `dci_secondary` 객체 배열 `[object Object]` 버그 수정(라벨+가중치 포맷).
    - **카드별·지정 툴바 다중 문항(`1~4`/`모두`) 복사 & 히스토리:** 각 카드 복사 툴바와 지정 모드 배너 양쪽에 `대상: [1·A] [2·B] [3·C] [4·D] [모두]` 선택 칩을 배치해 직전/과거/선택/전부 복사를 원하는 문항 조합에 일괄 적용(`blind_search` 미오픈 카드 자동 로드 포함), `localStorage` 기반 복사 히스토리 영속화.
-   - **DB `standards_distill` 전면 이관:** `unified_v3_287.db`의 `standards` 테이블(31행)을 `standards_tiered_31_llm_refined.json` 스키마로 교체(`v_items_full` 287/287 호환 유지, 원본 백업 `Archive/unified_v3_287_backup_enriched_20261214.db`), `core_store.py`도 `standards_distill` 단독 참조로 통일.
+   - **DB v4 슬림 마이그레이션 (`unified_v4_287.db`):** `03_vectors/build_unified_db_v4.py`로 `standards` 테이블(31행)을 `02_curriculum/standards/standards_enriched.json` 구조화 스키마로 교체하고, `questions`(21→14컬럼)·`fair_vectors`(39→14컬럼, `vector_json` 및 `v3_*` 찌꺼기 제거)를 슬림화해 용량을 `-33.02%`(`5.28 MB → 3.54 MB`) 절감(`v_items_full` 287/287 호환 유지, v3 최종 백업 `Archive/unified_v3_287_final_backup_20261214.db`). `core_store.py`와 `vector_recipes.json`은 `block_a/b/c_json` 런타임 결합(프리셋 `balanced 40:30:30` / `concept 60:20:20` / `structure 20:40:40` 및 임의 비율)으로 전환.
    - **기존 V1 코어 불변식 유지:** `sanitize_blind_canonical` 5키 화이트리스트, `answer_key` `①~⑤` 정규화, `submit_session` 트랜잭션 기록, 대칭 사전분포 Bradley-Terry(`blind_search`·`skipped` 제외), Windows `allow_reuse_address = False` 및 `start_rank4_studio.bat` 자동 재기동.
 2. **워크스페이스 정리 완료 (`2026-12-13`):**
    - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
    - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.
    - **불변 코어 (Read-Only 유지):**
-     - `03_vectors/unified_v3_287.db` · `fair_vectors_v3_287.json` (287/287 PNG 멀티모달 감사 및 6건 패치 완료본, 원본 백업 `Archive/unified_v3_287_backup_20261213.db`)
+     - `03_vectors/unified_v4_287.db` · `fair_vectors_v3_287.json` (287/287 PNG 멀티모달 감사·패치 및 v4 슬림 마이그레이션 완료본, v3 최종 백업 `Archive/unified_v3_287_final_backup_20261214.db`)
      - `01_datasets/kice2028_37/processed/` · `01_datasets/mocks2022_250/processed/`
      - `standards_distill/standards_tiered_31_llm_refined.json` (31개 성취기준 Coverage-Tiered LLM 강정제 스펙, `74.42%↓`, 원본 백업 `Archive/standards_enriched_backup_20261212.json`)
      - `stage_b/canonical_item.py` (단일 무손실 문항 직렬화 모듈, `tests/test_canonical_item.py` 통과)
-   - **주의(DB 함정):** `03_vectors/unified_v3_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 **절대 조회 금지**(`fair_vectors.primary_standard`만 사용).
+   - **주의(DB 함정):** `03_vectors/unified_v4_287.db`의 `questions.standard_ids_json`은 리태깅 이전 원시값이므로 **절대 조회 금지**(`fair_vectors.primary_standard`만 사용).
 3. **다음 실행 TODO:**
    - `C:\Data\rank4_studio\start_rank4_studio.bat` 실행 → 초기 20~30세션 `past4` 블라인드 워밍업 평가로 개인 Bradley-Terry 서열 및 `raw_reviews.jsonl` 누적.
    - 누적 후 앱 상단 복사 버튼 → `agent_bridge.py dump-reviews` → 단일 Diff 승인(`apply-playbook`)으로 `taste_playbook.md` `v1` 구축, `prepare-batch` → AI 문항 생성·Blind-Solve → `enqueue` → `mixed31` 실전 평가 루프 가동.
@@ -38,7 +38,7 @@
 
 ### 1.1 행 축 (`Block A`, 확정 완료)
 - **성취기준·다중 교과 마스터 (287문항):** `retag_pilot/retagged_287_v23.json`
-- **839D 통합 벡터 DB (`v3`):** `03_vectors/unified_v3_287.db` (`fair_vectors_v3_287.json`)
+- **839D 통합 벡터 DB (`v4`):** `03_vectors/unified_v4_287.db` (`fair_vectors_v3_287.json`)
 - **확정 클러스터 (`K=22` Primary + 56건 Secondary):** `block_a_prime_eval/block_a_final_clusters.json` (신규 배정용 중심 벡터: `block_a_centroids_k22_h3.json`)
 
 ### 1.2 열 축 스키마 & Phase 4 전면 태깅 완료 (`v3_19d` + `E4_A`)
@@ -128,7 +128,7 @@
    - `stage_b/canonical_item.py` (`tests/test_canonical_item.py`)
    - `vector_toolkit/abc_query.py` · `vector_toolkit/vector_recipes.json` · `vector_toolkit/vector_guide.md`
 3. **기반 레퍼런스 (Read-Only, 필요 시 발췌 조회)**
-   - `03_vectors/unified_v3_287.db` · `fair_vectors_v3_287.json`
+   - `03_vectors/unified_v4_287.db` · `fair_vectors_v3_287.json`
    - `standards_distill/standards_tiered_31_llm_refined.json` · `standards_tiered_31_llm_refined_review.md`
    - `block_bc_audit/phase3_schema_v3.md` · `block_bc_audit/master_287_v3_19d.json`
    - `sp_eval/dci_x_sp_matrix.md` · `sp_eval/sp_final_clusters.json` · `sp_eval/sp_centroids.json`
@@ -149,7 +149,7 @@
 | `sp_eval/audit_sp_anomalies.py` · `sp_tiered_anomalies.md` | `SP` 이상치 Tier 1/2/3 분류 스크립트 및 리포트 |
 | `sp_eval/llm_audit_91/sp_llm_audit_91_report.md` · `.json` | 91문항 독립 LLM 전수조사 종합 리포트 (`OK 65 / BOUNDARY 19 / REASSIGN 0 / TAG_ERROR 7`) |
 | `sp_eval/apply_phase5_7patches.py` · `finalize_sp.py` | 7건 태그 패치·DB 재빌드·산출물 동결 자동화 스크립트 |
-| `03_vectors/fair_vectors_v3_287.json` · `unified_v3_287.db` | 7건 패치 반영 최종 `v3_839d` 벡터 JSON 및 SQLite DB (`FK=0`, 유니크 287/287) |
+| `03_vectors/unified_v4_287.db` · `fair_vectors_v3_287.json` | 7건 패치·v4 슬림 스키마(`standards_enriched` + 블록 A/B/C 런타임 결합) 최종 SQLite DB 및 벡터 JSON (`FK=0`, 유니크 287/287) |
 | `block_bc_audit/master_287_v3_19d.json` | 287문항 통합 `v3_19d` 최종 마스터 (Phase 4 패치 8건 + Phase 5 패치 7건, `INV-1~5` 0위반) |
 
 ## 6. 운영 원칙

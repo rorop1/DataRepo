@@ -1,7 +1,7 @@
-# 통합과학 v3 벡터·DB (`v3_839d` / `unified_v3_287.db`)
+# 통합과학 벡터·DB (`v4_block_abc_839d` / `unified_v4_287.db`)
 
-> **확정일:** 2026-12-12  
-> **원천 격리 원칙:** `01_datasets/vectors/v2/`는 Read-Only로 유지하고, `v3/` 경로에 신규 생성했습니다.
+> **최종 갱신일:** 2026-12-14 (`unified_v4_287.db` 슬림 마이그레이션 완료; 이전 `unified_v3_287.db`는 `Archive/unified_v3_287_final_backup_20261214.db`에 백업)  
+> **원천 격리 원칙:** `02_curriculum/standards/standards_enriched.json`과 `fair_vectors_v3_287.json`은 Read-Only로 유지합니다.
 
 ## 1. 데이터 계보 및 벡터 구성 (`v3_839d`)
 
@@ -14,12 +14,14 @@
 
 ## 2. 산출물 및 DB 스키마
 
-- **`build_fair_vectors_and_db_v3.py`**: `v2` DB/JSON과 `master_287_v3_19d.json`을 Read-Only로 읽어 `v3` JSON 및 SQLite DB를 재현성 있게 빌드하고 자동 검증합니다.
-- **`fair_vectors_v3_287.json`** (`7,217,200 B`): 287문항 `v3_839d` JSON 미러 (`block_a`, `block_b`, `block_c`, `v3_block_b_raw`, `v3_block_c_raw`, 메타데이터 포함).
-- **`unified_v3_287.db`** (`5,185,536 B`):
-  - `standards` (31행), `questions` (287행): `v2`와 동일
-  - `fair_vectors` (287행, 35컬럼): `v3_839d` 벡터 + `b_table`~`b_multi_panel`, `pat_6way`, `hops`, `cross_panel_link`, `hidden_masking` 인덱스 포함
-  - `v_items_full` (287행 뷰): `questions ⋈ fair_vectors ⟕ standards`
+- **`build_unified_db_v4.py`**: `unified_v3_287.db`와 `02_curriculum/standards/standards_enriched.json`을 Read-Only로 읽어 슬림 `unified_v4_287.db`를 재현성 있게 빌드·검증합니다.
+- **`unified_v4_287.db`** (`3,538,944 B`, v3 대비 `-33.02%`):
+  - `standards` (31행, 14컬럼): `standards_enriched.json` 기반 구조화 컬럼 (`raw_distill_json`·중복 `domain_name` 제거)
+  - `questions` (287행, 14컬럼): 상수·NULL·중복 컬럼(`item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`, `source_meta_json`, `legacy_db_id`) 제거
+  - `fair_vectors` (287행, 14컬럼): `block_a_json`, `block_b_json`, `block_c_json`만 보관하고 런타임에 `vector_recipes.json` 프리셋(`balanced 40:30:30`, `concept 60:20:20`, `structure 20:40:40`) 또는 임의 비율로 결합 (`vector_json` 1.2 MB 및 `v3_*` 빌드 찌꺼기·중복 컬럼 제거)
+  - `dci_clusters` (22행), `sp_clusters` (11행), `v_items_full` (287행 뷰, `standard_domain` 포함)
+- **`fair_vectors_v3_287.json`** (`7,281,287 B`): 287문항 `v3_839d` JSON 미러 (`dim_names` 및 `vector_toolkit/abc_query.py` 참조용).
+- **`build_fair_vectors_and_db_v3.py`** / **`unified_v3_287.db`**: v3 레거시 빌드 스크립트 및 원본 스냅샷 (최종 백업: `Archive/unified_v3_287_final_backup_20261214.db`).
 
 ## 3. 자동 검증 결과
 
@@ -28,5 +30,5 @@
 - **유니크 벡터 (4dp):** 전체 **287/287 (100.0%)** (`kice2028_37` 37/37, `mocks2022_250` 250/250; `A'=287`, `B'=43`, `C'=42`)
 
 ```powershell
-python C:\Data\03_vectors\build_fair_vectors_and_db_v3.py
+python C:\Data\03_vectors\build_unified_db_v4.py
 ```

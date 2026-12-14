@@ -25,11 +25,11 @@
 
 | 자산 경로 | 용도 |
 |---|---|
-| `03_vectors/unified_v3_287.db` · `fair_vectors_v3_287.json` | 287문항 원문(`raw_text`, `question_json`, `answer_json`) 및 `v3_839d` 벡터 DB (`820D A + 8D B' + 11D C'`) |
+| `03_vectors/unified_v4_287.db` · `fair_vectors_v3_287.json` | 287문항 원문(`question_json`, `answer_json`)·`standards_enriched` 및 블록 벡터 DB (`820D A + 8D B' + 11D C'` 런타임 결합) |
 | `block_a_prime_eval/block_a_final_clusters.json` · `block_a_centroids_k22_h3.json` | 확정 `Block A` 22개 내용 행(`DCI_00~DCI_21`) + Secondary 다중 연결 56건 + 중심 벡터 |
 | `sp_eval/sp_final_clusters.json` · `sp_centroids.json` | 확정 `SP` 11개 열(`SP_01~SP_11`, `E_G4_15_sphe_K11`, 6대 추론 순도 100%, 재투영 287/287) + `secondary_hint` |
 | `sp_eval/dci_x_sp_matrix.json` | `22 × 11 = 242셀` 교차 매트릭스 (밀집 39 · 희소 65 · 공백 138 · 인접 `SP` 폴백) |
-| `vector_toolkit/vector_recipes.json` · `abc_query.py` | 7종 검증 프리셋(`default`, `block_a_axis`, `sp_axis`, `same_std_variant`, `cross_unit_structure`, `solving_only`, `stimulus_only`) 및 19D 투영 엔진 |
+| `vector_toolkit/vector_recipes.json` · `abc_query.py` | 검증 프리셋(`balanced`, `concept`, `structure`, `default`, `block_a_axis`, `sp_axis`, `same_std_variant`, `cross_unit_structure`, `solving_only`, `stimulus_only`) 및 19D 투영 엔진 |
 | `02_curriculum/standards/standards_enriched.json` | 31개 성취기준 `generation_scope`(생성기용) / `audit_guards`(검수기용) / `core_indicators` |
 | `02_curriculum/standards/preview/*.md` | **인간 참고 전용** 상세 루브릭 프리뷰 (프롬프트 일괄 주입 금지) |
 

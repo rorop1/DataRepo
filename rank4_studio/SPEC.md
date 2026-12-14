@@ -12,7 +12,7 @@
 - **Backend / Core Engine**: Python 3.10+ (표준 라이브러리 `http.server`, `sqlite3`, `json`, `pathlib` + `numpy` 벡터 코사인 유사도)
 - **Frontend**: Vanilla HTML5 / CSS3 / ES6+ JavaScript (단일 페이지, 해시 라우팅, 빌드 도구·외부 CDN 의존성 없음, `localhost` 서빙)
 - **Immutable Core (읽기 전용 참조)**:
-  - `C:\Data\03_vectors\unified_v3_287.db` (정화 기출 287문항 + 원본 이미지 경로 메타)
+  - `C:\Data\03_vectors\unified_v4_287.db` (정화 기출 287문항 + `standards_enriched` 31성취기준 + 블록 벡터 `block_a/b/c_json` + 원본 이미지 경로 메타)
   - `C:\Data\03_vectors\fair_vectors_v3_287.json` (839D / `Block A·B·C` 벡터)
   - `C:\Data\standards_distill\standards_tiered_31_llm_refined.json` (`standardrefined`)
   - `C:\Data\stage_b\canonical_item.py` (무손실 문항 직렬화·렌더러)
@@ -104,7 +104,7 @@ C:\Data\
 
 ### 2. HTML 블라인드·동등성, Roguelike UX, 히스토리 라우팅 & 설정 탭 규칙 (`web/index.html` + `server.py`)
 - **원본 이미지(`processedimages`) 해석 순서**:
-  1. `unified_v3_287.db`의 문항 레코드에 저장된 이미지 경로 컬럼을 최우선 조회한다.
+  1. `unified_v4_287.db`의 문항 레코드에 저장된 이미지 경로 컬럼을 최우선 조회한다.
   2. 상대 경로이거나 파일명만 있는 경우 `settings.json`의 `processed_image_dirs`(`C:\Data\01_datasets\kice2028_37\processed`, `C:\Data\01_datasets\mocks2022_250\processed`)에서 해석해 제출 후 안전하게 서빙한다.
 - **제출 전 API 응답 (`GET /api/session/next`)**:
   - **포함**: `session_id`, `mode`, 공통 `dci_label`, 4개 카드(`slot: A~D`, `canonical_item` 단일 렌더러 출력 텍스트·표·`[fig]` 건조체 설명·`<보기>`·선지 1~5, `answer_key`는 토글용으로만 제공).
@@ -185,7 +185,7 @@ def save_json_atomic(path: Path, payload: dict) -> None:
 
 ## Boundaries
 - **Always**:
-  - 불변 코어(`unified_v3_287.db`, `standardrefined`, `fair_vectors_v3_287.json`, `canonical_item.py`, `processed` 이미지 폴더)는 읽기 전용으로만 접근한다.
+  - 불변 코어(`unified_v4_287.db`, `standardrefined`, `fair_vectors_v3_287.json`, `canonical_item.py`, `processed` 이미지 폴더)는 읽기 전용으로만 접근한다.
   - `raw_reviews.jsonl`, `sessions.jsonl`, `post_reveal_notes.jsonl`은 append-only로 영구 보존한다.
   - 제출 전 API 응답에서 출처·이미지 경로·메타·AI 여부를 서버 단에서 물리적으로 제거하고, 미제출 세션의 이미지/히스토리 상세 접근은 HTTP 403으로 차단한다.
   - 코드 변경 후 `pytest C:\Data\rank4_studio\tests -q` 전수 통과를 확인한다.
@@ -216,4 +216,4 @@ def save_json_atomic(path: Path, payload: dict) -> None:
 - 인간 취향 기반 자동 LLM 평가기(Judge) 파인튜닝·일치도 학습 (충분한 1줄평·선호 데이터 축적 이후 V2 검토)
 
 ## Open Questions
-- 없음 (전 항목 해결 완료; `unified_v3_287.db`의 정확한 이미지 경로 컬럼명 확인은 Task 1 첫 단계에서 수행).
+- 없음 (전 항목 해결 완료; `unified_v4_287.db`의 정확한 이미지 경로 컬럼명 확인은 Task 1 첫 단계에서 수행).
