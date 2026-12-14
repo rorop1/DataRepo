@@ -1,6 +1,6 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-15 02:10 (**`unified_v4_287.db` 슬림 마이그레이션·결정론적 정제 완료 — `standards_enriched` 직결(SSOT)·출판사/쪽수 및 `question_json` 찌꺼기 5종 제거 · 용량 `-39.46%` (`3.20 MB`) · `preview_v4/` 31개 렌더링 · `pytest tests rank4_studio/tests -q` 42/42 PASS · 차기 2-Track 검색/복사 구현 계획 수립**)
+> **최종 업데이트:** 2026-12-15 02:35 (**2-Track DB·벡터 검색 및 복사 워크벤치 구현 완료 — `v4_search.py` 공통 코어 + Track 1 `llm_search.py` CLI + Track 2 `rank4_studio` Vector Seed 복사·`standards_gen/audit` 분리·v3 JSON 의존 제거 · `pytest tests rank4_studio/tests -q` 50/50 PASS**)
 
 ---
 
@@ -18,23 +18,19 @@
      - **전체 필드 육안 검수 프리뷰:** `03_vectors/render_standards_v4_preview.py` → `02_curriculum/standards/preview_v4/` (31개 Markdown 파일).
      - `core_store.py`·`agent_bridge.py`·`server.py`·`vector_recipes.json`은 `unified_v4_287.db` 단일 원천 + `block_a/b/c_json` 런타임 결합(프리셋 `balanced 40:30:30` / `concept 60:20:20` / `structure 20:40:40` 및 임의 비율)으로 전환 완료.
    - **기존 V1 코어 불변식 유지:** `sanitize_blind_canonical` 5키 화이트리스트, `answer_key` `①~⑤` 정규화, `submit_session` 트랜잭션 기록, 대칭 사전분포 Bradley-Terry(`blind_search`·`skipped` 제외), Windows `allow_reuse_address = False` 및 `start_rank4_studio.bat` 자동 재기동.
-2. **차기 구현 계획: 2-Track DB·벡터 검색 및 복사 워크벤치 설계 (`unified_v4_287.db` SSOT)**
-   - **활성 코드 vs. 유산(Archive 이동 보류/defer) 구분:**
-     - **활성 (유지·보완):** `rank4_studio/`, `stage_b/canonical_item.py`, `vector_toolkit/` (`abc_query.py`는 구형 `fair_vectors_v3_287.json` 참조 중 → v4 DB 기반 새 검색 코드로 교체).
-     - **유산 후보 (당장 삭제/이동하지 않고 defer 관리):** `block_a_prime_eval/`, `block_bc_audit/`, `retag_pilot/`, `sp_eval/`, `standards_distill/`, `03_vectors/unified_v3_287.db`, `build_fair_vectors_and_db_v3.py`, `fair_vectors_v3_287.json` (`core_store.py`의 `disc_*` 차원 이름 참조만 제거하면 완전 분리 가능).
-   - **공통 검색 코어 (`vector_toolkit/v4_search.py`):** `unified_v4_287.db` + `vector_recipes.json` 프리셋(`balanced`/`concept`/`structure`/임의 가중치)을 단일 진실 공급원으로 공유.
-   - **Track 1 — LLM 검색·출제·검수용 CLI (`vector_toolkit/llm_search.py`):**
-     - `block_a/b/c` 숫자 배열은 출력하지 않고 정제된 `question_json` + 핵심 구조 태그(`dci`, `sp`, `hops`, `pat_6way`, `b_tags`, `cross_panel_link`, `hidden_masking`)만 반환.
-     - `neighbors`: 기준 `item_id`(1~N개) + `--preset` / `--weights` + 필터(`--std`, `--min-hops`, `--b-tag`, `--cross-panel`, `--top-k`, `--with-text`) 기반 유사 기출 탐색.
-     - `standards --role generate|audit|full` (**역할 분리 핵심**):
-       - `--role generate` (출제용): `standard_text`, `explanation`, `inquiry_activities`, `core_indicators`, `ring_concepts`, `consensus_semi_verbs`, **`generation_scope`**만 반환 (`audit_guards` 50.5 KB 제외).
-       - `--role audit` (검수용): `standard_text`, `core_indicators`, **`audit_guards`** + `generation_scope.quant_ceiling`만 반환 (시각자료·주변개념 제외).
-       - `--role full`: 전체 출력.
-     - `fusion-pack`: 기준 `item_id` 1~2개 + 타깃 성취기준 1~2개 입력 시 ① 기준 문항 본문·구조 + ② 구조/균형 이웃 Top-K + ③ 타깃 성취기준(`--role generate`)을 원샷 번들로 출력 (생성 후 `--role audit` 별도 호출로 2단계 검수).
-   - **Track 2 — Rank4 Studio 메타데이터 복사 개선 (`rank4_studio/web/index.html` + `server.py`):**
-     - **원클릭 `Vector Seed 복사` 버튼 추가:** 선택 카드(1~4개)에서 `items`, `standards`, 구조 요약 1줄 프로파일, 바로 실행 가능한 `next_cmd` (`python vector_toolkit/llm_search.py fusion-pack ... --role generate`)까지 초경량 시드 블록으로 복사.
-     - **성취기준 복사 역할 분리 및 JSON 정리:** 카드 속성 블록의 `standards_enriched`를 **`standards_gen` (출제용)**과 **`standards_audit` (검수용)**으로 분리(또는 Key 복사 기본값), `block_a/b/c` 복사 시 이중 JSON 이스케이프 제거.
-     - **선택 정리 항목(보류):** `questions.source_pdf`(17,375자, 활성 코드 미사용) 제거 여부 및 `02_curriculum/official_pdfs/Atlas_New_예시문항_분석서_2028.pdf` Archive 이관 여부.
+2. **2-Track DB·벡터 검색 및 복사 워크벤치 구현 완료 (`unified_v4_287.db` SSOT · 50/50 PASS):**
+   - **공통 검색 코어 (`vector_toolkit/v4_search.py` + `vector_recipes.json`):**
+     - `vector_recipes.json`에 `block_a_discipline_dims`(`815~819`: `disc_물/화/생/지/2-03`)를 정식 등재해 `core_store.py`의 `fair_vectors_v3_287.json` 의존성 완전 제거.
+     - 엄격한 read-only SQLite URI 모드, CWD 독립 경로, `questions.standard_ids_json` 조회 차단(`fair_vectors.primary_standard` + `questions.secondary_standard_ids_json`만 사용), 다중 시드 블록별 평균→L2 정규화→`sqrt(wA/B/C)` 결합, `sp_axis`/`stimulus_only` 서브가중치·7D 마스크 지원, 단일 역할 투영 함수 `project_standard(std, role)` 공유.
+   - **Track 1 — LLM 검색·출제·검수용 CLI (`vector_toolkit/llm_search.py`, `tests/test_v4_llm_search.py` 7/7 PASS):**
+     - Windows PowerShell 5.1 쉼표 배열 분할 대응(`nargs="+"` + `,` split) 및 UTF-8 stdout/stderr 강제, `BrokenPipeError` 안전 종료.
+     - `neighbors`: 1~N개 `--items`, `--preset`/`--weights`, 필터(`--std`, `--primary-only`, `--exclude-seed-stds`, `--min-hops`, `--b-tag`, `--cross-panel`, `--dataset`), 중복/미존재 ID·잘못된 가중치 즉시 에러(exit 2), 0건 시 묵시적 필터 완화 금지, `question_json` 화이트리스트 + `--with-answer` 분리.
+     - `standards --role generate|audit|full`: `generate`(`generation_scope`·`ring_concepts`·`consensus_semi_verbs`·`explanation`, `audit_guards` 제외) vs `audit`(`audit_guards`·`quant_ceiling`·`explanation`·`core_indicators`, 시각/주변개념 제외).
+     - `fusion-pack`: 1~4개 `--items` + 선택적 `--stds` + `--preset` + `--role` 지원, 시드 본문 + 이웃 Top-K + 타깃 성취기준 + 후속 `audit_cmd` 원샷 출력.
+   - **Track 2 — Rank4 Studio 복사 워크벤치 개선 (`rank4_studio/core_store.py`, `server.py`, `web/index.html`):**
+     - `server.py._build_item_meta()`가 `item.canonical_standard_ids`(`primary_standard` + `secondary_standards`)를 사용하도록 수정해 기존 `standard_ids_json` 함정 해소, `standards_gen`/`standards_audit` 추가(`standards_enriched` 하위 호환 유지).
+     - `web/index.html`에 원클릭 **`🌱 Vector Seed 복사`** 버튼 추가(블라인드 안전: 이미 공개된 카드만 사용·자동 오픈 금지, `is_ai` 카드 자동 제외, PowerShell 5.1 따옴표 안전 `next_cmd`/`audit_cmd` 출력), `block_a/b/c`·`standards_*` `jsonValue` 적용으로 이중 이스케이프 제거.
+   - **Tier 1·2 정리 완료 (`Archive/legacy_20261215/`):** 중복 삭제(`03_vectors/unified_v3_287.db`, `02_curriculum/standards/{preview,enriched_shards}`), 아카이브 이관(`03_vectors/{fair_vectors_v3_287.json,build_fair_vectors_and_db_v3.py}`, `vector_toolkit/abc_query.py`, `Atlas_New_예시문항_분석서_2028.pdf`, `standards_distill/`, `block_bc_audit/`, `retag_pilot/`, `04_docs_refs/ap_science_lr/`). Tier 3(`sp_eval/`, `block_a_prime_eval/`)는 신규 문항 centroid 배정용으로 유지, `vector_toolkit/vector_guide.md` v4 갱신 완료.
 3. **워크스페이스 정리 완료 (`2026-12-13`):**
    - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
    - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.

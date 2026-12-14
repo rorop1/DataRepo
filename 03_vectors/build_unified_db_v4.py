@@ -22,9 +22,9 @@ import re
 import shutil
 import sqlite3
 
-DATA_ROOT = Path(r"C:\Data")
-V3_DB = DATA_ROOT / "03_vectors" / "unified_v3_287.db"
+DATA_ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE_BACKUP_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
+V3_DB = ARCHIVE_BACKUP_DB
 STANDARDS_ENRICHED_JSON = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
 OUT_DB = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
 
