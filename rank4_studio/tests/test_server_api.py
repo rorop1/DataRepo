@@ -698,7 +698,11 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
         assert "raw_distill_json" not in std_cols
         assert "domain_name" not in std_cols
         assert "tier1_core_4to5_json" not in std_cols
+        assert "explanation_shared_with_json" not in std_cols
+        assert "achievement_levels_json" not in std_cols
         assert conn.execute("SELECT COUNT(*) FROM standards").fetchone()[0] == 31
+        sample_ci = json.loads(conn.execute("SELECT core_indicators_json FROM standards LIMIT 1").fetchone()[0])
+        assert "allowed_verbs" not in sample_ci
 
         fv_cols = {r[1] for r in conn.execute("PRAGMA table_info(fair_vectors)").fetchall()}
         assert {"block_a_json", "block_b_json", "block_c_json"}.issubset(fv_cols)

@@ -519,8 +519,7 @@ class CoreStore:
                 std_rows = cur.execute(
                     """
                     SELECT id, subject, parent_id, domain, standard_text,
-                           explanation, explanation_shared_with_json,
-                           inquiry_activities_json, achievement_levels_json,
+                           explanation, inquiry_activities_json,
                            core_indicators_json, ring_concepts_json,
                            consensus_semi_verbs_json, generation_scope_json,
                            audit_guards_json
@@ -536,9 +535,7 @@ class CoreStore:
                         "domain": srow["domain"],
                         "standard_text": srow["standard_text"],
                         "explanation": srow["explanation"],
-                        "explanation_shared_with": json.loads(srow["explanation_shared_with_json"] or "[]"),
                         "inquiry_activities": json.loads(srow["inquiry_activities_json"] or "[]"),
-                        "achievement_levels": json.loads(srow["achievement_levels_json"] or "{}"),
                         "core_indicators": json.loads(srow["core_indicators_json"] or "{}"),
                         "ring_concepts": json.loads(srow["ring_concepts_json"] or "[]"),
                         "consensus_semi_verbs": json.loads(srow["consensus_semi_verbs_json"] or "[]"),

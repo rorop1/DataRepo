@@ -72,9 +72,7 @@ def build_v4_db(
                 domain TEXT NOT NULL,
                 standard_text TEXT NOT NULL,
                 explanation TEXT,
-                explanation_shared_with_json TEXT NOT NULL,
                 inquiry_activities_json TEXT NOT NULL,
-                achievement_levels_json TEXT NOT NULL,
                 core_indicators_json TEXT NOT NULL,
                 ring_concepts_json TEXT NOT NULL,
                 consensus_semi_verbs_json TEXT NOT NULL,
@@ -160,17 +158,21 @@ def build_v4_db(
             """
         )
 
-        # 2. Populate standards from standards_enriched.json
+        # 2. Populate standards from standards_enriched.json (dropping unused deterministic fields)
+        def _clean_core_indicators(ci: dict | None) -> dict:
+            out = dict(ci or {})
+            out.pop("allowed_verbs", None)
+            return out
+
         dst_conn.executemany(
             """
             INSERT INTO standards (
                 id, subject, parent_id, domain, standard_text,
-                explanation, explanation_shared_with_json,
-                inquiry_activities_json, achievement_levels_json,
+                explanation, inquiry_activities_json,
                 core_indicators_json, ring_concepts_json,
                 consensus_semi_verbs_json, generation_scope_json,
                 audit_guards_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [
                 (
@@ -180,10 +182,8 @@ def build_v4_db(
                     s["domain_name"],
                     s["standard_text"],
                     s.get("explanation"),
-                    _j(s.get("explanation_shared_with") or []),
                     _j(s.get("inquiry_activities") or []),
-                    _j(s.get("achievement_levels") or {}),
-                    _j(s.get("core_indicators") or {}),
+                    _j(_clean_core_indicators(s.get("core_indicators"))),
                     _j(s.get("ring_concepts") or []),
                     _j(s.get("consensus_semi_verbs") or []),
                     _j(s.get("generation_scope") or {}),
