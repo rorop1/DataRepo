@@ -704,6 +704,19 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
         sample_ci = json.loads(conn.execute("SELECT core_indicators_json FROM standards LIMIT 1").fetchone()[0])
         assert "allowed_verbs" not in sample_ci
 
+        for sv_raw, ag_raw in conn.execute(
+            "SELECT consensus_semi_verbs_json, audit_guards_json FROM standards"
+        ).fetchall():
+            for sv in json.loads(sv_raw):
+                for ev in sv.get("example_visuals") or []:
+                    assert not any(ev.startswith(p) for p in ("동아출판", "미래엔", "비상교육", "지학사", "천재교과서"))
+            ag = json.loads(ag_raw)
+            for deb in ag.get("depth_exceeds_boundaries") or []:
+                assert " p." not in deb.get("material", "")
+            for tew in ag.get("textbook_exceeds_warnings") or []:
+                assert "publishers" not in tew
+                assert "snippet" not in tew
+
         fv_cols = {r[1] for r in conn.execute("PRAGMA table_info(fair_vectors)").fetchall()}
         assert {"block_a_json", "block_b_json", "block_c_json"}.issubset(fv_cols)
         assert "vector_json" not in fv_cols

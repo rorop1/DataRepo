@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 
@@ -26,6 +27,78 @@ V3_DB = DATA_ROOT / "03_vectors" / "unified_v3_287.db"
 ARCHIVE_BACKUP_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
 STANDARDS_ENRICHED_JSON = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
 OUT_DB = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
+
+_PUB_RE = r"(?:동아출판|미래엔|비상교육|지학사|천재교과서|천재교육|(?<![가-힣])(?:동아|비상|천재)(?![가-힣]))"
+_PAGE_RE = r"p\.?\s*\d+(?:\s*[-~–·,]\s*\d+)*"
+_FIG_NUM_RE = r"[ⅠⅡⅢⅣⅤIVX0-9]+(?:[-·]\d+)*(?:\s*\(\d+\))?"
+_FIG_TOKEN_RE = rf"(?:\|\s*(?:그림|표)\s*{_FIG_NUM_RE}\s*\||(?:그림|표)\s*{_FIG_NUM_RE}(?:\s*\|)?)"
+
+_RE_PUB_PREFIX = re.compile(
+    rf"^\s*(?:\[{_PUB_RE}(?:\s*{_PAGE_RE})?\]|{_PUB_RE}(?:\s*[,·/]\s*{_PUB_RE})*(?:\s*{_PAGE_RE})?)\s*[:|\-]?\s*"
+)
+_RE_LEADING_PAGE = re.compile(rf"^\s*{_PAGE_RE}\s*[:|\-]?\s*")
+_RE_FIG_PREFIX = re.compile(rf"^\s*{_FIG_TOKEN_RE}\s*[:|\-]?\s*")
+_RE_PUB_PAGE_PAREN = re.compile(
+    rf"\s*\(\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}|5종\s*공통)(?:\s*[,·/]\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}))*\s*\)"
+)
+_RE_TRAILING_PUB_PAGE_PAREN = re.compile(
+    rf"\s*\(\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}|5종\s*공통)(?:\s*[,·/]\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}))*\s*\)\s*$"
+)
+
+
+def _clean_example_visual(text: str) -> str:
+    cleaned = text.strip()
+    for _ in range(3):
+        prev = cleaned
+        cleaned = _RE_PUB_PREFIX.sub("", cleaned).strip()
+        cleaned = _RE_LEADING_PAGE.sub("", cleaned).strip()
+        cleaned = _RE_FIG_PREFIX.sub("", cleaned).strip()
+        cleaned = re.sub(r"^[|\-:]+\s*", "", cleaned).strip()
+        if cleaned == prev:
+            break
+    cleaned = _RE_PUB_PAGE_PAREN.sub("", cleaned)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
+def _clean_consensus_semi_verbs(items: list[dict] | None) -> list[dict]:
+    cleaned_items: list[dict] = []
+    for item in items or []:
+        row = dict(item)
+        if isinstance(row.get("example_visuals"), list):
+            row["example_visuals"] = [
+                _clean_example_visual(v) if isinstance(v, str) else v
+                for v in row["example_visuals"]
+            ]
+        cleaned_items.append(row)
+    return cleaned_items
+
+
+def _clean_audit_guards(ag: dict | None) -> dict:
+    out = dict(ag or {})
+    if isinstance(out.get("depth_exceeds_boundaries"), list):
+        cleaned_debs = []
+        for item in out["depth_exceeds_boundaries"]:
+            if isinstance(item, dict):
+                row = dict(item)
+                if isinstance(row.get("material"), str):
+                    row["material"] = _RE_TRAILING_PUB_PAGE_PAREN.sub("", row["material"]).strip()
+                cleaned_debs.append(row)
+            else:
+                cleaned_debs.append(item)
+        out["depth_exceeds_boundaries"] = cleaned_debs
+
+    if isinstance(out.get("textbook_exceeds_warnings"), list):
+        cleaned_tews = []
+        for item in out["textbook_exceeds_warnings"]:
+            if isinstance(item, dict):
+                row = dict(item)
+                row.pop("publishers", None)
+                row.pop("snippet", None)
+                cleaned_tews.append(row)
+            else:
+                cleaned_tews.append(item)
+        out["textbook_exceeds_warnings"] = cleaned_tews
+    return out
 
 
 def _j(val: object) -> str:
@@ -185,9 +258,9 @@ def build_v4_db(
                     _j(s.get("inquiry_activities") or []),
                     _j(_clean_core_indicators(s.get("core_indicators"))),
                     _j(s.get("ring_concepts") or []),
-                    _j(s.get("consensus_semi_verbs") or []),
+                    _j(_clean_consensus_semi_verbs(s.get("consensus_semi_verbs"))),
                     _j(s.get("generation_scope") or {}),
-                    _j(s.get("audit_guards") or {}),
+                    _j(_clean_audit_guards(s.get("audit_guards"))),
                 )
                 for s in standards_list
             ],
