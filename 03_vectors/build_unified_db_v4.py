@@ -96,6 +96,23 @@ def _clean_consensus_semi_verbs(items: list[dict] | None) -> list[dict]:
     return cleaned_items
 
 
+_DROP_QUESTION_JSON_KEYS = (
+    "figure_refs",
+    "extraction_notes",
+    "question_image",
+    "has_figure",
+    "visual_grade",
+)
+
+
+def _clean_question_json(raw: str) -> str:
+    obj = json.loads(raw)
+    if isinstance(obj, dict):
+        for k in _DROP_QUESTION_JSON_KEYS:
+            obj.pop(k, None)
+    return _j(obj)
+
+
 def _clean_audit_guards(ag: dict | None) -> dict:
     out = dict(ag or {})
     if isinstance(out.get("depth_exceeds_boundaries"), list):
@@ -309,7 +326,25 @@ def build_v4_db(
                 answer_json, intent, explanation
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            [tuple(r) for r in q_rows],
+            [
+                (
+                    r["id"],
+                    r["dataset"],
+                    r["sub_source"],
+                    r["exam_id"],
+                    r["q_num"],
+                    r["source_pdf"],
+                    r["score"],
+                    r["image_path"],
+                    r["standard_ids_json"],
+                    r["secondary_standard_ids_json"],
+                    _clean_question_json(r["question_json"]),
+                    r["answer_json"],
+                    r["intent"],
+                    r["explanation"],
+                )
+                for r in q_rows
+            ],
         )
 
         # 4. Populate fair_vectors (slimmed)

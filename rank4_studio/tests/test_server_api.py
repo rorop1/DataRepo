@@ -727,6 +727,11 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
         assert "vector_json" not in fv_cols
         assert "v3_chk" not in fv_cols
 
+        dropped_q_keys = {"figure_refs", "extraction_notes", "question_image", "has_figure", "visual_grade"}
+        for (q_raw,) in conn.execute("SELECT question_json FROM questions").fetchall():
+            q_obj = json.loads(q_raw)
+            assert (set(q_obj.keys()) & dropped_q_keys) == set()
+
         view_cnt = conn.execute(
             "SELECT COUNT(*) FROM v_items_full WHERE standard_domain IS NOT NULL AND standard_domain != ''"
         ).fetchone()[0]
