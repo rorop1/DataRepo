@@ -60,6 +60,29 @@ def _clean_example_visual(text: str) -> str:
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
+def _clean_inquiry_activities(items: list[object] | None) -> list[str]:
+    out: list[str] = []
+    for item in items or []:
+        if isinstance(item, dict):
+            text = str(item.get("text") or "").strip()
+            if text:
+                out.append(text)
+        elif isinstance(item, str) and item.strip():
+            out.append(item.strip())
+    return out
+
+
+_RING_CONCEPT_KEYS = ("canonical_term", "aliases", "df", "allowed_role")
+
+
+def _clean_ring_concepts(items: list[dict] | None) -> list[dict]:
+    cleaned: list[dict] = []
+    for item in items or []:
+        if isinstance(item, dict):
+            cleaned.append({k: item[k] for k in _RING_CONCEPT_KEYS if k in item})
+    return cleaned
+
+
 def _clean_consensus_semi_verbs(items: list[dict] | None) -> list[dict]:
     cleaned_items: list[dict] = []
     for item in items or []:
@@ -255,9 +278,9 @@ def build_v4_db(
                     s["domain_name"],
                     s["standard_text"],
                     s.get("explanation"),
-                    _j(s.get("inquiry_activities") or []),
+                    _j(_clean_inquiry_activities(s.get("inquiry_activities"))),
                     _j(_clean_core_indicators(s.get("core_indicators"))),
-                    _j(s.get("ring_concepts") or []),
+                    _j(_clean_ring_concepts(s.get("ring_concepts"))),
                     _j(_clean_consensus_semi_verbs(s.get("consensus_semi_verbs"))),
                     _j(s.get("generation_scope") or {}),
                     _j(_clean_audit_guards(s.get("audit_guards"))),

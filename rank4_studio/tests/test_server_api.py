@@ -704,9 +704,14 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
         sample_ci = json.loads(conn.execute("SELECT core_indicators_json FROM standards LIMIT 1").fetchone()[0])
         assert "allowed_verbs" not in sample_ci
 
-        for sv_raw, ag_raw in conn.execute(
-            "SELECT consensus_semi_verbs_json, audit_guards_json FROM standards"
+        for ia_raw, rc_raw, sv_raw, ag_raw in conn.execute(
+            "SELECT inquiry_activities_json, ring_concepts_json, consensus_semi_verbs_json, audit_guards_json FROM standards"
         ).fetchall():
+            for ia in json.loads(ia_raw):
+                assert isinstance(ia, str) and ia.strip()
+            for rc in json.loads(rc_raw):
+                assert set(rc.keys()).issubset({"canonical_term", "aliases", "df", "allowed_role"})
+                assert {"canonical_term", "df", "allowed_role"}.issubset(rc.keys())
             for sv in json.loads(sv_raw):
                 for ev in sv.get("example_visuals") or []:
                     assert not any(ev.startswith(p) for p in ("동아출판", "미래엔", "비상교육", "지학사", "천재교과서"))
