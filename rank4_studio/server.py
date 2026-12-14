@@ -242,7 +242,7 @@ class StudioApp:
         dci_arg = dci_hint if dci_hint else "AUTO"
         ai_batch_prompt = (
             f"C:\\Data\\rank4_studio\\agent_bridge.py prepare-batch --count {ai_batch_size} --dci {dci_arg} "
-            f"실행 후, 번들의 standardrefined + 타 단원 도너 2문항 + taste_playbook.md만 참고해 "
+            f"실행 후, 번들의 standards_enriched + 타 단원 도너 2문항 + taste_playbook.md만 참고해 "
             f"AI 문항 {ai_batch_size}개를 생성하고 1-Shot Blind-Solve 검증까지 통과시켜 "
             f"agent_bridge.py enqueue로 ai_queue.json에 적재해 줘."
         )
@@ -322,9 +322,18 @@ class StudioApp:
             for sid in seen_sids:
                 std_counts[sid] += 1
         standard_options: list[dict[str, Any]] = []
-        for sid, entry in sorted(self.store.standards_refined.items()):
+        for sid, entry in sorted(self.store.standards_enriched.items()):
             domain = str(entry.get("domain") or "").strip()
-            kws = [str(k).strip() for k in (entry.get("keywords") or [])[:2] if str(k).strip()]
+            raw_kws = entry.get("keywords")
+            if isinstance(raw_kws, list) and raw_kws:
+                kws = [str(k).strip() for k in raw_kws[:2] if str(k).strip()]
+            else:
+                ring = entry.get("ring_concepts") or []
+                ranked_rc = sorted(
+                    (r for r in ring if isinstance(r, dict) and str(r.get("canonical_term") or "").strip()),
+                    key=lambda r: (-int(r.get("df") or 0), str(r.get("canonical_term") or "")),
+                )
+                kws = [str(r["canonical_term"]).strip() for r in ranked_rc[:2]]
             cnt = int(std_counts.get(sid, 0))
             short_code = sid.replace("10통과", "")
             kw_str = f" · {'/'.join(kws)}" if kws else ""
@@ -532,15 +541,15 @@ class StudioApp:
 
     def _build_item_meta(self, item: core_store.PastItem) -> dict[str, Any]:
         std_ids = list(item.standard_ids) if item.standard_ids else ([item.primary_standard] if item.primary_standard else [])
-        distill_list: list[dict[str, Any]] = []
+        enriched_list: list[dict[str, Any]] = []
         seen_std: set[str] = set()
         for sid in std_ids:
             if sid in seen_std:
                 continue
             seen_std.add(sid)
-            ref = self.store.standards_refined.get(sid)
+            ref = self.store.standards_enriched.get(sid)
             if ref is not None:
-                distill_list.append(ref)
+                enriched_list.append(ref)
         dci_info = self.store.dci_meta.get(item.dci_primary, {})
         dci_secondary_enriched: list[dict[str, Any]] = []
         for sec in item.dci_secondary:
@@ -585,7 +594,7 @@ class StudioApp:
                 "hops": item.hops,
                 "pat_6way": item.pat_6way,
             },
-            "standards_distill": distill_list,
+            "standards_enriched": enriched_list,
         }
 
     def _build_reveal_card(

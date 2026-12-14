@@ -22,7 +22,7 @@ DEFAULT_DATA_DIR = STUDIO_ROOT / "data"
 
 IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
 IMMUTABLE_VECTORS_PATH = DATA_ROOT / "03_vectors" / "fair_vectors_v3_287.json"
-IMMUTABLE_STANDARDS_PATH = DATA_ROOT / "standards_distill" / "standards_tiered_31_llm_refined.json"
+IMMUTABLE_STANDARDS_PATH = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
 VECTOR_RECIPES_PATH = DATA_ROOT / "vector_toolkit" / "vector_recipes.json"
 
 DEFAULT_VECTOR_PRESETS: dict[str, tuple[float, float, float]] = {
@@ -465,12 +465,16 @@ class CoreStore:
         items: dict[str, PastItem],
         dci_meta: dict[str, dict[str, Any]],
         sp_meta: dict[str, dict[str, Any]],
-        standards_refined: dict[str, dict[str, Any]],
+        standards_enriched: dict[str, dict[str, Any]] | None = None,
+        *,
+        standards_refined: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         self.items = items
         self.dci_meta = dci_meta
         self.sp_meta = sp_meta
-        self.standards_refined = standards_refined
+        stds = standards_enriched if standards_enriched is not None else (standards_refined or {})
+        self.standards_enriched = stds
+        self.standards_refined = stds
 
     @classmethod
     def load(
@@ -478,7 +482,7 @@ class CoreStore:
         *,
         db_path: Path = IMMUTABLE_DB_PATH,
         vectors_path: Path = IMMUTABLE_VECTORS_PATH,
-        standards_path: Path = IMMUTABLE_STANDARDS_PATH,
+        standards_path: Path | None = None,
         processed_image_dirs: list[str] | None = None,
     ) -> "CoreStore":
         image_dirs = list(processed_image_dirs or DEFAULT_PROCESSED_IMAGE_DIRS)
@@ -494,16 +498,53 @@ class CoreStore:
         presets_map = load_vector_presets()
         default_weights = presets_map.get("balanced", (0.4, 0.3, 0.3))
 
-        # Load standards_tiered_31_llm_refined.json (read-only)
-        st_list = json.loads(standards_path.read_text(encoding="utf-8"))
-        standards_refined: dict[str, dict[str, Any]] = {entry["id"]: entry for entry in st_list}
-
-        # Open SQLite in strict read-only URI mode
+        # Open SQLite in strict read-only URI mode (SSOT for standards_enriched, questions, vectors)
         uri = f"file:{db_path.as_posix()}?mode=ro"
         conn = sqlite3.connect(uri, uri=True)
         conn.row_factory = sqlite3.Row
         try:
             cur = conn.cursor()
+
+            if standards_path is not None:
+                st_list = json.loads(standards_path.read_text(encoding="utf-8"))
+                standards_enriched: dict[str, dict[str, Any]] = {
+                    entry["id"]: {
+                        **entry,
+                        "domain": entry.get("domain") or entry.get("domain_name") or "",
+                    }
+                    for entry in st_list
+                }
+            else:
+                standards_enriched = {}
+                std_rows = cur.execute(
+                    """
+                    SELECT id, subject, parent_id, domain, standard_text,
+                           explanation, explanation_shared_with_json,
+                           inquiry_activities_json, achievement_levels_json,
+                           core_indicators_json, ring_concepts_json,
+                           consensus_semi_verbs_json, generation_scope_json,
+                           audit_guards_json
+                    FROM standards
+                    ORDER BY id
+                    """
+                ).fetchall()
+                for srow in std_rows:
+                    standards_enriched[srow["id"]] = {
+                        "id": srow["id"],
+                        "subject": srow["subject"],
+                        "parent_id": srow["parent_id"],
+                        "domain": srow["domain"],
+                        "standard_text": srow["standard_text"],
+                        "explanation": srow["explanation"],
+                        "explanation_shared_with": json.loads(srow["explanation_shared_with_json"] or "[]"),
+                        "inquiry_activities": json.loads(srow["inquiry_activities_json"] or "[]"),
+                        "achievement_levels": json.loads(srow["achievement_levels_json"] or "{}"),
+                        "core_indicators": json.loads(srow["core_indicators_json"] or "{}"),
+                        "ring_concepts": json.loads(srow["ring_concepts_json"] or "[]"),
+                        "consensus_semi_verbs": json.loads(srow["consensus_semi_verbs_json"] or "[]"),
+                        "generation_scope": json.loads(srow["generation_scope_json"] or "{}"),
+                        "audit_guards": json.loads(srow["audit_guards_json"] or "{}"),
+                    }
 
             sp_meta: dict[str, dict[str, Any]] = {}
             for row in cur.execute("SELECT sp_id, label_ko, meta_json FROM sp_clusters").fetchall():
@@ -514,7 +555,7 @@ class CoreStore:
 
             std_domain_map: dict[str, str] = {
                 sid: str(entry.get("domain") or "")
-                for sid, entry in standards_refined.items()
+                for sid, entry in standards_enriched.items()
             }
 
             dci_meta: dict[str, dict[str, Any]] = {}
@@ -621,7 +662,7 @@ class CoreStore:
             items=items,
             dci_meta=dci_meta,
             sp_meta=sp_meta,
-            standards_refined=standards_refined,
+            standards_enriched=standards_enriched,
         )
 
     def resolve_item_image(self, item_id: str, processed_image_dirs: list[str] | None = None) -> Path | None:

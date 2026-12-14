@@ -28,7 +28,7 @@ def _standards_for_dci(store: core_store.CoreStore, dci_id: str) -> list[dict[st
             if it.primary_standard:
                 std_ids.add(it.primary_standard)
             std_ids.update(it.standard_ids)
-    return [store.standards_refined[sid] for sid in sorted(std_ids) if sid in store.standards_refined]
+    return [store.standards_enriched[sid] for sid in sorted(std_ids) if sid in store.standards_enriched]
 
 
 def _compute_target_profile(store: core_store.CoreStore, item_ids: tuple[str, ...]) -> dict[str, Any]:
@@ -171,7 +171,7 @@ def prepare_batch(
                 "eval_past_item_ids": list(eval_set.item_ids),
                 "target_profile": _compute_target_profile(store, eval_set.item_ids),
                 "donor_items": donors_payload,
-                "standards_refined": _standards_for_dci(store, eval_set.dci_id),
+                "standards_enriched": _standards_for_dci(store, eval_set.dci_id),
             }
         )
 
@@ -185,7 +185,7 @@ def prepare_batch(
             "blind_solve_checklist": [
                 "정답 유일성 및 Author 정답과 일치 여부 확인",
                 "발문·보기·선지 모호성 0건 확인",
-                "standards_refined의 forbidden 교과 이탈 개념 미사용 확인",
+                "standards_enriched의 audit_guards(금지 개념·심화 한계) 위반 여부 확인",
                 "초경량 3항목(hops, reasoning_type, stimulus_type) 예측 기록 (Author 의도와 불일치해도 절대 재생성/반환 금지)",
             ],
             "enqueue_entry_schema": {

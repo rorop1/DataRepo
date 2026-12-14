@@ -492,8 +492,8 @@ def test_v2_skipped_session_reopenable_in_history_with_full_metadata_and_image(l
     assert "block_a" in c0["meta"]
     assert "block_b" in c0["meta"]
     assert "block_c" in c0["meta"]
-    assert "standards_distill" in c0["meta"]
-    assert isinstance(c0["meta"]["standards_distill"], list) and len(c0["meta"]["standards_distill"]) >= 1
+    assert "standards_enriched" in c0["meta"]
+    assert isinstance(c0["meta"]["standards_enriched"], list) and len(c0["meta"]["standards_enriched"]) >= 1
 
     img_code, img_bytes, _ = _http_raw(f"{base_url}/api/image/{sid}/A")
     assert img_code == 200
@@ -534,7 +534,7 @@ def test_v2_blind_search_mode_early_open_optional_ranking_and_3field_reviews(liv
     assert meta["block_a"]
     assert meta["block_b"]
     assert meta["block_c"]
-    assert isinstance(meta["standards_distill"], list) and len(meta["standards_distill"]) >= 1
+    assert isinstance(meta["standards_enriched"], list) and len(meta["standards_enriched"]) >= 1
 
     open_all_code, opened_all = _http_json(f"{base_url}/api/session/open?session_id={sid}&slot=ALL")
     assert open_all_code == 200

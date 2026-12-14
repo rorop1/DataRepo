@@ -67,7 +67,11 @@ def test_core_store_loads_287_items_vectors_standards_and_images() -> None:
     assert len(store.items) == 287
     assert len(store.dci_meta) == 22
     assert len(store.sp_meta) == 11
-    assert len(store.standards_refined) == 31
+    assert len(store.standards_enriched) == 31
+    sample_std = next(iter(store.standards_enriched.values()))
+    assert "ring_concepts" in sample_std
+    assert "generation_scope" in sample_std
+    assert "audit_guards" in sample_std
 
     tiers = {item.source_tier for item in store.items.values()}
     assert tiers == {"KICE", "G2", "G1"}

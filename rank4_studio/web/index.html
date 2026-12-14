@@ -588,7 +588,7 @@
       { key: "block_a", label: "Block A" },
       { key: "block_b", label: "Block B" },
       { key: "block_c", label: "Block C" },
-      { key: "standards_distill", label: "standards_distill" },
+      { key: "standards_enriched", label: "standards_enriched" },
     ];
 
     function loadCopyHistory() {
@@ -724,8 +724,8 @@
         hops: m.hops ?? 0,
         pat_6way: m.pat_6way || "",
       };
-      const distill = Array.isArray(m.standards_distill) ? m.standards_distill : [];
-      const distillKeys = distill.map(s => s.id).filter(Boolean).join(", ") || m.primary_standard || "-";
+      const enriched = Array.isArray(m.standards_enriched) ? m.standards_enriched : [];
+      const enrichedKeys = enriched.map(s => s.id).filter(Boolean).join(", ") || m.primary_standard || "-";
       const blindText = buildBlindQuestionText(card.canonical || {});
       const answerNum = parseAnswerNumber(card.answer_key);
       const questionPayloadObj = {
@@ -759,9 +759,9 @@
           shortKey: `${bc.hops ?? 0}hops | ${bc.pat_6way || "-"}`,
           value: JSON.stringify(bc),
         },
-        standards_distill: {
-          shortKey: distillKeys,
-          value: distill.length ? JSON.stringify(distill) : JSON.stringify(m.standard_ids || []),
+        standards_enriched: {
+          shortKey: enrichedKeys,
+          value: enriched.length ? JSON.stringify(enriched) : JSON.stringify(m.standard_ids || []),
         },
       };
     }

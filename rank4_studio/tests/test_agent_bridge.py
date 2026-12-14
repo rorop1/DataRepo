@@ -34,7 +34,7 @@ def test_prepare_batch_enqueue_and_mixed31_flow(tmp_path: Path) -> None:
         donor_ids = {d["item_id"] for d in slot["donor_items"]}
         assert donor_ids.isdisjoint(set(slot["eval_past_item_ids"]))
         assert all(store.items[d].dci_primary != "DCI_02" for d in donor_ids)
-        assert len(slot["standards_refined"]) >= 1
+        assert len(slot["standards_enriched"]) >= 1
     # Slots in the same batch should avoid repeating eval items when DCI has plenty of items
     assert set(bundle["slots"][0]["eval_past_item_ids"]).isdisjoint(set(bundle["slots"][1]["eval_past_item_ids"]))
 

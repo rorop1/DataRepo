@@ -322,7 +322,7 @@ def sample_past_set(
 
     base_dci_label = store.dci_meta.get(target_dci, {}).get("label", target_dci)
     if standard_filter:
-        std_info = store.standards_refined.get(standard_filter, {})
+        std_info = store.standards_enriched.get(standard_filter, {})
         std_domain = str(std_info.get("domain") or "").strip()
         std_head = f"{standard_filter} ({std_domain})" if std_domain else standard_filter
         display_label = f"{std_head} · {target_dci}"
