@@ -1,20 +1,41 @@
 # 세션 인계서 (`handoff.md`)
 
-> **최종 업데이트:** 2026-12-14 23:15 (**`unified_v4_287.db` 슬림 마이그레이션 완료 — `standards_enriched.json` 31성취기준 복원·`vector_json` 제거 및 블록 A/B/C 런타임 결합 프리셋 3종(`balanced`/`concept`/`structure`) 적용 · 용량 `-33.02%` · `pytest tests rank4_studio/tests -q` 42/42 PASS**)
+> **최종 업데이트:** 2026-12-15 02:10 (**`unified_v4_287.db` 슬림 마이그레이션·결정론적 정제 완료 — `standards_enriched` 직결(SSOT)·출판사/쪽수 및 `question_json` 찌꺼기 5종 제거 · 용량 `-39.46%` (`3.20 MB`) · `preview_v4/` 31개 렌더링 · `pytest tests rank4_studio/tests -q` 42/42 PASS · 차기 2-Track 검색/복사 구현 계획 수립**)
 
 ---
 
-## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-14 23:15)
+## 0. 최신 상태 및 즉시 착수 가이드 (2026-12-15 02:10)
 
 ### 0.0 현재 활성 시스템 (`C:\Data\rank4_studio\`)
-1. **V2/V3 탐색·복사 워크벤치 확장 및 `unified_v4_287.db` 전환 완료 (`pytest tests rank4_studio/tests -q` 42/42 PASS + Chromium CDP GUI 스모크 통과):**
+1. **V2/V3 탐색·복사 워크벤치 확장 및 `unified_v4_287.db` 전환·정제 완료 (`pytest tests rank4_studio/tests -q` 42/42 PASS + Chromium CDP GUI 스모크 통과):**
    - **기본 모드 & 이미지 우선 UX:** `default_mode`를 `blind_search`(`blind n search`)로 기본 설정하고 모드 선택란 최상단에 배치. `blind_search`와 `past4`에서는 처음부터 **원본 PNG 이미지**가 표시되고 텍스트는 `📝 텍스트 보기`/`📝 텍스트 모두 보기` 토글로 열도록 전환(`mixed31`은 이미지 잠금·텍스트 기본 유지).
    - **유보(`skipped`) 세션 재작업:** UI 전반의 `건너뛰기`/`건너뜀` 문구를 **`유보`**로 통일하고 `POST /api/session/resume` + `#/resume/<sid>` 라우트 추가. 방문기록에서 `유보` 행을 클릭하거나 유보 직후 뒤로가기(`←`)를 누르면 이전 깃발·3칸 1줄평·신고 상태가 복원된 작업 가능 상태로 재개되며, 재유보·최종 제출 시 `sessions.jsonl` append-only 및 중복 제거 유지.
-   - **3칸 고정 라벨 1줄평 & 속성 블록 복사 워크벤치:** 모든 모드 카드에 왼쪽 고정 라벨(`긍정`/`부정`/`중립`) 3칸 입력 적용. 오픈된 카드에 Notion/Obsidian 스타일 속성 블록(`question_text`, `item_id`, `dci_sp`, `block_a/b/c`, `standards_distill`; `source_tier` 행 제거, `item_id` 순수 영문·숫자 유지)과 최상단 `question_text` 단일 Key JSON(`content` 한 덩어리 + `answer` 번호) 복사 제공. `dci_secondary` 객체 배열 `[object Object]` 버그 수정(라벨+가중치 포맷).
+   - **3칸 고정 라벨 1줄평 & 속성 블록 복사 워크벤치:** 모든 모드 카드에 왼쪽 고정 라벨(`긍정`/`부정`/`중립`) 3칸 입력 적용. 오픈된 카드에 Notion/Obsidian 스타일 속성 블록(`question_text`, `item_id`, `dci_sp`, `block_a/b/c`, `standards_enriched`; `source_tier` 행 제거, `item_id` 순수 영문·숫자 유지)과 최상단 `question_text` 단일 Key JSON(`content` 한 덩어리 + `answer` 번호) 복사 제공. `dci_secondary` 객체 배열 `[object Object]` 버그 수정(라벨+가중치 포맷).
    - **카드별·지정 툴바 다중 문항(`1~4`/`모두`) 복사 & 히스토리:** 각 카드 복사 툴바와 지정 모드 배너 양쪽에 `대상: [1·A] [2·B] [3·C] [4·D] [모두]` 선택 칩을 배치해 직전/과거/선택/전부 복사를 원하는 문항 조합에 일괄 적용(`blind_search` 미오픈 카드 자동 로드 포함), `localStorage` 기반 복사 히스토리 영속화.
-   - **DB v4 슬림 마이그레이션 (`unified_v4_287.db`):** `03_vectors/build_unified_db_v4.py`로 `standards` 테이블(31행)을 `02_curriculum/standards/standards_enriched.json` 구조화 스키마로 교체하고, `questions`(21→14컬럼)·`fair_vectors`(39→14컬럼, `vector_json` 및 `v3_*` 찌꺼기 제거)를 슬림화해 용량을 `-33.02%`(`5.28 MB → 3.54 MB`) 절감(`v_items_full` 287/287 호환 유지, v3 최종 백업 `Archive/unified_v3_287_final_backup_20261214.db`). `core_store.py`와 `vector_recipes.json`은 `block_a/b/c_json` 런타임 결합(프리셋 `balanced 40:30:30` / `concept 60:20:20` / `structure 20:40:40` 및 임의 비율)으로 전환.
+   - **DB v4 슬림 마이그레이션 및 결정론적 정제 (`unified_v4_287.db`, `3,198,976 B`, v3 대비 `-39.46%`):**
+     - `03_vectors/build_unified_db_v4.py`로 `standards`(31행·12컬럼, `standards_enriched.json` 직결 SSOT), `questions`(287행·14컬럼), `fair_vectors`(287행·14컬럼, `vector_json`·`v3_*` 제거) 빌드 (`v_items_full` 287/287, `FK=0`, `integrity_check=ok`, v3 백업 `Archive/unified_v3_287_final_backup_20261214.db`).
+     - **결정론적 정제 완료 (`f3e2a91`, `00f1146`, `6cabf2e`, `bd8ab5f`):** `standards`에서 `explanation_shared_with`·`achievement_levels`·`core_indicators.allowed_verbs` 제거, `consensus_semi_verbs.example_visuals` 출판사/쪽수 접두어·괄호 제거, `depth_exceeds_boundaries.material` 말미 출판사/쪽수 괄호 제거, `textbook_exceeds_warnings`의 `publishers`/`snippet` 제거, `inquiry_activities` 문자열 리스트 평탄화, `ring_concepts` 4키 정규화(`visual_kind`/`visual_hint` 예외 2건 제거), `questions.question_json` 구형 추출 키 5종(`figure_refs`, `extraction_notes`, `question_image`, `has_figure`, `visual_grade`, `-63,984자`) 제거.
+     - **전체 필드 육안 검수 프리뷰:** `03_vectors/render_standards_v4_preview.py` → `02_curriculum/standards/preview_v4/` (31개 Markdown 파일).
+     - `core_store.py`·`agent_bridge.py`·`server.py`·`vector_recipes.json`은 `unified_v4_287.db` 단일 원천 + `block_a/b/c_json` 런타임 결합(프리셋 `balanced 40:30:30` / `concept 60:20:20` / `structure 20:40:40` 및 임의 비율)으로 전환 완료.
    - **기존 V1 코어 불변식 유지:** `sanitize_blind_canonical` 5키 화이트리스트, `answer_key` `①~⑤` 정규화, `submit_session` 트랜잭션 기록, 대칭 사전분포 Bradley-Terry(`blind_search`·`skipped` 제외), Windows `allow_reuse_address = False` 및 `start_rank4_studio.bat` 자동 재기동.
-2. **워크스페이스 정리 완료 (`2026-12-13`):**
+2. **차기 구현 계획: 2-Track DB·벡터 검색 및 복사 워크벤치 설계 (`unified_v4_287.db` SSOT)**
+   - **활성 코드 vs. 유산(Archive 이동 보류/defer) 구분:**
+     - **활성 (유지·보완):** `rank4_studio/`, `stage_b/canonical_item.py`, `vector_toolkit/` (`abc_query.py`는 구형 `fair_vectors_v3_287.json` 참조 중 → v4 DB 기반 새 검색 코드로 교체).
+     - **유산 후보 (당장 삭제/이동하지 않고 defer 관리):** `block_a_prime_eval/`, `block_bc_audit/`, `retag_pilot/`, `sp_eval/`, `standards_distill/`, `03_vectors/unified_v3_287.db`, `build_fair_vectors_and_db_v3.py`, `fair_vectors_v3_287.json` (`core_store.py`의 `disc_*` 차원 이름 참조만 제거하면 완전 분리 가능).
+   - **공통 검색 코어 (`vector_toolkit/v4_search.py`):** `unified_v4_287.db` + `vector_recipes.json` 프리셋(`balanced`/`concept`/`structure`/임의 가중치)을 단일 진실 공급원으로 공유.
+   - **Track 1 — LLM 검색·출제·검수용 CLI (`vector_toolkit/llm_search.py`):**
+     - `block_a/b/c` 숫자 배열은 출력하지 않고 정제된 `question_json` + 핵심 구조 태그(`dci`, `sp`, `hops`, `pat_6way`, `b_tags`, `cross_panel_link`, `hidden_masking`)만 반환.
+     - `neighbors`: 기준 `item_id`(1~N개) + `--preset` / `--weights` + 필터(`--std`, `--min-hops`, `--b-tag`, `--cross-panel`, `--top-k`, `--with-text`) 기반 유사 기출 탐색.
+     - `standards --role generate|audit|full` (**역할 분리 핵심**):
+       - `--role generate` (출제용): `standard_text`, `explanation`, `inquiry_activities`, `core_indicators`, `ring_concepts`, `consensus_semi_verbs`, **`generation_scope`**만 반환 (`audit_guards` 50.5 KB 제외).
+       - `--role audit` (검수용): `standard_text`, `core_indicators`, **`audit_guards`** + `generation_scope.quant_ceiling`만 반환 (시각자료·주변개념 제외).
+       - `--role full`: 전체 출력.
+     - `fusion-pack`: 기준 `item_id` 1~2개 + 타깃 성취기준 1~2개 입력 시 ① 기준 문항 본문·구조 + ② 구조/균형 이웃 Top-K + ③ 타깃 성취기준(`--role generate`)을 원샷 번들로 출력 (생성 후 `--role audit` 별도 호출로 2단계 검수).
+   - **Track 2 — Rank4 Studio 메타데이터 복사 개선 (`rank4_studio/web/index.html` + `server.py`):**
+     - **원클릭 `Vector Seed 복사` 버튼 추가:** 선택 카드(1~4개)에서 `items`, `standards`, 구조 요약 1줄 프로파일, 바로 실행 가능한 `next_cmd` (`python vector_toolkit/llm_search.py fusion-pack ... --role generate`)까지 초경량 시드 블록으로 복사.
+     - **성취기준 복사 역할 분리 및 JSON 정리:** 카드 속성 블록의 `standards_enriched`를 **`standards_gen` (출제용)**과 **`standards_audit` (검수용)**으로 분리(또는 Key 복사 기본값), `block_a/b/c` 복사 시 이중 JSON 이스케이프 제거.
+     - **선택 정리 항목(보류):** `questions.source_pdf`(17,375자, 활성 코드 미사용) 제거 여부 및 `02_curriculum/official_pdfs/Atlas_New_예시문항_분석서_2028.pdf` Archive 이관 여부.
+3. **워크스페이스 정리 완료 (`2026-12-13`):**
    - **삭제:** 빈 캐시 껍데기 `stage_a/`, 임시 스크립트 `standards_distill/_tmp_update_tiers.py`, 루트/하위 `__pycache__`·`.pytest_cache`.
    - **Archive 이관:** `tests/test_algo_v4.py` → `Archive/old_v4_heavy/`, `stage_b/pool_ingest.py`·`tasks/` → `Archive/old_v32/`, `standards_distill/` 중간 배치·샘플 → `Archive/standards_distill_history/`, `block_bc_audit/`·`sp_eval/`·`retag_pilot/` 중간 스크립트/배치 → 각 `Archive/*_history/`, `experiments/` 287문항 감사 스크립트·결과 → `Archive/audit_287_tmp_20261213/`.
    - **불변 코어 (Read-Only 유지):**

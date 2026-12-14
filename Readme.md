@@ -17,8 +17,8 @@
 - [`SPEC.md`](file:///C:/Data/SPEC.md): (역사적 기준선) V3 2축 매트릭스(`Block A × SP`) 설계 명세 — 현재 활성 명세는 `rank4_studio/SPEC.md`
 
 ### 불변 코어 (Read-Only, `rank4_studio` 직접 참조)
-- [`03_vectors/unified_v4_287.db`](file:///C:/Data/03_vectors/unified_v4_287.db) · [`fair_vectors_v3_287.json`](file:///C:/Data/03_vectors/fair_vectors_v3_287.json): 287문항 원문·`standards_enriched` 기반 슬림 통합 벡터 DB (`block_a/b/c_json` 런타임 결합, 원본 PNG: `01_datasets/kice2028_37/processed/`, `01_datasets/mocks2022_250/processed/`)
-- [`standards_distill/standards_tiered_31_llm_refined.json`](file:///C:/Data/standards_distill/standards_tiered_31_llm_refined.json): 31개 성취기준 Coverage-Tiered LLM 강정제 스펙 (육안 검수본: `standards_tiered_31_llm_refined_review.md`)
+- [`03_vectors/unified_v4_287.db`](file:///C:/Data/03_vectors/unified_v4_287.db) · [`fair_vectors_v3_287.json`](file:///C:/Data/03_vectors/fair_vectors_v3_287.json): 287문항 정제 원문·`standards_enriched` 기반 슬림 통합 벡터 DB (`3.20 MB`, v3 대비 `-39.46%`, `block_a/b/c_json` 런타임 결합, 육안 검수 프리뷰: `02_curriculum/standards/preview_v4/`, 원본 PNG: `01_datasets/kice2028_37/processed/`, `01_datasets/mocks2022_250/processed/`)
+- [`standards_distill/standards_tiered_31_llm_refined.json`](file:///C:/Data/standards_distill/standards_tiered_31_llm_refined.json): (참고·보관용) 31개 성취기준 Coverage-Tiered LLM 강정제 스펙 (활성 `rank4_studio`는 `unified_v4_287.db`의 `standards` 테이블 직접 조회)
 - [`stage_b/canonical_item.py`](file:///C:/Data/stage_b/canonical_item.py): 단일 무손실 문항 직렬화 모듈 (회귀 테스트: `tests/test_canonical_item.py`)
 
 ### 참조용 확정 마스터 및 유틸리티

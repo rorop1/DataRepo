@@ -1,6 +1,6 @@
 # 통합과학 벡터·DB (`v4_block_abc_839d` / `unified_v4_287.db`)
 
-> **최종 갱신일:** 2026-12-14 (`unified_v4_287.db` 슬림 마이그레이션 완료; 이전 `unified_v3_287.db`는 `Archive/unified_v3_287_final_backup_20261214.db`에 백업)  
+> **최종 갱신일:** 2026-12-15 (`unified_v4_287.db` 슬림 마이그레이션 및 결정론적 정제 완료 — `-39.46%`; 이전 `unified_v3_287.db`는 `Archive/unified_v3_287_final_backup_20261214.db`에 백업)  
 > **원천 격리 원칙:** `02_curriculum/standards/standards_enriched.json`과 `fair_vectors_v3_287.json`은 Read-Only로 유지합니다.
 
 ## 1. 데이터 계보 및 벡터 구성 (`v3_839d`)
@@ -14,10 +14,11 @@
 
 ## 2. 산출물 및 DB 스키마
 
-- **`build_unified_db_v4.py`**: `unified_v3_287.db`와 `02_curriculum/standards/standards_enriched.json`을 Read-Only로 읽어 슬림 `unified_v4_287.db`를 재현성 있게 빌드·검증합니다.
-- **`unified_v4_287.db`** (`3,538,944 B`, v3 대비 `-33.02%`):
-  - `standards` (31행, 14컬럼): `standards_enriched.json` 기반 구조화 컬럼 (`raw_distill_json`·중복 `domain_name` 제거)
-  - `questions` (287행, 14컬럼): 상수·NULL·중복 컬럼(`item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`, `source_meta_json`, `legacy_db_id`) 제거
+- **`build_unified_db_v4.py`**: `unified_v3_287.db`와 `02_curriculum/standards/standards_enriched.json`을 Read-Only로 읽어 슬림·정제된 `unified_v4_287.db`를 재현성 있게 빌드·검증합니다.
+- **`render_standards_v4_preview.py`**: `unified_v4_287.db`의 `standards` 전체 잔여 필드를 `02_curriculum/standards/preview_v4/`(31개 `.md`)로 렌더링합니다.
+- **`unified_v4_287.db`** (`3,198,976 B`, v3 대비 `-39.46%`):
+  - `standards` (31행, 12컬럼): `standards_enriched.json` 기반 구조화 컬럼 (`raw_distill_json`·`domain_name`·`explanation_shared_with`·`achievement_levels`·`core_indicators.allowed_verbs` 제거, `example_visuals` 출판사/쪽수 접두어·괄호 정제, `depth_exceeds_boundaries.material` 말미 출판사/쪽수 괄호 제거, `textbook_exceeds_warnings`의 `publishers`/`snippet` 제거, `inquiry_activities` 문자열 리스트 평탄화, `ring_concepts` 4키 정규화)
+  - `questions` (287행, 14컬럼): 상수·NULL·중복 컬럼(`item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`, `source_meta_json`, `legacy_db_id`) 및 `question_json` 구형 추출 키 5종(`figure_refs`, `extraction_notes`, `question_image`, `has_figure`, `visual_grade`) 제거
   - `fair_vectors` (287행, 14컬럼): `block_a_json`, `block_b_json`, `block_c_json`만 보관하고 런타임에 `vector_recipes.json` 프리셋(`balanced 40:30:30`, `concept 60:20:20`, `structure 20:40:40`) 또는 임의 비율로 결합 (`vector_json` 1.2 MB 및 `v3_*` 빌드 찌꺼기·중복 컬럼 제거)
   - `dci_clusters` (22행), `sp_clusters` (11행), `v_items_full` (287행 뷰, `standard_domain` 포함)
 - **`fair_vectors_v3_287.json`** (`7,281,287 B`): 287문항 `v3_839d` JSON 미러 (`dim_names` 및 `vector_toolkit/abc_query.py` 참조용).
