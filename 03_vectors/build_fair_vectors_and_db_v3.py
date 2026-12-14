@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build v3 839D fair vectors (820D Block A' + 8D Block B' + 11D Block C') and unified_v3_287.db.
 
-Reads v2 files (C:\\Data\\01_datasets\\vectors\\v2\\) and Phase 4 master
+Reads v2 files (C:\\Data\\Archive\\datasets_history\\vectors_legacy_20261212\\v2\\) and Phase 4 master
 (C:\\Data\\block_bc_audit\\master_287_v3_19d.json) strictly Read-Only.
-Writes only under C:\\Data\\01_datasets\\vectors\\v3\\.
+Writes only under C:\\Data\\03_vectors\\.
 """
 
 from __future__ import annotations
@@ -19,11 +19,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 V3_DIR = Path(__file__).resolve().parent
-VECTORS_DIR = V3_DIR.parent
-DATA_ROOT = VECTORS_DIR.parent.parent
+DATA_ROOT = V3_DIR.parent
+V2_DIR = DATA_ROOT / "Archive" / "datasets_history" / "vectors_legacy_20261212" / "v2"
 
-V2_DB = VECTORS_DIR / "v2" / "unified_v2_287.db"
-V2_JSON = VECTORS_DIR / "v2" / "fair_vectors_v2_287.json"
+V2_DB = V2_DIR / "unified_v2_287.db"
+V2_JSON = V2_DIR / "fair_vectors_v2_287.json"
 MASTER_V3_JSON = DATA_ROOT / "block_bc_audit" / "master_287_v3_19d.json"
 DCI_CLUSTERS_JSON = DATA_ROOT / "block_a_prime_eval" / "block_a_final_clusters.json"
 SP_CLUSTERS_JSON = DATA_ROOT / "sp_eval" / "sp_final_clusters.json"

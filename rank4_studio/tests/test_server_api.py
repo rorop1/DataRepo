@@ -714,4 +714,50 @@ def test_v3_standards_distill_db_and_dci_secondary_formatting(live_server) -> No
     assert isinstance(first_sec["weight"], float)
 
 
+def test_standard_and_sp_filters_in_session_next(live_server) -> None:
+    from urllib.parse import quote
+
+    base_url, _app, _data_dir = live_server
+
+    # 1) Filter by specific standard (31 standards available)
+    std_id = "10통과1-03-06"
+    code, data = _http_json(f"{base_url}/api/session/next?mode=blind_search&standard={quote(std_id)}")
+    assert code == 200
+    assert len(data["standard_options"]) == 31
+    assert len(data["sp_options"]) == 11
+    assert len(data["dci_options"]) == 22
+    assert std_id in data["dci_label"] or "1-03-06" in data["dci_label"]
+
+    oc, opened = _http_json(f"{base_url}/api/session/open?session_id={data['session_id']}&slot=ALL")
+    assert oc == 200
+    for c in opened["cards"]:
+        m = c["meta"]
+        assert m["primary_standard"] == std_id or std_id in m["standard_ids"]
+
+    # 2) Sparse standard (only 1 item in DB) falls back cleanly within same DCI
+    sparse_std = "10통과2-03-04"
+    code2, data2 = _http_json(f"{base_url}/api/session/next?mode=blind_search&standard={quote(sparse_std)}")
+    assert code2 == 200
+    oc2, opened2 = _http_json(f"{base_url}/api/session/open?session_id={data2['session_id']}&slot=ALL")
+    assert oc2 == 200
+    assert len({c["item_id"] for c in opened2["cards"]}) == 4
+    assert any(
+        c["meta"]["primary_standard"] == sparse_std or sparse_std in c["meta"]["standard_ids"]
+        for c in opened2["cards"]
+    )
+    assert all(c["meta"]["dci_primary"] == "DCI_03" for c in opened2["cards"])
+
+    # 3) Combined standard + SP filter works cleanly
+    code3, data3 = _http_json(
+        f"{base_url}/api/session/next?mode=blind_search&standard={quote('10통과1-02-05')}&sp=SP_01"
+    )
+    assert code3 == 200
+    assert len(data3["cards"]) == 4
+
+    # 4) Unknown standard returns 400
+    bad_code, _ = _http_json(f"{base_url}/api/session/next?mode=blind_search&standard=INVALID_STD")
+    assert bad_code == 400
+
+
+
 

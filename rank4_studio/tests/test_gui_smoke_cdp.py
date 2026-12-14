@@ -211,7 +211,9 @@ def test_full_gui_smoke_all_buttons_real_chromium(tmp_path: Path) -> None:
                 await cdp.click("#btnCloseModal")
                 await cdp.wait_for("!document.querySelector('#inspectModal').classList.contains('open') && document.querySelector('#inspectContent').innerHTML === ''")
 
-                # 3) Image-first default: toggle text ON/OFF (single + all), toggle image OFF/ON (single + all)
+                # 3) Image-first default: no image-hide buttons in blind_search/past4; toggle text ON/OFF (single + all)
+                assert await cdp.eval("document.querySelector('[data-testid=\"img-btn-A\"]')") is None
+                assert await cdp.eval("document.querySelector('#btnToggleAllImages')") is None
                 await cdp.click('[data-testid="text-btn-A"]')
                 await cdp.wait_for("Boolean(document.querySelector('.card[data-slot=\"A\"] .stem'))")
                 assert "숨기기" in await cdp.eval("document.querySelector('[data-testid=\"text-btn-A\"]').innerText")
@@ -221,23 +223,6 @@ def test_full_gui_smoke_all_buttons_real_chromium(tmp_path: Path) -> None:
                 await cdp.wait_for("document.querySelectorAll('.card[data-slot] .stem').length === 4")
                 await cdp.click("#btnToggleAllText")
                 await cdp.wait_for("document.querySelectorAll('.card[data-slot] .stem').length === 0")
-
-                # Toggle single image OFF then ON, and all-4 images OFF then ON
-                assert "숨기기" in await cdp.eval("document.querySelector('[data-testid=\"img-btn-A\"]').innerText")
-                await cdp.click('[data-testid="img-btn-A"]')
-                await cdp.wait_for("!document.querySelector('.card[data-slot=\"A\"] .reveal-img')")
-                assert "원본 이미지" in await cdp.eval("document.querySelector('[data-testid=\"img-btn-A\"]').innerText")
-                await cdp.click('[data-testid="img-btn-A"]')
-                await cdp.wait_for("document.querySelector('.card[data-slot=\"A\"] .reveal-img')?.complete && document.querySelector('.card[data-slot=\"A\"] .reveal-img').naturalWidth > 0")
-
-                await cdp.click("#btnToggleAllImages")
-                await cdp.wait_for("document.querySelectorAll('.card[data-slot] .reveal-img').length === 0")
-                assert "모두 보기" in await cdp.eval("document.querySelector('#btnToggleAllImages').innerText")
-                await cdp.click("#btnToggleAllImages")
-                await cdp.wait_for(
-                    "document.querySelectorAll('.card[data-slot] .reveal-img').length === 4 && Array.from(document.querySelectorAll('.card[data-slot] .reveal-img')).every(img => img.complete && img.naturalWidth > 0)"
-                )
-                assert "모두 숨기기" in await cdp.eval("document.querySelector('#btnToggleAllImages').innerText")
                 await cdp.click('[data-testid="answer-A"]')
                 assert "정답:" in await cdp.eval("document.querySelector('[data-testid=\"answer-A\"]').innerText")
                 await cdp.click('[data-testid="answer-A"]')
@@ -571,9 +556,54 @@ def test_v2_gui_blind_search_skipped_history_and_copy_history_real_chromium(tmp_
                 assert h5["schema"] == [{"fieldKey": "item_id", "mode": "key"}]
 
                 # 8b) Multi-card target buttons (1~4, 모두) in copy toolbar AND select banner:
-                #     Copy 2~3번 (B, C) using Card A's toolbar, then 1~4번 모두 (A, B, C, D), then via select banner!
+                #     Verify ZERO scroll jump (both window.scrollY and .card-body.scrollTop preserved!)
                 await cdp.wait_for("document.querySelector('[data-testid=\"prop-target-A-B\"]')")
+                await cdp.eval(
+                    """(() => {
+                        window.scrollTo(0, 260);
+                        const bodyA = document.querySelector('.card[data-slot="A"] .card-body');
+                        if (bodyA) bodyA.scrollTop = 180;
+                    })()"""
+                )
+                before_scroll = await cdp.eval(
+                    """({
+                        winY: window.scrollY,
+                        cardTop: document.querySelector('.card[data-slot="A"] .card-body').scrollTop,
+                    })"""
+                )
                 await cdp.click('[data-testid="prop-target-A-B"]')
+                after_target_scroll = await cdp.eval(
+                    """({
+                        winY: window.scrollY,
+                        cardTop: document.querySelector('.card[data-slot="A"] .card-body').scrollTop,
+                    })"""
+                )
+                assert abs(after_target_scroll["winY"] - before_scroll["winY"]) <= 4, (
+                    f"Window jumped on 2·B click: {before_scroll} -> {after_target_scroll}"
+                )
+                assert abs(after_target_scroll["cardTop"] - before_scroll["cardTop"]) <= 4, (
+                    f"Card body jumped on 2·B click: {before_scroll} -> {after_target_scroll}"
+                )
+
+                # Also verify non-property card buttons (gem / answer) preserve window & card scroll
+                await cdp.click('[data-testid="gem-A"]')
+                await cdp.click('[data-testid="answer-A"]')
+                after_card_btn_scroll = await cdp.eval(
+                    """({
+                        winY: window.scrollY,
+                        cardTop: document.querySelector('.card[data-slot="A"] .card-body').scrollTop,
+                    })"""
+                )
+                assert abs(after_card_btn_scroll["winY"] - before_scroll["winY"]) <= 4, (
+                    f"Window jumped on gem/answer click: {before_scroll} -> {after_card_btn_scroll}"
+                )
+                assert abs(after_card_btn_scroll["cardTop"] - before_scroll["cardTop"]) <= 4, (
+                    f"Card body jumped on gem/answer click: {before_scroll} -> {after_card_btn_scroll}"
+                )
+                # Reset gem/answer back to clean state
+                await cdp.click('[data-testid="gem-A"]')
+                await cdp.click('[data-testid="answer-A"]')
+
                 await cdp.click('[data-testid="prop-target-A-C"]')
                 await cdp.click('[data-testid="prop-target-A-A"]')  # deselect A -> targets are [B, C]
                 await cdp.click('[data-testid="prop-last-copy-A"]')
@@ -626,6 +656,32 @@ def test_v2_gui_blind_search_skipped_history_and_copy_history_real_chromium(tmp_
                 # 10) Verify Leaderboard has ONLY the 4 items from the resumed past4 session (blind_search excluded from pure-blind BT)
                 await cdp.click('button[data-route="#/leaderboard"]')
                 await cdp.wait_for("document.body.innerText.includes('총 4문항 평가됨')")
+
+                # 11) Verify 31-standard + 22-DCI + 11-SP filter dropdowns on Play view
+                await cdp.click('button[data-route="#/play"]')
+                await cdp.wait_for("document.querySelector('#standardSelect') && document.querySelector('#spSelect')")
+                counts = await cdp.eval(
+                    """({
+                        std: document.querySelector('#standardSelect').options.length,
+                        dci: document.querySelector('#dciSelect').options.length,
+                        sp: document.querySelector('#spSelect').options.length,
+                    })"""
+                )
+                assert counts["std"] == 32, f"Expected 32 standard options (all + 31), got {counts}"
+                assert counts["dci"] == 23, f"Expected 23 DCI options (all + 22), got {counts}"
+                assert counts["sp"] == 12, f"Expected 12 SP options (all + 11), got {counts}"
+                old_sid = await cdp.eval("state.activeSession && state.activeSession.session_id")
+                await cdp.eval(
+                    """(() => {
+                        const sel = document.querySelector('#standardSelect');
+                        sel.value = '10통과1-03-06';
+                        sel.dispatchEvent(new Event('change'));
+                    })()"""
+                )
+                await cdp.wait_for(
+                    f"state.activeSession && state.activeSession.session_id !== {json.dumps(old_sid)} && document.querySelector('.dci-badge').textContent.includes('10통과1-03-06')"
+                )
+                assert await cdp.eval("state.selectedDci") == ""
 
                 assert cdp.exceptions == [], f"JS exceptions: {cdp.exceptions}"
                 assert cdp.console_errors == [], f"Console errors: {cdp.console_errors}"

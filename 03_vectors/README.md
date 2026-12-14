@@ -28,5 +28,5 @@
 - **유니크 벡터 (4dp):** 전체 **287/287 (100.0%)** (`kice2028_37` 37/37, `mocks2022_250` 250/250; `A'=287`, `B'=43`, `C'=42`)
 
 ```powershell
-python C:\Data\01_datasets\vectors\v3\build_fair_vectors_and_db_v3.py
+python C:\Data\03_vectors\build_fair_vectors_and_db_v3.py
 ```

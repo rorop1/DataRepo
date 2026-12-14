@@ -4,8 +4,8 @@
   "schema": "v3_839d",
   "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) vector presets, sub-weights, and projection specs for manual querying and new-item assignment.",
   "paths": {
-    "vectors_json": "01_datasets/vectors/v3/fair_vectors_v3_287.json",
-    "vectors_db": "01_datasets/vectors/v3/unified_v3_287.db",
+    "vectors_json": "03_vectors/fair_vectors_v3_287.json",
+    "vectors_db": "03_vectors/unified_v3_287.db",
     "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
     "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
     "sp_clusters": "sp_eval/sp_final_clusters.json",

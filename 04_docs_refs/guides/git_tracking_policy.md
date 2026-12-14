@@ -9,7 +9,7 @@
 | 구분 | 대상 파일 / 경로 | 기준 및 이유 |
 | --- | --- | --- |
 | **✅ 반드시 추적** | `*.md`, `*.py`, `*.json`, `*.jsonl`, `*.yaml`, `*.toml`, `.gitignore` | `SPEC.md`, `handoff.md`, `stage_a/`, `vector_toolkit/`, `ca_eval/`, `block_a_prime_eval/`, `block_bc_audit/` 등 모든 텍스트 단일 진실 소스(SSOT) |
-| **✅ 추적** | `01_datasets/vectors/v3/*.json`, `01_datasets/*/processed/json/**`, `02_curriculum/standards/**` | SQLite `.db`의 1:1 텍스트 미러(`.json`) 및 성취기준 루브릭 JSON/프리뷰 |
+| **✅ 추적** | `03_vectors/*.json`, `01_datasets/*/processed/json/**`, `02_curriculum/standards/**` | SQLite `.db`의 1:1 텍스트 미러(`.json`) 및 성취기준 루브릭 JSON/프리뷰 |
 | **✅ 추적** | `01_datasets/kice2028_37/raw/`, `01_datasets/mocks2022_250/raw/` (소형 PDF `< 5MB`) | 이미 추적 중인 소형 원본 기출 PDF |
 | **🚫 반드시 제외** | **대용량 PDF (`≥ 5MB`) 및 아카이브**: `02_curriculum/official_pdfs/*.pdf`, `02_curriculum/textbooks/*.pdf`, `Archive/` | 저장소 비대화 방지 (원본·구버전 자산은 로컬 `Archive/` 보관) |
 | **🚫 반드시 제외** | **재생성 가능한 바이너리**: `01_datasets/*/processed/images/*.png`, `figures/**/*.png`, `*.db` | PDF에서 재생성 가능한 이미지 및 Diff 불가능한 SQLite 바이너리 (`.db` 수정 시 `.json` 미러와 동기화 후 `.json` 커밋) |

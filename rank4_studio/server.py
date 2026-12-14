@@ -304,7 +304,56 @@ class StudioApp:
             )
             return {"error": message, "hud": hud, "notifications": notifications}
 
-    def create_next_session(self, *, mode: str | None = None, dci_filter: str | None = None) -> dict[str, Any]:
+    def _build_filter_options(
+        self,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        dci_options = [
+            {"dci_id": did, "label": meta.get("label", did)}
+            for did, meta in sorted(self.store.dci_meta.items())
+        ]
+        std_counts: Counter[str] = Counter()
+        for it in self.store.items.values():
+            seen_sids: set[str] = set()
+            if it.primary_standard:
+                seen_sids.add(it.primary_standard)
+            for sid in it.standard_ids:
+                if sid:
+                    seen_sids.add(sid)
+            for sid in seen_sids:
+                std_counts[sid] += 1
+        standard_options: list[dict[str, Any]] = []
+        for sid, entry in sorted(self.store.standards_refined.items()):
+            domain = str(entry.get("domain") or "").strip()
+            kws = [str(k).strip() for k in (entry.get("keywords") or [])[:2] if str(k).strip()]
+            cnt = int(std_counts.get(sid, 0))
+            short_code = sid.replace("10통과", "")
+            kw_str = f" · {'/'.join(kws)}" if kws else ""
+            label = f"{short_code} {domain}{kw_str} ({cnt}문항)" if domain else f"{sid} ({cnt}문항)"
+            standard_options.append(
+                {
+                    "standard_id": sid,
+                    "label": label,
+                    "domain": domain,
+                    "count": cnt,
+                }
+            )
+        sp_options = [
+            {
+                "sp_id": sp_id,
+                "label": f"{sp_id} ({meta.get('label_ko', sp_id)})",
+            }
+            for sp_id, meta in sorted(self.store.sp_meta.items())
+        ]
+        return standard_options, dci_options, sp_options
+
+    def create_next_session(
+        self,
+        *,
+        mode: str | None = None,
+        dci_filter: str | None = None,
+        standard_filter: str | None = None,
+        sp_filter: str | None = None,
+    ) -> dict[str, Any]:
         with self._lock:
             settings = core_store.load_settings(self.data_dir)
             effective_mode = mode or settings.get("default_mode", "blind_search")
@@ -318,11 +367,26 @@ class StudioApp:
 
             if effective_mode == "mixed31":
                 queue = self._load_ai_queue()
-                matching_indices = [
-                    idx
-                    for idx, entry in enumerate(queue)
-                    if not dci_filter or entry.get("dci_id") == dci_filter
-                ]
+
+                def _queue_matches(entry: dict[str, Any]) -> bool:
+                    if dci_filter and entry.get("dci_id") != dci_filter:
+                        return False
+                    if standard_filter:
+                        q_std = entry.get("standard_id")
+                        pids = [pid for pid in (entry.get("past_item_ids") or []) if pid in self.store.items]
+                        if q_std != standard_filter and not any(
+                            self.store.items[pid].primary_standard == standard_filter
+                            or standard_filter in self.store.items[pid].standard_ids
+                            for pid in pids
+                        ):
+                            return False
+                    if sp_filter:
+                        pids = [pid for pid in (entry.get("past_item_ids") or []) if pid in self.store.items]
+                        if not any(self.store.items[pid].sp_primary == sp_filter for pid in pids):
+                            return False
+                    return True
+
+                matching_indices = [idx for idx, entry in enumerate(queue) if _queue_matches(entry)]
                 if not matching_indices:
                     raise LookupError(
                         "AI 대기열(ai_queue.json)에 조건에 맞는 세트가 없습니다. past4 모드를 사용하거나 소배치를 생성하세요."
@@ -398,6 +462,8 @@ class StudioApp:
                     self.store,
                     count=4,
                     dci_filter=dci_filter or None,
+                    standard_filter=standard_filter or None,
+                    sp_filter=sp_filter or None,
                     exposure_counts=exposure,
                     bt_scores=bt_scores,
                     recent_item_ids=recent_ids,
@@ -437,14 +503,13 @@ class StudioApp:
                 "queue_id": selected_queue_id,
                 "dci_id": target_dci,
                 "dci_label": dci_label,
+                "standard_id": standard_filter or "",
+                "sp_id": sp_filter or "",
                 "created_at": core_store.now_iso(),
                 "cards": internal_cards,
             }
 
-            dci_options = [
-                {"dci_id": did, "label": meta.get("label", did)}
-                for did, meta in sorted(self.store.dci_meta.items())
-            ]
+            standard_options, dci_options, sp_options = self._build_filter_options()
             hud, notifications = self._build_hud_and_notifications(settings, dci_hint=dci_filter)
 
             return {
@@ -460,7 +525,9 @@ class StudioApp:
                     "empty_review_warning": bool(settings.get("empty_review_warning", True)),
                     "default_mode": str(settings.get("default_mode", "blind_search")),
                 },
+                "standard_options": standard_options,
                 "dci_options": dci_options,
+                "sp_options": sp_options,
             }
 
     def _build_item_meta(self, item: core_store.PastItem) -> dict[str, Any]:
@@ -700,10 +767,7 @@ class StudioApp:
                 "resumed": True,
             }
 
-            dci_options = [
-                {"dci_id": did, "label": meta.get("label", did)}
-                for did, meta in sorted(self.store.dci_meta.items())
-            ]
+            standard_options, dci_options, sp_options = self._build_filter_options()
             hud, notifications = self._build_hud_and_notifications(settings)
 
             return {
@@ -725,7 +789,9 @@ class StudioApp:
                     "empty_review_warning": bool(settings.get("empty_review_warning", True)),
                     "default_mode": str(settings.get("default_mode", "blind_search")),
                 },
+                "standard_options": standard_options,
                 "dci_options": dci_options,
+                "sp_options": sp_options,
             }
 
     def submit_session(self, body: dict[str, Any]) -> dict[str, Any]:
@@ -1214,8 +1280,15 @@ def create_http_server(app: StudioApp, host: str = "127.0.0.1", port: int = 8765
             if path == "/api/session/next":
                 mode = (qs.get("mode") or [None])[0]
                 dci = (qs.get("dci") or [None])[0]
+                standard = (qs.get("standard") or [None])[0]
+                sp = (qs.get("sp") or [None])[0]
                 try:
-                    data = app.create_next_session(mode=mode, dci_filter=dci)
+                    data = app.create_next_session(
+                        mode=mode,
+                        dci_filter=dci,
+                        standard_filter=standard,
+                        sp_filter=sp,
+                    )
                     self._send_json(HTTPStatus.OK, data)
                 except ValueError as exc:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})

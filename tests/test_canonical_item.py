@@ -16,7 +16,7 @@ from stage_b.canonical_item import (
     to_plain_text,
 )
 
-DB_PATH = Path(r"C:\Data\01_datasets\vectors\v3\unified_v3_287.db")
+DB_PATH = Path(r"C:\Data\03_vectors\unified_v3_287.db")
 
 
 def test_kice_draft_06_preserves_both_tables_and_symbols() -> None:

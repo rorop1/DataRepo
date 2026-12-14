@@ -20,6 +20,12 @@ class SampledSet:
     anchor_id: str
     fallback_used: bool
     mean_bc_sim: float
+    standard_id: str | None = None
+    sp_id: str | None = None
+
+
+def _item_matches_standard(item: PastItem, standard_id: str) -> bool:
+    return item.primary_standard == standard_id or standard_id in item.standard_ids
 
 
 def cosine_sim(a: np.ndarray, b: np.ndarray) -> float:
@@ -119,6 +125,8 @@ def sample_past_set(
     *,
     count: int = 4,
     dci_filter: str | None = None,
+    standard_filter: str | None = None,
+    sp_filter: str | None = None,
     exposure_counts: Mapping[str, int] | None = None,
     bt_scores: Mapping[str, float] | None = None,
     recent_item_ids: Iterable[str] | None = None,
@@ -126,7 +134,7 @@ def sample_past_set(
     reeval_ratio: float = 0.15,
     rng: random.Random | None = None,
 ) -> SampledSet:
-    """Sample `count` unique past items using same-DCI + Block B/C 3-stage fallback."""
+    """Sample `count` unique past items respecting standard / DCI / SP + Block B/C fallback."""
     if count < 1:
         raise ValueError("count must be >= 1")
 
@@ -147,15 +155,38 @@ def sample_past_set(
     else:
         dci_candidates = all_candidates
 
-    anchor = _select_anchor(dci_candidates, all_candidates, exp_map, bt_map, recent_set, reeval_ratio, rng)
+    if standard_filter:
+        std_candidates = [it for it in dci_candidates if _item_matches_standard(it, standard_filter)]
+        if not std_candidates:
+            raise ValueError(f"Unknown or empty standard filter: {standard_filter}")
+        anchor_pool = std_candidates
+    else:
+        anchor_pool = dci_candidates
+
+    fallback_used = False
+    if sp_filter:
+        if sp_filter not in store.sp_meta and not any(it.sp_primary == sp_filter for it in all_candidates):
+            raise ValueError(f"Unknown or empty SP filter: {sp_filter}")
+        sp_matched = [it for it in anchor_pool if it.sp_primary == sp_filter]
+        if sp_matched:
+            anchor_pool = sp_matched
+        else:
+            # Sparse (standard/DCI, SP) pair with 0 direct intersection: fall back to closest Block B/C in anchor_pool
+            fallback_used = True
+            sp_vecs = [it.block_bc for it in all_candidates if it.sp_primary == sp_filter]
+            if sp_vecs:
+                sp_centroid = np.mean(np.stack(sp_vecs, axis=0), axis=0)
+                ranked_by_sp = sorted(
+                    anchor_pool,
+                    key=lambda it: cosine_sim(sp_centroid, it.block_bc),
+                    reverse=True,
+                )
+                anchor_pool = ranked_by_sp[: max(1, min(3, len(ranked_by_sp)))]
+
+    anchor = _select_anchor(anchor_pool, all_candidates, exp_map, bt_map, recent_set, reeval_ratio, rng)
     target_dci = anchor.dci_primary
     selected: list[str] = [anchor.item_id]
     selected_set: set[str] = {anchor.item_id}
-
-    # Stage 1 & 1st Fallback: same DCI ranked by Block B/C cosine similarity + BT closeness / unseen priority
-    same_dci_others = [
-        it for it in all_candidates if it.dci_primary == target_dci and it.item_id not in selected_set
-    ]
 
     def _partner_sort_key(cand: PastItem, use_full_vec: bool = False) -> tuple[int, float, float]:
         is_recent = 1 if cand.item_id in recent_set else 0
@@ -178,51 +209,139 @@ def sample_past_set(
             combined = 0.75 * sim_n + unseen_bonus
         return (is_recent, -combined, rng.random())
 
-    same_dci_others.sort(key=lambda c: _partner_sort_key(c, use_full_vec=False))
-    for cand in same_dci_others:
-        if len(selected) >= count:
-            break
-        selected.append(cand.item_id)
-        selected_set.add(cand.item_id)
-
-    # 2nd Fallback: ONLY when same-DCI has fewer than `count` items, fill from same discipline via Block A+B+C
-    fallback_used = False
-    if len(selected) < count:
-        fallback_used = True
-        same_disc_others = [
-            it
-            for it in all_candidates
-            if it.item_id not in selected_set and it.discipline == anchor.discipline
-        ]
-        same_disc_others.sort(key=lambda c: _partner_sort_key(c, use_full_vec=True))
-        for cand in same_disc_others:
+    def _append_from(pool: list[PastItem], *, use_full_vec: bool = False, mark_fallback: bool = False) -> None:
+        nonlocal fallback_used
+        if len(selected) >= count or not pool:
+            return
+        ordered = sorted(pool, key=lambda c: _partner_sort_key(c, use_full_vec=use_full_vec))
+        added_any = False
+        for cand in ordered:
             if len(selected) >= count:
                 break
+            if cand.item_id in selected_set:
+                continue
             selected.append(cand.item_id)
             selected_set.add(cand.item_id)
+            added_any = True
+        if added_any and mark_fallback:
+            fallback_used = True
+
+    if standard_filter:
+        # 1) Same standard + same SP (if sp_filter specified)
+        if sp_filter:
+            _append_from(
+                [
+                    it
+                    for it in all_candidates
+                    if it.item_id not in selected_set
+                    and _item_matches_standard(it, standard_filter)
+                    and it.sp_primary == sp_filter
+                ],
+                use_full_vec=False,
+                mark_fallback=False,
+            )
+        # 2) Same standard + same DCI (respects both standard & DCI, ranked by Block B/C ≈ SP)
+        _append_from(
+            [
+                it
+                for it in all_candidates
+                if it.item_id not in selected_set
+                and _item_matches_standard(it, standard_filter)
+                and it.dci_primary == target_dci
+            ],
+            use_full_vec=False,
+            mark_fallback=False,
+        )
+        # 3) Same standard across other DCIs (if standard spans multiple DCIs)
+        _append_from(
+            [
+                it
+                for it in all_candidates
+                if it.item_id not in selected_set
+                and _item_matches_standard(it, standard_filter)
+            ],
+            use_full_vec=False,
+            mark_fallback=False,
+        )
+        # 4) DCI fallback: same DCI cluster across adjacent standards (Block B/C ≈ SP)
+        _append_from(
+            [
+                it
+                for it in all_candidates
+                if it.item_id not in selected_set and it.dci_primary == target_dci
+            ],
+            use_full_vec=False,
+            mark_fallback=True,
+        )
+    else:
+        # Stage 1: same DCI (+ optional SP preference) ranked by Block B/C similarity
+        if sp_filter:
+            _append_from(
+                [
+                    it
+                    for it in all_candidates
+                    if it.item_id not in selected_set
+                    and it.dci_primary == target_dci
+                    and it.sp_primary == sp_filter
+                ],
+                use_full_vec=False,
+                mark_fallback=False,
+            )
+        _append_from(
+            [
+                it
+                for it in all_candidates
+                if it.item_id not in selected_set and it.dci_primary == target_dci
+            ],
+            use_full_vec=False,
+            mark_fallback=bool(sp_filter),
+        )
+
+    # Same-discipline fallback via Block A+B+C (only when same-standard/DCI has fewer than `count` items)
+    if len(selected) < count:
+        _append_from(
+            [
+                it
+                for it in all_candidates
+                if it.item_id not in selected_set and it.discipline == anchor.discipline
+            ],
+            use_full_vec=True,
+            mark_fallback=True,
+        )
 
     # Emergency global fallback (only if synthetic mini-store has < count items in entire discipline)
     if len(selected) < count:
-        fallback_used = True
-        remaining = [it for it in all_candidates if it.item_id not in selected_set]
-        remaining.sort(key=lambda c: _partner_sort_key(c, use_full_vec=True))
-        for cand in remaining:
-            if len(selected) >= count:
-                break
-            selected.append(cand.item_id)
-            selected_set.add(cand.item_id)
+        _append_from(
+            [it for it in all_candidates if it.item_id not in selected_set],
+            use_full_vec=True,
+            mark_fallback=True,
+        )
 
     mean_sim = _mean_pairwise_bc_sim(store, selected)
     rng.shuffle(selected)
 
-    dci_label = store.dci_meta.get(target_dci, {}).get("label", target_dci)
+    base_dci_label = store.dci_meta.get(target_dci, {}).get("label", target_dci)
+    if standard_filter:
+        std_info = store.standards_refined.get(standard_filter, {})
+        std_domain = str(std_info.get("domain") or "").strip()
+        std_head = f"{standard_filter} ({std_domain})" if std_domain else standard_filter
+        display_label = f"{std_head} · {target_dci}"
+    else:
+        display_label = base_dci_label
+    if sp_filter:
+        sp_ko = store.sp_meta.get(sp_filter, {}).get("label_ko", "")
+        sp_tag = f"{sp_filter} ({sp_ko})" if sp_ko else sp_filter
+        display_label = f"{display_label} · {sp_tag}"
+
     return SampledSet(
         dci_id=target_dci,
-        dci_label=dci_label,
+        dci_label=display_label,
         item_ids=tuple(selected),
         anchor_id=anchor.item_id,
         fallback_used=fallback_used,
         mean_bc_sim=mean_sim,
+        standard_id=standard_filter,
+        sp_id=sp_filter,
     )
 
 

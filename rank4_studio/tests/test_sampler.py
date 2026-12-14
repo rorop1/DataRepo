@@ -193,3 +193,68 @@ def test_cross_unit_donors_personal_bt_beats_unrated_kice(store: core_store.Core
         bt_scores=bt_scores,
     )
     assert set(donors) == set(top_user_picks)
+
+
+def test_all_31_standards_sample_4_unique_items_with_dci_and_sp_respect(store: core_store.CoreStore) -> None:
+    rng = random.Random(2026)
+    assert len(store.standards_refined) == 31
+    for std_id in sorted(store.standards_refined.keys()):
+        matching = [
+            it for it in store.items.values()
+            if it.primary_standard == std_id or std_id in it.standard_ids
+        ]
+        res = sampler.sample_past_set(store, count=4, standard_filter=std_id, rng=rng)
+        assert len(res.item_ids) == 4
+        assert len(set(res.item_ids)) == 4
+        assert res.standard_id == std_id
+        anchor = store.items[res.anchor_id]
+        assert anchor.primary_standard == std_id or std_id in anchor.standard_ids
+        if len(matching) >= 4:
+            assert res.fallback_used is False
+            for iid in res.item_ids:
+                it = store.items[iid]
+                assert it.primary_standard == std_id or std_id in it.standard_ids
+        else:
+            assert res.fallback_used is True
+            # Sparse standard fallback must respect anchor's DCI cluster
+            for iid in res.item_ids:
+                assert store.items[iid].dci_primary == anchor.dci_primary
+
+
+def test_standard_plus_sp_filter_respects_sp_and_falls_back_cleanly(store: core_store.CoreStore) -> None:
+    rng = random.Random(77)
+    std_id = "10통과1-02-05"
+    std_items = [
+        it for it in store.items.values()
+        if it.primary_standard == std_id or std_id in it.standard_ids
+    ]
+    present_sps = sorted({it.sp_primary for it in std_items})
+    assert present_sps
+    target_sp = present_sps[0]
+
+    res = sampler.sample_past_set(
+        store,
+        count=4,
+        standard_filter=std_id,
+        sp_filter=target_sp,
+        rng=rng,
+    )
+    assert len(res.item_ids) == 4
+    assert len(set(res.item_ids)) == 4
+    assert store.items[res.anchor_id].sp_primary == target_sp
+    assert res.sp_id == target_sp
+
+    # Non-intersecting (standard, sp) pair must not crash and must fall back cleanly
+    missing_sps = sorted(set(store.sp_meta.keys()) - set(present_sps))
+    if missing_sps:
+        res_fb = sampler.sample_past_set(
+            store,
+            count=4,
+            standard_filter=std_id,
+            sp_filter=missing_sps[0],
+            rng=rng,
+        )
+        assert len(res_fb.item_ids) == 4
+        assert len(set(res_fb.item_ids)) == 4
+        assert res_fb.fallback_used is True
+

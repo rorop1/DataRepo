@@ -611,7 +611,9 @@
       draft: null,
       fetchSeq: 0,
       selectedMode: null,
+      selectedStandard: "",
       selectedDci: "",
+      selectedSp: "",
       revealCache: {},
       notifications: [],
       hud: { completed_sessions: 0, covered_items: 0, total_items: 287, unapplied_reviews: 0, review_nudge_threshold: 12, ai_queue_remaining: 0, playbook_version: "v0" },
@@ -831,7 +833,91 @@
       return `${idx + 1}번째 전`;
     }
 
+    function captureViewScrollState(root) {
+      const cardScrolls = {};
+      const histScrolls = {};
+      const imgHeights = {};
+      if (root) {
+        root.querySelectorAll(".card[data-slot] .card-body").forEach(el => {
+          const card = el.closest(".card[data-slot]");
+          if (card) cardScrolls[card.dataset.slot] = el.scrollTop;
+        });
+        root.querySelectorAll(".prop-block[data-prop-host]").forEach(blk => {
+          const list = blk.querySelector(".prop-history-list");
+          if (list) histScrolls[blk.dataset.propHost] = list.scrollTop;
+        });
+        root.querySelectorAll("img.reveal-img").forEach(img => {
+          const src = img.getAttribute("src");
+          const h = Math.round(img.getBoundingClientRect().height);
+          if (src && h > 0) imgHeights[src] = h;
+        });
+      }
+      return {
+        winX: window.scrollX || window.pageXOffset || 0,
+        winY: window.scrollY || window.pageYOffset || 0,
+        rootMinH: root ? root.offsetHeight : 0,
+        cardScrolls,
+        histScrolls,
+        imgHeights,
+      };
+    }
+
+    function restoreViewScrollState(root, snap) {
+      if (!root || !snap) return;
+      if (snap.imgHeights) {
+        root.querySelectorAll("img.reveal-img").forEach(img => {
+          const src = img.getAttribute("src");
+          const h = src ? snap.imgHeights[src] : 0;
+          if (h > 0 && !img.complete) {
+            img.style.minHeight = `${h}px`;
+            const clearMin = () => { img.style.minHeight = ""; };
+            img.addEventListener("load", clearMin, { once: true });
+            img.addEventListener("error", clearMin, { once: true });
+          }
+        });
+      }
+      const applyScrolls = () => {
+        for (const [slot, top] of Object.entries(snap.cardScrolls || {})) {
+          const bodyEl = root.querySelector(`.card[data-slot="${slot}"] .card-body`);
+          if (bodyEl) bodyEl.scrollTop = top;
+        }
+        for (const [ck, top] of Object.entries(snap.histScrolls || {})) {
+          const listEl = root.querySelector(`.prop-block[data-prop-host="${CSS.escape(ck)}"] .prop-history-list`);
+          if (listEl) listEl.scrollTop = top;
+        }
+        if (snap.winY > 0 || snap.winX > 0) {
+          window.scrollTo(snap.winX, snap.winY);
+        }
+      };
+      applyScrolls();
+      requestAnimationFrame(() => {
+        applyScrolls();
+        root.style.minHeight = "";
+      });
+    }
+
     function rerenderCurrentPropertyView(viewType, sessionId) {
+      const root = document.getElementById("appRoot");
+      if (root) {
+        const hosts = Array.from(root.querySelectorAll(".prop-block[data-prop-host]"));
+        if (hosts.length) {
+          const snap = captureViewScrollState(root);
+          let allPatched = true;
+          for (const host of hosts) {
+            const ck = host.dataset.propHost;
+            const card = state.propCards[ck];
+            if (!card) { allPatched = false; break; }
+            const tmp = document.createElement("div");
+            tmp.innerHTML = renderPropertyBlockHtml(sessionId, card, viewType).trim();
+            const nextEl = tmp.firstElementChild;
+            if (nextEl) host.replaceWith(nextEl);
+          }
+          if (allPatched) {
+            restoreViewScrollState(root, snap);
+            return;
+          }
+        }
+      }
       if (viewType === "play") {
         renderPlayView();
       } else if (viewType === "reveal" && state.revealCache[sessionId]) {
@@ -973,7 +1059,7 @@
       ` : "";
 
       return `
-        <div class="prop-block ${ui.selectMode ? "select-active" : ""}">
+        <div class="prop-block ${ui.selectMode ? "select-active" : ""}" data-prop-host="${escapeHtml(cardKey)}">
           <div class="prop-toolbar">
             <div class="prop-toolbar-group">
               <button class="btn btn-xs ${ui.selectMode ? "btn-primary" : ""}" data-prop-action="toggle-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-select-${slot}">${ui.selectMode ? "☑ 지정 중" : "☐ 지정"}</button>
@@ -1050,7 +1136,10 @@
       } catch (_e) {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none;";
         document.body.appendChild(ta);
+        ta.focus({ preventScroll: true });
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
@@ -1187,7 +1276,9 @@
       }
       if (seq !== state.fetchSeq) return;
       const qs = new URLSearchParams({ mode: state.selectedMode });
+      if (state.selectedStandard) qs.set("standard", state.selectedStandard);
       if (state.selectedDci) qs.set("dci", state.selectedDci);
+      if (state.selectedSp) qs.set("sp", state.selectedSp);
       const resp = await fetch(`/api/session/next?${qs.toString()}`);
       const data = await resp.json();
       if (seq !== state.fetchSeq) return;
@@ -1213,21 +1304,32 @@
         fetchNextSession(true);
         return;
       }
-      const savedScrolls = {};
-      for (const s of SLOTS) {
-        const bodyEl = root.querySelector(`.card[data-slot="${s}"] .card-body`);
-        if (bodyEl) savedScrolls[s] = bodyEl.scrollTop;
-      }
+      const scrollSnap = captureViewScrollState(root);
+      if (scrollSnap.rootMinH > 0) root.style.minHeight = `${scrollSnap.rootMinH}px`;
       const d = state.draft;
       const rankMap = getRankMap(d);
       const isBlindSearch = sess.mode === "blind_search";
       const allRanked = SLOTS.every(s => rankMap[s] != null);
       const canSubmit = isBlindSearch || allRanked;
 
+      const stdOpts = [
+        `<option value="">전체 성취기준 (31개)</option>`,
+        ...(sess.standard_options || []).map(o =>
+          `<option value="${escapeHtml(o.standard_id)}" ${state.selectedStandard === o.standard_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+
       const dciOpts = [
-        `<option value="">전체 DCI (Active Sampling)</option>`,
+        `<option value="">전체 DCI (22개)</option>`,
         ...(sess.dci_options || []).map(o =>
           `<option value="${escapeHtml(o.dci_id)}" ${state.selectedDci === o.dci_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+
+      const spOpts = [
+        `<option value="">전체 SP (11개)</option>`,
+        ...(sess.sp_options || []).map(o =>
+          `<option value="${escapeHtml(o.sp_id)}" ${state.selectedSp === o.sp_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
         )
       ].join("");
 
@@ -1246,9 +1348,7 @@
           : "";
         const imgBtnHtml = sess.images_locked
           ? `<button class="btn" data-testid="img-btn-${s}" disabled title="mixed31 모드에서는 제출 후 공개됩니다">🔒 원본 이미지</button>`
-          : (card.image_url
-              ? `<button class="btn" data-testid="img-btn-${s}" onclick="toggleCardImage('${s}')">${imgShown ? "🖼️ 이미지 숨기기" : "🖼️ 원본 이미지"}</button>`
-              : `<button class="btn" data-testid="img-btn-${s}" disabled title="원본 이미지 URL 없음 (구버전 서버 실행 중이면 서버를 재시작하세요)">⚠️ 이미지 없음</button>`);
+          : "";
         const openBtnHtml = isBlindSearch
           ? `<button class="btn ${openedCard ? "" : "btn-ok-soft"}" data-testid="open-card-${s}" onclick="toggleOpenBlindSearchCard('${s}')">${openedCard ? "🔒 메타 접기" : "🔓 오픈"}</button>`
           : "";
@@ -1318,12 +1418,13 @@
               <option value="past4" ${state.selectedMode === "past4" ? "selected" : ""}>past4 (엄격 블라인드 · 순수 기출 4문항)</option>
               <option value="mixed31" ${state.selectedMode === "mixed31" ? "selected" : ""}>mixed31 (엄격 블라인드 · 기출 3 + AI 1)</option>
             </select>
-            <select id="dciSelect" onchange="changeDci(this.value)">${dciOpts}</select>
+            <select id="standardSelect" onchange="changeStandard(this.value)" title="31개 성취기준 단위 필터 (부족 시 동일 DCI·SP 존중 보충)">${stdOpts}</select>
+            <select id="dciSelect" onchange="changeDci(this.value)" title="22개 DCI 클러스터 필터">${dciOpts}</select>
+            <select id="spSelect" onchange="changeSp(this.value)" title="11개 SP 추론유형 보조 필터">${spOpts}</select>
           </div>
           <div class="toolbar-group">
             ${isBlindSearch ? `<button class="btn btn-ok-soft" data-testid="btn-open-all" onclick="toggleOpenAllBlindSearch()">${SLOTS.every(s => Boolean(d.openedCards[s])) ? "🔒 4카드 메타 접기" : "🔓 4카드 전체 오픈"}</button>` : ""}
             ${sess.images_locked ? "" : `<button class="btn" id="btnToggleAllText" onclick="toggleAllText()">${SLOTS.every(s => d.showText && d.showText[s]) ? "📝 텍스트 모두 숨기기" : "📝 텍스트 모두 보기"}</button>`}
-            ${sess.images_locked ? "" : `<button class="btn" id="btnToggleAllImages" onclick="toggleAllImages()">${SLOTS.every(s => d.showImage[s]) ? "🖼️ 원본 PNG 모두 숨기기" : "🖼️ 원본 PNG 모두 보기"}</button>`}
             <button class="btn tie-btn ${d.tieNext ? "tie-on" : ""}" id="btnTie" onclick="toggleTieNext()" ${d.rankOrder.length === 0 ? "disabled" : ""}>
               = 다음 클릭 동점 처리 ${d.tieNext ? "(ON)" : ""}
             </button>
@@ -1343,12 +1444,7 @@
           </button>
         </section>
       `;
-      for (const s of SLOTS) {
-        if (savedScrolls[s] != null) {
-          const bodyEl = root.querySelector(`.card[data-slot="${s}"] .card-body`);
-          if (bodyEl) bodyEl.scrollTop = savedScrolls[s];
-        }
-      }
+      restoreViewScrollState(root, scrollSnap);
     }
 
     function toggleAnswer(slot) { state.draft.showAnswer[slot] = !state.draft.showAnswer[slot]; renderPlayView(); }
@@ -1437,7 +1533,19 @@
     }
     function resetRanks() { state.draft.rankOrder = []; state.draft.tieNext = false; renderPlayView(); }
     function changeMode(val) { state.selectedMode = val; state.activeSession = null; fetchNextSession(true); }
-    function changeDci(val) { state.selectedDci = val; state.activeSession = null; fetchNextSession(true); }
+    function changeStandard(val) {
+      state.selectedStandard = val;
+      if (val) state.selectedDci = "";
+      state.activeSession = null;
+      fetchNextSession(true);
+    }
+    function changeDci(val) {
+      state.selectedDci = val;
+      if (val) state.selectedStandard = "";
+      state.activeSession = null;
+      fetchNextSession(true);
+    }
+    function changeSp(val) { state.selectedSp = val; state.activeSession = null; fetchNextSession(true); }
 
     function isReviewEmpty(rev) {
       if (!rev) return true;
@@ -1610,6 +1718,8 @@
 
     function renderRevealViewFromData(reveal, fromHistory = false) {
       const root = document.getElementById("appRoot");
+      const scrollSnap = captureViewScrollState(root);
+      if (scrollSnap.rootMinH > 0) root.style.minHeight = `${scrollSnap.rootMinH}px`;
       updateHudAndNotifications(reveal.hud, reveal.notifications);
 
       const cardsHtml = reveal.cards.map(c => {
@@ -1681,6 +1791,7 @@
           <div id="postNotesList">${notesHtml}</div>
         </section>
       `;
+      restoreViewScrollState(root, scrollSnap);
     }
 
     async function savePostNote(sessionId, fromHistory) {
@@ -1696,7 +1807,12 @@
       if (!resp.ok) { alert(data.error || "메모 저장 실패"); return; }
       inp.value = "";
       showToast("공개 후 메모를 저장했습니다.");
-      renderRevealView(sessionId, fromHistory);
+      if (state.revealCache[sessionId] && Array.isArray(data.post_notes)) {
+        state.revealCache[sessionId].post_notes = data.post_notes;
+        renderRevealViewFromData(state.revealCache[sessionId], fromHistory);
+      } else {
+        renderRevealView(sessionId, fromHistory);
+      }
     }
 
     async function renderHistoryView() {

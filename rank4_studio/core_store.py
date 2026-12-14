@@ -20,8 +20,8 @@ DATA_ROOT = Path(r"C:\Data")
 STUDIO_ROOT = DATA_ROOT / "rank4_studio"
 DEFAULT_DATA_DIR = STUDIO_ROOT / "data"
 
-IMMUTABLE_DB_PATH = DATA_ROOT / "01_datasets" / "vectors" / "v3" / "unified_v3_287.db"
-IMMUTABLE_VECTORS_PATH = DATA_ROOT / "01_datasets" / "vectors" / "v3" / "fair_vectors_v3_287.json"
+IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v3_287.db"
+IMMUTABLE_VECTORS_PATH = DATA_ROOT / "03_vectors" / "fair_vectors_v3_287.json"
 IMMUTABLE_STANDARDS_PATH = DATA_ROOT / "standards_distill" / "standards_tiered_31_llm_refined.json"
 
 DEFAULT_PROCESSED_IMAGE_DIRS: list[str] = [
@@ -456,16 +456,6 @@ class CoreStore:
             for row in cur.execute("SELECT dci_id, meta_json FROM dci_clusters ORDER BY dci_id").fetchall():
                 meta = json.loads(row["meta_json"]) if row["meta_json"] else {}
                 meta["dci_id"] = row["dci_id"]
-                top_stds = meta.get("top_stds") or []
-                label_parts: list[str] = []
-                if top_stds:
-                    short_std = str(top_stds[0][0])
-                    full_std = f"10통과{short_std}"
-                    domain_name = std_domain_map.get(full_std, "")
-                    if domain_name:
-                        label_parts.append(domain_name)
-                    label_parts.append(short_std)
-                meta["label"] = f"{row['dci_id']} ({' · '.join(label_parts)})" if label_parts else row["dci_id"]
                 dci_meta[row["dci_id"]] = meta
 
             q_rows = cur.execute(
@@ -483,12 +473,23 @@ class CoreStore:
             ).fetchall()
 
             items: dict[str, PastItem] = {}
+            dci_std_sets: dict[str, set[str]] = {}
             for row in q_rows:
                 item_id = row["id"]
                 q_json = json.loads(row["question_json"]) if row["question_json"] else {}
                 std_ids = tuple(json.loads(row["standard_ids_json"]) if row["standard_ids_json"] else [])
                 dci_sec = tuple(json.loads(row["dci_secondary_json"]) if row["dci_secondary_json"] else [])
                 b_tags = tuple(json.loads(row["b_tags_json"]) if row["b_tags_json"] else [])
+
+                dci_p = row["dci_primary"]
+                p_std = row["primary_standard"] or ""
+                if dci_p:
+                    bucket = dci_std_sets.setdefault(dci_p, set())
+                    if p_std:
+                        bucket.add(p_std)
+                    for sid in std_ids:
+                        if sid:
+                            bucket.add(sid)
 
                 block_a = np.asarray(json.loads(row["block_a_json"]), dtype=np.float64)
                 block_b = np.asarray(json.loads(row["block_b_json"]), dtype=np.float64)
@@ -542,6 +543,16 @@ class CoreStore:
                     pat_6way=row["pat_6way"] or "",
                     b_tags=b_tags,
                 )
+
+            # Build compact DCI labels listing ONLY all achievement standard numbers in each DCI cluster
+            for dci_id, meta in dci_meta.items():
+                full_stds = sorted(dci_std_sets.get(dci_id, set()))
+                top_stds = meta.get("top_stds") or []
+                if not full_stds and top_stds:
+                    full_stds = [f"10통과{entry[0]}" for entry in top_stds if entry]
+                short_stds = [s.replace("10통과", "") for s in full_stds]
+                meta["all_standards"] = full_stds
+                meta["label"] = f"{dci_id} ({', '.join(short_stds)})" if short_stds else dci_id
         finally:
             conn.close()
 

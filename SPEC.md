@@ -25,7 +25,7 @@
 
 | 자산 경로 | 용도 |
 |---|---|
-| `01_datasets/vectors/v3/unified_v3_287.db` · `fair_vectors_v3_287.json` | 287문항 원문(`raw_text`, `question_json`, `answer_json`) 및 `v3_839d` 벡터 DB (`820D A + 8D B' + 11D C'`) |
+| `03_vectors/unified_v3_287.db` · `fair_vectors_v3_287.json` | 287문항 원문(`raw_text`, `question_json`, `answer_json`) 및 `v3_839d` 벡터 DB (`820D A + 8D B' + 11D C'`) |
 | `block_a_prime_eval/block_a_final_clusters.json` · `block_a_centroids_k22_h3.json` | 확정 `Block A` 22개 내용 행(`DCI_00~DCI_21`) + Secondary 다중 연결 56건 + 중심 벡터 |
 | `sp_eval/sp_final_clusters.json` · `sp_centroids.json` | 확정 `SP` 11개 열(`SP_01~SP_11`, `E_G4_15_sphe_K11`, 6대 추론 순도 100%, 재투영 287/287) + `secondary_hint` |
 | `sp_eval/dci_x_sp_matrix.json` | `22 × 11 = 242셀` 교차 매트릭스 (밀집 39 · 희소 65 · 공백 138 · 인접 `SP` 폴백) |

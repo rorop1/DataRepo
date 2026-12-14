@@ -12,8 +12,8 @@
 - **Backend / Core Engine**: Python 3.10+ (표준 라이브러리 `http.server`, `sqlite3`, `json`, `pathlib` + `numpy` 벡터 코사인 유사도)
 - **Frontend**: Vanilla HTML5 / CSS3 / ES6+ JavaScript (단일 페이지, 해시 라우팅, 빌드 도구·외부 CDN 의존성 없음, `localhost` 서빙)
 - **Immutable Core (읽기 전용 참조)**:
-  - `C:\Data\01_datasets\vectors\v3\unified_v3_287.db` (정화 기출 287문항 + 원본 이미지 경로 메타)
-  - `C:\Data\01_datasets\vectors\v3\fair_vectors_v3_287.json` (839D / `Block A·B·C` 벡터)
+  - `C:\Data\03_vectors\unified_v3_287.db` (정화 기출 287문항 + 원본 이미지 경로 메타)
+  - `C:\Data\03_vectors\fair_vectors_v3_287.json` (839D / `Block A·B·C` 벡터)
   - `C:\Data\standards_distill\standards_tiered_31_llm_refined.json` (`standardrefined`)
   - `C:\Data\stage_b\canonical_item.py` (무손실 문항 직렬화·렌더러)
   - 원본 이미지 Fallback 디렉터리:

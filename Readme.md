@@ -17,7 +17,7 @@
 - [`SPEC.md`](file:///C:/Data/SPEC.md): (역사적 기준선) V3 2축 매트릭스(`Block A × SP`) 설계 명세 — 현재 활성 명세는 `rank4_studio/SPEC.md`
 
 ### 불변 코어 (Read-Only, `rank4_studio` 직접 참조)
-- [`01_datasets/vectors/v3/unified_v3_287.db`](file:///C:/Data/01_datasets/vectors/v3/unified_v3_287.db) · [`fair_vectors_v3_287.json`](file:///C:/Data/01_datasets/vectors/v3/fair_vectors_v3_287.json): 287문항 원문 및 `v3_839d` 통합 벡터 DB (원본 PNG: `01_datasets/kice2028_37/processed/`, `01_datasets/mocks2022_250/processed/`)
+- [`03_vectors/unified_v3_287.db`](file:///C:/Data/03_vectors/unified_v3_287.db) · [`fair_vectors_v3_287.json`](file:///C:/Data/03_vectors/fair_vectors_v3_287.json): 287문항 원문 및 `v3_839d` 통합 벡터 DB (원본 PNG: `01_datasets/kice2028_37/processed/`, `01_datasets/mocks2022_250/processed/`)
 - [`standards_distill/standards_tiered_31_llm_refined.json`](file:///C:/Data/standards_distill/standards_tiered_31_llm_refined.json): 31개 성취기준 Coverage-Tiered LLM 강정제 스펙 (육안 검수본: `standards_tiered_31_llm_refined_review.md`)
 - [`stage_b/canonical_item.py`](file:///C:/Data/stage_b/canonical_item.py): 단일 무손실 문항 직렬화 모듈 (회귀 테스트: `tests/test_canonical_item.py`)
 
