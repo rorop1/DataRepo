@@ -377,14 +377,6 @@ def resolve_image_path(
             if name_cand.exists():
                 return name_cand
 
-    if item_id.startswith("kice-2028-draft-"):
-        num = item_id.rsplit("-", 1)[-1]
-        filename = f"2028학년도_수능_예시문항_시안_Q{num}.png"
-        for base in dirs:
-            cand = base / "images" / filename
-            if cand.exists():
-                return cand
-
     return None
 
 

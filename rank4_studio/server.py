@@ -312,19 +312,12 @@ class StudioApp:
         standard_options: list[dict[str, Any]] = []
         for sid, entry in sorted(self.store.standards_enriched.items()):
             domain = str(entry.get("domain") or "").strip()
-            ring = entry.get("ring_concepts")
-            if isinstance(ring, dict):
-                kws = [
-                    (str(c.get("term") or "").strip() if isinstance(c, dict) else str(c).split(":", 1)[0].strip())
-                    for c in (ring.get("core_concepts") or [])[:2]
-                    if (str(c.get("term") or "").strip() if isinstance(c, dict) else str(c).strip())
-                ]
-            else:
-                ranked_rc = sorted(
-                    (r for r in (ring or []) if isinstance(r, dict) and str(r.get("canonical_term") or "").strip()),
-                    key=lambda r: (-int(r.get("df") or 0), str(r.get("canonical_term") or "")),
-                )
-                kws = [str(r["canonical_term"]).strip() for r in ranked_rc[:2]]
+            ring = entry.get("ring_concepts") or {}
+            kws = [
+                str(c["term"]).strip()
+                for c in (ring.get("core_concepts") or [])[:2]
+                if str(c.get("term") or "").strip()
+            ]
             cnt = int(std_counts.get(sid, 0))
             short_code = sid.replace("10통과", "")
             kw_str = f" · {'/'.join(kws)}" if kws else ""
@@ -547,17 +540,12 @@ class StudioApp:
         dci_info = self.store.dci_meta.get(item.dci_primary, {})
         dci_secondary_enriched: list[dict[str, Any]] = []
         for sec in item.dci_secondary:
-            if isinstance(sec, dict):
-                cid = str(sec.get("cluster") or sec.get("dci_id") or "").strip()
-                label = self.store.dci_meta.get(cid, {}).get("label", cid)
-                entry_out: dict[str, Any] = {"cluster": cid, "label": label}
-                if sec.get("weight") is not None:
-                    entry_out["weight"] = float(sec["weight"])
-                dci_secondary_enriched.append(entry_out)
-            else:
-                cid = str(sec).strip()
-                label = self.store.dci_meta.get(cid, {}).get("label", cid)
-                dci_secondary_enriched.append({"cluster": cid, "label": label})
+            cid = str(sec["cluster"]).strip()
+            label = self.store.dci_meta.get(cid, {}).get("label", cid)
+            entry_out: dict[str, Any] = {"cluster": cid, "label": label}
+            if sec.get("weight") is not None:
+                entry_out["weight"] = float(sec["weight"])
+            dci_secondary_enriched.append(entry_out)
         return {
             "dci_label": dci_info.get("label", item.dci_primary),
             "block_a": {

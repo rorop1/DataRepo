@@ -368,11 +368,23 @@ def build_v4_db(
                     r["id"],
                     r["dataset"],
                     r["sub_source"],
-                    r["exam_id"],
-                    r["q_num"],
-                    r["source_pdf"],
+                    r["exam_id"]
+                    or ("kice-2028-draft" if str(r["id"]).startswith("kice-2028-draft-") else None),
+                    r["q_num"]
+                    if r["q_num"] is not None
+                    else (
+                        int(str(r["id"]).rsplit("-", 1)[-1])
+                        if str(r["id"]).startswith("kice-2028-draft-")
+                        else None
+                    ),
+                    Path(r["source_pdf"]).name if r["source_pdf"] else None,
                     r["score"],
-                    r["image_path"],
+                    r["image_path"]
+                    or (
+                        f"images/2028학년도_수능_예시문항_시안_Q{r['id'].rsplit('-', 1)[-1]}.png"
+                        if str(r["id"]).startswith("kice-2028-draft-")
+                        else None
+                    ),
                     _canonical_std_ids(r["primary_standard"], r["secondary_standard_ids_json"]),
                     r["secondary_standard_ids_json"],
                     _clean_question_json(r["question_json"]),
