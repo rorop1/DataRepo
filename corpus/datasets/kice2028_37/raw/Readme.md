@@ -1,4 +1,4 @@
-# `01_datasets/kice2028_37/raw` — 2028 수능 통합과학 예시문항 원본 PDF (37문항)
+# `corpus/datasets/kice2028_37/raw` — 2028 수능 통합과학 예시문항 원본 PDF (37문항)
 
 2022 개정 교육과정 기반 2028학년도 수능 통합과학 평가원 공식 예시문항 **37문항**(본 예시 25문항 + 개편안 시안 12문항)의 Read-Only 원본 PDF입니다.
 
@@ -8,7 +8,7 @@
 | `2028학년도_수능_예시문항_평가원_통합과학_정답표.pdf` | 1p | 25문항 공식 정답·배점표 |
 | `2028예시문항안내자료집_최종.1.1.pdf` | 21p | 대표 8문항 문항 정보 + p.20~21 전체 성취기준 매핑표 |
 | `[붙임] 2028 대학입시제도 개편안에 따른 통합사회·통합과학 예시문항 안내_★.2.pdf` | 33p | 개편안 시안 12문항 + 문항 정보·정답 |
-| `ATLAS_통합과학_예시문항_분석서.pdf` | 6p | 사설 분석서 요약본 (42p 완전판: `02_curriculum/official_pdfs/Atlas_New_예시문항_분석서_2028.pdf`) |
+| `ATLAS_통합과학_예시문항_분석서.pdf` | 6p | 사설 분석서 요약본 (42p 완전판: `corpus/curriculum/official_pdfs/Atlas_New_예시문항_분석서_2028.pdf`) |
 
 - **가공 산출물:** `../processed/json/v2_2_kice_2028_samples.json` · `../processed/images/*.png` (37장)
-- **통합 검색 DB (SSOT):** `03_vectors/unified_v4_287.db`
+- **통합 검색 DB (SSOT):** `vector_toolkit/data/unified_v4_287.db`

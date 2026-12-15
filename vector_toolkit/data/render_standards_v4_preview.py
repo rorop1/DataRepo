@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import sqlite3
 
-DB_PATH = Path(r"C:\Data\03_vectors\unified_v4_287.db")
-OUT_DIR = Path(r"C:\Data\02_curriculum\standards\preview_v4")
+DB_PATH = Path(__file__).resolve().parent / "unified_v4_287.db"
+OUT_DIR = Path(__file__).resolve().parents[2] / "corpus" / "curriculum" / "standards" / "preview_v4"
 
 
 def _esc(val: object) -> str:

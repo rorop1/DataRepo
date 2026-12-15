@@ -3,9 +3,9 @@
   "updated_at": "2026-12-15",
   "schema": "v4_block_abc_839d",
   "paths": {
-    "vectors_db": "03_vectors/unified_v4_287.db",
-    "block_a_centroids": "03_vectors/centroids/block_a_centroids_k22_h3.json",
-    "sp_centroids": "03_vectors/centroids/sp_centroids.json"
+    "vectors_db": "vector_toolkit/data/unified_v4_287.db",
+    "block_a_centroids": "vector_toolkit/data/centroids/block_a_centroids_k22_h3.json",
+    "sp_centroids": "vector_toolkit/data/centroids/sp_centroids.json"
   },
   "slices": {
     "block_a": [0, 820],

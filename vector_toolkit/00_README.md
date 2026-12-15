@@ -1,6 +1,6 @@
 # Vector Toolkit v4 가이드 (`unified_v4_287.db` SSOT · 2-Track)
 
-> **DB SSOT:** `03_vectors/unified_v4_287.db` (Read-Only, 287문항 · 31성취기준, Raw L2 블록)  
+> **DB SSOT:** `vector_toolkit/data/unified_v4_287.db` (Read-Only, 287문항 · 31성취기준, Raw L2 블록 · 스키마/재빌드: `data/README.md`)  
 > **스키마·태그 사전·프리셋:** `vector_toolkit/vector_recipes.json` (`v2.3.0`)  
 > **공통 검색 엔진:** `vector_toolkit/v4_search.py` (Track 1 CLI · Track 2 Rank4 Studio 공유)
 

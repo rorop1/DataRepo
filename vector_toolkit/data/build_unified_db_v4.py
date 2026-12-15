@@ -1,7 +1,7 @@
 """Build slim unified_v4_287.db from unified_v3_287.db and standards_enriched.json.
 
 Changes from v3 -> v4:
-- `standards` (31 rows): sourced from `03_vectors/sources/standards_enriched.json`
+- `standards` (31 rows): sourced from `vector_toolkit/data/sources/standards_enriched.json`
   with structured columns (no `raw_distill_json` dump, no duplicate `domain_name`).
 - `questions` (287 rows): slimmed from 21 -> 14 columns (removes constant/null/duplicate
   columns: `item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`,
@@ -11,7 +11,7 @@ Changes from v3 -> v4:
   unused flags; retains `block_a_json`, `block_b_json`, `block_c_json` for runtime
   weighted combination).
 - `dci_clusters` & `sp_clusters` removed from DB (projection centroids live in
-  `03_vectors/centroids/`; SP Korean labels & 19D tag glossary live in
+  `vector_toolkit/data/centroids/`; SP Korean labels & 19D tag glossary live in
   `vector_toolkit/vector_recipes.json`).
 - `v_items_full`: recreated against v4 columns (`s.domain AS standard_domain`).
 """
@@ -23,10 +23,11 @@ from pathlib import Path
 import re
 import sqlite3
 
-DATA_ROOT = Path(__file__).resolve().parent.parent
+DATA_ROOT = Path(__file__).resolve().parents[2]
+VECTOR_DATA_DIR = Path(__file__).resolve().parent
 V3_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
-STANDARDS_ENRICHED_JSON = DATA_ROOT / "03_vectors" / "sources" / "standards_enriched.json"
-OUT_DB = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
+STANDARDS_ENRICHED_JSON = VECTOR_DATA_DIR / "sources" / "standards_enriched.json"
+OUT_DB = VECTOR_DATA_DIR / "unified_v4_287.db"
 
 _PUB_RE = r"(?:동아출판|미래엔|비상교육|지학사|천재교과서|천재교육|(?<![가-힣])(?:동아|비상|천재)(?![가-힣]))"
 _PAGE_RE = r"p\.\s*\d+(?:\s*[-~–·,]\s*\d+)*"

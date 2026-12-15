@@ -6,11 +6,11 @@
 
 ## 1. 현재 활성 시스템
 
-- **단일 진실 공급원 (Read-Only):** [`03_vectors/unified_v4_287.db`](file:///C:/Data/03_vectors/unified_v4_287.db) (`2,818,048 B`, v3 대비 `-46.67%`; `standards` 31 · `questions` 287 · `fair_vectors` 287 · `v_items_full` 287).
-  - `questions.standard_ids_json` 정본 동기화 완료, 신규 문항 투영용 중심 벡터: `03_vectors/centroids/`.
+- **단일 진실 공급원 (Read-Only):** [`vector_toolkit/data/unified_v4_287.db`](file:///C:/Data/vector_toolkit/data/unified_v4_287.db) (`2,818,048 B`, v3 대비 `-46.67%`; `standards` 31 · `questions` 287 · `fair_vectors` 287 · `v_items_full` 287).
+  - `questions.standard_ids_json` 정본 동기화 완료, 신규 문항 투영용 중심 벡터: `vector_toolkit/data/centroids/`.
   - `standards` v4-MOO 정제 완료 (`ALGO_G3_M2_POS`, 31/31 PASS, 감사 `F1=1.000`): `ring_concepts`(`core_concepts`/`context_materials` + 정수 `df` `2..5`), `consensus_semi_verbs`(`df` + `example_visuals[:3]`), `generation_scope`(긍정형·`safe_A_facts` 제거), `audit_guards`(`forbidden_items` + `material_boundaries(textbook_trap)` 2필드 통합).
-  - 비평가 실험 소품 20건 격리 백업: `03_vectors/sources/drop_candidates_backup.json` (MOO 이전 원본: `Archive/standards_pre_moo_20261215.json`).
-- **Track 1 — LLM 검색·출제·검수 CLI ([`vector_toolkit/`](file:///C:/Data/vector_toolkit)):**
+  - 비평가 실험 소품 20건 격리 백업: `vector_toolkit/data/sources/drop_candidates_backup.json` (MOO 이전 원본: `Archive/standards_pre_moo_20261215.json`).
+- **Track 1 — LLM 검색·출제·검수 CLI ([`vector_toolkit/00_README.md`](file:///C:/Data/vector_toolkit/00_README.md)):**
   - [`vector_recipes.json`](file:///C:/Data/vector_toolkit/vector_recipes.json) (`v2.3.0`): 19D 태그 사전 · `sp_labels` · `standards_schema` · 프리셋(단일 `mode`: 기본 `aux_damp=0.2` / 예외 `sp`·`core_7d`·`raw`).
   - [`v4_search.py`](file:///C:/Data/vector_toolkit/v4_search.py) & [`llm_search.py`](file:///C:/Data/vector_toolkit/llm_search.py): `neighbors` · `standards --role generate|audit|full` (`df_scale` 자동 첨부) · `fusion-pack` · `presets`.
 - **Track 2 — Rank4 Studio ([`rank4_studio/`](file:///C:/Data/rank4_studio), 상세: [`rank4_studio/SPEC.md`](file:///C:/Data/rank4_studio/SPEC.md)):**

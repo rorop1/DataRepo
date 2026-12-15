@@ -1,7 +1,7 @@
 """Shared read-only search and projection engine for unified_v4_287.db.
 
 Single source of truth for:
-- Loading items, standards, and Block A/B/C vectors from 03_vectors/unified_v4_287.db
+- Loading items, standards, and Block A/B/C vectors from vector_toolkit/data/unified_v4_287.db
 - Loading presets, SP sub-weights, and Block A discipline dim labels from vector_recipes.json
 - Runtime Block A/B/C similarity search (single or multi-seed) with exact energy ratios
 - Role-based standard projection (`generate` / `audit` / `full`) shared by Track 1 CLI and Track 2 Rank4 Studio
@@ -19,7 +19,7 @@ from typing import Any, Iterable, Sequence
 import numpy as np
 
 DATA_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
+DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "unified_v4_287.db"
 DEFAULT_RECIPES_PATH = Path(__file__).resolve().parent / "vector_recipes.json"
 
 QUESTION_JSON_ALLOWLIST: tuple[str, ...] = (

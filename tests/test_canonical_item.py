@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from stage_b.canonical_item import to_blind_dict
+from rank4_studio.canonical_item import to_blind_dict
 
-DB_PATH = Path(r"C:\Data\03_vectors\unified_v4_287.db")
+DB_PATH = ROOT / "vector_toolkit" / "data" / "unified_v4_287.db"
 
 
 def test_kice_draft_06_preserves_both_tables_and_symbols() -> None:

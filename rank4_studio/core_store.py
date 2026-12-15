@@ -30,7 +30,7 @@ from vector_toolkit.v4_search import (  # noqa: E402
     load_sp_labels,
 )
 
-IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
+IMMUTABLE_DB_PATH = DATA_ROOT / "vector_toolkit" / "data" / "unified_v4_287.db"
 VECTOR_RECIPES_PATH = DATA_ROOT / "vector_toolkit" / "vector_recipes.json"
 
 DEFAULT_VECTOR_PRESETS: dict[str, tuple[float, float, float]] = {
@@ -58,8 +58,8 @@ def combine_block_vectors(
     return _v4_combine_block_vectors(block_a, block_b, block_c, weights)
 
 DEFAULT_PROCESSED_IMAGE_DIRS: list[str] = [
-    r"C:\Data\01_datasets\kice2028_37\processed",
-    r"C:\Data\01_datasets\mocks2022_250\processed",
+    r"C:\Data\corpus\datasets\kice2028_37\processed",
+    r"C:\Data\corpus\datasets\mocks2022_250\processed",
 ]
 
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -95,7 +95,7 @@ VALID_ANSWER_MAP: dict[str, str] = {
     "⑤": "⑤",
 }
 
-from stage_b.canonical_item import to_blind_dict  # noqa: E402
+from rank4_studio.canonical_item import to_blind_dict  # noqa: E402
 
 
 def now_iso() -> str:

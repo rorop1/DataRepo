@@ -1,4 +1,4 @@
-# `01_datasets/mocks2022_250` — 2022 개정 통합과학 학평 250문항
+# `corpus/datasets/mocks2022_250` — 2022 개정 통합과학 학평 250문항
 
 2025~2026 고1·고2 학평 10회(250문항)의 원본 PDF, 구조화 JSON 및 크롭 이미지입니다.
 
@@ -7,4 +7,4 @@
 - `processed/json/v2_3_mocks_2022.json` — 250문항 구조화 JSON
 - `processed/images/` — 문항 크롭 PNG 251장 (250문항 + 공통 지문 `CTX_8_9` 1장)
 - `processed/figures/` — 도판·표 크롭 PNG 276장
-- **통합 검색 DB (SSOT):** `03_vectors/unified_v4_287.db` *(중간 산출물 `mocks250.db`·`v2_3_standard_tags.json`·ETL 스크립트는 `Archive/legacy_20261215/`로 이관됨)*
+- **통합 검색 DB (SSOT):** `vector_toolkit/data/unified_v4_287.db` *(중간 산출물 `mocks250.db`·`v2_3_standard_tags.json`·ETL 스크립트는 `Archive/legacy_20261215/`로 이관됨)*

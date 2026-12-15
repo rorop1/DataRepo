@@ -848,15 +848,7 @@
       const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
       const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
 
-      // Blind-safe: NEVER auto-open unopened cards; only use already opened/revealed cards.
-      if (viewType === "reveal" && state.revealCache[sessionId]) {
-        for (const c of (state.revealCache[sessionId].cards || [])) {
-          state.propCards[`${sessionId}:${c.slot}`] = c;
-        }
-      }
-      const openedCards = finalTargets
-        .map(s => state.propCards[`${sessionId}:${s}`])
-        .filter(Boolean);
+      const openedCards = await ensureTargetCardsLoaded(sessionId, finalTargets, viewType);
       const skippedUnopened = finalTargets.length - openedCards.length;
 
       const { payload, dbCards, excludedAi } = buildVectorSeedPayload(openedCards);
@@ -864,10 +856,13 @@
         showToast("DB 기출 카드가 없어 Vector Seed를 생성할 수 없습니다 (AI 카드 제외).");
         return;
       }
+      const targetLabel = dbCards.length === 1
+        ? `카드 ${dbCards[0].slot}`
+        : `카드 ${dbCards.map(c => c.slot).join(",")}`;
       const notes = [`${dbCards.length}문항`];
       if (excludedAi.length) notes.push(`AI ${excludedAi.length}건 제외`);
       if (skippedUnopened > 0) notes.push(`미공개 ${skippedUnopened}건 제외`);
-      await copyTextWithToast(payload, `✓ Vector Seed 복사됨 (${notes.join(", ")}, ${payload.length}자)`);
+      await copyTextWithToast(payload, `✓ Vector Seed 복사됨 — ${targetLabel} (${notes.join(", ")}, ${payload.length}자)`);
       state.lastCopiedPayload = payload;
     }
 
@@ -1145,8 +1140,8 @@
               <button class="btn btn-xs btn-ok-soft" data-prop-action="last-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-copy-${slot}" ${hasHistory ? "" : "disabled"}>⚡ 직전 복사</button>
             </div>
             <div class="prop-toolbar-group">
-              <button class="btn btn-xs btn-ok-soft" data-prop-action="copy-vector-seed" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-vector-seed-${slot}" title="선택한 공개 기출 카드로 Track 1 LLM 검색 시드 + 실행 커맨드 복사">🌱 Vector Seed 복사</button>
-              <button class="btn btn-xs" data-prop-action="copy-all" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-all-${slot}">📦 전부 복사</button>
+              <button class="btn btn-xs btn-ok-soft" data-prop-action="copy-vector-seed" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-vector-seed-${slot}" title="선택한 대상 카드로 Track 1 LLM 검색 시드 + 실행 커맨드 복사">🌱 Vector Seed 복사</button>
+              <button class="btn btn-xs" data-prop-action="copy-all" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-all-${slot}" title="선택한 대상 카드의 출제용 속성 전부 일괄 복사">📦 전부 복사</button>
               <button class="btn btn-xs ${ui.historyOpen ? "btn-accent-soft" : ""}" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-history-btn-${slot}">📋 히스토리 (${state.copyHistory.length})</button>
             </div>
           </div>

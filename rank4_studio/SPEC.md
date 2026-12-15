@@ -7,7 +7,7 @@
 ## 1. 기술 스택 및 불변 원천
 
 - **런타임:** Python 3.12 표준 라이브러리(`http.server`, `sqlite3`, `json`) + `numpy` + 단일 SPA `web/index.html` (`allow_reuse_address = False`, `rank4_tui.bat`로 로컬 서버·모바일 Tailscale Funnel 제어).
-- **Read-Only 코어:** `03_vectors/unified_v4_287.db` (`standards` 31 · `questions` 287 · `fair_vectors` 287), `vector_toolkit/vector_recipes.json`, `vector_toolkit/v4_search.py`, `stage_b/canonical_item.py`.
+- **Read-Only 코어:** `vector_toolkit/data/unified_v4_287.db` (`standards` 31 · `questions` 287 · `fair_vectors` 287), `vector_toolkit/vector_recipes.json`, `vector_toolkit/v4_search.py`, `rank4_studio/canonical_item.py`.
 - **가변 상태 (`rank4_studio/data/`):** `sessions.jsonl`(append-only), `raw_reviews.jsonl`(append-only), `ai_queue.json`, `ai_archive.jsonl`, `taste_playbook.md`, `playbook_history.jsonl`, `pending_batch.json`, `settings.json`.
 
 ---
@@ -40,7 +40,7 @@
 ## 4. 검증 기준
 
 ```powershell
-pytest tests rank4_studio/tests -q
+pytest tests -q
 ```
 
 - 단위·API·CDP 스모크 테스트 전원 통과 (`test_core_loader`, `test_sampler`, `test_ranking`, `test_schema_gate`, `test_agent_bridge`, `test_server_api`, `test_gui_smoke_cdp`).

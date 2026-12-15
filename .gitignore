@@ -14,20 +14,20 @@ Thumbs.db
 Archive/
 
 # Large PDFs (>= 5MB: question books, curriculum/rubric reports, textbooks)
-01_datasets/extra_selected_837/raw/*.pdf
-01_datasets/kice2028_37/raw/*개편안*예시문항*.pdf
-01_datasets/legacy_kice_10yr/raw/
-02_curriculum/official_pdfs/*.pdf
-02_curriculum/textbooks/*.pdf
+corpus/datasets/extra_selected_837/raw/*.pdf
+corpus/datasets/kice2028_37/raw/*개편안*예시문항*.pdf
+corpus/datasets/legacy_kice_10yr/raw/
+corpus/curriculum/official_pdfs/*.pdf
+corpus/curriculum/textbooks/*.pdf
 
 # Reproducible binary assets & transient extraction backups/checkpoints in datasets
-01_datasets/*/processed/images/*.png
-01_datasets/*/processed/images/*.jpg
-01_datasets/*/processed/figures/*.png
-01_datasets/*/processed/figures/**/*.png
-01_datasets/*/processed/db/*.db
-01_datasets/*/processed/json/*_backup.json
-01_datasets/*/processed/json/*_checkpoint.jsonl
+corpus/datasets/*/processed/images/*.png
+corpus/datasets/*/processed/images/*.jpg
+corpus/datasets/*/processed/figures/*.png
+corpus/datasets/*/processed/figures/**/*.png
+corpus/datasets/*/processed/db/*.db
+corpus/datasets/*/processed/json/*_backup.json
+corpus/datasets/*/processed/json/*_checkpoint.jsonl
 
 # Model weights, checkpoints & archives
 *.safetensors
@@ -45,5 +45,5 @@ Archive/
 *.key
 
 # GEPA external references (cloned repos & downloaded papers >= 5MB)
-04_docs_refs/gepa_ref/repos/
-04_docs_refs/gepa_ref/papers/
+docs/gepa_ref/repos/
+docs/gepa_ref/papers/
