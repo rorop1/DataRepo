@@ -9,12 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from stage_b.canonical_item import (
-    extract_canonical_item,
-    to_blind_dict,
-    to_donor_dict,
-    to_plain_text,
-)
+from stage_b.canonical_item import to_blind_dict
 
 DB_PATH = Path(r"C:\Data\03_vectors\unified_v4_287.db")
 
@@ -28,9 +23,9 @@ def test_kice_draft_06_preserves_both_tables_and_symbols() -> None:
     q = json.loads(raw)
     blind = to_blind_dict(q)
     assert len(blind["stimulus"]) == 3
-    txt = to_plain_text(q)
+    blob = json.dumps(blind, ensure_ascii=False)
     for token in ("12N", "t1", "t2", "㉠", "x", "y", "[fig1]", "▲", "●", "■", "파란색"):
-        assert token in txt, f"Missing token {token!r} in canonical text"
+        assert token in blob, f"Missing token {token!r} in canonical item"
 
 
 def test_all_287_db_items_have_zero_silent_drops() -> None:
@@ -65,25 +60,20 @@ def test_catch_all_preserves_unknown_content_fields() -> None:
     assert "answer" not in blind
     assert "question_image" not in blind
     assert "extra_fields" in blind and "notes" in blind["extra_fields"]
-    txt = to_plain_text(sample)
-    assert "신규 캡션" in txt
-    assert "중력 가속도" in txt
-    assert "secret.png" not in txt
+    blob = json.dumps(blind, ensure_ascii=False)
+    assert "신규 캡션" in blob
+    assert "중력 가속도" in blob
+    assert "secret.png" not in blob
 
 
-def test_donor_dict_keeps_full_stimuli_without_truncation() -> None:
+def test_blind_dict_keeps_full_stimuli_without_truncation() -> None:
     long_text = "실험 조건 " * 100
-    card = {
-        "id": "kice-test",
-        "source_tier": "kice",
-        "question_json": {
-            "stem": "발문",
-            "stimuli": [{"kind": "passage", "text": long_text}],
-            "bogi": ["ㄱ. 보기1"],
-            "choices": ["①", "②", "③", "④", "⑤"],
-        },
+    item = {
+        "stem": "발문",
+        "stimuli": [{"kind": "passage", "text": long_text}],
+        "bogi": ["ㄱ. 보기1"],
+        "choices": ["①", "②", "③", "④", "⑤"],
     }
-    donor = to_donor_dict(card)
-    assert donor["tier"] == "kice"
-    assert len(donor["stimulus"]) == 1
-    assert len(donor["stimulus"][0]) == len(long_text.strip())
+    blind = to_blind_dict(item)
+    assert len(blind["stimulus"]) == 1
+    assert len(blind["stimulus"][0]) == len(long_text.strip())

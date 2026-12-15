@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "algo_id": "ALGO_G3_M2_POS",
+  "total_dropped": 20,
+  "entries": [
+    {
+      "standard_id": "10통과1-02-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험용기·안전장구",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "보안경·실험용 장갑·비커·핀셋",
+        "aliases": [
+          "보안경",
+          "실험용 장갑",
+          "실험복",
+          "비커",
+          "핀셋"
+        ],
+        "df": 4,
+        "allowed_role": "같은 족 원소 유사성 탐구 실험 설계 시 필요한 기본 실험 기구 및 안전 보호 장구 항목으로 쓰임."
+      }
+    },
+    {
+      "standard_id": "10통과1-02-04",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "단순 실험 용기",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "6홈판",
+        "aliases": [
+          "홈판",
+          "6 홈판"
+        ],
+        "df": 4,
+        "allowed_role": "소량의 고체·수용액 시료를 담아 전기 전도성을 측정하는 탐구 실험 기구"
+      }
+    },
+    {
+      "standard_id": "10통과1-02-04",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 용기·소모품",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "탐구 실험 기구(비커·유리 막대·약숟가락·스포이트)",
+        "aliases": [
+          "비커",
+          "유리 막대",
+          "스포이트",
+          "약숟가락"
+        ],
+        "df": 4,
+        "allowed_role": "수용액 시료를 조제하고 저어 녹이는 전기 전도성 탐구 실험 기구"
+      }
+    },
+    {
+      "standard_id": "10통과1-03-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "촬영 거치대",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "삼각대",
+        "df": 4,
+        "allowed_role": "정면 고정 촬영을 위해 스마트 기기를 거치하는 실험 보조 기구"
+      }
+    },
+    {
+      "standard_id": "10통과1-03-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 보조 판재",
+      "df": 2,
+      "original_record": {
+        "canonical_term": "우드록",
+        "df": 2,
+        "allowed_role": "모눈종이를 부착해 수직으로 세워 두는 실험 보조 판재"
+      }
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "시약 분주 소모품",
+      "df": 5,
+      "original_record": {
+        "canonical_term": "스포이트",
+        "df": 5,
+        "allowed_role": "삼투 실험 용액 적하 및 효소 실험 시약·효소액 정량 분주 도구로 활용한다."
+      }
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 안전 장비",
+      "df": 5,
+      "original_record": {
+        "canonical_term": "실험 안전 장비",
+        "aliases": [
+          "보안경",
+          "실험복",
+          "실험용 장갑"
+        ],
+        "df": 5,
+        "allowed_role": "과산화 수소수 등 시약 취급 및 현미경 표본 제작 시 준수해야 하는 탐구 안전 수칙 요소로 활용한다."
+      }
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "촬영용 거치대",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "스마트 기기 거치대",
+        "aliases": [
+          "촬영 거치대",
+          "스마트폰"
+        ],
+        "df": 4,
+        "allowed_role": "광학 현미경에 연결하여 세포 변화 영상을 기록·비교하는 탐구 도구 맥락으로 활용한다."
+      }
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 반응 용기",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "시험관",
+        "df": 4,
+        "allowed_role": "카탈레이스 반응 실험에서 대조군과 실험군 조건을 분리해 관찰하는 실험 용기로 활용한다."
+      }
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "용액 교체 소모품",
+      "df": 3,
+      "original_record": {
+        "canonical_term": "거름종이",
+        "df": 3,
+        "allowed_role": "현미경 재물대 위 덮개 유리 가장자리에서 기존 용액을 빨아들여 용액을 교체하는 실험 조작 맥락에 활용한다."
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 용기",
+      "df": 5,
+      "original_record": {
+        "canonical_term": "비커",
+        "df": 5,
+        "allowed_role": "석회수 확인 및 금속-수용액 반응 관찰 실험의 용기로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 용기",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "시험관",
+        "df": 4,
+        "allowed_role": "산화 구리(Ⅱ) 가열 및 수용액 반응 실험의 용기로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "안전 장비",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "실험 안전 보호구",
+        "aliases": [
+          "실험복",
+          "보안경",
+          "실험용 장갑"
+        ],
+        "df": 4,
+        "allowed_role": "산화·환원 탐구 실험 수행 시 안전 수칙 준수 요소로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 용기·관",
+      "df": 3,
+      "original_record": {
+        "canonical_term": "시험관·고무관",
+        "aliases": [
+          "고무관"
+        ],
+        "df": 3,
+        "allowed_role": "산화 구리(Ⅱ) 가열 실험 장치의 기구로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "실험 용기",
+      "df": 3,
+      "original_record": {
+        "canonical_term": "페트리 접시",
+        "aliases": [
+          "페트리접시"
+        ],
+        "df": 3,
+        "allowed_role": "질산 은·염화 구리(Ⅱ) 수용액과 금속 반응 실험 용기로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "단순 준비물",
+      "df": 2,
+      "original_record": {
+        "canonical_term": "가위",
+        "df": 2,
+        "allowed_role": "구리 테이프·접착 필름 등을 자르는 탐구 준비물로 제시"
+      }
+    },
+    {
+      "standard_id": "10통과2-01-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "안전장비·실험도구",
+      "df": 5,
+      "original_record": {
+        "canonical_term": "실험 안전 보호구 및 기구",
+        "aliases": [
+          "실험복",
+          "보안경",
+          "실험용 장갑",
+          "면장갑",
+          "비커",
+          "mL"
+        ],
+        "df": 5,
+        "allowed_role": "물과 산화 칼슘 조리 실험 탐구에서 화상·약품 접촉 예방 안전 수칙 및 부피 측정 도구 맥락으로 제시."
+      }
+    },
+    {
+      "standard_id": "10통과2-02-05",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "제작 규격 단위",
+      "df": 2,
+      "original_record": {
+        "canonical_term": "길이 단위(mm·cm)",
+        "aliases": [
+          "mm",
+          "cm"
+        ],
+        "df": 2,
+        "allowed_role": "간이 발전기 제작 활동에서 자석 크기나 코일·페트병·부품 간 간격을 맞추는 실험 제작 규격 단위."
+      }
+    },
+    {
+      "standard_id": "10통과2-03-02",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "단순 연결선",
+      "df": 2,
+      "original_record": {
+        "canonical_term": "USB 연결선",
+        "aliases": [
+          "연결선"
+        ],
+        "df": 2,
+        "allowed_role": "센서 또는 피지컬 컴퓨팅 기기를 컴퓨터·스마트 기기와 연결하는 탐구 준비물 맥락 용어"
+      }
+    },
+    {
+      "standard_id": "10통과2-03-04",
+      "algo_id": "ALGO_G3_M2_POS",
+      "reason": "조사·공유 준비물",
+      "df": 4,
+      "original_record": {
+        "canonical_term": "스마트 기기",
+        "df": 4,
+        "allowed_role": "교과서 탐구 활동에서 SSI·윤리 사례를 조사하고 공유하는 준비물·학습 도구 맥락으로만 언급 (평가 문항의 독립 평가 대상 아님)"
+      }
+    }
+  ]
+}

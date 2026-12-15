@@ -41,24 +41,8 @@ KNOWN_B_TAGS: tuple[str, ...] = (
     "b_multi_panel",
 )
 
-DEFAULT_SP_SUBWEIGHTS: dict[str, float] = {
-    "w_b": 0.235,
-    "w_c": 0.765,
-    "w_pat": 1.393,
-    "w_hops": 0.775,
-    "w_multi_panel": 0.062,
-    "w_cross": 0.023,
-    "w_mask": 0.017,
-}
-
-DEFAULT_DISCIPLINE_DIMS: tuple[tuple[int, str], ...] = (
-    (815, "disc_물"),
-    (816, "disc_화"),
-    (817, "disc_생"),
-    (818, "disc_지"),
-    (819, "disc_2-03"),
-)
-
+DEFAULT_AUX_DAMP: float = 0.2
+VALID_MODES: tuple[str, ...] = ("aux_damp", "sp", "core_7d", "raw")
 VALID_ROLES: tuple[str, ...] = ("generate", "audit", "full")
 
 
@@ -66,8 +50,7 @@ VALID_ROLES: tuple[str, ...] = ("generate", "audit", "full")
 class PresetSpec:
     name: str
     weights: tuple[float, float, float]
-    use_sp_subweights: bool = False
-    b_core_7d_only: bool = False
+    mode: str = "aux_damp"
     purpose: str = ""
 
 
@@ -165,16 +148,10 @@ def load_recipes(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, Any]:
 
 
 def load_preset_specs(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, PresetSpec]:
-    defaults: dict[str, PresetSpec] = {
-        "balanced": PresetSpec("balanced", (0.4, 0.3, 0.3), False, False, "Balanced 40:30:30"),
-        "concept": PresetSpec("concept", (0.6, 0.2, 0.2), False, False, "Concept 60:20:20"),
-        "structure": PresetSpec("structure", (0.2, 0.4, 0.4), False, False, "Structure 20:40:40"),
-        "default": PresetSpec("default", (0.4, 0.3, 0.3), False, False, "Alias for balanced"),
-    }
     raw = load_recipes(recipes_path)
     presets_raw = raw.get("presets")
     if not isinstance(presets_raw, dict):
-        return defaults
+        return {}
     parsed: dict[str, PresetSpec] = {}
     for name, cfg in presets_raw.items():
         if not isinstance(cfg, dict):
@@ -186,76 +163,90 @@ def load_preset_specs(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, Pr
             norm_w = normalize_weights(w)
         except ValueError:
             continue
+        mode = str(cfg.get("mode", "aux_damp")).strip()
+        if mode not in VALID_MODES:
+            raise ValueError(f"Unknown preset mode {mode!r} in {name!r}; expected one of {VALID_MODES}")
         parsed[str(name)] = PresetSpec(
             name=str(name),
             weights=norm_w,
-            use_sp_subweights=bool(cfg.get("use_sp_subweights", False)),
-            b_core_7d_only=bool(cfg.get("b_core_7d_only", False)),
+            mode=mode,
             purpose=str(cfg.get("purpose", "")),
         )
-    return parsed or defaults
+    return parsed
+
+
+def load_aux_damp(recipes_path: Path = DEFAULT_RECIPES_PATH) -> float:
+    raw = load_recipes(recipes_path)
+    val = raw.get("aux_damp")
+    if val is not None:
+        try:
+            return float(val)
+        except (TypeError, ValueError):
+            pass
+    return DEFAULT_AUX_DAMP
 
 
 def load_sp_subweights(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, float]:
     raw = load_recipes(recipes_path)
     spec = raw.get("sp_projection_spec")
     if isinstance(spec, dict) and isinstance(spec.get("sub_weights"), dict):
-        out = dict(DEFAULT_SP_SUBWEIGHTS)
-        for k, v in spec["sub_weights"].items():
-            try:
-                out[str(k)] = float(v)
-            except (TypeError, ValueError):
-                pass
-        return out
-    return dict(DEFAULT_SP_SUBWEIGHTS)
+        return {str(k): float(v) for k, v in spec["sub_weights"].items()}
+    return {}
 
 
 def load_discipline_dims(recipes_path: Path = DEFAULT_RECIPES_PATH) -> list[tuple[int, str]]:
     raw = load_recipes(recipes_path)
     mapping = raw.get("block_a_discipline_dims")
     if isinstance(mapping, dict) and mapping:
-        pairs: list[tuple[int, str]] = []
-        for idx_str, name in mapping.items():
-            try:
-                pairs.append((int(idx_str), str(name)))
-            except (TypeError, ValueError):
-                continue
-        if pairs:
-            return sorted(pairs, key=lambda pair: pair[0])
-    return list(DEFAULT_DISCIPLINE_DIMS)
+        pairs = [(int(idx_str), str(name)) for idx_str, name in mapping.items()]
+        return sorted(pairs, key=lambda pair: pair[0])
+    return []
+
+
+def load_sp_labels(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, str]:
+    raw = load_recipes(recipes_path)
+    mapping = raw.get("sp_labels")
+    if isinstance(mapping, dict) and mapping:
+        return dict(sorted((str(k), str(v)) for k, v in mapping.items() if str(k).strip()))
+    return {}
 
 
 def transform_block_b(
     block_b: np.ndarray,
     *,
-    use_sp_subweights: bool = False,
-    b_core_7d_only: bool = False,
+    mode: str = "aux_damp",
+    aux_damp: float = DEFAULT_AUX_DAMP,
     sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     b = np.asarray(block_b, dtype=np.float64).copy()
     if b.shape[0] < 8:
         return _l2(b)
-    if b_core_7d_only:
+    if mode == "core_7d":
         b[7] = 0.0
-    elif use_sp_subweights:
-        sw = sp_subweights or DEFAULT_SP_SUBWEIGHTS
-        b[7] *= float(sw.get("w_multi_panel", DEFAULT_SP_SUBWEIGHTS["w_multi_panel"]))
+    elif mode == "sp" and sp_subweights:
+        b[7] *= float(sp_subweights["w_multi_panel"])
+    elif mode == "aux_damp":
+        b[7] *= float(aux_damp)
     return _l2(b)
 
 
 def transform_block_c(
     block_c: np.ndarray,
     *,
-    use_sp_subweights: bool = False,
+    mode: str = "aux_damp",
+    aux_damp: float = DEFAULT_AUX_DAMP,
     sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     c = np.asarray(block_c, dtype=np.float64).copy()
-    if use_sp_subweights and c.shape[0] >= 11:
-        sw = sp_subweights or DEFAULT_SP_SUBWEIGHTS
-        c[0:6] *= float(sw.get("w_pat", DEFAULT_SP_SUBWEIGHTS["w_pat"]))
-        c[6:9] *= float(sw.get("w_hops", DEFAULT_SP_SUBWEIGHTS["w_hops"]))
-        c[9] *= float(sw.get("w_cross", DEFAULT_SP_SUBWEIGHTS["w_cross"]))
-        c[10] *= float(sw.get("w_mask", DEFAULT_SP_SUBWEIGHTS["w_mask"]))
+    if c.shape[0] >= 11:
+        if mode == "sp" and sp_subweights:
+            c[0:6] *= float(sp_subweights["w_pat"])
+            c[6:9] *= float(sp_subweights["w_hops"])
+            c[9] *= float(sp_subweights["w_cross"])
+            c[10] *= float(sp_subweights["w_mask"])
+        elif mode == "aux_damp":
+            c[9] *= float(aux_damp)
+            c[10] *= float(aux_damp)
     return _l2(c)
 
 
@@ -265,23 +256,14 @@ def combine_block_vectors(
     block_c: np.ndarray,
     weights: Sequence[float] = (0.4, 0.3, 0.3),
     *,
-    use_sp_subweights: bool = False,
-    b_core_7d_only: bool = False,
+    mode: str = "aux_damp",
+    aux_damp: float = DEFAULT_AUX_DAMP,
     sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     w_a, w_b, w_c = normalize_weights(weights)
     na = _l2(block_a)
-    nb = transform_block_b(
-        block_b,
-        use_sp_subweights=use_sp_subweights,
-        b_core_7d_only=b_core_7d_only,
-        sp_subweights=sp_subweights,
-    )
-    nc = transform_block_c(
-        block_c,
-        use_sp_subweights=use_sp_subweights,
-        sp_subweights=sp_subweights,
-    )
+    nb = transform_block_b(block_b, mode=mode, aux_damp=aux_damp, sp_subweights=sp_subweights)
+    nc = transform_block_c(block_c, mode=mode, aux_damp=aux_damp, sp_subweights=sp_subweights)
     combined = np.concatenate(
         [
             na * math.sqrt(w_a),
@@ -292,6 +274,9 @@ def combine_block_vectors(
     return _l2(combined)
 
 
+DF_SCALE_NOTE = "2..5 (검정 교과서 5종 중 합의 수록 수; 4~5=공통 핵심, 2~3=일부 교과서 소재)"
+
+
 def project_standard(standard: dict[str, Any], role: str = "full") -> dict[str, Any]:
     """Project a standard dictionary according to role (`generate` | `audit` | `full`).
 
@@ -300,18 +285,21 @@ def project_standard(standard: dict[str, Any], role: str = "full") -> dict[str, 
     if role not in VALID_ROLES:
         raise ValueError(f"Unknown role {role!r}; expected one of {VALID_ROLES}")
     if role == "full":
-        return dict(standard)
+        out = dict(standard)
+        out["df_scale"] = DF_SCALE_NOTE
+        return out
     if role == "generate":
         return {
             "id": standard.get("id", ""),
             "subject": standard.get("subject", ""),
             "parent_id": standard.get("parent_id", ""),
             "domain": standard.get("domain", ""),
+            "df_scale": DF_SCALE_NOTE,
             "standard_text": standard.get("standard_text", ""),
             "explanation": standard.get("explanation"),
             "inquiry_activities": standard.get("inquiry_activities", []),
             "core_indicators": standard.get("core_indicators", {}),
-            "ring_concepts": standard.get("ring_concepts", []),
+            "ring_concepts": standard.get("ring_concepts", {}),
             "consensus_semi_verbs": standard.get("consensus_semi_verbs", []),
             "generation_scope": standard.get("generation_scope", {}),
         }
@@ -322,6 +310,7 @@ def project_standard(standard: dict[str, Any], role: str = "full") -> dict[str, 
         "subject": standard.get("subject", ""),
         "parent_id": standard.get("parent_id", ""),
         "domain": standard.get("domain", ""),
+        "df_scale": DF_SCALE_NOTE,
         "standard_text": standard.get("standard_text", ""),
         "explanation": standard.get("explanation"),
         "core_indicators": standard.get("core_indicators", {}),
@@ -376,6 +365,7 @@ class V4SearchEngine:
             raise FileNotFoundError(f"v4 DB not found: {self.db_path}")
 
         self.presets: dict[str, PresetSpec] = load_preset_specs(self.recipes_path)
+        self.aux_damp: float = load_aux_damp(self.recipes_path)
         self.sp_subweights: dict[str, float] = load_sp_subweights(self.recipes_path)
         self.discipline_dims: list[tuple[int, str]] = load_discipline_dims(self.recipes_path)
 
@@ -512,9 +502,8 @@ class V4SearchEngine:
             return PresetSpec(
                 name=f"custom({norm_w[0]:.2f}:{norm_w[1]:.2f}:{norm_w[2]:.2f})",
                 weights=norm_w,
-                use_sp_subweights=False,
-                b_core_7d_only=False,
-                purpose="Custom Block A:B:C weights (sub-weights disabled)",
+                mode="aux_damp",
+                purpose="Custom Block A:B:C weights",
             )
         preset_name = (preset or "balanced").strip()
         if preset_name not in self.presets:
@@ -587,13 +576,14 @@ class V4SearchEngine:
         q_a = _l2(np.mean([_l2(s.block_a) for s in seeds], axis=0))
         q_b = transform_block_b(
             np.mean([_l2(s.block_b) for s in seeds], axis=0),
-            use_sp_subweights=spec.use_sp_subweights,
-            b_core_7d_only=spec.b_core_7d_only,
+            mode=spec.mode,
+            aux_damp=self.aux_damp,
             sp_subweights=self.sp_subweights,
         )
         q_c = transform_block_c(
             np.mean([_l2(s.block_c) for s in seeds], axis=0),
-            use_sp_subweights=spec.use_sp_subweights,
+            mode=spec.mode,
+            aux_damp=self.aux_damp,
             sp_subweights=self.sp_subweights,
         )
 
@@ -626,13 +616,14 @@ class V4SearchEngine:
             c_a = _l2(cand.block_a)
             c_b = transform_block_b(
                 cand.block_b,
-                use_sp_subweights=spec.use_sp_subweights,
-                b_core_7d_only=spec.b_core_7d_only,
+                mode=spec.mode,
+                aux_damp=self.aux_damp,
                 sp_subweights=self.sp_subweights,
             )
             c_c = transform_block_c(
                 cand.block_c,
-                use_sp_subweights=spec.use_sp_subweights,
+                mode=spec.mode,
+                aux_damp=self.aux_damp,
                 sp_subweights=self.sp_subweights,
             )
 

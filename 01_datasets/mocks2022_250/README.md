@@ -1,12 +1,10 @@
-# `01_datasets/mocks2022_250` — 2022 개정 통합과학 학평 250문항 (Raw & Processed, 독립 격리)
+# `01_datasets/mocks2022_250` — 2022 개정 통합과학 학평 250문항
 
-> **격리 원칙:** `01_datasets/kice2028_37/`(2028 평가원 예시 37문항) 및 `01_datasets/legacy_kice_10yr/`(2018~2027 과탐 10년 기출)과 **병합하지 않고 별도 디렉터리로 분리** 관리합니다.
+2025~2026 고1·고2 학평 10회(250문항)의 원본 PDF, 구조화 JSON 및 크롭 이미지입니다.
 
-## 구성 내역
-- `raw/` — 2025~2026 고1·고2 학평 원본 PDF (`g1_2025`, `g1_2026`, `g2_2026`)
-- `processed/db/mocks250.db` — 학평 10회 × 25문항 = **250문항** + `shared_contexts` 1건 (`2025_10_고1_학평(경기)` 8~9번 공통 지문)
+- `raw/` — 고1·고2 학평 원본 PDF (`g1_2025`, `g1_2026`, `g2_2026`)
   - 포함 시험: `2025_06_고1(부산)`, `2025_09_고1(인천)`, `2025_10_고1(경기)`, `2026_03_고2(서울)`, `2026_06_고1(부산)`, `2026_06_고2(부산)`, `2026_09_고1(인천)`, `2026_09_고2(인천)`, `2026_10_고1(경기)`, `2026_10_고2(경기)`
-- `processed/json/v2_3_mocks_2022.json` — 250문항 구조화 JSON (`extract_v2_3.py` 포함)
-- `processed/json/v2_3_standard_tags.json` — 250문항 성취기준 태그 매핑
-- `processed/images/` — 문항 전체 크롭 PNG **251장** (250문항 + `CTX_8_9` 1장)
-- `processed/figures/` — 문항 내 도판·표 크롭 PNG **276장**
+- `processed/json/v2_3_mocks_2022.json` — 250문항 구조화 JSON
+- `processed/images/` — 문항 크롭 PNG 251장 (250문항 + 공통 지문 `CTX_8_9` 1장)
+- `processed/figures/` — 도판·표 크롭 PNG 276장
+- **통합 검색 DB (SSOT):** `03_vectors/unified_v4_287.db` *(중간 산출물 `mocks250.db`·`v2_3_standard_tags.json`·ETL 스크립트는 `Archive/legacy_20261215/`로 이관됨)*

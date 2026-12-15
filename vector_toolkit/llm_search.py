@@ -193,8 +193,7 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
             "items": [s.item_id for s in seeds],
             "preset": spec.name,
             "weights": [round(w, 4) for w in spec.weights],
-            "use_sp_subweights": spec.use_sp_subweights,
-            "b_core_7d_only": spec.b_core_7d_only,
+            "mode": spec.mode,
             "top_k": args.top_k,
             "filters": filters,
         },
@@ -272,8 +271,7 @@ def _cmd_fusion_pack(engine: V4SearchEngine, args: argparse.Namespace) -> dict[s
             "stds": target_std_ids,
             "preset": spec.name,
             "weights": [round(w, 4) for w in spec.weights],
-            "use_sp_subweights": spec.use_sp_subweights,
-            "b_core_7d_only": spec.b_core_7d_only,
+            "mode": spec.mode,
             "role": args.role,
             "top_k": args.top_k,
             "filter_by_stds": bool(args.filter_by_stds),
@@ -291,8 +289,7 @@ def _cmd_presets(engine: V4SearchEngine) -> dict[str, Any]:
         "presets": {
             name: {
                 "weights": [round(w, 4) for w in spec.weights],
-                "use_sp_subweights": spec.use_sp_subweights,
-                "b_core_7d_only": spec.b_core_7d_only,
+                "mode": spec.mode,
                 "purpose": spec.purpose,
             }
             for name, spec in engine.presets.items()
@@ -382,11 +379,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "presets":
             payload = _cmd_presets(engine)
             if args.format == "md":
-                lines = ["# Vector Presets", "", "| preset | weights | sp_subweights | b_core_7d | purpose |", "|---|---|---:|---:|---|"]
+                lines = ["# Vector Presets", "", "| preset | weights | mode | purpose |", "|---|---|---|---|"]
                 for name, cfg in payload["presets"].items():
                     lines.append(
-                        f"| `{name}` | `{cfg['weights']}` | {cfg['use_sp_subweights']} | "
-                        f"{cfg['b_core_7d_only']} | {cfg['purpose']} |"
+                        f"| `{name}` | `{cfg['weights']}` | `{cfg['mode']}` | {cfg['purpose']} |"
                     )
                 out = "\n".join(lines)
             else:

@@ -1,29 +1,16 @@
 {
-  "version": "2.1.0",
+  "version": "2.3.0",
   "updated_at": "2026-12-15",
   "schema": "v4_block_abc_839d",
-  "description": "Validated Block A (820D) / Block B' (8D) / Block C' (11D) runtime-combined vector presets, sub-weights, discipline dim labels, and projection specs for Track 1 (llm_search.py) and Track 2 (rank4_studio) over unified_v4_287.db.",
   "paths": {
     "vectors_db": "03_vectors/unified_v4_287.db",
-    "block_a_clusters": "block_a_prime_eval/block_a_final_clusters.json",
-    "block_a_centroids": "block_a_prime_eval/block_a_centroids_k22_h3.json",
-    "sp_clusters": "sp_eval/sp_final_clusters.json",
-    "sp_centroids": "sp_eval/sp_centroids.json",
-    "matrix_json": "sp_eval/dci_x_sp_matrix.json"
+    "block_a_centroids": "03_vectors/centroids/block_a_centroids_k22_h3.json",
+    "sp_centroids": "03_vectors/centroids/sp_centroids.json"
   },
   "slices": {
-    "block_a": [
-      0,
-      820
-    ],
-    "block_b": [
-      820,
-      828
-    ],
-    "block_c": [
-      828,
-      839
-    ]
+    "block_a": [0, 820],
+    "block_b": [820, 828],
+    "block_c": [828, 839]
   },
   "block_a_sub_weights": {
     "tfidf_v31": 0.6,
@@ -37,42 +24,34 @@
     "818": "disc_지",
     "819": "disc_2-03"
   },
-  "block_b_dims": [
-    "b_table",
-    "b_graph",
-    "b_exp_setup",
-    "b_model_spatial",
-    "b_process_schema",
-    "b_photo_illust",
-    "b_text_narrative",
-    "b_multi_panel"
-  ],
-  "block_b_core_7d": [
-    "b_table",
-    "b_graph",
-    "b_exp_setup",
-    "b_model_spatial",
-    "b_process_schema",
-    "b_photo_illust",
-    "b_text_narrative"
-  ],
-  "block_c_dims": [
-    "c_pat_direct_concept",
-    "c_pat_entity_matching",
-    "c_pat_causal_mech",
-    "c_pat_data_trend",
-    "c_pat_quant_calc",
-    "c_pat_inquiry_design",
-    "c_hops_1",
-    "c_hops_2",
-    "c_hops_3",
-    "c_cross_panel_link",
-    "c_hidden_masking"
-  ],
+  "disc_2-03_note": "통합과학2 3단원(과학과 미래사회) 융합 교과군",
+  "block_b_dims": {
+    "b_table": "행·열 표",
+    "b_graph": "좌표축·눈금 기반 그래프 및 시간-신호 파형",
+    "b_exp_setup": "실험 장치·측정 기구 그림",
+    "b_model_spatial": "구조·공간 모형 (원자·세포·지구·궤적 등)",
+    "b_process_schema": "화살표(→, ↔) 기반 흐름·순환·전환 도식",
+    "b_photo_illust": "실물 사진·기기 외형·활동 삽화",
+    "b_text_narrative": "과학 원리·사례 지문, 대화, 독립된 [규칙]/[원리]/[자료] 블록",
+    "b_multi_panel": "독립 제시자료 블록 2개 이상 병렬 제시"
+  },
+  "block_c_dims": {
+    "c_pat_direct_concept": "자료에 명시된 용어·정의·사례를 교과 지식과 1단계 직접 대조",
+    "c_pat_entity_matching": "숨겨진 기호·개체·그래프(A~C, ㉠/㉡ 등)를 단서·소거법으로 특정 후 성질 적용",
+    "c_pat_causal_mech": "인과 메커니즘·반사실 예측·법칙 기반 결측치 도출",
+    "c_pat_data_trend": "수치 증감·변화량·기울기·임계점 규칙·두 변인 상관관계 판독",
+    "c_pat_quant_calc": "공식 대입·단위 환산·비례/연립 역산 계산",
+    "c_pat_inquiry_design": "[가설] 설정·검증, 대조군·실험군 비교, 변인 통제 결론 도출",
+    "c_hops_1": "1단계 직접 대조",
+    "c_hops_2": "2단계 단일 변환 추론",
+    "c_hops_3": "3단계 이상 연쇄 추론",
+    "c_cross_panel_link": "0/1. b_multi_panel=1이며 패널 A의 조건·정보를 패널 B에 대입해야 풀리는 경우 1",
+    "c_hidden_masking": "0.0(전부 공개) / 0.5(단일 은닉 또는 1:1 짝짓기 1쌍) / 1.0(2개 이상 이종 은닉 층위)"
+  },
+  "aux_damp": 0.2,
   "sp_projection_spec": {
     "source_model": "E_G4_15_sphe_K11",
     "K": 11,
-    "reprojection_agreement": "287/287 (100.00%)",
     "sub_weights": {
       "w_b": 0.235,
       "w_c": 0.765,
@@ -84,118 +63,71 @@
     },
     "formula": "L2(Xb * b_w) * sqrt(w_b) || L2(Xc * c_w) * sqrt(1 - w_b), then global L2"
   },
+  "sp_labels": {
+    "SP_01": "인과·메커니즘 추론 (2~3홉)",
+    "SP_02": "직접 개념·지문/대화형 (1홉)",
+    "SP_03": "개체 매칭·표/복합형 (2홉)",
+    "SP_04": "개체 매칭·공간모형형 (2홉)",
+    "SP_05": "직접 개념·공간모형형 (1홉)",
+    "SP_06": "직접 개념·사진/표형 (1홉)",
+    "SP_07": "정량 계산·수치 추론 (2~3홉)",
+    "SP_08": "자료 경향·그래프 해석 (2~3홉)",
+    "SP_09": "직접 개념·과정도식형 (1홉)",
+    "SP_10": "탐구 설계·실험/표형 (2~3홉)",
+    "SP_11": "고난도 복합 개체 퍼즐 (3홉)"
+  },
   "presets": {
     "balanced": {
-      "weights": [
-        0.4,
-        0.3,
-        0.3
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "단원·제시자료·추론 방식을 균형 반영하는 기본 종합 유사 기출 검색 (40:30:30)"
+      "weights": [0.4, 0.3, 0.3],
+      "purpose": "단원·제시자료·추론 방식 종합 유사 기출 검색"
     },
     "concept": {
-      "weights": [
-        0.6,
-        0.2,
-        0.2
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "교과 개념·성취기준(Block A') 비중을 높인 단원 중심 유사 기출 검색 (60:20:20)"
+      "weights": [0.6, 0.2, 0.2],
+      "purpose": "교과 개념·성취기준 중심 유사 기출 검색"
     },
     "structure": {
-      "weights": [
-        0.2,
-        0.4,
-        0.4
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "제시자료·추론 구조(Block B'/C') 비중을 높인 구조 중심 유사 기출 검색 (20:40:40)"
+      "weights": [0.2, 0.4, 0.4],
+      "purpose": "제시자료·추론 구조 중심 변형/융합 기출 검색"
     },
     "default": {
-      "weights": [
-        0.4,
-        0.3,
-        0.3
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "balanced(40:30:30) 호환 별칭 — 단원·제시자료·추론 방식을 고루 반영하는 종합 유사 기출 검색"
+      "weights": [0.4, 0.3, 0.3],
+      "purpose": "balanced 호환 별칭"
     },
     "block_a_axis": {
-      "weights": [
-        1.0,
-        0.0,
-        0.0
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "교과 내용·성취기준 행 축(DCI_00~DCI_21) 기준 동일 개념 기출 검색"
+      "weights": [1.0, 0.0, 0.0],
+      "mode": "raw",
+      "purpose": "교과 내용·성취기준 행 축(DCI) 기준 동일 개념 검색"
     },
     "sp_axis": {
-      "weights": [
-        0.0,
-        0.235,
-        0.765
-      ],
-      "use_sp_subweights": true,
-      "b_core_7d_only": false,
-      "purpose": "확정 열 축(SP_01~SP_11, E_G4_15_sphe_K11) 공간 투영 및 단원 횡단 동일 추론·표상 뼈대 검색"
+      "weights": [0.0, 0.235, 0.765],
+      "mode": "sp",
+      "purpose": "확정 SP 축 기준 단원 횡단 구조 검색"
     },
     "same_std_variant": {
-      "weights": [
-        0.0,
-        0.4,
-        0.6
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "같은 성취기준/단원 내 변형 문항의 제시자료·추론 구조 비교"
+      "weights": [0.0, 0.4, 0.6],
+      "purpose": "같은 성취기준 내 변형 문항의 자료·추론 구조 비교"
     },
     "cross_unit_structure": {
-      "weights": [
-        0.0,
-        0.3,
-        0.7
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "v3 고정 기준 공간(B30:C70)에서 타 단원 유사 풀이 구조 문항 탐색"
+      "weights": [0.0, 0.3, 0.7],
+      "purpose": "타 단원 유사 풀이 구조 탐색"
     },
     "solving_only": {
-      "weights": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": false,
-      "purpose": "단원·자료 형태와 무관하게 순수 추론·인지 구조(Block C')만 비교"
+      "weights": [0.0, 0.0, 1.0],
+      "purpose": "단원·자료와 무관한 순수 추론 구조(Block C') 비교"
     },
     "stimulus_only": {
-      "weights": [
-        0.0,
-        1.0,
-        0.0
-      ],
-      "use_sp_subweights": false,
-      "b_core_7d_only": true,
-      "purpose": "b_multi_panel을 제외한 핵심 7D 제시자료(표/그래프/모형/실험/지문) 순수 형태 비교"
+      "weights": [0.0, 1.0, 0.0],
+      "mode": "core_7d",
+      "purpose": "b_multi_panel 제외 핵심 7D 제시자료 형태 비교"
     }
   },
-  "invariants_v3_19d": {
-    "INV-1": "핵심 표상(b_table~b_text_narrative 7D) 중 최소 1개 이상 = 1",
-    "INV-2": "6대 추론 원형(c_pat_*) 정확히 1개만 one-hot = 1",
-    "INV-3": "추론 홉(c_hops_1~3) 정확히 1개만 one-hot = 1 (direct_concept은 기본 1홉)",
-    "INV-4": "c_cross_panel_link=1 이면 b_multi_panel=1 및 hops>=2 필요",
-    "INV-5": "c_pat_entity_matching 이면 c_hidden_masking >= 0.5 및 hops >= 2"
-  },
   "manual_tuning_rules": [
-    "블록 결합 시 원시 값이 아니라 L2 정규화 블록에 sqrt(wA), sqrt(wB), sqrt(wC)를 곱해야 코사인 유사도 에너지가 wA:wB:wC 비율을 유지함.",
-    "구조·군집화 목적에서는 보조 3축(b_multi_panel, c_cross_panel_link, c_hidden_masking) 가중치를 0.06 이하로 억제하고, 필요 시 스칼라 필터로 분리.",
-    "SP 공간(w_c=0.765)은 동일 추론 원형 내 기본 유사도가 높으므로, 복합 표상 경계 판별은 stimulus_only(핵심 7D) 유사도나 secondary_hint.margin으로 확인."
-  ]
+    "L2 정규화 블록에 sqrt(wA), sqrt(wB), sqrt(wC)를 곱해 결합해야 코사인 에너지가 wA:wB:wC를 유지함.",
+    "SP 공간(w_c=0.765)은 동일 추론 원형 내 유사도가 밀집하므로 복합 표상 경계는 stimulus_only나 secondary_hint.margin으로 확인."
+  ],
+  "standards_schema": {
+    "df_scale": "2..5 (2022 개정 통합과학 검정 교과서 5종 중 합의 수록 수; 4~5=공통 핵심, 2~3=일부 교과서 소재·확장 맥락)",
+    "ring_concepts": "core_concepts(핵심 개념: term, df, 선택적 긍정 role) / context_materials(사례·소재: term, df)",
+    "audit_guards": "forbidden_items(절대 금지) / material_boundaries(material, limit, textbook_trap=교과서 언급 심화 함정)"
+  }
 }

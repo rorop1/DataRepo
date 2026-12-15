@@ -24,6 +24,8 @@ from vector_toolkit.v4_search import (
     load_discipline_dims,
     parse_weights_arg,
     project_standard,
+    transform_block_b,
+    transform_block_c,
 )
 
 
@@ -219,3 +221,28 @@ def test_cli_subprocess_utf8_from_other_cwd() -> None:
     assert data["standards"][0]["id"] == "10통과1-02-04"
     assert "audit_guards" in data["standards"][0]
     assert "ring_concepts" not in data["standards"][0]
+
+
+def test_global_aux_damp_applied_without_breaking_sp_or_stimulus(engine: V4SearchEngine) -> None:
+    for name in ("balanced", "default", "concept", "structure", "same_std_variant", "cross_unit_structure", "solving_only"):
+        assert engine.presets[name].mode == "aux_damp"
+    assert engine.presets["sp_axis"].mode == "sp"
+    assert engine.presets["stimulus_only"].mode == "core_7d"
+    assert engine.presets["block_a_axis"].mode == "raw"
+    assert engine.resolve_spec(weights="0:50:50").mode == "aux_damp"
+
+    # Auxiliary dims are scaled by aux_damp (0.2) relative to core dims (pat/hops remain 1:1)
+    b_raw = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
+    b_damped = transform_block_b(b_raw, mode="aux_damp", aux_damp=engine.aux_damp)
+    assert math.isclose(b_damped[7] / b_damped[0], 0.2, rel_tol=1e-6)
+
+    c_raw = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0])
+    c_damped = transform_block_c(c_raw, mode="aux_damp", aux_damp=engine.aux_damp)
+    assert math.isclose(c_damped[0], c_damped[7], rel_tol=1e-6)
+    assert math.isclose(c_damped[9] / c_damped[0], 0.2, rel_tol=1e-6)
+    assert math.isclose(c_damped[10] / c_damped[0], 0.2, rel_tol=1e-6)
+
+    # sp mode applies sp_subweights without aux_damp double-damping
+    c_sp = transform_block_c(c_raw, mode="sp", aux_damp=engine.aux_damp, sp_subweights=engine.sp_subweights)
+    expected_ratio = engine.sp_subweights["w_cross"] / engine.sp_subweights["w_pat"]
+    assert math.isclose(c_sp[9] / c_sp[0], expected_ratio, rel_tol=1e-6)

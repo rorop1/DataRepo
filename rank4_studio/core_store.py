@@ -27,11 +27,10 @@ from vector_toolkit.v4_search import (  # noqa: E402
     combine_block_vectors as _v4_combine_block_vectors,
     load_discipline_dims,
     load_preset_specs,
+    load_sp_labels,
 )
 
 IMMUTABLE_DB_PATH = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
-IMMUTABLE_VECTORS_PATH = DATA_ROOT / "03_vectors" / "fair_vectors_v3_287.json"
-IMMUTABLE_STANDARDS_PATH = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
 VECTOR_RECIPES_PATH = DATA_ROOT / "vector_toolkit" / "vector_recipes.json"
 
 DEFAULT_VECTOR_PRESETS: dict[str, tuple[float, float, float]] = {
@@ -95,15 +94,6 @@ VALID_ANSWER_MAP: dict[str, str] = {
     "④": "④",
     "⑤": "⑤",
 }
-
-BLIND_CANONICAL_KEYS: tuple[str, ...] = ("stem", "stimulus", "figure_specs", "bogi", "choices")
-
-_KNOWN_DISCIPLINE_DIMS: frozenset[str] = frozenset(
-    {"disc_물", "disc_화", "disc_생", "disc_지", "disc_2-03"}
-)
-
-if str(DATA_ROOT) not in sys.path:
-    sys.path.insert(0, str(DATA_ROOT))
 
 from stage_b.canonical_item import to_blind_dict  # noqa: E402
 
@@ -480,79 +470,55 @@ class CoreStore:
         cls,
         *,
         db_path: Path = IMMUTABLE_DB_PATH,
-        vectors_path: Path = IMMUTABLE_VECTORS_PATH,
-        standards_path: Path | None = None,
         processed_image_dirs: list[str] | None = None,
     ) -> "CoreStore":
         image_dirs = list(processed_image_dirs or DEFAULT_PROCESSED_IMAGE_DIRS)
 
-        # Load discipline dimension indices from vector_recipes.json (no v3 JSON dependency)
         disc_indices = load_discipline_dims(VECTOR_RECIPES_PATH)
         presets_map = load_vector_presets()
         default_weights = presets_map.get("balanced", (0.4, 0.3, 0.3))
 
-        # Open SQLite in strict read-only URI mode (SSOT for standards_enriched, questions, vectors)
         uri = f"file:{db_path.as_posix()}?mode=ro"
         conn = sqlite3.connect(uri, uri=True)
         conn.row_factory = sqlite3.Row
         try:
             cur = conn.cursor()
 
-            if standards_path is not None:
-                st_list = json.loads(standards_path.read_text(encoding="utf-8"))
-                standards_enriched: dict[str, dict[str, Any]] = {
-                    entry["id"]: {
-                        **entry,
-                        "domain": entry.get("domain") or entry.get("domain_name") or "",
-                    }
-                    for entry in st_list
+            standards_enriched: dict[str, dict[str, Any]] = {}
+            std_rows = cur.execute(
+                """
+                SELECT id, subject, parent_id, domain, standard_text,
+                       explanation, inquiry_activities_json,
+                       core_indicators_json, ring_concepts_json,
+                       consensus_semi_verbs_json, generation_scope_json,
+                       audit_guards_json
+                FROM standards
+                ORDER BY id
+                """
+            ).fetchall()
+            for srow in std_rows:
+                standards_enriched[srow["id"]] = {
+                    "id": srow["id"],
+                    "subject": srow["subject"],
+                    "parent_id": srow["parent_id"],
+                    "domain": srow["domain"],
+                    "standard_text": srow["standard_text"],
+                    "explanation": srow["explanation"],
+                    "inquiry_activities": json.loads(srow["inquiry_activities_json"] or "[]"),
+                    "core_indicators": json.loads(srow["core_indicators_json"] or "{}"),
+                    "ring_concepts": json.loads(srow["ring_concepts_json"] or "[]"),
+                    "consensus_semi_verbs": json.loads(srow["consensus_semi_verbs_json"] or "[]"),
+                    "generation_scope": json.loads(srow["generation_scope_json"] or "{}"),
+                    "audit_guards": json.loads(srow["audit_guards_json"] or "{}"),
                 }
-            else:
-                standards_enriched = {}
-                std_rows = cur.execute(
-                    """
-                    SELECT id, subject, parent_id, domain, standard_text,
-                           explanation, inquiry_activities_json,
-                           core_indicators_json, ring_concepts_json,
-                           consensus_semi_verbs_json, generation_scope_json,
-                           audit_guards_json
-                    FROM standards
-                    ORDER BY id
-                    """
-                ).fetchall()
-                for srow in std_rows:
-                    standards_enriched[srow["id"]] = {
-                        "id": srow["id"],
-                        "subject": srow["subject"],
-                        "parent_id": srow["parent_id"],
-                        "domain": srow["domain"],
-                        "standard_text": srow["standard_text"],
-                        "explanation": srow["explanation"],
-                        "inquiry_activities": json.loads(srow["inquiry_activities_json"] or "[]"),
-                        "core_indicators": json.loads(srow["core_indicators_json"] or "{}"),
-                        "ring_concepts": json.loads(srow["ring_concepts_json"] or "[]"),
-                        "consensus_semi_verbs": json.loads(srow["consensus_semi_verbs_json"] or "[]"),
-                        "generation_scope": json.loads(srow["generation_scope_json"] or "{}"),
-                        "audit_guards": json.loads(srow["audit_guards_json"] or "{}"),
-                    }
 
-            sp_meta: dict[str, dict[str, Any]] = {}
-            for row in cur.execute("SELECT sp_id, label_ko, meta_json FROM sp_clusters").fetchall():
-                meta = json.loads(row["meta_json"]) if row["meta_json"] else {}
-                meta["sp_id"] = row["sp_id"]
-                meta["label_ko"] = row["label_ko"] or meta.get("label_ko", row["sp_id"])
-                sp_meta[row["sp_id"]] = meta
-
-            std_domain_map: dict[str, str] = {
-                sid: str(entry.get("domain") or "")
-                for sid, entry in standards_enriched.items()
+            sp_labels_map = load_sp_labels(VECTOR_RECIPES_PATH)
+            sp_meta: dict[str, dict[str, Any]] = {
+                sp_id: {"sp_id": sp_id, "label_ko": label_ko}
+                for sp_id, label_ko in sp_labels_map.items()
             }
 
             dci_meta: dict[str, dict[str, Any]] = {}
-            for row in cur.execute("SELECT dci_id, meta_json FROM dci_clusters ORDER BY dci_id").fetchall():
-                meta = json.loads(row["meta_json"]) if row["meta_json"] else {}
-                meta["dci_id"] = row["dci_id"]
-                dci_meta[row["dci_id"]] = meta
 
             q_rows = cur.execute(
                 """
@@ -612,6 +578,8 @@ class CoreStore:
                             discipline = best_name
 
                 sp_primary = row["sp_primary"]
+                if sp_primary and sp_primary not in sp_meta:
+                    sp_meta[sp_primary] = {"sp_id": sp_primary, "label_ko": sp_primary}
                 sp_label = sp_meta.get(sp_primary, {}).get("label_ko", sp_primary)
 
                 items[item_id] = PastItem(
@@ -645,15 +613,15 @@ class CoreStore:
                     hidden_masking=float(row["hidden_masking"] or 0.0),
                 )
 
-            # Build compact DCI labels listing ONLY all achievement standard numbers in each DCI cluster
-            for dci_id, meta in dci_meta.items():
-                full_stds = sorted(dci_std_sets.get(dci_id, set()))
-                top_stds = meta.get("top_stds") or []
-                if not full_stds and top_stds:
-                    full_stds = [f"10통과{entry[0]}" for entry in top_stds if entry]
+            # Build compact DCI metadata directly from fair_vectors primary_standard/standard_ids
+            for dci_id in sorted(dci_std_sets.keys()):
+                full_stds = sorted(dci_std_sets[dci_id])
                 short_stds = [s.replace("10통과", "") for s in full_stds]
-                meta["all_standards"] = full_stds
-                meta["label"] = f"{dci_id} ({', '.join(short_stds)})" if short_stds else dci_id
+                dci_meta[dci_id] = {
+                    "dci_id": dci_id,
+                    "all_standards": full_stds,
+                    "label": f"{dci_id} ({', '.join(short_stds)})" if short_stds else dci_id,
+                }
         finally:
             conn.close()
 

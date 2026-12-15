@@ -34,13 +34,22 @@ from vector_toolkit.v4_search import project_standard  # noqa: E402
 SLOTS: tuple[str, ...] = ("A", "B", "C", "D")
 
 
-def normalize_ranks_with_ties(raw_rankings: Any) -> dict[str, float]:
-    """Convert raw slot ranks (e.g. {'A':1,'B':2,'C':2,'D':4}) into average ranks (1.0, 2.5, 2.5, 4.0)."""
-    if not isinstance(raw_rankings, dict) or set(raw_rankings.keys()) != set(SLOTS):
+def _parse_and_average_ranks(
+    raw_rankings: Any, *, require_all: bool
+) -> dict[str, float | None]:
+    if not require_all and (raw_rankings is None or raw_rankings == {}):
+        return {slot: None for slot in SLOTS}
+    if not isinstance(raw_rankings, dict):
+        msg = "rankings must specify all four slots A, B, C, D" if require_all else "rankings must be an object"
+        raise ValueError(msg)
+    if require_all and set(raw_rankings.keys()) != set(SLOTS):
         raise ValueError("rankings must specify all four slots A, B, C, D")
+
     parsed: list[tuple[str, float]] = []
     for slot in SLOTS:
-        raw_val = raw_rankings[slot]
+        raw_val = raw_rankings.get(slot)
+        if not require_all and (raw_val is None or raw_val == ""):
+            continue
         if isinstance(raw_val, bool) or raw_val is None:
             raise ValueError(f"rank for slot {slot} must be a number between 1 and 4")
         try:
@@ -51,8 +60,8 @@ def normalize_ranks_with_ties(raw_rankings: Any) -> dict[str, float]:
             raise ValueError(f"rank for slot {slot} must be finite and between 1 and 4")
         parsed.append((slot, val))
 
+    out: dict[str, float | None] = {slot: None for slot in SLOTS}
     parsed.sort(key=lambda pair: pair[1])
-    out: dict[str, float] = {}
     idx = 0
     while idx < len(parsed):
         end = idx + 1
@@ -65,40 +74,15 @@ def normalize_ranks_with_ties(raw_rankings: Any) -> dict[str, float]:
     return out
 
 
+def normalize_ranks_with_ties(raw_rankings: Any) -> dict[str, float]:
+    """Convert raw slot ranks (e.g. {'A':1,'B':2,'C':2,'D':4}) into average ranks (1.0, 2.5, 2.5, 4.0)."""
+    res = _parse_and_average_ranks(raw_rankings, require_all=True)
+    return {slot: float(res[slot]) for slot in SLOTS}  # type: ignore[arg-type]
+
+
 def normalize_optional_ranks_with_ties(raw_rankings: Any) -> dict[str, float | None]:
     """Allow empty or partial rankings (used by blind_search mode) while normalizing any ranked subset."""
-    if raw_rankings is None or raw_rankings == {}:
-        return {slot: None for slot in SLOTS}
-    if not isinstance(raw_rankings, dict):
-        raise ValueError("rankings must be an object")
-    provided: list[tuple[str, float]] = []
-    for slot in SLOTS:
-        raw_val = raw_rankings.get(slot)
-        if raw_val is None or raw_val == "":
-            continue
-        if isinstance(raw_val, bool):
-            raise ValueError(f"rank for slot {slot} must be a number between 1 and 4")
-        try:
-            val = float(raw_val)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"rank for slot {slot} must be a number between 1 and 4") from exc
-        if not math.isfinite(val) or not (1.0 <= val <= 4.0):
-            raise ValueError(f"rank for slot {slot} must be finite and between 1 and 4")
-        provided.append((slot, val))
-    out: dict[str, float | None] = {slot: None for slot in SLOTS}
-    if not provided:
-        return out
-    provided.sort(key=lambda pair: pair[1])
-    idx = 0
-    while idx < len(provided):
-        end = idx + 1
-        while end < len(provided) and abs(provided[end][1] - provided[idx][1]) < 1e-9:
-            end += 1
-        avg_rank = sum(range(idx + 1, end + 1)) / (end - idx)
-        for k in range(idx, end):
-            out[provided[k][0]] = float(avg_rank)
-        idx = end
-    return out
+    return _parse_and_average_ranks(raw_rankings, require_all=False)
 
 
 def normalize_review_entry(raw_val: Any) -> tuple[str, str, str, str]:
@@ -253,8 +237,8 @@ class StudioApp:
         playbook_update_prompt = (
             "C:\\Data\\rank4_studio\\agent_bridge.py dump-reviews --since-last-version "
             "실행해서 신규 1줄평과 공개 후 메모, 현재 taste_playbook.md를 확인한 뒤, "
-            "지시문화·중복 압축·망각·Pink Elephant 정리를 반영한 단일 Diff만 제안해 줘. "
-            "승인 전에는 파일에 반영하지 마 (승인 시 dump의 end_review_count 기준으로 apply-playbook 실행)."
+            "지시문화·중복 압축·망각·Pink Elephant 정리를 반영한 단일 Diff 제안서만 출력해 줘. "
+            "인간 승인 응답을 받은 뒤 dump의 end_review_count 기준으로 apply-playbook을 실행해 줘."
         )
 
         hud = {
@@ -328,13 +312,16 @@ class StudioApp:
         standard_options: list[dict[str, Any]] = []
         for sid, entry in sorted(self.store.standards_enriched.items()):
             domain = str(entry.get("domain") or "").strip()
-            raw_kws = entry.get("keywords")
-            if isinstance(raw_kws, list) and raw_kws:
-                kws = [str(k).strip() for k in raw_kws[:2] if str(k).strip()]
+            ring = entry.get("ring_concepts")
+            if isinstance(ring, dict):
+                kws = [
+                    (str(c.get("term") or "").strip() if isinstance(c, dict) else str(c).split(":", 1)[0].strip())
+                    for c in (ring.get("core_concepts") or [])[:2]
+                    if (str(c.get("term") or "").strip() if isinstance(c, dict) else str(c).strip())
+                ]
             else:
-                ring = entry.get("ring_concepts") or []
                 ranked_rc = sorted(
-                    (r for r in ring if isinstance(r, dict) and str(r.get("canonical_term") or "").strip()),
+                    (r for r in (ring or []) if isinstance(r, dict) and str(r.get("canonical_term") or "").strip()),
                     key=lambda r: (-int(r.get("df") or 0), str(r.get("canonical_term") or "")),
                 )
                 kws = [str(r["canonical_term"]).strip() for r in ranked_rc[:2]]
@@ -572,27 +559,14 @@ class StudioApp:
                 label = self.store.dci_meta.get(cid, {}).get("label", cid)
                 dci_secondary_enriched.append({"cluster": cid, "label": label})
         return {
-            "dci_primary": item.dci_primary,
-            "dci_secondary": dci_secondary_enriched,
             "dci_label": dci_info.get("label", item.dci_primary),
-            "sp_primary": item.sp_primary,
-            "sp_label_ko": item.sp_label_ko,
-            "discipline": item.discipline,
-            "domain_num": item.domain_num,
-            "primary_standard": item.primary_standard,
-            "secondary_standards": list(item.secondary_standards),
-            "standard_ids": std_ids,
-            "hops": item.hops,
-            "pat_6way": item.pat_6way,
-            "b_tags": list(item.b_tags),
-            "cross_panel_link": item.cross_panel_link,
-            "hidden_masking": item.hidden_masking,
             "block_a": {
                 "discipline": item.discipline,
                 "domain_num": item.domain_num,
                 "dci_primary": item.dci_primary,
                 "dci_secondary": dci_secondary_enriched,
                 "primary_standard": item.primary_standard,
+                "secondary_standards": list(item.secondary_standards),
                 "standard_ids": std_ids,
             },
             "block_b": {
@@ -606,7 +580,6 @@ class StudioApp:
                 "cross_panel_link": item.cross_panel_link,
                 "hidden_masking": item.hidden_masking,
             },
-            "standards_enriched": enriched_list,
             "standards_gen": gen_list,
             "standards_audit": audit_list,
         }

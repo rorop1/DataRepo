@@ -181,12 +181,12 @@ def prepare_batch(
         "active_playbook_version": active_version,
         "taste_playbook_md": playbook_text,
         "author_guidelines": {
-            "fig_style": "기출 [fig] 건조체 포맷 준수 (과장·해설적 수식어 금지, 관찰 가능한 수치·축·관계만 건조하게 서술)",
+            "fig_style": "기출 [fig] 건조체 포맷 준수 (관찰 가능한 수치·축·관계만 건조하게 서술)",
             "blind_solve_checklist": [
                 "정답 유일성 및 Author 정답과 일치 여부 확인",
                 "발문·보기·선지 모호성 0건 확인",
                 "standards_enriched의 audit_guards(금지 개념·심화 한계) 위반 여부 확인",
-                "초경량 3항목(hops, reasoning_type, stimulus_type) 예측 기록 (Author 의도와 불일치해도 절대 재생성/반환 금지)",
+                "초경량 3항목(hops, reasoning_type, stimulus_type)을 독립적으로 예측해 그대로 기록",
             ],
             "enqueue_entry_schema": {
                 "dci_id": "DCI_XX",

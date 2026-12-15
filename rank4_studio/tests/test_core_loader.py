@@ -94,9 +94,9 @@ def test_core_store_loads_287_items_vectors_standards_and_images() -> None:
     resolved_count = sum(1 for item in store.items.values() if item.image_path and item.image_path.exists())
     assert resolved_count == 287
 
-    # DCI labels list ONLY all standard numbers present in each DCI (no domain name)
-    assert store.dci_meta["DCI_02"]["label"] == "DCI_02 (1-01-01, 1-01-02, 1-01-03, 1-01-04)"
-    assert store.dci_meta["DCI_03"]["label"] == "DCI_03 (1-02-05, 2-03-01, 2-03-02, 2-03-03, 2-03-04)"
+    # DCI labels list ONLY all canonical standard numbers (primary + secondary) present in each DCI
+    assert store.dci_meta["DCI_02"]["label"] == "DCI_02 (1-01-01, 1-01-02, 1-01-03, 1-01-04, 1-02-05)"
+    assert store.dci_meta["DCI_03"]["label"] == "DCI_03 (1-01-04, 1-02-05, 2-02-03, 2-03-01, 2-03-02, 2-03-03, 2-03-04)"
     all_dci_labels_joined = " | ".join(m["label"] for m in store.dci_meta.values())
     for sid in store.standards_refined:
         short = sid.replace("10통과", "")

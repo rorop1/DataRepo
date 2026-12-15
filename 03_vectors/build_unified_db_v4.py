@@ -1,7 +1,7 @@
 """Build slim unified_v4_287.db from unified_v3_287.db and standards_enriched.json.
 
 Changes from v3 -> v4:
-- `standards` (31 rows): sourced from `02_curriculum/standards/standards_enriched.json`
+- `standards` (31 rows): sourced from `03_vectors/sources/standards_enriched.json`
   with structured columns (no `raw_distill_json` dump, no duplicate `domain_name`).
 - `questions` (287 rows): slimmed from 21 -> 14 columns (removes constant/null/duplicate
   columns: `item_type`, `verified`, `content_area`, `behavior_area`, `raw_text`,
@@ -10,7 +10,9 @@ Changes from v3 -> v4:
   concatenation, `v3_*` build audit artifacts, 4x duplicated Block B/C columns, and
   unused flags; retains `block_a_json`, `block_b_json`, `block_c_json` for runtime
   weighted combination).
-- `dci_clusters` (22 rows) & `sp_clusters` (11 rows): preserved verbatim.
+- `dci_clusters` & `sp_clusters` removed from DB (projection centroids live in
+  `03_vectors/centroids/`; SP Korean labels & 19D tag glossary live in
+  `vector_toolkit/vector_recipes.json`).
 - `v_items_full`: recreated against v4 columns (`s.domain AS standard_domain`).
 """
 
@@ -19,25 +21,24 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import shutil
 import sqlite3
 
 DATA_ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE_BACKUP_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
-V3_DB = ARCHIVE_BACKUP_DB
-STANDARDS_ENRICHED_JSON = DATA_ROOT / "02_curriculum" / "standards" / "standards_enriched.json"
+V3_DB = DATA_ROOT / "Archive" / "unified_v3_287_final_backup_20261214.db"
+STANDARDS_ENRICHED_JSON = DATA_ROOT / "03_vectors" / "sources" / "standards_enriched.json"
 OUT_DB = DATA_ROOT / "03_vectors" / "unified_v4_287.db"
 
 _PUB_RE = r"(?:동아출판|미래엔|비상교육|지학사|천재교과서|천재교육|(?<![가-힣])(?:동아|비상|천재)(?![가-힣]))"
-_PAGE_RE = r"p\.?\s*\d+(?:\s*[-~–·,]\s*\d+)*"
-_FIG_NUM_RE = r"[ⅠⅡⅢⅣⅤIVX0-9]+(?:[-·]\d+)*(?:\s*\(\d+\))?"
+_PAGE_RE = r"p\.\s*\d+(?:\s*[-~–·,]\s*\d+)*"
+_FIG_NUM_RE = r"[ⅠⅡⅢⅣⅤIVX0-9]+(?:[-·]\d+)+(?:\s*\(\d+\))?"
 _FIG_TOKEN_RE = rf"(?:\|\s*(?:그림|표)\s*{_FIG_NUM_RE}\s*\||(?:그림|표)\s*{_FIG_NUM_RE}(?:\s*\|)?)"
 
 _RE_PUB_PREFIX = re.compile(
     rf"^\s*(?:\[{_PUB_RE}(?:\s*{_PAGE_RE})?\]|{_PUB_RE}(?:\s*[,·/]\s*{_PUB_RE})*(?:\s*{_PAGE_RE})?)\s*[:|\-]?\s*"
 )
-_RE_LEADING_PAGE = re.compile(rf"^\s*{_PAGE_RE}\s*[:|\-]?\s*")
-_RE_FIG_PREFIX = re.compile(rf"^\s*{_FIG_TOKEN_RE}\s*[:|\-]?\s*")
+_RE_INLINE_PAGE = re.compile(rf"(?:^|(?<=[\s(/·,])){_PAGE_RE}\s*[:|\-]?\s*")
+_RE_INLINE_FIG = re.compile(rf"(?:^|(?<=[\s(/·,])){_FIG_TOKEN_RE}\s*[:|\-]?\s*")
+_RE_INLINE_ROMAN_FIG = re.compile(r"(?:^|(?<=[\s(/·,]))~?[ⅠⅡⅢⅣⅤIVX]{1,4}-\d+(?:\.\.\d+)?\s*[:|\-]?\s*")
 _RE_PUB_PAGE_PAREN = re.compile(
     rf"\s*\(\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}|5종\s*공통)(?:\s*[,·/]\s*(?:{_PUB_RE}(?:\s*{_PAGE_RE})?|{_PAGE_RE}))*\s*\)"
 )
@@ -51,12 +52,14 @@ def _clean_example_visual(text: str) -> str:
     for _ in range(3):
         prev = cleaned
         cleaned = _RE_PUB_PREFIX.sub("", cleaned).strip()
-        cleaned = _RE_LEADING_PAGE.sub("", cleaned).strip()
-        cleaned = _RE_FIG_PREFIX.sub("", cleaned).strip()
+        cleaned = _RE_INLINE_PAGE.sub("", cleaned).strip()
+        cleaned = _RE_INLINE_FIG.sub("", cleaned).strip()
+        cleaned = _RE_INLINE_ROMAN_FIG.sub("", cleaned).strip()
         cleaned = re.sub(r"^[|\-:]+\s*", "", cleaned).strip()
         if cleaned == prev:
             break
     cleaned = _RE_PUB_PAGE_PAREN.sub("", cleaned)
+    cleaned = re.sub(r"\s*\|\s*", " ", cleaned)
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
@@ -75,7 +78,28 @@ def _clean_inquiry_activities(items: list[object] | None) -> list[str]:
 _RING_CONCEPT_KEYS = ("canonical_term", "aliases", "df", "allowed_role")
 
 
-def _clean_ring_concepts(items: list[dict] | None) -> list[dict]:
+def _clean_ring_concepts(items: dict | list[dict] | None) -> dict | list[dict]:
+    if isinstance(items, dict):
+        def _clean_rc_list(rows: list[object] | None, *, allow_role: bool) -> list[dict]:
+            out: list[dict] = []
+            for r in rows or []:
+                if isinstance(r, dict):
+                    term = str(r.get("term") or r.get("canonical_term") or "").strip()
+                    if not term:
+                        continue
+                    obj: dict[str, object] = {"term": term, "df": int(r.get("df") or 0)}
+                    role = str(r.get("role") or "").strip()
+                    if allow_role and role:
+                        obj["role"] = role
+                    out.append(obj)
+                elif isinstance(r, str) and r.strip():
+                    out.append({"term": r.strip(), "df": 0})
+            return out
+
+        return {
+            "core_concepts": _clean_rc_list(items.get("core_concepts"), allow_role=True),
+            "context_materials": _clean_rc_list(items.get("context_materials"), allow_role=False),
+        }
     cleaned: list[dict] = []
     for item in items or []:
         if isinstance(item, dict):
@@ -88,10 +112,17 @@ def _clean_consensus_semi_verbs(items: list[dict] | None) -> list[dict]:
     for item in items or []:
         row = dict(item)
         if isinstance(row.get("example_visuals"), list):
-            row["example_visuals"] = [
-                _clean_example_visual(v) if isinstance(v, str) else v
-                for v in row["example_visuals"]
-            ]
+            seen: dict[str, None] = {}
+            deduped: list[object] = []
+            for v in row["example_visuals"]:
+                if isinstance(v, str):
+                    cv = _clean_example_visual(v)
+                    if cv and cv not in seen:
+                        seen[cv] = None
+                        deduped.append(cv)
+                elif v not in (None, ""):
+                    deduped.append(v)
+            row["example_visuals"] = deduped
         cleaned_items.append(row)
     return cleaned_items
 
@@ -115,6 +146,17 @@ def _clean_question_json(raw: str) -> str:
 
 def _clean_audit_guards(ag: dict | None) -> dict:
     out = dict(ag or {})
+    if isinstance(out.get("material_boundaries"), list):
+        cleaned_mb = []
+        for item in out["material_boundaries"]:
+            if isinstance(item, dict):
+                row = dict(item)
+                if isinstance(row.get("material"), str):
+                    row["material"] = _RE_TRAILING_PUB_PAGE_PAREN.sub("", row["material"]).strip()
+                cleaned_mb.append(row)
+            else:
+                cleaned_mb.append(item)
+        out["material_boundaries"] = cleaned_mb
     if isinstance(out.get("depth_exceeds_boundaries"), list):
         cleaned_debs = []
         for item in out["depth_exceeds_boundaries"]:
@@ -150,16 +192,11 @@ def build_v4_db(
     src_db: Path = V3_DB,
     standards_path: Path = STANDARDS_ENRICHED_JSON,
     out_db: Path = OUT_DB,
-    backup_path: Path | None = ARCHIVE_BACKUP_DB,
 ) -> dict[str, object]:
     if not src_db.exists():
         raise FileNotFoundError(f"Source v3 DB not found: {src_db}")
     if not standards_path.exists():
         raise FileNotFoundError(f"standards_enriched.json not found: {standards_path}")
-
-    if backup_path is not None and not backup_path.exists():
-        backup_path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src_db, backup_path)
 
     standards_list = json.loads(standards_path.read_text(encoding="utf-8"))
     if not isinstance(standards_list, list) or len(standards_list) != 31:
@@ -225,17 +262,6 @@ def build_v4_db(
                 b_tags_json TEXT NOT NULL,
                 cross_panel_link INTEGER NOT NULL,
                 hidden_masking REAL NOT NULL
-            );
-
-            CREATE TABLE dci_clusters (
-                dci_id TEXT PRIMARY KEY,
-                meta_json TEXT NOT NULL
-            );
-
-            CREATE TABLE sp_clusters (
-                sp_id TEXT PRIMARY KEY,
-                label_ko TEXT NOT NULL,
-                meta_json TEXT NOT NULL
             );
 
             CREATE INDEX idx_fv4_primary_std ON fair_vectors(primary_standard);
@@ -306,15 +332,25 @@ def build_v4_db(
             ],
         )
 
-        # 3. Populate questions (slimmed)
+        # 3. Populate questions (slimmed; canonicalize standard_ids_json from fair_vectors.primary_standard + secondary)
+        def _canonical_std_ids(primary: str | None, sec_json: str | None) -> str:
+            out: list[str] = []
+            if primary:
+                out.append(str(primary))
+            for sid in json.loads(sec_json or "[]"):
+                if sid and str(sid) not in out:
+                    out.append(str(sid))
+            return _j(out)
+
         q_rows = src_conn.execute(
             """
-            SELECT id, dataset, sub_source, exam_id, q_num, source_pdf,
-                   score, image_path, standard_ids_json,
-                   secondary_standard_ids_json, question_json,
-                   answer_json, intent, explanation
-            FROM questions
-            ORDER BY id
+            SELECT q.id, q.dataset, q.sub_source, q.exam_id, q.q_num, q.source_pdf,
+                   q.score, q.image_path, q.secondary_standard_ids_json,
+                   q.question_json, q.answer_json, q.intent, q.explanation,
+                   fv.primary_standard
+            FROM questions q
+            JOIN fair_vectors fv ON q.id = fv.id
+            ORDER BY q.id
             """
         ).fetchall()
         dst_conn.executemany(
@@ -336,7 +372,7 @@ def build_v4_db(
                     r["source_pdf"],
                     r["score"],
                     r["image_path"],
-                    r["standard_ids_json"],
+                    _canonical_std_ids(r["primary_standard"], r["secondary_standard_ids_json"]),
                     r["secondary_standard_ids_json"],
                     _clean_question_json(r["question_json"]),
                     r["answer_json"],
@@ -372,16 +408,6 @@ def build_v4_db(
             [tuple(r) for r in fv_rows],
         )
 
-        # 5. Populate dci_clusters and sp_clusters
-        dci_rows = src_conn.execute("SELECT dci_id, meta_json FROM dci_clusters ORDER BY dci_id").fetchall()
-        dst_conn.executemany("INSERT INTO dci_clusters (dci_id, meta_json) VALUES (?, ?)", [tuple(r) for r in dci_rows])
-
-        sp_rows = src_conn.execute("SELECT sp_id, label_ko, meta_json FROM sp_clusters ORDER BY sp_id").fetchall()
-        dst_conn.executemany(
-            "INSERT INTO sp_clusters (sp_id, label_ko, meta_json) VALUES (?, ?, ?)",
-            [tuple(r) for r in sp_rows],
-        )
-
         dst_conn.commit()
 
         # 6. Integrity & FK checks
@@ -396,7 +422,7 @@ def build_v4_db(
 
         counts = {
             tbl: dst_conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
-            for tbl in ("standards", "questions", "fair_vectors", "dci_clusters", "sp_clusters", "v_items_full")
+            for tbl in ("standards", "questions", "fair_vectors", "v_items_full")
         }
     finally:
         src_conn.close()
@@ -411,7 +437,6 @@ def build_v4_db(
     reduction_pct = (1.0 - out_size / src_size) * 100.0
     return {
         "out_db": str(out_db),
-        "backup_db": str(backup_path) if backup_path else None,
         "counts": counts,
         "v3_bytes": src_size,
         "v4_bytes": out_size,

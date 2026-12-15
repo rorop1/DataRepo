@@ -10,7 +10,6 @@ automatically preserves ALL remaining content fields.
 from __future__ import annotations
 
 import json
-import unicodedata
 from typing import Any
 
 # Non-content metadata keys intentionally excluded from prompts/blind-judge
@@ -51,12 +50,10 @@ ANSWER_AND_TAG_DROP_KEYS: frozenset[str] = frozenset(
         "intent",
         "intended_solution_path",
         "target_misconceptions",
-        "v3_19d",
         "pat_6way",
         "pat",
         "hops",
         "b_tags",
-        "b_multi_panel",
         "multi_panel",
         "cross_panel_link",
         "cross",
@@ -64,8 +61,6 @@ ANSWER_AND_TAG_DROP_KEYS: frozenset[str] = frozenset(
         "mask",
         "assigned_sp",
         "primary_standard",
-        "dci_row",
-        "sp_col",
     }
 )
 
@@ -249,32 +244,3 @@ def extract_canonical_item(
 def to_blind_dict(item: dict[str, Any]) -> dict[str, Any]:
     """Lossless blind-judge / blind-solve dict with identical schema for DB and generated items."""
     return extract_canonical_item(item, include_answer=False)
-
-
-def to_donor_dict(card: dict[str, Any]) -> dict[str, Any]:
-    """Lossless donor card for Author prompt injection (NO truncation, full stimuli/figures)."""
-    q = card.get("question_json") if isinstance(card.get("question_json"), dict) else card
-    canon = extract_canonical_item(q, include_answer=False)
-    out: dict[str, Any] = {
-        "tier": card.get("source_tier", "unknown"),
-        **canon,
-    }
-    if card.get("id"):
-        out["id"] = str(card["id"])
-    return out
-
-
-def to_plain_text(item: dict[str, Any], *, normalize_nfkc: bool = False) -> str:
-    """Lossless human-readable plain text (no dict key noise) for Jaccard/keyword/symbol checks."""
-    canon = extract_canonical_item(item, include_answer=False)
-    parts: list[str] = []
-    if canon["stem"]:
-        parts.append(canon["stem"])
-    parts.extend(canon["stimulus"])
-    parts.extend(canon["figure_specs"])
-    parts.extend(canon["bogi"])
-    parts.extend(canon["choices"])
-    for k, v in (canon.get("extra_fields") or {}).items():
-        parts.append(f"{k}: {serialize_stimulus_block(v)}")
-    text = "\n".join(p for p in parts if p)
-    return unicodedata.normalize("NFKC", text) if normalize_nfkc else text

@@ -487,13 +487,13 @@ def test_v2_skipped_session_reopenable_in_history_with_full_metadata_and_image(l
     c0 = rev["cards"][0]
     assert c0["item_id"]
     assert c0["canonical"]["stem"]
-    assert c0["meta"]["dci_primary"]
-    assert c0["meta"]["sp_primary"]
+    assert c0["meta"]["block_a"]["dci_primary"]
+    assert c0["meta"]["block_b"]["sp_primary"]
     assert "block_a" in c0["meta"]
     assert "block_b" in c0["meta"]
     assert "block_c" in c0["meta"]
-    assert "standards_enriched" in c0["meta"]
-    assert isinstance(c0["meta"]["standards_enriched"], list) and len(c0["meta"]["standards_enriched"]) >= 1
+    assert "standards_enriched" not in c0["meta"]
+    assert isinstance(c0["meta"]["standards_gen"], list) and len(c0["meta"]["standards_gen"]) >= 1
 
     img_code, img_bytes, _ = _http_raw(f"{base_url}/api/image/{sid}/A")
     assert img_code == 200
@@ -529,12 +529,12 @@ def test_v2_blind_search_mode_early_open_optional_ranking_and_3field_reviews(liv
     assert opened_a["card"]["slot"] == "A"
     assert opened_a["card"]["item_id"]
     meta = opened_a["card"]["meta"]
-    assert meta["dci_primary"]
-    assert meta["sp_primary"]
+    assert meta["block_a"]["dci_primary"]
+    assert meta["block_b"]["sp_primary"]
     assert meta["block_a"]
     assert meta["block_b"]
     assert meta["block_c"]
-    assert isinstance(meta["standards_enriched"], list) and len(meta["standards_enriched"]) >= 1
+    assert isinstance(meta["standards_gen"], list) and len(meta["standards_gen"]) >= 1
 
     open_all_code, opened_all = _http_json(f"{base_url}/api/session/open?session_id={sid}&slot=ALL")
     assert open_all_code == 200
@@ -709,18 +709,24 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
         ).fetchall():
             for ia in json.loads(ia_raw):
                 assert isinstance(ia, str) and ia.strip()
-            for rc in json.loads(rc_raw):
-                assert set(rc.keys()).issubset({"canonical_term", "aliases", "df", "allowed_role"})
-                assert {"canonical_term", "df", "allowed_role"}.issubset(rc.keys())
+            rc_obj = json.loads(rc_raw)
+            assert isinstance(rc_obj, dict)
+            assert set(rc_obj.keys()) == {"core_concepts", "context_materials"}
+            assert len(rc_obj["core_concepts"]) > 0
+            for c in rc_obj["core_concepts"]:
+                assert isinstance(c, dict) and {"term", "df"}.issubset(c.keys()) and c["df"] > 0
+            for m in rc_obj["context_materials"]:
+                assert isinstance(m, dict) and set(m.keys()) == {"term", "df"} and m["df"] > 0
             for sv in json.loads(sv_raw):
+                assert isinstance(sv.get("df"), int) and sv["df"] > 0
+                assert len(sv.get("example_visuals") or []) <= 3
                 for ev in sv.get("example_visuals") or []:
                     assert not any(ev.startswith(p) for p in ("동아출판", "미래엔", "비상교육", "지학사", "천재교과서"))
             ag = json.loads(ag_raw)
-            for deb in ag.get("depth_exceeds_boundaries") or []:
-                assert " p." not in deb.get("material", "")
-            for tew in ag.get("textbook_exceeds_warnings") or []:
-                assert "publishers" not in tew
-                assert "snippet" not in tew
+            assert set(ag.keys()) == {"forbidden_items", "material_boundaries"}
+            for mb in ag.get("material_boundaries") or []:
+                assert " p." not in mb.get("material", "")
+                assert isinstance(mb.get("textbook_trap"), bool)
 
         fv_cols = {r[1] for r in conn.execute("PRAGMA table_info(fair_vectors)").fetchall()}
         assert {"block_a_json", "block_b_json", "block_c_json"}.issubset(fv_cols)
@@ -742,8 +748,8 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
     # 2) dci_secondary metadata entries include human-readable label (not raw unformatted objects)
     item = app.store.items["kice-2028-sample-19"]
     meta = app._build_item_meta(item)
-    assert len(meta["dci_secondary"]) >= 1
-    first_sec = meta["dci_secondary"][0]
+    assert len(meta["block_a"]["dci_secondary"]) >= 1
+    first_sec = meta["block_a"]["dci_secondary"][0]
     assert isinstance(first_sec, dict)
     assert first_sec["cluster"] == "DCI_21"
     assert "DCI_21" in first_sec["label"]
@@ -767,8 +773,8 @@ def test_standard_and_sp_filters_in_session_next(live_server) -> None:
     oc, opened = _http_json(f"{base_url}/api/session/open?session_id={data['session_id']}&slot=ALL")
     assert oc == 200
     for c in opened["cards"]:
-        m = c["meta"]
-        assert m["primary_standard"] == std_id or std_id in m["standard_ids"]
+        ba = c["meta"]["block_a"]
+        assert ba["primary_standard"] == std_id or std_id in ba["standard_ids"]
 
     # 2) Sparse standard (only 1 item in DB) falls back cleanly within same DCI
     sparse_std = "10통과2-03-04"
@@ -778,10 +784,10 @@ def test_standard_and_sp_filters_in_session_next(live_server) -> None:
     assert oc2 == 200
     assert len({c["item_id"] for c in opened2["cards"]}) == 4
     assert any(
-        c["meta"]["primary_standard"] == sparse_std or sparse_std in c["meta"]["standard_ids"]
+        c["meta"]["block_a"]["primary_standard"] == sparse_std or sparse_std in c["meta"]["block_a"]["standard_ids"]
         for c in opened2["cards"]
     )
-    assert all(c["meta"]["dci_primary"] == "DCI_03" for c in opened2["cards"])
+    assert all(c["meta"]["block_a"]["dci_primary"] == "DCI_03" for c in opened2["cards"])
 
     # 3) Combined standard + SP filter works cleanly
     code3, data3 = _http_json(
@@ -801,11 +807,12 @@ def test_track2_role_split_meta_and_canonical_standards(live_server) -> None:
     # Known DB trap item: primary_standard='10통과1-01-01' (whereas stale standard_ids_json was '10통과1-01-03')
     item = app.store.items["mock-2025-06-g1-04"]
     meta = app._build_item_meta(item)
-    assert meta["primary_standard"] == "10통과1-01-01"
-    assert meta["standard_ids"][0] == "10통과1-01-01"
-    assert "cross_panel_link" in meta
-    assert "hidden_masking" in meta
-    assert "standards_enriched" in meta
+    assert meta["block_a"]["primary_standard"] == "10통과1-01-01"
+    assert meta["block_a"]["standard_ids"][0] == "10통과1-01-01"
+    assert "cross_panel_link" in meta["block_c"]
+    assert "hidden_masking" in meta["block_c"]
+    assert "dci_primary" not in meta
+    assert "standards_enriched" not in meta
     assert "standards_gen" in meta
     assert "standards_audit" in meta
 

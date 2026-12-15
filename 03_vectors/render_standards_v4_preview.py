@@ -49,11 +49,7 @@ def render_all() -> dict[str, object]:
         lines.append(f"- **inquiry_activities (`{len(ia)}`건):**")
         if ia:
             for item in ia:
-                if isinstance(item, dict):
-                    sw = ", ".join(item.get("shared_with") or []) or "[]"
-                    lines.append(f"  - `{item.get('id', '')}` {item.get('text', '')} (shared_with: {sw})")
-                else:
-                    lines.append(f"  - {item}")
+                lines.append(f"  - {item}")
         else:
             lines.append("  - (빈 배열 `[]`)")
         lines.append("")
@@ -70,26 +66,40 @@ def render_all() -> dict[str, object]:
             lines.append(f"- **기타 잔여 키 (`core_indicators`):** `{json.dumps(extra_ci, ensure_ascii=False)}`")
         lines.append("")
 
-        lines.append(f"## 2. 주변 개념 (`ring_concepts`, {len(rc)}개)")
-        lines.append("| 개념 (`canonical_term`) | 유의어/표기 (`aliases`) | 출판사 수 (`df`) | 허용 역할 (`allowed_role`) | 기타 키 (`visual_kind`/`visual_hint` 등) |")
-        lines.append("|---|---|---|---|---|")
-        for c in rc:
-            al = ", ".join(c.get("aliases") or []) or "-"
-            extras = {k: v for k, v in c.items() if k not in ("canonical_term", "aliases", "df", "allowed_role")}
-            ex_str = json.dumps(extras, ensure_ascii=False) if extras else "-"
-            lines.append(
-                f"| {_esc(c.get('canonical_term', ''))} | {_esc(al)} | {c.get('df', '?')}/5 | {_esc(c.get('allowed_role', ''))} | {_esc(ex_str)} |"
-            )
+        if isinstance(rc, dict):
+            cc = rc.get("core_concepts") or []
+            cm = rc.get("context_materials") or []
+            lines.append(f"## 2. 주변 개념 (`ring_concepts`: 핵심 {len(cc)}개 · 소재 {len(cm)}개)")
+            lines.append("- **핵심 개념 (`core_concepts`):**")
+            for c in cc:
+                if isinstance(c, dict):
+                    role = f": {c['role']}" if c.get("role") else ""
+                    lines.append(f"  - {c.get('term', '')} ({c.get('df', '?')}/5){role}")
+                else:
+                    lines.append(f"  - {c}")
+            mat_strs = [
+                f"{m.get('term', '')}({m.get('df', '?')}/5)" if isinstance(m, dict) else str(m)
+                for m in cm
+            ]
+            lines.append(f"- **맥락·관측 소재 (`context_materials`, {len(cm)}개):** " + (", ".join(mat_strs) if mat_strs else "(없음)"))
+        else:
+            lines.append(f"## 2. 주변 개념 (`ring_concepts`, {len(rc)}개)")
+            lines.append("| 개념 (`canonical_term`) | 유의어/표기 (`aliases`) | 출판사 수 (`df`) | 허용 역할 (`allowed_role`) |")
+            lines.append("|---|---|---|---|")
+            for c in rc:
+                al = ", ".join(c.get("aliases") or []) or "-"
+                lines.append(
+                    f"| {_esc(c.get('canonical_term', ''))} | {_esc(al)} | {c.get('df', '?')}/5 | {_esc(c.get('allowed_role', ''))} |"
+                )
         lines.append("")
 
         lines.append(f"## 3. 시각 자료 Semi-Verbs (`consensus_semi_verbs`, {len(sv)}개)")
-        lines.append("| 유형 (`visual_kind`) | Semi-Verb (`canonical_semi_verb`) | 출판사 수 (`df`) | 대표 자료 예시 (`example_visuals`) | 연결 개념 (`linked_terms`) |")
-        lines.append("|---|---|---|---|---|")
+        lines.append("| 유형 (`visual_kind`) | Semi-Verb (`canonical_semi_verb`) | 출판사 수 (`df`) | 대표 자료 예시 (`example_visuals`) |")
+        lines.append("|---|---|---|---|")
         for v in sv:
             evs = ", ".join(v.get("example_visuals") or []) or "-"
-            lts = ", ".join(v.get("linked_terms") or []) or "-"
             lines.append(
-                f"| `{_esc(v.get('visual_kind', ''))}` | {_esc(v.get('canonical_semi_verb', ''))} | {v.get('df', '?')}/5 | {_esc(evs)} | {_esc(lts)} |"
+                f"| `{_esc(v.get('visual_kind', ''))}` | {_esc(v.get('canonical_semi_verb', ''))} | {v.get('df', '?')}/5 | {_esc(evs)} |"
             )
         lines.append("")
 
@@ -99,10 +109,12 @@ def render_all() -> dict[str, object]:
         lines.append(f"- **소재별 허용 깊이 (`allowed_material_depth`, {len(amd)}개):**")
         for m in amd:
             lines.append(f"  - **{m.get('material', '')}** — ✅ {m.get('allowed', '')}")
-        saf = gs.get("safe_A_facts") or []
-        lines.append(f"- **안전한 `A` 원자료 (`safe_A_facts`, {len(saf)}개):**")
-        for f in saf:
-            lines.append(f"  - {f}")
+        tof = gs.get("text_only_facts") or gs.get("safe_A_facts") or []
+        if tof:
+            lbl = "비시각 단독 원자료 (`text_only_facts`" if "text_only_facts" in gs else "안전한 `A` 원자료 (`safe_A_facts`"
+            lines.append(f"- **{lbl}, {len(tof)}개):**")
+            for f in tof:
+                lines.append(f"  - {f}")
         adr = gs.get("A_design_rules") or []
         lines.append(f"- **`A` 설계 원칙 (`A_design_rules`, {len(adr)}개):**")
         for d in adr:
@@ -110,33 +122,45 @@ def render_all() -> dict[str, object]:
         extra_gs = {
             k: v
             for k, v in gs.items()
-            if k not in ("quant_ceiling", "allowed_material_depth", "safe_A_facts", "A_design_rules")
+            if k not in ("quant_ceiling", "allowed_material_depth", "safe_A_facts", "text_only_facts", "A_design_rules")
         }
         if extra_gs:
             lines.append(f"- **기타 잔여 키 (`generation_scope`):** `{json.dumps(extra_gs, ensure_ascii=False)}`")
         lines.append("")
 
         lines.append("## 5. 검수기 전용 경계 (`audit_guards`)")
-        deb = ag.get("depth_exceeds_boundaries") or []
-        lines.append(f"- **소재별 심화 초과 경계 (`depth_exceeds_boundaries`, {len(deb)}개):**")
-        for b in deb:
-            lines.append(f"  - **{b.get('material', '')}** — 🔍 초과 경계: {b.get('exceeds', '')}")
-        fd = ag.get("forbidden_depth") or []
-        lines.append(f"- **심화 초과 항목 (`forbidden_depth`, {len(fd)}개):** " + (" / ".join(fd) if fd else "(없음)"))
-        fsst = ag.get("forbidden_single_subject_tools") or []
-        lines.append(
-            f"- **본 성취기준 직결 단과 도구 (`forbidden_single_subject_tools`, {len(fsst)}개):** "
-            + (", ".join(fsst) if fsst else "(없음)")
-        )
-        tew = ag.get("textbook_exceeds_warnings") or []
-        lines.append(f"- **교과서 출제선 초과 주의 (`textbook_exceeds_warnings`, {len(tew)}개):**")
-        for w in tew:
-            lines.append(f"  - **{w.get('term_or_topic', '')}** → *{w.get('risk', '')}*")
-        extra_ag = {
-            k: v
-            for k, v in ag.items()
-            if k not in ("depth_exceeds_boundaries", "forbidden_depth", "forbidden_single_subject_tools", "textbook_exceeds_warnings")
-        }
+        if "forbidden_items" in ag or "material_boundaries" in ag:
+            fi = ag.get("forbidden_items") or []
+            lines.append(f"- **금지 심화·단과 도구 (`forbidden_items`, {len(fi)}개):**")
+            for x in fi:
+                lines.append(f"  - {x}")
+            mb = ag.get("material_boundaries") or []
+            lines.append(f"- **소재별 출제 경계 (`material_boundaries`, {len(mb)}개):**")
+            for b in mb:
+                trap = " ⚠️ `[교과서 함정]`" if b.get("textbook_trap") else ""
+                lines.append(f"  - **{b.get('material', '')}**{trap} — {b.get('limit', '')}")
+            extra_ag = {k: v for k, v in ag.items() if k not in ("forbidden_items", "material_boundaries")}
+        else:
+            deb = ag.get("depth_exceeds_boundaries") or []
+            lines.append(f"- **소재별 심화 초과 경계 (`depth_exceeds_boundaries`, {len(deb)}개):**")
+            for b in deb:
+                lines.append(f"  - **{b.get('material', '')}** — 🔍 초과 경계: {b.get('exceeds', '')}")
+            fd = ag.get("forbidden_depth") or []
+            lines.append(f"- **심화 초과 항목 (`forbidden_depth`, {len(fd)}개):** " + (" / ".join(fd) if fd else "(없음)"))
+            fsst = ag.get("forbidden_single_subject_tools") or []
+            lines.append(
+                f"- **본 성취기준 직결 단과 도구 (`forbidden_single_subject_tools`, {len(fsst)}개):** "
+                + (", ".join(fsst) if fsst else "(없음)")
+            )
+            tew = ag.get("textbook_exceeds_warnings") or []
+            lines.append(f"- **교과서 출제선 초과 주의 (`textbook_exceeds_warnings`, {len(tew)}개):**")
+            for w in tew:
+                lines.append(f"  - **{w.get('term_or_topic', '')}** → *{w.get('risk', '')}*")
+            extra_ag = {
+                k: v
+                for k, v in ag.items()
+                if k not in ("depth_exceeds_boundaries", "forbidden_depth", "forbidden_single_subject_tools", "textbook_exceeds_warnings")
+            }
         if extra_ag:
             lines.append(f"- **기타 잔여 키 (`audit_guards`):** `{json.dumps(extra_ag, ensure_ascii=False)}`")
         lines.append("")

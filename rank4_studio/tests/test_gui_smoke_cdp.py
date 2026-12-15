@@ -477,7 +477,8 @@ def test_v2_gui_blind_search_skipped_history_and_copy_history_real_chromium(tmp_
                 )
                 assert first_prop_field == "question_text"
                 assert await cdp.eval("document.querySelector('[data-testid=\"prop-key-A-source_tier\"]')") is None
-                assert await cdp.eval("Boolean(document.querySelector('[data-testid=\"prop-val-A-standards_enriched\"]'))") is True
+                assert await cdp.eval("document.querySelector('[data-testid=\"prop-val-A-standards_enriched\"]')") is None
+                assert await cdp.eval("Boolean(document.querySelector('[data-testid=\"prop-val-A-standards_gen\"]'))") is True
                 dci_sp_text = await cdp.eval("document.querySelector('[data-testid=\"prop-val-A-dci_sp\"]').innerText")
                 assert "[object Object]" not in dci_sp_text
                 # Explicitly test formatting helper on a real dict-form dci_secondary
@@ -520,16 +521,16 @@ def test_v2_gui_blind_search_skipped_history_and_copy_history_real_chromium(tmp_
                 assert h2["schema"] == [{"fieldKey": "block_c", "mode": "full"}]
                 assert '"block_c"' in h2["payload"]
 
-                # 6) Multi-select mode on Card A -> select standards_enriched (Key) + block_a (K+V) -> copy selected
+                # 6) Multi-select mode on Card A -> select standards_gen (Key) + block_a (K+V) -> copy selected
                 await cdp.click('[data-testid="prop-select-A"]')
-                await cdp.click('[data-testid="prop-key-A-standards_enriched"]')
+                await cdp.click('[data-testid="prop-key-A-standards_gen"]')
                 await cdp.click('[data-testid="prop-val-A-block_a"]')
                 await cdp.click('[data-testid="prop-copy-selected-A"]')
                 await cdp.wait_for("state.copyHistory.length === 3")
                 h3 = await cdp.eval("state.copyHistory[0]")
                 assert h3["schema"] == [
                     {"fieldKey": "block_a", "mode": "full"},
-                    {"fieldKey": "standards_enriched", "mode": "key"},
+                    {"fieldKey": "standards_gen", "mode": "key"},
                 ]
 
                 # 7) Open Card B -> apply last pattern (지정) -> apply last pattern (복사) -> verify Card B's item_id used
@@ -538,7 +539,7 @@ def test_v2_gui_blind_search_skipped_history_and_copy_history_real_chromium(tmp_
                 await cdp.click('[data-testid="prop-last-select-B"]')
                 await cdp.wait_for("document.querySelector('[data-testid=\"prop-copy-selected-B\"]')")
                 sel_b = await cdp.eval("state.propUi[state.activeSession.session_id + ':B'].selected")
-                assert sel_b == {"block_a": "full", "standards_enriched": "key"}
+                assert sel_b == {"block_a": "full", "standards_gen": "key"}
 
                 await cdp.click('[data-testid="prop-last-copy-B"]')
                 await cdp.wait_for("state.copyHistory.length === 4")

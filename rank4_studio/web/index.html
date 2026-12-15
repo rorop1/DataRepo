@@ -234,7 +234,6 @@
     .flag-btn.gem-on { background: rgba(245, 185, 66, 0.2); border-color: var(--gem); color: var(--gem); }
     .flag-btn.trash-on { background: rgba(242, 108, 108, 0.2); border-color: var(--trash); color: var(--trash); }
     .tie-btn.tie-on { background: rgba(79, 209, 139, 0.2); border-color: var(--ok); color: var(--ok); }
-    .review-input { width: 100%; background: var(--bg); }
     .report-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
     .submit-bar {
       margin-top: 16px;
@@ -582,16 +581,16 @@
   <script>
     const SLOTS = ["A", "B", "C", "D"];
     const PROP_DEFS = [
-      { key: "question_text", label: "문항 전문 (블라인드+정답)" },
-      { key: "item_id", label: "문항 코드" },
-      { key: "dci_sp", label: "DCI · SP" },
-      { key: "block_a", label: "Block A" },
-      { key: "block_b", label: "Block B" },
-      { key: "block_c", label: "Block C" },
-      { key: "standards_gen", label: "standards_gen (출제용)" },
-      { key: "standards_audit", label: "standards_audit (검수용)" },
-      { key: "standards_enriched", label: "standards_enriched" },
+      { key: "question_text" },
+      { key: "item_id" },
+      { key: "dci_sp" },
+      { key: "block_a" },
+      { key: "block_b" },
+      { key: "block_c" },
+      { key: "standards_gen" },
+      { key: "standards_audit" },
     ];
+    const COPY_ALL_KEYS = ["question_text", "item_id", "block_a", "block_b", "block_c", "standards_gen"];
 
     function loadCopyHistory() {
       try {
@@ -709,27 +708,12 @@
 
     function buildCardProps(card) {
       const m = card.meta || {};
-      const ba = m.block_a || {
-        discipline: m.discipline || "",
-        domain_num: m.domain_num || 0,
-        dci_primary: m.dci_primary || "",
-        dci_secondary: m.dci_secondary || [],
-        primary_standard: m.primary_standard || "",
-        standard_ids: m.standard_ids || [],
-      };
-      const bb = m.block_b || {
-        b_tags: m.b_tags || [],
-        sp_primary: m.sp_primary || "",
-        sp_label_ko: m.sp_label_ko || "",
-      };
-      const bc = m.block_c || {
-        hops: m.hops ?? 0,
-        pat_6way: m.pat_6way || "",
-      };
-      const enriched = Array.isArray(m.standards_enriched) ? m.standards_enriched : [];
+      const ba = m.block_a || {};
+      const bb = m.block_b || {};
+      const bc = m.block_c || {};
       const stdGen = Array.isArray(m.standards_gen) ? m.standards_gen : [];
       const stdAudit = Array.isArray(m.standards_audit) ? m.standards_audit : [];
-      const enrichedKeys = enriched.map(s => s.id).filter(Boolean).join(", ") || m.primary_standard || "-";
+      const stdKeys = stdGen.map(s => s.id).filter(Boolean).join(", ") || ba.primary_standard || "-";
       const blindText = buildBlindQuestionText(card.canonical || {});
       const answerNum = parseAnswerNumber(card.answer_key);
       const questionPayloadObj = {
@@ -748,8 +732,8 @@
           value: card.item_id || "-",
         },
         dci_sp: {
-          shortKey: `${m.dci_primary || "-"} | ${m.sp_primary || "-"}`,
-          value: `DCI: ${m.dci_label || m.dci_primary || "-"} (보조: ${formatDciSecondary(m.dci_secondary)}) | SP: ${m.sp_primary || "-"} (${m.sp_label_ko || ""})`,
+          shortKey: `${ba.dci_primary || "-"} | ${bb.sp_primary || "-"}`,
+          value: `DCI: ${m.dci_label || ba.dci_primary || "-"} (보조: ${formatDciSecondary(ba.dci_secondary)}) | SP: ${bb.sp_primary || "-"} (${bb.sp_label_ko || ""})`,
         },
         block_a: {
           shortKey: `${ba.discipline || "-"} | ${ba.primary_standard || "-"}`,
@@ -767,19 +751,14 @@
           jsonValue: bc,
         },
         standards_gen: {
-          shortKey: enrichedKeys,
-          value: stdGen.length ? JSON.stringify(stdGen) : JSON.stringify(m.standard_ids || []),
-          jsonValue: stdGen.length ? stdGen : (m.standard_ids || []),
+          shortKey: stdKeys,
+          value: stdGen.length ? JSON.stringify(stdGen) : JSON.stringify(ba.standard_ids || []),
+          jsonValue: stdGen.length ? stdGen : (ba.standard_ids || []),
         },
         standards_audit: {
-          shortKey: enrichedKeys,
-          value: stdAudit.length ? JSON.stringify(stdAudit) : JSON.stringify(m.standard_ids || []),
-          jsonValue: stdAudit.length ? stdAudit : (m.standard_ids || []),
-        },
-        standards_enriched: {
-          shortKey: enrichedKeys,
-          value: enriched.length ? JSON.stringify(enriched) : JSON.stringify(m.standard_ids || []),
-          jsonValue: enriched.length ? enriched : (m.standard_ids || []),
+          shortKey: stdKeys,
+          value: stdAudit.length ? JSON.stringify(stdAudit) : JSON.stringify(ba.standard_ids || []),
+          jsonValue: stdAudit.length ? stdAudit : (ba.standard_ids || []),
         },
       };
     }
@@ -815,8 +794,8 @@
       const dbCards = [];
       const excludedAi = [];
       for (const c of cards) {
-        const m = c && c.meta ? c.meta : {};
-        const isAi = Boolean(c && c.is_ai) || !m.primary_standard || String(c.item_id || "").startsWith("ai_");
+        const ba = (c && c.meta && c.meta.block_a) || {};
+        const isAi = Boolean(c && c.is_ai) || !ba.primary_standard || String(c.item_id || "").startsWith("ai_");
         if (isAi) {
           excludedAi.push(c.item_id || `slot:${c.slot}`);
         } else {
@@ -830,18 +809,20 @@
       const stdIds = [];
       const profileLines = [];
       for (const c of dbCards) {
-        const m = c.meta || {};
+        const ba = (c.meta && c.meta.block_a) || {};
+        const bb = (c.meta && c.meta.block_b) || {};
+        const bc = (c.meta && c.meta.block_c) || {};
         if (c.item_id && !itemIds.includes(c.item_id)) itemIds.push(c.item_id);
-        const cardStds = Array.isArray(m.standard_ids) && m.standard_ids.length
-          ? m.standard_ids
-          : (m.primary_standard ? [m.primary_standard] : []);
+        const cardStds = Array.isArray(ba.standard_ids) && ba.standard_ids.length
+          ? ba.standard_ids
+          : (ba.primary_standard ? [ba.primary_standard] : []);
         for (const s of cardStds) {
           if (s && !stdIds.includes(s)) stdIds.push(s);
         }
-        const maskVal = m.hidden_masking != null ? Number(m.hidden_masking).toFixed(1) : "0.0";
-        const bTags = Array.isArray(m.b_tags) ? m.b_tags.join(",") : "";
+        const maskVal = bc.hidden_masking != null ? Number(bc.hidden_masking).toFixed(1) : "0.0";
+        const bTags = Array.isArray(bb.b_tags) ? bb.b_tags.join(",") : "";
         profileLines.push(
-          `- ${c.item_id} | ${m.primary_standard || "-"} | ${m.dci_primary || "-"} | ${m.sp_primary || "-"} | ${m.hops ?? 0}hops | ${m.pat_6way || "-"} | mask=${maskVal} | ${bTags}`
+          `- ${c.item_id} | ${ba.primary_standard || "-"} | ${ba.dci_primary || "-"} | ${bb.sp_primary || "-"} | ${bc.hops ?? 0}hops | ${bc.pat_6way || "-"} | mask=${maskVal} | ${bTags}`
         );
       }
       const itemsCsv = itemIds.join(",");
@@ -853,7 +834,6 @@
         "profile:",
         ...profileLines,
         `next_cmd: python vector_toolkit/llm_search.py fusion-pack --items "${itemsCsv}" --stds "${stdsCsv}" --preset structure --role generate`,
-        `audit_cmd: python vector_toolkit/llm_search.py standards --stds "${stdsCsv}" --role audit`,
       ];
       if (excludedAi.length) {
         lines.push(`# excluded_ai_cards: ${excludedAi.join(", ")}`);
@@ -1547,29 +1527,6 @@
     }
 
     function toggleAnswer(slot) { state.draft.showAnswer[slot] = !state.draft.showAnswer[slot]; renderPlayView(); }
-    function toggleCardImage(slot) {
-      const sess = state.activeSession;
-      if (!sess || sess.images_locked) return;
-      const card = (sess.cards || []).find(c => c.slot === slot);
-      if (!card || !card.image_url) {
-        showToast("원본 이미지 URL이 없습니다. 서버를 최신 버전으로 재시작하세요.");
-        return;
-      }
-      state.draft.showImage[slot] = !state.draft.showImage[slot];
-      renderPlayView();
-    }
-    function toggleAllImages() {
-      const sess = state.activeSession;
-      if (!sess || sess.images_locked) return;
-      const hasAnyUrl = (sess.cards || []).some(c => Boolean(c.image_url));
-      if (!hasAnyUrl) {
-        showToast("원본 이미지 URL이 없습니다. 서버를 최신 버전으로 재시작하세요.");
-        return;
-      }
-      const anyHidden = SLOTS.some(s => !state.draft.showImage[s]);
-      SLOTS.forEach(s => { state.draft.showImage[s] = anyHidden; });
-      renderPlayView();
-    }
     function toggleCardText(slot) {
       const sess = state.activeSession;
       if (!sess || sess.images_locked || !state.draft) return;
@@ -1648,7 +1605,6 @@
 
     function isReviewEmpty(rev) {
       if (!rev) return true;
-      if (typeof rev === "string") return !rev.trim();
       return !(String(rev.pos || "").trim() || String(rev.neg || "").trim() || String(rev.neu || "").trim());
     }
 
@@ -2355,8 +2311,8 @@
         } else if (action === "copy-vector-seed") {
           executeVectorSeedCopy(cardKey, viewType, sid);
         } else if (action === "copy-all") {
-          const schema = PROP_DEFS.map(d => ({ fieldKey: d.key, mode: "full" }));
-          executePropertyCopy(cardKey, schema, "전부 복사", viewType, sid);
+          const schema = COPY_ALL_KEYS.map(fieldKey => ({ fieldKey, mode: "full" }));
+          executePropertyCopy(cardKey, schema, "전부 복사 (출제용)", viewType, sid);
         } else if (action === "last-select") {
           if (!state.copyHistory.length) return;
           ui.selectMode = true;
