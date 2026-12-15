@@ -8,6 +8,7 @@
 
 - **Track 1 (벡터·DB·LLM CLI 통합):** [`vector_toolkit/00_README.md`](file:///C:/Data/vector_toolkit/00_README.md) · [`llm_search.py`](file:///C:/Data/vector_toolkit/llm_search.py) · [`v4_search.py`](file:///C:/Data/vector_toolkit/v4_search.py) · [`vector_recipes.json`](file:///C:/Data/vector_toolkit/vector_recipes.json) · Read-Only DB/원천 [`vector_toolkit/data/`](file:///C:/Data/vector_toolkit/data/README.md) (`unified_v4_287.db`, `centroids/`, `sources/`)
 - **Track 2 (로컬 블라인드 평가 UI):** [`rank4_studio/SPEC.md`](file:///C:/Data/rank4_studio/SPEC.md) · `rank4_studio/rank4_tui.bat` · [`agent_bridge.py`](file:///C:/Data/rank4_studio/agent_bridge.py) · [`canonical_item.py`](file:///C:/Data/rank4_studio/canonical_item.py)
+- **문항 출제 작업 공간:** [`aiglab/`](file:///C:/Data/aiglab/README.md) (생성 문항 초안·출제 기록 전용)
 - **원천 코퍼스 (`corpus/`):** `corpus/datasets/` (기출 PNG·원본 JSON), `corpus/curriculum/standards/preview_v4/`
 - **운영 문서·테스트:** [`docs/git_tracking_policy.md`](file:///C:/Data/docs/git_tracking_policy.md) · `tests/` (`pytest tests -q`)
 - **아카이브 (Git 미추적):** `Archive/`
