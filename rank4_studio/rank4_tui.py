@@ -286,10 +286,10 @@ def render_ui(st: dict[str, Any], message: str) -> None:
     menu = Text()
     menu.append("  [1] ", style="bold yellow")
     menu.append(f"{toggle_label}\n")
-    menu.append("  [2] ", style="bold cyan")
-    menu.append(f"로컬 서버만 {'끄기' if st['server_on'] else '켜기'}\n")
-    menu.append("  [3] ", style="bold cyan")
-    menu.append(f"모바일 HTTPS (Funnel :8443)만 {'끄기' if st['funnel_on'] else '켜기'}\n")
+    menu.append("  [2 / l] ", style="bold cyan")
+    menu.append(f"로컬 서버만 {'끄기' if st['server_on'] else '켜기'} (127.0.0.1:8765)\n")
+    menu.append("  [3 / m] ", style="bold cyan")
+    menu.append(f"모바일 HTTPS만 {'끄기' if st['funnel_on'] else '켜기'} (Funnel :8443)\n")
     menu.append("  [4] ", style="bold magenta")
     menu.append("모바일 URL 클립보드 복사\n")
     menu.append("  [5] ", style="bold magenta")
@@ -335,9 +335,9 @@ def run_tui() -> int:
                 m1 = start_server()
                 m2 = start_funnel()
                 message = f"{m1}\n{m2}"
-        elif key == "2":
+        elif key in ("2", "l"):
             message = stop_server() if st["server_on"] else start_server()
-        elif key == "3":
+        elif key in ("3", "m"):
             message = stop_funnel() if st["funnel_on"] else start_funnel()
         elif key == "4":
             message = copy_to_clipboard(st["mobile_url"])
@@ -362,9 +362,19 @@ def main() -> int:
     parser.add_argument(
         "action",
         nargs="?",
-        choices=["tui", "on", "off", "status", "smoke"],
+        choices=[
+            "tui",
+            "on",
+            "off",
+            "local-on",
+            "local-off",
+            "mobile-on",
+            "mobile-off",
+            "status",
+            "smoke",
+        ],
         default="tui",
-        help="tui (default), on, off, status, smoke",
+        help="tui (default), on, off, local-on, local-off, mobile-on, mobile-off, status, smoke",
     )
     args = parser.parse_args()
 
@@ -381,6 +391,24 @@ def main() -> int:
     if args.action == "off":
         print(stop_funnel())
         print(stop_server())
+        return 0
+
+    if args.action == "local-on":
+        print(start_server())
+        return 0
+
+    if args.action == "local-off":
+        print(stop_server())
+        return 0
+
+    if args.action == "mobile-on":
+        print(start_funnel())
+        st = get_status()
+        print(f"Mobile URL: {st['mobile_url']}")
+        return 0
+
+    if args.action == "mobile-off":
+        print(stop_funnel())
         return 0
 
     if args.action == "status":
