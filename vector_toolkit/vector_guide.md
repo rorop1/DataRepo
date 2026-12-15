@@ -61,5 +61,5 @@ python vector_toolkit/llm_search.py fusion-pack `
 
 ## 4. Track 2 — Rank4 Studio 연동
 
-1. `rank4_studio/start_rank4_studio.bat`에서 카드를 공개한 뒤 대상 문항(`1·A`~`4·D`/`모두`)을 선택해 **`🌱 Vector Seed 복사`** 클릭(미공개·AI 카드 자동 제외).
+1. `rank4_studio/rank4_tui.bat`으로 서버를 실행해 카드를 공개한 뒤 대상 문항(`1·A`~`4·D`/`모두`)을 선택해 **`🌱 Vector Seed 복사`** 클릭(미공개·AI 카드 자동 제외).
 2. 복사된 블록의 `next_cmd`(`fusion-pack --role generate`)와 `audit_cmd`(`standards --role audit`)로 2단계 출제·검수를 이어갑니다.

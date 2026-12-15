@@ -14,10 +14,10 @@
   - [`vector_recipes.json`](file:///C:/Data/vector_toolkit/vector_recipes.json) (`v2.3.0`): 19D 태그 사전 · `sp_labels` · `standards_schema` · 프리셋(단일 `mode`: 기본 `aux_damp=0.2` / 예외 `sp`·`core_7d`·`raw`).
   - [`v4_search.py`](file:///C:/Data/vector_toolkit/v4_search.py) & [`llm_search.py`](file:///C:/Data/vector_toolkit/llm_search.py): `neighbors` · `standards --role generate|audit|full` (`df_scale` 자동 첨부) · `fusion-pack` · `presets`.
 - **Track 2 — Rank4 Studio ([`rank4_studio/`](file:///C:/Data/rank4_studio), 상세: [`rank4_studio/SPEC.md`](file:///C:/Data/rank4_studio/SPEC.md)):**
-  - `start_rank4_studio.bat`로 로컬 UI 실행 (`default_mode: blind_search`, `past4`/`mixed31`, 유보 재개, 3칸 `긍정/부정/중립` 1줄평, 원클릭 `🌱 Vector Seed 복사`).
+  - `rank4_tui.bat`로 로컬 서버·모바일 Funnel 제어 (`default_mode: blind_search`, `past4`/`mixed31`, 유보 재개, 3칸 `긍정/부정/중립` 1줄평, 원클릭 `🌱 Vector Seed 복사`).
   - [`agent_bridge.py`](file:///C:/Data/rank4_studio/agent_bridge.py): `prepare-batch` → 1-Shot 생성/Blind-Solve → `enqueue` → `dump-reviews` → `apply-playbook`.
 
 ## 2. 다음 실행 TODO
 
-1. **Rank4 Studio 실전 운영:** `start_rank4_studio.bat` 실행 → `past4` 워밍업 20~30세션으로 Bradley-Terry 서열·`raw_reviews.jsonl` 누적 → `dump-reviews` / `apply-playbook`으로 `taste_playbook.md` `v1` 구축 → `mixed31` 평가 루프 가동.
+1. **Rank4 Studio 실전 운영:** `rank4_tui.bat` 실행 → `past4` 워밍업 20~30세션으로 Bradley-Terry 서열·`raw_reviews.jsonl` 누적 → `dump-reviews` / `apply-playbook`으로 `taste_playbook.md` `v1` 구축 → `mixed31` 평가 루프 가동.
 2. **(선택) `df` 기반 서빙 티어링 검토:** `ring_concepts`·`consensus_semi_verbs`에 정수 `df`(`2..5`)가 보존되어 있으므로, 필요 시 `v4_search.py`에서 `df` 티어 필터/정렬 옵션 추가 가능.

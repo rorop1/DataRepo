@@ -6,7 +6,7 @@
 
 ## 1. 기술 스택 및 불변 원천
 
-- **런타임:** Python 3.12 표준 라이브러리(`http.server`, `sqlite3`, `json`) + `numpy` + 단일 SPA `web/index.html` (`allow_reuse_address = False`, `start_rank4_studio.bat` 자동 재기동).
+- **런타임:** Python 3.12 표준 라이브러리(`http.server`, `sqlite3`, `json`) + `numpy` + 단일 SPA `web/index.html` (`allow_reuse_address = False`, `rank4_tui.bat`로 로컬 서버·모바일 Tailscale Funnel 제어).
 - **Read-Only 코어:** `03_vectors/unified_v4_287.db` (`standards` 31 · `questions` 287 · `fair_vectors` 287), `vector_toolkit/vector_recipes.json`, `vector_toolkit/v4_search.py`, `stage_b/canonical_item.py`.
 - **가변 상태 (`rank4_studio/data/`):** `sessions.jsonl`(append-only), `raw_reviews.jsonl`(append-only), `ai_queue.json`, `ai_archive.jsonl`, `taste_playbook.md`, `playbook_history.jsonl`, `pending_batch.json`, `settings.json`.
 
