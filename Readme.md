@@ -6,7 +6,6 @@
 
 ## 활성 구성
 
-- **상태·인계:** [`handoff.md`](file:///C:/Data/handoff.md)
 - **Track 1 (벡터·DB·LLM CLI 통합):** [`vector_toolkit/00_README.md`](file:///C:/Data/vector_toolkit/00_README.md) · [`llm_search.py`](file:///C:/Data/vector_toolkit/llm_search.py) · [`v4_search.py`](file:///C:/Data/vector_toolkit/v4_search.py) · [`vector_recipes.json`](file:///C:/Data/vector_toolkit/vector_recipes.json) · Read-Only DB/원천 [`vector_toolkit/data/`](file:///C:/Data/vector_toolkit/data/README.md) (`unified_v4_287.db`, `centroids/`, `sources/`)
 - **Track 2 (로컬 블라인드 평가 UI):** [`rank4_studio/SPEC.md`](file:///C:/Data/rank4_studio/SPEC.md) · `rank4_studio/rank4_tui.bat` · [`agent_bridge.py`](file:///C:/Data/rank4_studio/agent_bridge.py) · [`canonical_item.py`](file:///C:/Data/rank4_studio/canonical_item.py)
 - **원천 코퍼스 (`corpus/`):** `corpus/datasets/` (기출 PNG·원본 JSON), `corpus/curriculum/standards/preview_v4/`
