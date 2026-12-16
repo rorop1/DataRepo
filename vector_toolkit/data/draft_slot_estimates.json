@@ -1,0 +1,78 @@
+{
+  "schema_version": "draft_slot_estimates_v1",
+  "description": "Estimated full-range exam slot (page_num, q_num, score) for the 12 unslotted kice-2028-draft items, derived from Block A/B/C/E1 nearest observed neighbors, empirical E2 difficulty, and slot projection. Loaded into SearchItem.q_num/page_num/score with slot_source='estimated'.",
+  "items": {
+    "kice-2028-draft-01": {
+      "page_num": 2,
+      "q_num": 6,
+      "score": 1.5,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-02": {
+      "page_num": 4,
+      "q_num": 14,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-03": {
+      "page_num": 3,
+      "q_num": 13,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-04": {
+      "page_num": 4,
+      "q_num": 17,
+      "score": 2.0,
+      "basis": "proposal_2_alt"
+    },
+    "kice-2028-draft-05": {
+      "page_num": 4,
+      "q_num": 15,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-06": {
+      "page_num": 6,
+      "q_num": 23,
+      "score": 2.5,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-07": {
+      "page_num": 4,
+      "q_num": 17,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-08": {
+      "page_num": 4,
+      "q_num": 15,
+      "score": 1.5,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-09": {
+      "page_num": 4,
+      "q_num": 16,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-10": {
+      "page_num": 5,
+      "q_num": 20,
+      "score": 2.5,
+      "basis": "proposal_2_alt"
+    },
+    "kice-2028-draft-11": {
+      "page_num": 3,
+      "q_num": 12,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    },
+    "kice-2028-draft-12": {
+      "page_num": 4,
+      "q_num": 15,
+      "score": 2.0,
+      "basis": "proposal_1_balanced"
+    }
+  }
+}

@@ -4,14 +4,19 @@
 
 - **DB SSOT:** `vector_toolkit/data/unified_v4_287.db` (Read-Only, 287문항 · 31성취기준 · 실측 오답률 250건 · 스키마: `data/README.md`)
 - **프리셋·태그 사전:** `vector_toolkit/vector_recipes.json` · **엔진:** `vector_toolkit/v4_search.py`
-- **제3축 슬롯 사이드카:** `vector_toolkit/data/slot_clusters_v1.json` (전범위 실측 125 + 투영 162)
+- **제3축 슬롯 사이드카:** `vector_toolkit/data/slot_clusters_v1.json` (전범위 실측 125 + 투영 162) · `vector_toolkit/data/draft_slot_estimates.json` (`kice-2028-draft` 12문항 추정 슬롯, `slot_source="estimated"` / MD `~P/Q/Sc` 표기)
 - **암묵지 메모:** `vector_toolkit/data/tacit.md`
 
-## 1. 연속 벡터 결합 및 직관 표시 원칙
-- `fair_vectors`의 **Block A(820D 교과 개념)** / **Block B'(8D 제시자료)** / **Block C'(11D 추론 구조)**를 블록별 L2 정규화 후 $\sqrt{w_A}, \sqrt{w_B}, \sqrt{w_C}$로 연속 결합합니다.
-- 일반 프리셋과 `--weights`는 보조 3축(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`)에 `aux_damp`(0.2)를 적용합니다.
-- 다중 시드(`--items A,B`)는 블록별 평균 → L2 정규화 → $\sqrt{w}$ 결합으로 에너지 비율을 유지합니다.
-- 조회 결과는 임의 클러스터 라벨(SP/DCI) 대신 **직접 속성(대단원 · 성취기준 · 홉수 · 유형 · 제시자료 · 은닉도 · 실측 오답률)**과 **연속 유사도 3분할(`A / B / C`)**으로 표시합니다.
+## 1. 이질 블록 후기 융합(Late-Fusion) 및 직관 표시 원칙
+- 각 블록의 데이터 기하학에 맞는 `[0, 1]` 유사도를 따로 계산한 뒤 가중 평균합니다:
+  - **Block A (820D 교과 개념):** 코사인 유사도 (`max-abs` 수치 안정화)
+  - **Block B (제시자료 태그):** 이진 집합 Jaccard 유사도
+  - **Block C (인지·추론 구조):** 중복 제거 Gower 유사도 (`pat_6way` 0.35 · `hops` 0.25 · `hidden_masking` 0.25 · `cross_panel_link` 0.15)
+  - **Block E1 (선지 구조, 선택):** `ㄱ/ㄴ/ㄷ` 치환 불변 동치류(`C1~C6`) + 평균 진술 수 거리
+  - **Block D (배치 슬롯, 선택):** 연속 정규화 Gower 거리 (`q_num` 0.30 · `page_num` 0.25 · `score` 0.45)
+- **결측 블록 자동 재정규화:** 시드 없이 속성 조각만 던지거나 특정 블록이 비어 있으면 해당 블록 가중치를 `0`으로 내리고 활성 블록만으로 재정규화합니다.
+- **근거 부재 기권(`abstain_no_support`):** `--min-sim` 기준을 넘긴 후보가 없으면 억지 Top-K 대신 기권 상태와 참고용 최상위 1건(`best_below_threshold`)을 반환합니다.
+- 조회 결과는 임의 클러스터 라벨(SP/DCI) 대신 **직접 속성(대단원 · 성취기준 · 홉수 · 유형 · 제시자료 · 은닉도 · 실측 오답률)**과 **블록별 유사도(`A / B / C / E1 / D`)**로 표시합니다.
 
 ## 2. 프리셋 (`vector_recipes.json`)
 
@@ -34,14 +39,15 @@
   - `--min-hops <1..3>` 최소 추론 단계 · `--b-tag <TAG...>` 제시자료 태그(AND) · `--cross-panel <0|1>` 다중패널 연계 여부 · `--dataset <NAME>` 데이터셋 제한
   - `--with-text` 문항 본문 JSON 포함 · `--with-answer` 정답/출제의도/해설 포함 · `--format <json|md>` 출력 형식
 
-### 3.1 유사 기출 (`neighbors`) — 시드 문항 기준 연속 유사도 · 직교 합성 · 대역 검색
+### 3.1 유사 기출 (`neighbors`) — 이질 블록 후기 융합 · 직교 합성 · 시드 없는 속성/슬롯 탐색 · 대역/기권
 ```powershell
-python vector_toolkit/llm_search.py neighbors --items <ITEM_ID...> [--structure-items <ITEM_ID...>] [--preset <PRESET> | --weights <A:B:C>] [--min-sim <F>] [--max-sim <F>] [--exclude-items <ITEM_ID...>] [--top-k <N>] [공통필터]
+python vector_toolkit/llm_search.py neighbors [--items <ITEM_ID...>] [--structure-items <ITEM_ID...>] [--query-b-tags <TAG...>] [--query-pat <PAT>] [--query-hops <1..3>] [--query-masking <0..1>] [--query-pres <PRES>] [--target-q <1..25>] [--target-page <1..6>] [--target-score <1.5|2.0|2.5>] [--preset <PRESET> | --weights <A:B:C>] [--w-e1 <F>] [--w-d <F>] [--min-sim <F>] [--max-sim <F>] [--exclude-items <ITEM_ID...>] [--top-k <N>] [공통필터]
 ```
-- `--items`: 기준 문항 1개 이상 (`--structure-items`와 함께 쓰면 **내용 Block A 시드** 역할)
-- `--structure-items`: **실천·구조(Block B+C) 시드**를 별도로 지정해 내용(A) × 구조(BC) 직교 합성 검색
-- `--min-sim` / `--max-sim`: 적정 거리 대역(예: `0.33~0.53`) 필터 · `--exclude-items`: 기탐색 문항 제외
-- `--weights`: `A:B:C` 커스텀 비율 (`--preset` 덮어씀) · `--exclude-seed-stds`: 시드와 같은 주성취기준 제외 · `--include-seeds`: 시드 포함
+- `--items`: 기준 문항 1개 이상 (`--structure-items`와 함께 쓰면 **내용 Block A 시드** 역할; `--query-*`/`--target-*` 지정 시 생략 가능)
+- `--structure-items`: **실천·구조(Block B+C+E1) 시드**를 별도로 지정해 내용(A) × 구조(BC) 직교 합성 검색
+- `--query-b-tags` / `--query-pat` / `--query-hops` / `--query-masking` / `--query-pres` / `--query-equiv`: 시드 없이(또는 시드 일부를 덮어써) 속성 기반 탐색
+- `--target-q` / `--target-page` / `--target-score` (`--w-d`): 연속 정규화 슬롯 거리(Block D)로 유사 번호·페이지·배점대 기출 탐색
+- `--min-sim` / `--max-sim`: 적정 거리 대역 필터 및 근거 부재 기권(`abstain_no_support`) 판정 · `--exclude-items`: 기탐색 문항 제외
 
 ### 3.2 성취기준 조회 (`standards`) — 출제/검수 역할 분리 조회
 ```powershell

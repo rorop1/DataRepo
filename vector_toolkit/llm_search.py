@@ -42,33 +42,106 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
+def _fmt_sim(val: float | None) -> str:
+    return f"{val:.3f}" if val is not None else "-"
+
+
 def _render_neighbors_md(payload: dict[str, Any]) -> str:
     lines: list[str] = []
     q = payload["query"]
+    active_w = payload.get("active_weights") or {}
+    status = payload.get("support_status")
+    status_str = f", status=`{status}`" if status else ""
+    w_disp = active_w if active_w else q["weights"]
     lines.append(
-        f"# Neighbors (`{q['preset']}`, weights={q['weights']}, count={payload['count']})"
+        f"# Neighbors (`{q['preset']}`, active_weights={w_disp}, count={payload['count']}{status_str})"
     )
-    lines.append(f"- Seeds (Content A): {', '.join(q['items'])}" if q.get("structure_items") else f"- Seeds: {', '.join(q['items'])}")
+    if q.get("items"):
+        lines.append(
+            f"- Seeds (Content A): {', '.join(q['items'])}"
+            if q.get("structure_items")
+            else f"- Seeds: {', '.join(q['items'])}"
+        )
     if q.get("structure_items"):
         lines.append(f"- Structure Seeds (Practice B+C): {', '.join(q['structure_items'])}")
+    if q.get("query_attrs"):
+        lines.append(f"- Query Attrs: `{json.dumps(q['query_attrs'], ensure_ascii=False)}`")
     if q.get("filters"):
         lines.append(f"- Filters: `{json.dumps(q['filters'], ensure_ascii=False)}`")
     lines.append("")
-    if not payload["neighbors"]:
-        lines.append("_No matching neighbors._")
-        return "\n".join(lines)
-    lines.append("| # | item_id | all | A | B | C | 대단원 | 성취기준 | hops | 유형 | 자료 | 은닉 | 오답률 |")
-    lines.append("|---:|---|---:|---:|---:|---:|---|---|---:|---|---|---:|---:|")
-    for idx, hit in enumerate(payload["neighbors"], start=1):
+
+    show_e1 = "E1" in active_w or any(h["similarity"].get("E1") is not None for h in payload["neighbors"])
+    show_d = "D" in active_w or any(h["similarity"].get("D") is not None for h in payload["neighbors"])
+
+    def _table_header() -> list[str]:
+        cols = ["#", "item_id", "all", "A", "B", "C"]
+        aligns = ["---:", "---", "---:", "---:", "---:", "---:"]
+        if show_e1:
+            cols.append("E1")
+            aligns.append("---:")
+        if show_d:
+            cols.append("D")
+            aligns.append("---:")
+            cols.append("P/Q/Sc")
+            aligns.append("---")
+        cols.extend(["대단원", "성취기준", "hops", "유형", "자료", "은닉", "오답률"])
+        aligns.extend(["---", "---", "---:", "---", "---", "---:", "---:"])
+        return ["| " + " | ".join(cols) + " |", "|" + "|".join(aligns) + "|"]
+
+    def _table_row(idx_label: str, hit: dict[str, Any]) -> str:
         sim = hit["similarity"]
         b_tags = ",".join(t.removeprefix("b_") for t in hit["b_tags"])
         err_s = f"{hit['error_rate']:.1f}%" if hit.get("error_rate") is not None else "-"
         dom_s = hit.get("domain") or "-"
-        lines.append(
-            f"| {idx} | `{hit['item_id']}` | {sim['all']:.3f} | {sim['A']:.3f} | "
-            f"{sim['B']:.3f} | {sim['C']:.3f} | {dom_s} | `{hit['primary_standard']}` | "
-            f"{hit['hops']} | `{hit['pat_6way']}` | `{b_tags}` | {hit['hidden_masking']:.1f} | {err_s} |"
+        cells = [
+            idx_label,
+            f"`{hit['item_id']}`",
+            _fmt_sim(sim.get("all")),
+            _fmt_sim(sim.get("A")),
+            _fmt_sim(sim.get("B")),
+            _fmt_sim(sim.get("C")),
+        ]
+        if show_e1:
+            cells.append(_fmt_sim(sim.get("E1")))
+        if show_d:
+            cells.append(_fmt_sim(sim.get("D")))
+            p_s = f"P{hit['page_num']}" if hit.get("page_num") is not None else "-"
+            q_s = f"Q{hit['q_num']:02d}" if hit.get("q_num") is not None else "-"
+            sc_s = f"{hit['score']:.1f}" if hit.get("score") is not None else "-"
+            est_prefix = "~" if hit.get("slot_source") == "estimated" else ""
+            cells.append(f"`{est_prefix}{p_s}/{q_s}/{sc_s}`")
+        cells.extend(
+            [
+                dom_s,
+                f"`{hit['primary_standard']}`",
+                str(hit["hops"]),
+                f"`{hit['pat_6way']}`",
+                f"`{b_tags}`",
+                f"{hit['hidden_masking']:.1f}",
+                err_s,
+            ]
         )
+        return "| " + " | ".join(cells) + " |"
+
+    if not payload["neighbors"]:
+        if status == "abstain_no_support":
+            min_s = q.get("filters", {}).get("min_sim")
+            lines.append(
+                f"_Abstained (`abstain_no_support`): no candidates met threshold (min_sim={min_s})._"
+            )
+            best = payload.get("best_below_threshold")
+            if best:
+                lines.append("")
+                lines.append("### Best Below Threshold (참고용)")
+                lines.extend(_table_header())
+                lines.append(_table_row("ref", best))
+        else:
+            lines.append("_No matching neighbors._")
+        return "\n".join(lines)
+
+    lines.extend(_table_header())
+    for idx, hit in enumerate(payload["neighbors"], start=1):
+        lines.append(_table_row(str(idx), hit))
     if any("question" in h for h in payload["neighbors"]):
         lines.append("")
         lines.append("## Neighbor Texts")
@@ -144,18 +217,75 @@ def _render_fusion_pack_md(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _format_neighbor_hit(
+    engine: V4SearchEngine,
+    h: Any,
+    *,
+    with_text: bool,
+    with_answer: bool,
+) -> dict[str, Any]:
+    rec = engine.format_item_record(
+        h.item,
+        with_text=with_text,
+        with_answer=with_answer,
+    )
+    sim_dict: dict[str, Any] = {
+        "all": h.sim_all,
+        "A": h.sim_a,
+        "B": h.sim_b,
+        "C": h.sim_c,
+    }
+    if h.sim_e1 is not None:
+        sim_dict["E1"] = h.sim_e1
+    if h.sim_d is not None:
+        sim_dict["D"] = h.sim_d
+    rec["similarity"] = sim_dict
+    return rec
+
+
 def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any]:
-    seed_ids = split_cli_tokens(args.items)
+    seed_ids = split_cli_tokens(args.items) or None
     struct_ids = split_cli_tokens(args.structure_items) or None
     exclude_ids = split_cli_tokens(args.exclude_items) or None
     stds = split_cli_tokens(args.std) or None
     b_tags = split_cli_tokens(args.b_tag) or None
+    query_b_tags = split_cli_tokens(args.query_b_tags) or None
+
+    query_c: dict[str, Any] = {}
+    if args.query_pat is not None:
+        query_c["pat_6way"] = args.query_pat
+    if args.query_hops is not None:
+        query_c["hops"] = args.query_hops
+    if args.query_masking is not None:
+        query_c["hidden_masking"] = args.query_masking
+    if args.query_cross_panel is not None:
+        query_c["cross_panel_link"] = args.query_cross_panel
+
+    query_e1: dict[str, Any] = {}
+    if args.query_pres is not None:
+        query_e1["presentation_type"] = args.query_pres
+    if args.query_equiv is not None:
+        query_e1["canonical_equiv_class"] = args.query_equiv
+
+    query_slot: dict[str, Any] = {}
+    if args.target_q is not None:
+        query_slot["q_num"] = args.target_q
+    if args.target_page is not None:
+        query_slot["page_num"] = args.target_page
+    if args.target_score is not None:
+        query_slot["score"] = args.target_score
 
     spec, seeds, hits = engine.search_neighbors(
         seed_ids,
         structure_seed_ids=struct_ids,
+        query_b_tags=query_b_tags,
+        query_c=query_c or None,
+        query_e1=query_e1 or None,
+        query_slot=query_slot or None,
         preset=args.preset,
         weights=args.weights,
+        w_e1=args.w_e1,
+        w_d=args.w_d,
         top_k=args.top_k,
         stds=stds,
         primary_only=args.primary_only,
@@ -191,20 +321,28 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
     if args.dataset:
         filters["dataset"] = args.dataset
 
-    neighbors_out: list[dict[str, Any]] = []
-    for h in hits:
-        rec = engine.format_item_record(
-            h.item,
-            with_text=args.with_text,
-            with_answer=args.with_answer,
-        )
-        rec["similarity"] = {
-            "all": h.sim_all,
-            "A": h.sim_a,
-            "B": h.sim_b,
-            "C": h.sim_c,
-        }
-        neighbors_out.append(rec)
+    query_attrs: dict[str, Any] = {}
+    if query_b_tags:
+        query_attrs["b_tags"] = query_b_tags
+    if query_c:
+        query_attrs["C"] = query_c
+    if query_e1:
+        query_attrs["E1"] = query_e1
+    if query_slot:
+        query_attrs["D"] = query_slot
+
+    neighbors_out = [
+        _format_neighbor_hit(engine, h, with_text=args.with_text, with_answer=args.with_answer)
+        for h in hits
+    ]
+
+    meta = engine.last_search_meta
+    best_below_hit = meta.get("best_below_threshold")
+    best_below_out = (
+        _format_neighbor_hit(engine, best_below_hit, with_text=False, with_answer=False)
+        if best_below_hit is not None
+        else None
+    )
 
     query_obj: dict[str, Any] = {
         "items": [s.item_id for s in seeds],
@@ -216,12 +354,22 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
     }
     if struct_ids:
         query_obj["structure_items"] = struct_ids
+    if query_attrs:
+        query_obj["query_attrs"] = query_attrs
 
-    return {
+    out_payload: dict[str, Any] = {
         "query": query_obj,
+        "active_weights": meta.get("active_weights", {}),
+        "support_status": meta.get("support_status"),
+        "total_candidates": meta.get("total_candidates", len(neighbors_out)),
         "count": len(neighbors_out),
         "neighbors": neighbors_out,
     }
+    if meta.get("n_skipped_missing_slot"):
+        out_payload["n_skipped_missing_slot"] = meta["n_skipped_missing_slot"]
+    if best_below_out is not None:
+        out_payload["best_below_threshold"] = best_below_out
+    return out_payload
 
 
 def _cmd_standards(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any]:
@@ -491,11 +639,23 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # neighbors
-    p_n = sub.add_parser("neighbors", help="Find top-K similar past items from 1..N seed items")
-    p_n.add_argument("--items", nargs="+", required=True, help="Seed item_id(s) (or Content Block A seeds when --structure-items is set)")
-    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C) seed item_id(s)")
+    p_n = sub.add_parser("neighbors", help="Find top-K similar past items via late-fusion (A cosine, B Jaccard, C Gower, E1, D slot)")
+    p_n.add_argument("--items", nargs="+", default=None, help="Seed item_id(s) (optional if --query-* / --target-* attributes are given)")
+    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C+E1) seed item_id(s)")
+    p_n.add_argument("--query-b-tags", nargs="+", default=None, help="Query Block B tag(s) for Jaccard similarity (overrides/seedless)")
+    p_n.add_argument("--query-pat", default=None, help="Query Block C pat_6way for Gower similarity")
+    p_n.add_argument("--query-hops", type=int, default=None, help="Query Block C hops (1..3) for Gower similarity")
+    p_n.add_argument("--query-masking", type=float, default=None, help="Query Block C hidden_masking (0.0..1.0) for Gower similarity")
+    p_n.add_argument("--query-cross-panel", type=int, choices=[0, 1], default=None, help="Query Block C cross_panel_link (0 or 1)")
+    p_n.add_argument("--query-pres", default=None, help="Query Block E1 presentation_type (gnd_combo, student_abc_combo, other)")
+    p_n.add_argument("--query-equiv", default=None, help="Query Block E1 canonical_equiv_class (C1..C6)")
+    p_n.add_argument("--target-q", type=int, default=None, help="Query Block D target question number (1..25)")
+    p_n.add_argument("--target-page", type=int, default=None, help="Query Block D target page (1..6)")
+    p_n.add_argument("--target-score", type=float, default=None, help="Query Block D target score (1.5, 2.0, 2.5)")
     p_n.add_argument("--preset", default="balanced", help="Preset name from vector_recipes.json")
     p_n.add_argument("--weights", default=None, help="Custom A:B:C weights (overrides --preset)")
+    p_n.add_argument("--w-e1", type=float, default=None, help="Optional weight for Block E1 (auto 0.15 when --query-pres/--query-equiv set)")
+    p_n.add_argument("--w-d", type=float, default=None, help="Optional weight for Block D slot distance (auto 0.25 when --target-* set)")
     p_n.add_argument("--top-k", type=int, default=10, help="Number of neighbors to return")
     p_n.add_argument("--min-sim", type=float, default=None, help="Minimum combined similarity (all) for band-pass search")
     p_n.add_argument("--max-sim", type=float, default=None, help="Maximum combined similarity (all) for band-pass search")
