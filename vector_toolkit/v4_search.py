@@ -58,16 +58,11 @@ VALID_PRESENTATION_TYPES: frozenset[str] = frozenset(
     {"gnd_combo", "student_abc_combo", "other"}
 )
 
-CANONICAL_EQUIV_CLASS_MEAN_STMTS: dict[str, float] = {
-    "C1_omit_2_singletons": 2.0,
-    "C2_omit_2_pairs": 1.6,
-    "C3_omit_single_and_containing_pair": 1.8,
-    "C4_omit_single_and_disjoint_pair": 1.8,
-    "C5_omit_single_and_triple": 1.6,
-    "C6_omit_pair_and_triple": 1.4,
-}
-
 VALID_SCORES: frozenset[float] = frozenset({1.5, 2.0, 2.5})
+
+BLOCK_B_CORE_WEIGHT: float = 1.0
+BLOCK_B_PANEL_WEIGHT: float = 0.2
+BLOCK_B_PRES_WEIGHT: float = 0.1
 
 DEFAULT_AUX_DAMP: float = 0.2
 VALID_MODES: tuple[str, ...] = ("aux_damp", "sp", "core_7d", "raw")
@@ -136,7 +131,6 @@ class NeighborHit:
     sim_a: float | None
     sim_b: float | None
     sim_c: float | None
-    sim_e1: float | None = None
     sim_d: float | None = None
 
 
@@ -186,15 +180,42 @@ def sim_block_a_cosine(a1: np.ndarray, a2: np.ndarray) -> float:
     return max(0.0, min(1.0, val))
 
 
+def _weighted_b_map(
+    tags: Iterable[str] | None,
+    presentation_type: str | None = None,
+) -> dict[str, float]:
+    """Build weighted Block B surface-form map: core tags=1.0, multi_panel=0.2, presentation=0.1."""
+    out: dict[str, float] = {}
+    if tags is not None:
+        for t in tags:
+            out[t] = BLOCK_B_PANEL_WEIGHT if t == "b_multi_panel" else BLOCK_B_CORE_WEIGHT
+    if presentation_type:
+        out[f"pres:{presentation_type}"] = BLOCK_B_PRES_WEIGHT
+    return out
+
+
 def sim_block_b_jaccard(
-    tags1: set[str] | frozenset[str],
-    tags2: set[str] | frozenset[str],
+    tags1: set[str] | frozenset[str] | None,
+    tags2: set[str] | frozenset[str] | None,
+    *,
+    pres1: str | None = None,
+    pres2: str | None = None,
 ) -> float:
-    """Jaccard similarity on Block B representation tag sets."""
-    if not tags1 and not tags2:
+    """Weighted Jaccard similarity on Block B surface form (core=1.0, multi_panel=0.2, pres=0.1).
+
+    If query omits `tags1` (pres-only query), compares presentation_type only.
+    If query omits `pres1` (tags-only seedless query), compares b_tags only without penalizing pres2.
+    """
+    use_tags = tags1 is not None and tags2 is not None
+    use_pres = pres1 is not None and pres2 is not None
+    m1 = _weighted_b_map(tags1 if use_tags else None, pres1 if use_pres else None)
+    m2 = _weighted_b_map(tags2 if use_tags else None, pres2 if use_pres else None)
+    if not m1 and not m2:
         return 1.0
-    union = tags1 | tags2
-    return float(len(tags1 & tags2)) / float(len(union)) if union else 0.0
+    keys = set(m1.keys()) | set(m2.keys())
+    inter = sum(min(m1.get(k, 0.0), m2.get(k, 0.0)) for k in keys)
+    union = sum(max(m1.get(k, 0.0), m2.get(k, 0.0)) for k in keys)
+    return (inter / union) if union > 0.0 else 0.0
 
 
 def sim_block_c_gower(c1: dict[str, Any], c2: dict[str, Any]) -> float | None:
@@ -218,51 +239,6 @@ def sim_block_c_gower(c1: dict[str, Any], c2: dict[str, Any]) -> float | None:
     if c1.get("cross_panel_link") is not None and c2.get("cross_panel_link") is not None:
         total += 0.15 * (1.0 if int(c1["cross_panel_link"]) == int(c2["cross_panel_link"]) else 0.0)
         w_sum += 0.15
-    return (total / w_sum) if w_sum > 0.0 else None
-
-
-def sim_block_e1(e1_a: dict[str, Any], e1_b: dict[str, Any]) -> float | None:
-    """Permutation-invariant choice-structure similarity (E1).
-
-    Supports both full E1 records and partial presentation-only queries.
-    """
-    p_a = e1_a.get("presentation_type")
-    p_b = e1_b.get("presentation_type")
-    c_a = e1_a.get("is_combo_applicable")
-    c_b = e1_b.get("is_combo_applicable")
-    if c_a is None and p_a is not None:
-        c_a = 0 if p_a == "other" else 1
-    if c_b is None and p_b is not None:
-        c_b = 0 if p_b == "other" else 1
-    if c_a is None or c_b is None:
-        return None
-    if int(c_a) != int(c_b):
-        return 0.0
-    if int(c_a) == 0:
-        if p_a is None or p_b is None:
-            return 1.0
-        return 1.0 if p_a == p_b else 0.5
-
-    canon_a = e1_a.get("canonical_equiv_class")
-    canon_b = e1_b.get("canonical_equiv_class")
-    m1 = e1_a.get("mean_statements_per_choice")
-    m2 = e1_b.get("mean_statements_per_choice")
-    if m1 is None and canon_a in CANONICAL_EQUIV_CLASS_MEAN_STMTS:
-        m1 = CANONICAL_EQUIV_CLASS_MEAN_STMTS[canon_a]
-    if m2 is None and canon_b in CANONICAL_EQUIV_CLASS_MEAN_STMTS:
-        m2 = CANONICAL_EQUIV_CLASS_MEAN_STMTS[canon_b]
-
-    w_sum = 0.0
-    total = 0.0
-    if p_a is not None and p_b is not None:
-        total += 0.40 * (1.0 if p_a == p_b else 0.0)
-        w_sum += 0.40
-    if canon_a is not None and canon_b is not None:
-        total += 0.35 * (1.0 if canon_a == canon_b else 0.0)
-        w_sum += 0.35
-    if m1 is not None and m2 is not None:
-        total += 0.25 * max(0.0, 1.0 - abs(float(m1) - float(m2)) / 0.6)
-        w_sum += 0.25
     return (total / w_sum) if w_sum > 0.0 else None
 
 
@@ -811,12 +787,11 @@ class V4SearchEngine:
         *,
         structure_seed_ids: Sequence[str] | None = None,
         query_b_tags: Sequence[str] | None = None,
+        query_pres: str | None = None,
         query_c: dict[str, Any] | None = None,
-        query_e1: dict[str, Any] | None = None,
         query_slot: dict[str, Any] | None = None,
         preset: str | None = None,
         weights: str | Sequence[float] | None = None,
-        w_e1: float | None = None,
         w_d: float | None = None,
         top_k: int = 10,
         stds: Sequence[str] | None = None,
@@ -837,8 +812,6 @@ class V4SearchEngine:
             raise ValueError(f"cross_panel must be 0 or 1, got {cross_panel!r}")
         if min_sim is not None and max_sim is not None and min_sim > max_sim:
             raise ValueError(f"min_sim ({min_sim}) must be <= max_sim ({max_sim})")
-        if w_e1 is not None and (not math.isfinite(w_e1) or w_e1 < 0.0):
-            raise ValueError(f"w_e1 must be a finite non-negative number, got {w_e1!r}")
         if w_d is not None and (not math.isfinite(w_d) or w_d < 0.0):
             raise ValueError(f"w_d must be a finite non-negative number, got {w_d!r}")
 
@@ -846,6 +819,15 @@ class V4SearchEngine:
         q_b_override: frozenset[str] | None = None
         if query_b_tags is not None:
             q_b_override = frozenset(normalize_b_tag(t) for t in query_b_tags)
+
+        q_pres_override: str | None = None
+        if query_pres is not None:
+            pres = str(query_pres).strip()
+            if pres not in VALID_PRESENTATION_TYPES:
+                raise ValueError(
+                    f"Invalid query presentation_type {pres!r}; expected one of {sorted(VALID_PRESENTATION_TYPES)}"
+                )
+            q_pres_override = pres
 
         q_c_override: dict[str, Any] | None = None
         if query_c:
@@ -873,29 +855,6 @@ class V4SearchEngine:
             if not q_c_override:
                 q_c_override = None
 
-        q_e1_override: dict[str, Any] | None = None
-        if query_e1:
-            q_e1_override = {}
-            if query_e1.get("presentation_type") is not None:
-                pres = str(query_e1["presentation_type"]).strip()
-                if pres not in VALID_PRESENTATION_TYPES:
-                    raise ValueError(
-                        f"Invalid query presentation_type {pres!r}; expected one of {sorted(VALID_PRESENTATION_TYPES)}"
-                    )
-                q_e1_override["presentation_type"] = pres
-                q_e1_override["is_combo_applicable"] = 0 if pres == "other" else 1
-            if query_e1.get("canonical_equiv_class") is not None:
-                canon = str(query_e1["canonical_equiv_class"]).strip()
-                if canon not in CANONICAL_EQUIV_CLASS_MEAN_STMTS:
-                    raise ValueError(
-                        f"Invalid query canonical_equiv_class {canon!r}; expected one of {sorted(CANONICAL_EQUIV_CLASS_MEAN_STMTS)}"
-                    )
-                q_e1_override["canonical_equiv_class"] = canon
-                q_e1_override["mean_statements_per_choice"] = CANONICAL_EQUIV_CLASS_MEAN_STMTS[canon]
-                q_e1_override.setdefault("is_combo_applicable", 1)
-            if not q_e1_override:
-                q_e1_override = None
-
         q_slot_override: dict[str, Any] | None = None
         if query_slot:
             q_slot_override = {}
@@ -918,7 +877,12 @@ class V4SearchEngine:
                 q_slot_override = None
 
         has_any_query = bool(
-            seed_ids or structure_seed_ids or q_b_override is not None or q_c_override or q_e1_override or q_slot_override
+            seed_ids
+            or structure_seed_ids
+            or q_b_override is not None
+            or q_pres_override is not None
+            or q_c_override
+            or q_slot_override
         )
         if not has_any_query:
             raise ValueError("Specify --items or at least one --query-* / --target-* attribute")
@@ -960,11 +924,15 @@ class V4SearchEngine:
         q_a: np.ndarray | None = (
             _l2(np.mean([_l2(s.block_a) for s in seeds], axis=0)) if seeds else None
         )
-        q_b_sets: list[frozenset[str]] | None = (
-            [q_b_override]
-            if q_b_override is not None
-            else ([frozenset(s.b_tags) for s in struct_seeds] if struct_seeds else None)
-        )
+        # Block B unified surface form: list of (tags_set | None, pres | None) pairs
+        q_b_specs: list[tuple[frozenset[str] | None, str | None]] | None
+        if q_b_override is not None or q_pres_override is not None:
+            q_b_specs = [(q_b_override, q_pres_override)]
+        elif struct_seeds:
+            q_b_specs = [(frozenset(s.b_tags), s.presentation_type) for s in struct_seeds]
+        else:
+            q_b_specs = None
+
         q_c_dicts: list[dict[str, Any]] | None = (
             [q_c_override]
             if q_c_override is not None
@@ -980,23 +948,6 @@ class V4SearchEngine:
                 ]
                 if struct_seeds
                 else None
-            )
-        )
-        q_e1_dicts: list[dict[str, Any]] | None = (
-            [q_e1_override]
-            if q_e1_override is not None
-            else (
-                [
-                    {
-                        "presentation_type": s.presentation_type,
-                        "is_combo_applicable": s.is_combo_applicable,
-                        "canonical_equiv_class": s.canonical_equiv_class,
-                        "mean_statements_per_choice": s.mean_statements_per_choice,
-                    }
-                    for s in struct_seeds
-                    if s.presentation_type is not None
-                ]
-                or None
             )
         )
         q_slot_dicts: list[dict[str, Any]] | None = (
@@ -1017,21 +968,18 @@ class V4SearchEngine:
             "A": float(spec.weights[0]),
             "B": float(spec.weights[1]),
             "C": float(spec.weights[2]),
-            "E1": float(w_e1) if w_e1 is not None else (0.15 if q_e1_override else 0.0),
             "D": float(w_d) if w_d is not None else (0.25 if q_slot_override else 0.0),
         }
         if q_a is None:
             raw_w["A"] = 0.0
-        if q_b_sets is None:
+        if q_b_specs is None:
             raw_w["B"] = 0.0
         if q_c_dicts is None:
             raw_w["C"] = 0.0
-        if q_e1_dicts is None:
-            raw_w["E1"] = 0.0
         if q_slot_dicts is None:
             raw_w["D"] = 0.0
 
-        active_blocks = [b for b in ("A", "B", "C", "E1", "D") if raw_w[b] > 0.0]
+        active_blocks = [b for b in ("A", "B", "C", "D") if raw_w[b] > 0.0]
         if not active_blocks:
             raise ValueError("No active similarity blocks with positive weight after query feature check")
         w_tot = sum(raw_w[b] for b in active_blocks)
@@ -1068,14 +1016,16 @@ class V4SearchEngine:
             sim_a: float | None = None
             sim_b: float | None = None
             sim_c: float | None = None
-            sim_e1: float | None = None
             sim_d: float | None = None
 
             if q_a is not None:
                 sim_a = sim_block_a_cosine(q_a, cand.block_a)
-            if q_b_sets is not None:
+            if q_b_specs is not None:
                 cand_b = frozenset(cand.b_tags)
-                sim_b = sum(sim_block_b_jaccard(qb, cand_b) for qb in q_b_sets) / len(q_b_sets)
+                sim_b = sum(
+                    sim_block_b_jaccard(qb_tags, cand_b, pres1=qb_pres, pres2=cand.presentation_type)
+                    for qb_tags, qb_pres in q_b_specs
+                ) / len(q_b_specs)
             if q_c_dicts is not None:
                 cand_c = {
                     "pat_6way": cand.pat_6way,
@@ -1085,16 +1035,6 @@ class V4SearchEngine:
                 }
                 c_vals = [v for qc in q_c_dicts if (v := sim_block_c_gower(qc, cand_c)) is not None]
                 sim_c = (sum(c_vals) / len(c_vals)) if c_vals else None
-            if "E1" in active_weights:
-                assert q_e1_dicts is not None
-                cand_e1 = {
-                    "presentation_type": cand.presentation_type,
-                    "is_combo_applicable": cand.is_combo_applicable,
-                    "canonical_equiv_class": cand.canonical_equiv_class,
-                    "mean_statements_per_choice": cand.mean_statements_per_choice,
-                }
-                e1_vals = [v for qe in q_e1_dicts if (v := sim_block_e1(qe, cand_e1)) is not None]
-                sim_e1 = (sum(e1_vals) / len(e1_vals)) if e1_vals else None
             if "D" in active_weights:
                 assert q_slot_dicts is not None
                 cand_d = {"q_num": cand.q_num, "page_num": cand.page_num, "score": cand.score}
@@ -1105,7 +1045,7 @@ class V4SearchEngine:
                 sim_d = sum(d_vals) / len(d_vals)
 
             # Candidate-level re-normalization over non-None active block scores
-            block_vals = {"A": sim_a, "B": sim_b, "C": sim_c, "E1": sim_e1, "D": sim_d}
+            block_vals = {"A": sim_a, "B": sim_b, "C": sim_c, "D": sim_d}
             cand_w_sum = 0.0
             cand_total = 0.0
             for b, bw in active_weights.items():
@@ -1126,7 +1066,6 @@ class V4SearchEngine:
                 sim_a=round(sim_a, 6) if sim_a is not None else None,
                 sim_b=round(sim_b, 6) if sim_b is not None else None,
                 sim_c=round(sim_c, 6) if sim_c is not None else None,
-                sim_e1=round(sim_e1, 6) if sim_e1 is not None else None,
                 sim_d=round(sim_d, 6) if sim_d is not None else None,
             )
             scored.append((sim_all_raw, iid, hit))

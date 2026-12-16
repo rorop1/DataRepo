@@ -70,15 +70,11 @@ def _render_neighbors_md(payload: dict[str, Any]) -> str:
         lines.append(f"- Filters: `{json.dumps(q['filters'], ensure_ascii=False)}`")
     lines.append("")
 
-    show_e1 = "E1" in active_w or any(h["similarity"].get("E1") is not None for h in payload["neighbors"])
     show_d = "D" in active_w or any(h["similarity"].get("D") is not None for h in payload["neighbors"])
 
     def _table_header() -> list[str]:
         cols = ["#", "item_id", "all", "A", "B", "C"]
         aligns = ["---:", "---", "---:", "---:", "---:", "---:"]
-        if show_e1:
-            cols.append("E1")
-            aligns.append("---:")
         if show_d:
             cols.append("D")
             aligns.append("---:")
@@ -101,8 +97,6 @@ def _render_neighbors_md(payload: dict[str, Any]) -> str:
             _fmt_sim(sim.get("B")),
             _fmt_sim(sim.get("C")),
         ]
-        if show_e1:
-            cells.append(_fmt_sim(sim.get("E1")))
         if show_d:
             cells.append(_fmt_sim(sim.get("D")))
             p_s = f"P{hit['page_num']}" if hit.get("page_num") is not None else "-"
@@ -235,8 +229,6 @@ def _format_neighbor_hit(
         "B": h.sim_b,
         "C": h.sim_c,
     }
-    if h.sim_e1 is not None:
-        sim_dict["E1"] = h.sim_e1
     if h.sim_d is not None:
         sim_dict["D"] = h.sim_d
     rec["similarity"] = sim_dict
@@ -261,12 +253,6 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
     if args.query_cross_panel is not None:
         query_c["cross_panel_link"] = args.query_cross_panel
 
-    query_e1: dict[str, Any] = {}
-    if args.query_pres is not None:
-        query_e1["presentation_type"] = args.query_pres
-    if args.query_equiv is not None:
-        query_e1["canonical_equiv_class"] = args.query_equiv
-
     query_slot: dict[str, Any] = {}
     if args.target_q is not None:
         query_slot["q_num"] = args.target_q
@@ -279,12 +265,11 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
         seed_ids,
         structure_seed_ids=struct_ids,
         query_b_tags=query_b_tags,
+        query_pres=args.query_pres,
         query_c=query_c or None,
-        query_e1=query_e1 or None,
         query_slot=query_slot or None,
         preset=args.preset,
         weights=args.weights,
-        w_e1=args.w_e1,
         w_d=args.w_d,
         top_k=args.top_k,
         stds=stds,
@@ -324,10 +309,10 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
     query_attrs: dict[str, Any] = {}
     if query_b_tags:
         query_attrs["b_tags"] = query_b_tags
+    if args.query_pres:
+        query_attrs["pres"] = args.query_pres
     if query_c:
         query_attrs["C"] = query_c
-    if query_e1:
-        query_attrs["E1"] = query_e1
     if query_slot:
         query_attrs["D"] = query_slot
 
@@ -639,22 +624,20 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # neighbors
-    p_n = sub.add_parser("neighbors", help="Find top-K similar past items via late-fusion (A cosine, B Jaccard, C Gower, E1, D slot)")
+    p_n = sub.add_parser("neighbors", help="Find top-K similar past items via late-fusion (A cosine, B weighted Jaccard, C Gower, D slot)")
     p_n.add_argument("--items", nargs="+", default=None, help="Seed item_id(s) (optional if --query-* / --target-* attributes are given)")
-    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C+E1) seed item_id(s)")
-    p_n.add_argument("--query-b-tags", nargs="+", default=None, help="Query Block B tag(s) for Jaccard similarity (overrides/seedless)")
+    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C) seed item_id(s)")
+    p_n.add_argument("--query-b-tags", nargs="+", default=None, help="Query Block B tag(s) for weighted Jaccard similarity (core=1.0, multi_panel=0.2)")
+    p_n.add_argument("--query-pres", default=None, help="Query Block B presentation_type (gnd_combo, student_abc_combo, other; w=0.1)")
     p_n.add_argument("--query-pat", default=None, help="Query Block C pat_6way for Gower similarity")
     p_n.add_argument("--query-hops", type=int, default=None, help="Query Block C hops (1..3) for Gower similarity")
     p_n.add_argument("--query-masking", type=float, default=None, help="Query Block C hidden_masking (0.0..1.0) for Gower similarity")
     p_n.add_argument("--query-cross-panel", type=int, choices=[0, 1], default=None, help="Query Block C cross_panel_link (0 or 1)")
-    p_n.add_argument("--query-pres", default=None, help="Query Block E1 presentation_type (gnd_combo, student_abc_combo, other)")
-    p_n.add_argument("--query-equiv", default=None, help="Query Block E1 canonical_equiv_class (C1..C6)")
     p_n.add_argument("--target-q", type=int, default=None, help="Query Block D target question number (1..25)")
     p_n.add_argument("--target-page", type=int, default=None, help="Query Block D target page (1..6)")
     p_n.add_argument("--target-score", type=float, default=None, help="Query Block D target score (1.5, 2.0, 2.5)")
     p_n.add_argument("--preset", default="balanced", help="Preset name from vector_recipes.json")
     p_n.add_argument("--weights", default=None, help="Custom A:B:C weights (overrides --preset)")
-    p_n.add_argument("--w-e1", type=float, default=None, help="Optional weight for Block E1 (auto 0.15 when --query-pres/--query-equiv set)")
     p_n.add_argument("--w-d", type=float, default=None, help="Optional weight for Block D slot distance (auto 0.25 when --target-* set)")
     p_n.add_argument("--top-k", type=int, default=10, help="Number of neighbors to return")
     p_n.add_argument("--min-sim", type=float, default=None, help="Minimum combined similarity (all) for band-pass search")
