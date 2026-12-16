@@ -48,7 +48,9 @@ def _render_neighbors_md(payload: dict[str, Any]) -> str:
     lines.append(
         f"# Neighbors (`{q['preset']}`, weights={q['weights']}, count={payload['count']})"
     )
-    lines.append(f"- Seeds: {', '.join(q['items'])}")
+    lines.append(f"- Seeds (Content A): {', '.join(q['items'])}" if q.get("structure_items") else f"- Seeds: {', '.join(q['items'])}")
+    if q.get("structure_items"):
+        lines.append(f"- Structure Seeds (Practice B+C): {', '.join(q['structure_items'])}")
     if q.get("filters"):
         lines.append(f"- Filters: `{json.dumps(q['filters'], ensure_ascii=False)}`")
     lines.append("")
@@ -144,17 +146,23 @@ def _render_fusion_pack_md(payload: dict[str, Any]) -> str:
 
 def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any]:
     seed_ids = split_cli_tokens(args.items)
+    struct_ids = split_cli_tokens(args.structure_items) or None
+    exclude_ids = split_cli_tokens(args.exclude_items) or None
     stds = split_cli_tokens(args.std) or None
     b_tags = split_cli_tokens(args.b_tag) or None
 
     spec, seeds, hits = engine.search_neighbors(
         seed_ids,
+        structure_seed_ids=struct_ids,
         preset=args.preset,
         weights=args.weights,
         top_k=args.top_k,
         stds=stds,
         primary_only=args.primary_only,
         exclude_seed_stds=args.exclude_seed_stds,
+        exclude_items=exclude_ids,
+        min_sim=args.min_sim,
+        max_sim=args.max_sim,
         min_hops=args.min_hops,
         b_tags=b_tags,
         cross_panel=args.cross_panel,
@@ -168,6 +176,12 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
         filters["primary_only"] = bool(args.primary_only)
     if args.exclude_seed_stds:
         filters["exclude_seed_stds"] = True
+    if exclude_ids:
+        filters["exclude_items"] = exclude_ids
+    if args.min_sim is not None:
+        filters["min_sim"] = args.min_sim
+    if args.max_sim is not None:
+        filters["max_sim"] = args.max_sim
     if args.min_hops is not None:
         filters["min_hops"] = args.min_hops
     if b_tags:
@@ -192,15 +206,19 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
         }
         neighbors_out.append(rec)
 
+    query_obj: dict[str, Any] = {
+        "items": [s.item_id for s in seeds],
+        "preset": spec.name,
+        "weights": [round(w, 4) for w in spec.weights],
+        "mode": spec.mode,
+        "top_k": args.top_k,
+        "filters": filters,
+    }
+    if struct_ids:
+        query_obj["structure_items"] = struct_ids
+
     return {
-        "query": {
-            "items": [s.item_id for s in seeds],
-            "preset": spec.name,
-            "weights": [round(w, 4) for w in spec.weights],
-            "mode": spec.mode,
-            "top_k": args.top_k,
-            "filters": filters,
-        },
+        "query": query_obj,
         "count": len(neighbors_out),
         "neighbors": neighbors_out,
     }
@@ -474,10 +492,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     # neighbors
     p_n = sub.add_parser("neighbors", help="Find top-K similar past items from 1..N seed items")
-    p_n.add_argument("--items", nargs="+", required=True, help="Seed item_id(s), comma or space separated")
+    p_n.add_argument("--items", nargs="+", required=True, help="Seed item_id(s) (or Content Block A seeds when --structure-items is set)")
+    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C) seed item_id(s)")
     p_n.add_argument("--preset", default="balanced", help="Preset name from vector_recipes.json")
     p_n.add_argument("--weights", default=None, help="Custom A:B:C weights (overrides --preset)")
     p_n.add_argument("--top-k", type=int, default=10, help="Number of neighbors to return")
+    p_n.add_argument("--min-sim", type=float, default=None, help="Minimum combined similarity (all) for band-pass search")
+    p_n.add_argument("--max-sim", type=float, default=None, help="Maximum combined similarity (all) for band-pass search")
+    p_n.add_argument("--exclude-items", nargs="+", default=None, help="Item ID(s) to exclude from results")
     p_n.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
     p_n.add_argument("--primary-only", action="store_true", help="Match --std against primary_standard only")
     p_n.add_argument("--exclude-seed-stds", action="store_true", help="Exclude candidates sharing seed primary_standard")

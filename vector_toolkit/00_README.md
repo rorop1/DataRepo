@@ -34,12 +34,14 @@
   - `--min-hops <1..3>` 최소 추론 단계 · `--b-tag <TAG...>` 제시자료 태그(AND) · `--cross-panel <0|1>` 다중패널 연계 여부 · `--dataset <NAME>` 데이터셋 제한
   - `--with-text` 문항 본문 JSON 포함 · `--with-answer` 정답/출제의도/해설 포함 · `--format <json|md>` 출력 형식
 
-### 3.1 유사 기출 (`neighbors`) — 시드 문항 기준 연속 유사도 Top-K 검색
+### 3.1 유사 기출 (`neighbors`) — 시드 문항 기준 연속 유사도 · 직교 합성 · 대역 검색
 ```powershell
-python vector_toolkit/llm_search.py neighbors --items <ITEM_ID...> [--preset <PRESET> | --weights <A:B:C>] [--top-k <N>] [공통필터]
+python vector_toolkit/llm_search.py neighbors --items <ITEM_ID...> [--structure-items <ITEM_ID...>] [--preset <PRESET> | --weights <A:B:C>] [--min-sim <F>] [--max-sim <F>] [--exclude-items <ITEM_ID...>] [--top-k <N>] [공통필터]
 ```
-- `--items`: 기준 문항 1개 이상 · `--weights`: `A:B:C` 커스텀 비율 (`--preset` 덮어씀)
-- `--exclude-seed-stds`: 시드와 같은 주성취기준 문항 제외 (이종 단원 구조 차용) · `--include-seeds`: 결과에 시드 문항 포함
+- `--items`: 기준 문항 1개 이상 (`--structure-items`와 함께 쓰면 **내용 Block A 시드** 역할)
+- `--structure-items`: **실천·구조(Block B+C) 시드**를 별도로 지정해 내용(A) × 구조(BC) 직교 합성 검색
+- `--min-sim` / `--max-sim`: 적정 거리 대역(예: `0.33~0.53`) 필터 · `--exclude-items`: 기탐색 문항 제외
+- `--weights`: `A:B:C` 커스텀 비율 (`--preset` 덮어씀) · `--exclude-seed-stds`: 시드와 같은 주성취기준 제외 · `--include-seeds`: 시드 포함
 
 ### 3.2 성취기준 조회 (`standards`) — 출제/검수 역할 분리 조회
 ```powershell

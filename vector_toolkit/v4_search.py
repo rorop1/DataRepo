@@ -577,12 +577,16 @@ class V4SearchEngine:
         self,
         seed_ids: Sequence[str],
         *,
+        structure_seed_ids: Sequence[str] | None = None,
         preset: str | None = None,
         weights: str | Sequence[float] | None = None,
         top_k: int = 10,
         stds: Sequence[str] | None = None,
         primary_only: bool = False,
         exclude_seed_stds: bool = False,
+        exclude_items: Sequence[str] | None = None,
+        min_sim: float | None = None,
+        max_sim: float | None = None,
         min_hops: int | None = None,
         b_tags: Sequence[str] | None = None,
         cross_panel: int | None = None,
@@ -593,10 +597,25 @@ class V4SearchEngine:
             raise ValueError(f"top_k must be > 0, got {top_k}")
         if cross_panel is not None and cross_panel not in (0, 1):
             raise ValueError(f"cross_panel must be 0 or 1, got {cross_panel!r}")
+        if min_sim is not None and max_sim is not None and min_sim > max_sim:
+            raise ValueError(f"min_sim ({min_sim}) must be <= max_sim ({max_sim})")
 
         spec = self.resolve_spec(preset=preset, weights=weights)
         seeds = self.resolve_seed_items(seed_ids)
-        seed_id_set = {s.item_id for s in seeds}
+        struct_seeds = (
+            self.resolve_seed_items(structure_seed_ids) if structure_seed_ids else seeds
+        )
+        seed_id_set = {s.item_id for s in seeds} | {s.item_id for s in struct_seeds}
+
+        exclude_id_set: set[str] = set()
+        if exclude_items:
+            for raw_id in exclude_items:
+                eid = raw_id.strip()
+                if not eid:
+                    continue
+                if eid not in self.items:
+                    raise ValueError(f"Unknown exclude item_id (not in unified_v4_287.db): {eid!r}")
+                exclude_id_set.add(eid)
 
         filter_stds: set[str] | None = None
         if stds:
@@ -614,15 +633,17 @@ class V4SearchEngine:
 
         # Multi-seed aggregation: average per block first, then L2-normalize each block
         # independently so orthogonal Block A seeds do not lose energy relative to Block B/C.
+        # When structure_seed_ids is given, Block A comes from seeds (content) and
+        # Block B/C come from struct_seeds (practice/structure).
         q_a = _l2(np.mean([_l2(s.block_a) for s in seeds], axis=0))
         q_b = transform_block_b(
-            np.mean([_l2(s.block_b) for s in seeds], axis=0),
+            np.mean([_l2(s.block_b) for s in struct_seeds], axis=0),
             mode=spec.mode,
             aux_damp=self.aux_damp,
             sp_subweights=self.sp_subweights,
         )
         q_c = transform_block_c(
-            np.mean([_l2(s.block_c) for s in seeds], axis=0),
+            np.mean([_l2(s.block_c) for s in struct_seeds], axis=0),
             mode=spec.mode,
             aux_damp=self.aux_damp,
             sp_subweights=self.sp_subweights,
@@ -633,6 +654,8 @@ class V4SearchEngine:
 
         for iid in self.item_ids:
             if not include_seeds and iid in seed_id_set:
+                continue
+            if iid in exclude_id_set:
                 continue
             cand = self.items[iid]
 
@@ -672,6 +695,11 @@ class V4SearchEngine:
             sim_b = float(np.dot(q_b, c_b))
             sim_c = float(np.dot(q_c, c_c))
             sim_all = w_a * sim_a + w_b * sim_b + w_c * sim_c
+
+            if min_sim is not None and sim_all < min_sim:
+                continue
+            if max_sim is not None and sim_all > max_sim:
+                continue
 
             hits.append(
                 NeighborHit(
