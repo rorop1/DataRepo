@@ -1,4 +1,4 @@
-# SPEC: Rank4 Studio (`C:\Data\rank4_studio\`)
+# SPEC: Rank4 Studio (`C:\Workspace\rank4_studio\`)
 
 로컬 4문항 블라인드 서열화·선호 학습 UI(`127.0.0.1:8765`, LLM API 호출 0회) 및 채팅 에이전트 협업 브리지 명세입니다. (구 V1 초안은 `Archive/legacy_20261215/rank4_studio_SPEC_v1.md` 보관)
 

@@ -79,51 +79,51 @@
   "presets": {
     "balanced": {
       "weights": [0.4, 0.3, 0.3],
-      "purpose": "단원·제시자료·추론 방식 종합 유사 기출 검색"
+      "purpose": "종합 유사 기출"
     },
     "concept": {
       "weights": [0.6, 0.2, 0.2],
-      "purpose": "교과 개념·성취기준 중심 유사 기출 검색"
+      "purpose": "교과 개념·성취기준 중심"
     },
     "structure": {
       "weights": [0.2, 0.4, 0.4],
-      "purpose": "제시자료·추론 구조 중심 변형/융합 기출 검색"
+      "purpose": "제시자료·추론 구조 변형/융합"
     },
     "default": {
       "weights": [0.4, 0.3, 0.3],
-      "purpose": "balanced 호환 별칭"
+      "purpose": "balanced 별칭"
     },
     "block_a_axis": {
       "weights": [1.0, 0.0, 0.0],
       "mode": "raw",
-      "purpose": "교과 내용·성취기준 행 축(DCI) 기준 동일 개념 검색"
+      "purpose": "교과 내용(Block A) 단독 비교"
     },
     "sp_axis": {
       "weights": [0.0, 0.235, 0.765],
       "mode": "sp",
-      "purpose": "확정 SP 축 기준 단원 횡단 구조 검색"
+      "purpose": "SP 축 기준 단원 횡단 구조 비교"
     },
     "same_std_variant": {
       "weights": [0.0, 0.4, 0.6],
-      "purpose": "같은 성취기준 내 변형 문항의 자료·추론 구조 비교"
+      "purpose": "동일 성취기준 내 자료·추론 변형 비교"
     },
     "cross_unit_structure": {
       "weights": [0.0, 0.3, 0.7],
-      "purpose": "타 단원 유사 풀이 구조 탐색"
+      "purpose": "타 단원 유사 풀이 구조 차용"
     },
     "solving_only": {
       "weights": [0.0, 0.0, 1.0],
-      "purpose": "단원·자료와 무관한 순수 추론 구조(Block C') 비교"
+      "purpose": "순수 추론·인지 구조(Block C') 단독 비교"
     },
     "stimulus_only": {
       "weights": [0.0, 1.0, 0.0],
       "mode": "core_7d",
-      "purpose": "b_multi_panel 제외 핵심 7D 제시자료 형태 비교"
+      "purpose": "핵심 7D 제시자료 단독 비교"
     }
   },
   "manual_tuning_rules": [
     "L2 정규화 블록에 sqrt(wA), sqrt(wB), sqrt(wC)를 곱해 결합해야 코사인 에너지가 wA:wB:wC를 유지함.",
-    "SP 공간(w_c=0.765)은 동일 추론 원형 내 유사도가 밀집하므로 복합 표상 경계는 stimulus_only나 secondary_hint.margin으로 확인."
+    "SP 공간(w_c=0.765)은 동일 추론 원형 내 유사도가 밀집하므로 복합 표상 경계는 stimulus_only로 확인."
   ],
   "standards_schema": {
     "textbook_count_scale": "2..5 (2022 개정 통합과학 검정 교과서 5종 중 합의 수록 수; 4~5=공통 핵심, 2~3=일부 교과서 소재·확장 맥락)",

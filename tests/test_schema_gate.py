@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-STUDIO_ROOT = Path(r"C:\Data\rank4_studio")
+STUDIO_ROOT = Path(r"C:\Workspace\rank4_studio")
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 

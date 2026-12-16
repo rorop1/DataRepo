@@ -1,11 +1,4 @@
-"""Shared read-only search and projection engine for unified_v4_287.db.
-
-Single source of truth for:
-- Loading items, standards, and Block A/B/C vectors from vector_toolkit/data/unified_v4_287.db
-- Loading presets, SP sub-weights, and Block A discipline dim labels from vector_recipes.json
-- Runtime Block A/B/C similarity search (single or multi-seed) with exact energy ratios
-- Role-based standard projection (`generate` / `audit` / `full`) shared by Track 1 CLI and Track 2 Rank4 Studio
-"""
+"""Read-only late-fusion search, slot kernel, and standard projection engine over unified_v4_287.db."""
 
 from __future__ import annotations
 
@@ -181,7 +174,6 @@ def sim_block_a_cosine(a1: np.ndarray, a2: np.ndarray) -> float:
 
 
 def _std_weight_map(items: Sequence[SearchItem]) -> dict[str, float]:
-    """Build standard weight map using max(primary=1.0, secondary=0.5)."""
     out: dict[str, float] = {}
     for it in items:
         if it.primary_standard:
@@ -193,7 +185,6 @@ def _std_weight_map(items: Sequence[SearchItem]) -> dict[str, float]:
 
 
 def sim_std_weighted_jaccard(m1: dict[str, float], m2: dict[str, float]) -> float:
-    """Weighted Jaccard on primary(1.0)/secondary(0.5) curriculum standards."""
     if not m1 or not m2:
         return 0.0
     keys = set(m1.keys()) | set(m2.keys())
@@ -208,10 +199,6 @@ def _weighted_b_map(
     *,
     core_only: bool = False,
 ) -> dict[str, float]:
-    """Build weighted Block B surface-form map: core=1.0, multi_panel=0.2, presentation=0.1.
-
-    When `core_only=True` (`mode='core_7d'`), excludes `b_multi_panel` and `presentation_type`.
-    """
     out: dict[str, float] = {}
     if tags is not None:
         for t in tags:
@@ -233,11 +220,7 @@ def sim_block_b_jaccard(
     pres2: str | None = None,
     core_only: bool = False,
 ) -> float:
-    """Weighted Jaccard similarity on Block B surface form (core=1.0, multi_panel=0.2, pres=0.1).
-
-    If query omits `tags1` (pres-only query), compares presentation_type only.
-    If query omits `pres1` (tags-only seedless query), compares b_tags only without penalizing pres2.
-    """
+    """Weighted Jaccard on Block B; compares only facets present in both inputs."""
     use_tags = tags1 is not None and tags2 is not None
     use_pres = (not core_only) and pres1 is not None and pres2 is not None
     m1 = _weighted_b_map(tags1 if use_tags else None, pres1 if use_pres else None, core_only=core_only)
@@ -251,10 +234,7 @@ def sim_block_b_jaccard(
 
 
 def sim_block_c_gower(c1: dict[str, Any], c2: dict[str, Any]) -> float | None:
-    """Deduplicated linear Gower similarity on structured Block C (no c_hops_1 double-count).
-
-    Automatically re-normalizes over overlapping non-null fields for partial queries.
-    """
+    """Linear Gower similarity on Block C, re-normalized over overlapping non-null fields."""
     w_sum = 0.0
     total = 0.0
     if c1.get("pat_6way") is not None and c2.get("pat_6way") is not None:
@@ -465,10 +445,7 @@ TEXTBOOK_COUNT_SCALE_NOTE = "2..5 (검정 교과서 5종 중 합의 수록 수; 
 
 
 def project_standard(standard: dict[str, Any], role: str = "full") -> dict[str, Any]:
-    """Project a standard dictionary according to role (`generate` | `audit` | `full`).
-
-    Shared by Track 1 CLI (`llm_search.py`) and Track 2 (`rank4_studio/server.py`).
-    """
+    """Project a standard record for role (`generate` | `audit` | `full`)."""
     if role not in VALID_ROLES:
         raise ValueError(f"Unknown role {role!r}; expected one of {VALID_ROLES}")
     if role == "full":
@@ -490,7 +467,6 @@ def project_standard(standard: dict[str, Any], role: str = "full") -> dict[str, 
             "consensus_semi_verbs": standard.get("consensus_semi_verbs", []),
             "generation_scope": standard.get("generation_scope", {}),
         }
-    # role == "audit"
     gen_scope = standard.get("generation_scope") or {}
     return {
         "id": standard.get("id", ""),
@@ -539,8 +515,6 @@ def split_cli_tokens(values: Sequence[str] | None) -> list[str]:
 
 
 class V4SearchEngine:
-    """Read-only search engine over unified_v4_287.db."""
-
     def __init__(
         self,
         db_path: Path = DEFAULT_DB_PATH,
@@ -621,7 +595,6 @@ class V4SearchEngine:
             )
             e1_join = "LEFT JOIN e1_choice_structure e1 ON q.id = e1.item_id" if has_e1 else ""
 
-            # Load observed page_num from slot_clusters_v1.json if available
             observed_pages: dict[str, int] = {}
             if self.slot_clusters_path and self.slot_clusters_path.exists():
                 try:
@@ -632,7 +605,6 @@ class V4SearchEngine:
                 except Exception:
                     pass
 
-            # Load estimated slots for unslotted draft items (same fields, marked slot_source='estimated')
             draft_estimates: dict[str, dict[str, Any]] = {}
             if self.draft_slots_path and self.draft_slots_path.exists():
                 try:
@@ -850,7 +822,6 @@ class V4SearchEngine:
         if w_d is not None and (not math.isfinite(w_d) or w_d < 0.0):
             raise ValueError(f"w_d must be a finite non-negative number, got {w_d!r}")
 
-        # Validate explicit attribute queries upfront
         q_b_override: frozenset[str] | None = None
         if query_b_tags is not None:
             q_b_override = frozenset(normalize_b_tag(t) for t in query_b_tags)
@@ -960,7 +931,6 @@ class V4SearchEngine:
             _l2(np.mean([_l2(s.block_a) for s in seeds], axis=0)) if seeds else None
         )
         q_std_map: dict[str, float] = _std_weight_map(seeds) if seeds else {}
-        # Block B unified surface form: list of (tags_set | None, pres | None) pairs
         q_b_specs: list[tuple[frozenset[str] | None, str | None]] | None
         if q_b_override is not None or q_pres_override is not None:
             q_b_specs = [(q_b_override, q_pres_override)]
@@ -999,7 +969,6 @@ class V4SearchEngine:
             )
         )
 
-        # Resolve block weights with automatic missing-block dropping & re-normalization
         raw_w: dict[str, float] = {
             "A": float(spec.weights[0]),
             "B": float(spec.weights[1]),
@@ -1092,7 +1061,6 @@ class V4SearchEngine:
                     continue
                 sim_d = sum(d_vals) / len(d_vals)
 
-            # Candidate-level re-normalization over non-None active block scores
             block_vals = {"A": sim_a, "B": sim_b, "C": sim_c, "D": sim_d}
             cand_w_sum = 0.0
             cand_total = 0.0
@@ -1202,9 +1170,6 @@ class V4SearchEngine:
                 rec["explanation"] = item.explanation
         return rec
 
-    # -----------------------------------------------------------------------
-    # Exam-Slot (3rd Axis: page, q_num, score) + Continuous Kernel Field
-    # -----------------------------------------------------------------------
     def _load_slot_clusters(self) -> None:
         if not self.slot_clusters_path or not self.slot_clusters_path.exists():
             return
@@ -1314,7 +1279,6 @@ class V4SearchEngine:
         filter_dcis = {d.strip().upper() for d in dcis if d.strip()} if dcis else None
         required_b_tags = {normalize_b_tag(t) for t in b_tags} if b_tags else None
 
-        # Build slot's read-only A_compact and BC_compact centroids from observed members
         obs_member_ids = [
             iid
             for iid, rec in slot_items.items()
@@ -1445,7 +1409,6 @@ class V4SearchEngine:
             if rec["slot_source"] == "observed" and iid in self.items
         ]
 
-        # Infer typical page if not explicitly provided
         if target_page is None:
             same_q_pages = [slot_items[iid]["page"] for iid in obs_ids if slot_items[iid]["q_num"] == int(target_q)]
             inferred_page = int(round(float(np.mean(same_q_pages)))) if same_q_pages else max(1, min(6, int(math.ceil(target_q / 4.2))))
@@ -1481,7 +1444,6 @@ class V4SearchEngine:
             np.sum([w_norm[i] * self._slot_bc_compact[obs_ids[i]] for i in range(len(obs_ids))], axis=0)
         )
 
-        # Infer nearest discrete slot for reference
         slot_weight_acc: dict[str, float] = {}
         for i, iid in enumerate(obs_ids):
             sid = slot_items[iid]["slot_id"]
@@ -1551,7 +1513,6 @@ class V4SearchEngine:
         if not include_projected:
             final_hits = obs_hits[:top_k]
         else:
-            # Option-A Balanced Champion (G5_25_polish):
             # Top-N observed anchor + score-merged projected cap + scarce-filter backfill
             max_proj = int(math.floor(top_k * float(max_proj_ratio) + 1e-9))
             final_hits = []

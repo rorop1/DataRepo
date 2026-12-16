@@ -15,8 +15,8 @@ import random
 import re
 import sys
 import threading
-from typing import Any
-from urllib.parse import parse_qs, urlparse
+from typing import Any, Iterable
+from urllib.parse import parse_qs, unquote, urlparse
 import uuid
 
 STUDIO_ROOT = Path(__file__).resolve().parent
@@ -181,26 +181,62 @@ class StudioApp:
         all_notes = core_store.read_jsonl(self.data_dir / "post_reveal_notes.jsonl")
         return [n for n in all_notes if n.get("session_id") == session_id]
 
-    def _compute_exposure_and_recent(self, avoid_prev_sessions: int) -> tuple[Counter[str], set[str]]:
+    def _compute_exposure_and_recent(
+        self, avoid_prev_sessions: int, *, include_skipped: bool = False
+    ) -> tuple[Counter[str], set[str]]:
         exposure: Counter[str] = Counter()
         recent_ids: set[str] = set()
-        submitted_records = [
+        allowed_statuses = ("submitted", "skipped") if include_skipped else ("submitted",)
+        eligible_records = [
             self.sessions_by_id[sid]
             for sid in self.session_order
-            if self.sessions_by_id[sid].get("status") == "submitted"
+            if self.sessions_by_id[sid].get("status") in allowed_statuses
         ]
-        for rec in submitted_records:
+        for rec in eligible_records:
             for card in rec.get("cards", []):
                 iid = card.get("item_id")
                 if iid and not card.get("is_ai"):
                     exposure[iid] += 1
         if avoid_prev_sessions > 0:
-            for rec in submitted_records[-avoid_prev_sessions:]:
+            for rec in eligible_records[-avoid_prev_sessions:]:
                 for card in rec.get("cards", []):
                     iid = card.get("item_id")
                     if iid:
                         recent_ids.add(iid)
         return exposure, recent_ids
+
+    def _compute_deck_progress(
+        self,
+        *,
+        dci_filter: str | None,
+        standard_filter: str | None,
+        sp_filter: str | None,
+        exposure: Counter[str],
+        current_item_ids: Iterable[str],
+    ) -> dict[str, int]:
+        pool = list(self.store.items.values())
+        if dci_filter:
+            pool = [it for it in pool if it.dci_primary == dci_filter]
+        if standard_filter:
+            pool = [it for it in pool if sampler._item_matches_standard(it, standard_filter)]
+        if sp_filter:
+            sp_pool = [it for it in pool if it.sp_primary == sp_filter]
+            if sp_pool:
+                pool = sp_pool
+        if not pool:
+            return {"seen_in_round": 0, "pool_total": 0, "round_num": 1}
+        min_exp = min(exposure.get(it.item_id, 0) for it in pool)
+        current_set = set(current_item_ids)
+        seen_in_round = sum(
+            1
+            for it in pool
+            if exposure.get(it.item_id, 0) > min_exp or it.item_id in current_set
+        )
+        return {
+            "seen_in_round": seen_in_round,
+            "pool_total": len(pool),
+            "round_num": min_exp + 1,
+        }
 
     def _build_hud_and_notifications(
         self, settings: dict[str, Any], *, dci_hint: str | None = None, force_ai_nudge: bool = False
@@ -229,13 +265,13 @@ class StudioApp:
 
         dci_arg = dci_hint if dci_hint else "AUTO"
         ai_batch_prompt = (
-            f"C:\\Data\\rank4_studio\\agent_bridge.py prepare-batch --count {ai_batch_size} --dci {dci_arg} "
+            f"C:\\Workspace\\rank4_studio\\agent_bridge.py prepare-batch --count {ai_batch_size} --dci {dci_arg} "
             f"실행 후, 번들의 standards_enriched + 타 단원 도너 2문항 + taste_playbook.md만 참고해 "
             f"AI 문항 {ai_batch_size}개를 생성하고 1-Shot Blind-Solve 검증까지 통과시켜 "
             f"agent_bridge.py enqueue로 ai_queue.json에 적재해 줘."
         )
         playbook_update_prompt = (
-            "C:\\Data\\rank4_studio\\agent_bridge.py dump-reviews --since-last-version "
+            "C:\\Workspace\\rank4_studio\\agent_bridge.py dump-reviews --since-last-version "
             "실행해서 신규 1줄평과 공개 후 메모, 현재 taste_playbook.md를 확인한 뒤, "
             "지시문화·중복 압축·망각·Pink Elephant 정리를 반영한 단일 Diff 제안서만 출력해 줘. "
             "인간 승인 응답을 받은 뒤 dump의 end_review_count 기준으로 apply-playbook을 실행해 줘."
@@ -358,6 +394,8 @@ class StudioApp:
             blind_cards: list[dict[str, Any]] = []
             selected_queue_id: str | None = None
 
+            deck_progress: dict[str, int] | None = None
+            wildcard_slot: str | None = None
             if effective_mode == "mixed31":
                 queue = self._load_ai_queue()
 
@@ -448,7 +486,10 @@ class StudioApp:
             else:
                 avoid_n = int(settings.get("avoid_prev_sessions", 1))
                 reeval_ratio = float(settings.get("reeval_ratio", 0.15))
-                exposure, recent_ids = self._compute_exposure_and_recent(avoid_n)
+                is_explore = effective_mode == "blind_search"
+                exposure, recent_ids = self._compute_exposure_and_recent(
+                    avoid_n, include_skipped=is_explore
+                )
                 bt_scores = ranking.compute_bradley_terry(self.sessions_by_id.values(), include_ai=False)
 
                 sampled = sampler.sample_past_set(
@@ -461,12 +502,23 @@ class StudioApp:
                     bt_scores=bt_scores,
                     recent_item_ids=recent_ids,
                     reeval_ratio=reeval_ratio,
+                    explore_mode=is_explore,
                     rng=self.rng,
                 )
                 target_dci = sampled.dci_id
                 dci_label = sampled.dci_label
+                if is_explore:
+                    deck_progress = self._compute_deck_progress(
+                        dci_filter=dci_filter or None,
+                        standard_filter=standard_filter or None,
+                        sp_filter=sp_filter or None,
+                        exposure=exposure,
+                        current_item_ids=sampled.item_ids,
+                    )
 
                 for slot, item_id in zip(SLOTS, sampled.item_ids):
+                    if sampled.wildcard_id and item_id == sampled.wildcard_id:
+                        wildcard_slot = slot
                     item = self.store.items[item_id]
                     internal_cards.append(
                         {
@@ -511,6 +563,8 @@ class StudioApp:
                 "images_locked": effective_mode == "mixed31",
                 "can_open_cards": effective_mode == "blind_search",
                 "dci_label": dci_label,
+                "deck_progress": deck_progress,
+                "wildcard_slot": wildcard_slot,
                 "cards": blind_cards,
                 "hud": hud,
                 "notifications": notifications,
@@ -1220,6 +1274,174 @@ class StudioApp:
                 raise FileNotFoundError("Image file not found on disk")
             return img_path.read_bytes()
 
+    def search_past_items(self, filters: dict[str, str]) -> dict[str, Any]:
+        with self._lock:
+            settings = core_store.load_settings(self.data_dir)
+            image_dirs = settings.get("processed_image_dirs")
+            standard_options, dci_options, sp_options = self._build_filter_options()
+
+            all_items = sorted(self.store.items.values(), key=lambda it: it.item_id)
+            tier_counts = Counter(it.source_tier for it in all_items if it.source_tier)
+            tier_order = ("G1", "G2", "KICE")
+            tier_labels = {"G1": "고1", "G2": "고2", "KICE": "평가원"}
+            source_tier_options = [
+                {
+                    "value": t,
+                    "label": f"{tier_labels.get(t, t)} ({tier_counts[t]}문항)",
+                    "count": tier_counts[t],
+                }
+                for t in tier_order
+                if tier_counts.get(t, 0) > 0
+            ]
+            for t in sorted(tier_counts.keys()):
+                if t not in tier_order:
+                    source_tier_options.append(
+                        {"value": t, "label": f"{t} ({tier_counts[t]}문항)", "count": tier_counts[t]}
+                    )
+
+            def _sub_source_group(it: core_store.PastItem) -> tuple[str, str]:
+                raw = it.sub_source or ""
+                if raw in ("exam_25_only", "exam_25_with_guide"):
+                    return ("exam_25", "25예시문항")
+                if raw == "draft_12":
+                    return ("draft_12", "12draft")
+                m = re.match(r"^(\d{4})_(\d{2})_(.+)$", raw)
+                if m:
+                    return (raw, f"{m.group(1)}년 {m.group(2)}월 {m.group(3).replace('_', ' ')}")
+                return (raw, raw)
+
+            sub_counts: Counter[tuple[str, str, str]] = Counter()
+            for it in all_items:
+                if it.sub_source:
+                    s_val, s_lbl = _sub_source_group(it)
+                    sub_counts[(it.source_tier, s_val, s_lbl)] += 1
+
+            tier_rank = {"G1": 0, "G2": 1, "KICE": 2}
+            sub_source_options = [
+                {
+                    "value": s_val,
+                    "source_tier": s_tier,
+                    "label": f"{s_lbl} ({cnt}문항)",
+                    "count": cnt,
+                }
+                for (s_tier, s_val, s_lbl), cnt in sorted(
+                    sub_counts.items(),
+                    key=lambda kv: (
+                        tier_rank.get(kv[0][0], 99),
+                        0 if kv[0][1] == "exam_25" else (1 if kv[0][1] == "draft_12" else 2),
+                        kv[0][1],
+                    ),
+                )
+            ]
+
+            disc_counts = Counter(it.discipline for it in all_items if it.discipline)
+            discipline_options = [
+                {"value": d, "label": f"{d} ({disc_counts[d]}문항)", "count": disc_counts[d]}
+                for d in sorted(disc_counts.keys())
+            ]
+
+            pat_counts = Counter(it.pat_6way for it in all_items if it.pat_6way)
+            pat_options = [
+                {"value": p, "label": f"{p} ({pat_counts[p]}문항)", "count": pat_counts[p]}
+                for p in sorted(pat_counts.keys())
+            ]
+
+            hops_counts = Counter(it.hops for it in all_items)
+            hops_options = [
+                {"value": str(h), "label": f"{h} hops ({hops_counts[h]}문항)", "count": hops_counts[h]}
+                for h in sorted(hops_counts.keys())
+            ]
+
+            options = {
+                "standard_options": standard_options,
+                "dci_options": dci_options,
+                "sp_options": sp_options,
+                "source_tier_options": source_tier_options,
+                "sub_source_options": sub_source_options,
+                "discipline_options": discipline_options,
+                "pat_options": pat_options,
+                "hops_options": hops_options,
+            }
+
+            meta_only = str(filters.get("meta_only") or "").strip() == "1"
+            matched_rows: list[dict[str, Any]] = []
+            if not meta_only:
+                q_raw = str(filters.get("q") or filters.get("item_id") or "").strip().lower()
+                q_tokens = [tok.strip() for tok in q_raw.split(",") if tok.strip()] if "," in q_raw else ([q_raw] if q_raw else [])
+                std_f = str(filters.get("standard") or "").strip()
+                dci_f = str(filters.get("dci") or "").strip()
+                sp_f = str(filters.get("sp") or "").strip()
+                tier_f = str(filters.get("source_tier") or "").strip()
+                sub_f = str(filters.get("sub_source") or "").strip()
+                disc_f = str(filters.get("discipline") or "").strip()
+                pat_f = str(filters.get("pat") or "").strip()
+                hops_f = str(filters.get("hops") or "").strip()
+
+                for item in all_items:
+                    if q_tokens:
+                        iid_low = item.item_id.lower()
+                        if not any(tok in iid_low for tok in q_tokens):
+                            continue
+                    if std_f and not sampler._item_matches_standard(item, std_f):
+                        continue
+                    if dci_f and item.dci_primary != dci_f:
+                        continue
+                    if sp_f and item.sp_primary != sp_f:
+                        continue
+                    if tier_f and item.source_tier != tier_f:
+                        continue
+                    if sub_f:
+                        if sub_f == "exam_25":
+                            if item.sub_source not in ("exam_25_only", "exam_25_with_guide"):
+                                continue
+                        elif item.sub_source != sub_f:
+                            continue
+                    if disc_f and item.discipline != disc_f:
+                        continue
+                    if pat_f and item.pat_6way != pat_f:
+                        continue
+                    if hops_f and str(item.hops) != hops_f:
+                        continue
+
+                    img_path = self.store.resolve_item_image(item.item_id, image_dirs)
+                    has_image = bool(img_path and img_path.exists())
+                    matched_rows.append(
+                        {
+                            "item_id": item.item_id,
+                            "source_tier": item.source_tier,
+                            "sub_source": item.sub_source,
+                            "dataset": item.dataset,
+                            "is_ai": False,
+                            "answer_key": item.answer_key,
+                            "canonical": core_store.sanitize_blind_canonical(item.canonical),
+                            "has_image": has_image,
+                            "image_url": f"/api/item-image/{item.item_id}" if has_image else None,
+                            "meta": self._build_item_meta(item),
+                        }
+                    )
+
+            hud, notifications = self._build_hud_and_notifications(settings)
+            return {
+                "items": matched_rows,
+                "filtered_count": len(matched_rows),
+                "total_count": len(all_items),
+                "options": options,
+                "hud": hud,
+                "notifications": notifications,
+            }
+
+    def get_item_image_bytes(self, item_id: str) -> bytes:
+        with self._lock:
+            if item_id not in self.store.items:
+                raise KeyError(f"Item not found: {item_id}")
+            settings = core_store.load_settings(self.data_dir)
+            img_path = self.store.resolve_item_image(
+                item_id, settings.get("processed_image_dirs")
+            )
+            if img_path is None or not img_path.exists():
+                raise FileNotFoundError("Image file not found on disk")
+            return img_path.read_bytes()
+
 
 def create_http_server(app: StudioApp, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
     class Handler(BaseHTTPRequestHandler):
@@ -1330,6 +1552,23 @@ def create_http_server(app: StudioApp, host: str = "127.0.0.1", port: int = 8765
                 self._send_json(HTTPStatus.OK, app.get_flagged_payload())
                 return
 
+            if path == "/api/items/search":
+                flat_filters = {k: (v[0] if v else "") for k, v in qs.items()}
+                self._send_json(HTTPStatus.OK, app.search_past_items(flat_filters))
+                return
+
+            if path.startswith("/api/item-image/"):
+                raw_id = unquote(path.split("/api/item-image/", 1)[1].strip("/"))
+                if not raw_id or "/" in raw_id or "\\" in raw_id:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid item_id"})
+                    return
+                try:
+                    img_bytes = app.get_item_image_bytes(raw_id)
+                    self._send_bytes(HTTPStatus.OK, img_bytes, "image/png")
+                except (KeyError, FileNotFoundError) as exc:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+
             if path.startswith("/api/image/"):
                 parts = path.split("/api/image/", 1)[1].strip("/").split("/")
                 if len(parts) != 2:
@@ -1426,11 +1665,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Rank4 Studio Local Blind Evaluation Server")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--desktop", action="store_true", help="Launch as standalone pywebview desktop app")
     args = parser.parse_args()
 
+    if args.desktop:
+        from rank4_desktop import run_desktop_app
+
+        run_desktop_app()
+        return
+
     app = StudioApp()
-    httpd = create_http_server(app, host=args.host, port=args.port)
-    print(f"Rank4 Studio listening on http://{args.host}:{args.port} (287 items loaded)")
+    try:
+        httpd = create_http_server(app, host=args.host, port=args.port)
+    except OSError as exc:
+        print(f"[warn] Port {args.port} unavailable ({exc}); falling back to an automatic free port.")
+        httpd = create_http_server(app, host=args.host, port=0)
+    actual_port = httpd.server_address[1]
+    print(f"Rank4 Studio listening on http://{args.host}:{actual_port} (287 items loaded)")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

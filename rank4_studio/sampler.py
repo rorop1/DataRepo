@@ -22,6 +22,7 @@ class SampledSet:
     mean_bc_sim: float
     standard_id: str | None = None
     sp_id: str | None = None
+    wildcard_id: str | None = None
 
 
 def _item_matches_standard(item: PastItem, standard_id: str) -> bool:
@@ -132,6 +133,7 @@ def sample_past_set(
     recent_item_ids: Iterable[str] | None = None,
     exclude_item_ids: Iterable[str] | None = None,
     reeval_ratio: float = 0.15,
+    explore_mode: bool = False,
     rng: random.Random | None = None,
 ) -> SampledSet:
     """Sample `count` unique past items respecting standard / DCI / SP + Block B/C fallback."""
@@ -183,12 +185,20 @@ def sample_past_set(
                 )
                 anchor_pool = ranked_by_sp[: max(1, min(3, len(ranked_by_sp)))]
 
-    anchor = _select_anchor(anchor_pool, all_candidates, exp_map, bt_map, recent_set, reeval_ratio, rng)
+    explore_min_exp: int | None = None
+    if explore_mode:
+        explore_min_exp = min(exp_map.get(it.item_id, 0) for it in anchor_pool)
+        deck_items = [it for it in anchor_pool if exp_map.get(it.item_id, 0) <= explore_min_exp]
+        deck_non_recent = [it for it in deck_items if it.item_id not in recent_set]
+        anchor = rng.choice(deck_non_recent if deck_non_recent else deck_items)
+    else:
+        anchor = _select_anchor(anchor_pool, all_candidates, exp_map, bt_map, recent_set, reeval_ratio, rng)
     target_dci = anchor.dci_primary
     selected: list[str] = [anchor.item_id]
     selected_set: set[str] = {anchor.item_id}
+    wildcard_id: str | None = None
 
-    def _partner_sort_key(cand: PastItem, use_full_vec: bool = False) -> tuple[int, float, float]:
+    def _partner_sort_key(cand: PastItem, use_full_vec: bool = False) -> tuple:
         is_recent = 1 if cand.item_id in recent_set else 0
         raw_sim = (
             cosine_sim(anchor.vector_839d, cand.vector_839d)
@@ -197,6 +207,11 @@ def sample_past_set(
         )
         sim_n = _sim_unit(raw_sim)
         cand_exp = exp_map.get(cand.item_id, 0)
+        if explore_mode and explore_min_exp is not None:
+            # Deck coverage-first: current-round unseen items strictly precede already-seen items,
+            # then non-recent, then closest Block B/C similarity.
+            round_excess = 0 if cand_exp <= explore_min_exp else 1
+            return (round_excess, is_recent, cand_exp, -sim_n, rng.random())
         # Scale-consistent scoring in [0, 1.25]:
         # - Both rated: 0.45 * sim + 0.55 * bt_closeness + small low-exp tie bonus
         # - Unrated partner (exposure == 0): gets explicit unseen priority boost while respecting similarity
@@ -209,113 +224,155 @@ def sample_past_set(
             combined = 0.75 * sim_n + unseen_bonus
         return (is_recent, -combined, rng.random())
 
-    def _append_from(pool: list[PastItem], *, use_full_vec: bool = False, mark_fallback: bool = False) -> None:
-        nonlocal fallback_used
-        if len(selected) >= count or not pool:
-            return
-        ordered = sorted(pool, key=lambda c: _partner_sort_key(c, use_full_vec=use_full_vec))
-        added_any = False
-        for cand in ordered:
-            if len(selected) >= count:
-                break
-            if cand.item_id in selected_set:
-                continue
-            selected.append(cand.item_id)
-            selected_set.add(cand.item_id)
-            added_any = True
-        if added_any and mark_fallback:
-            fallback_used = True
+    def _wildcard_sort_key(cand: PastItem, use_full_vec: bool = False) -> tuple:
+        is_recent = 1 if cand.item_id in recent_set else 0
+        cand_exp = exp_map.get(cand.item_id, 0)
+        round_excess = 0 if (explore_min_exp is not None and cand_exp <= explore_min_exp) else 1
+        sims = [
+            cosine_sim(store.items[sid].vector_839d, cand.vector_839d)
+            if use_full_vec
+            else cosine_sim(store.items[sid].block_bc, cand.block_bc)
+            for sid in selected
+        ]
+        max_sim = max(sims) if sims else 0.0
+        mean_sim = (sum(sims) / len(sims)) if sims else 0.0
+        # Deck coverage-first, then non-recent, then farthest from already-selected cluster (lowest max_sim).
+        return (round_excess, is_recent, cand_exp, max_sim, mean_sim, rng.random())
 
-    if standard_filter:
-        # 1) Same standard + same SP (if sp_filter specified)
-        if sp_filter:
-            _append_from(
+    def _build_stage_specs() -> list[tuple[list[PastItem], bool, bool]]:
+        stages: list[tuple[list[PastItem], bool, bool]] = []
+        if standard_filter:
+            # 1) Same standard + same SP (if sp_filter specified)
+            if sp_filter:
+                stages.append((
+                    [
+                        it
+                        for it in all_candidates
+                        if it.item_id not in selected_set
+                        and _item_matches_standard(it, standard_filter)
+                        and it.sp_primary == sp_filter
+                    ],
+                    False,
+                    False,
+                ))
+            # 2) Same standard + same DCI (respects both standard & DCI, ranked by Block B/C ≈ SP)
+            stages.append((
                 [
                     it
                     for it in all_candidates
                     if it.item_id not in selected_set
                     and _item_matches_standard(it, standard_filter)
-                    and it.sp_primary == sp_filter
+                    and it.dci_primary == target_dci
                 ],
-                use_full_vec=False,
-                mark_fallback=False,
-            )
-        # 2) Same standard + same DCI (respects both standard & DCI, ranked by Block B/C ≈ SP)
-        _append_from(
-            [
-                it
-                for it in all_candidates
-                if it.item_id not in selected_set
-                and _item_matches_standard(it, standard_filter)
-                and it.dci_primary == target_dci
-            ],
-            use_full_vec=False,
-            mark_fallback=False,
-        )
-        # 3) Same standard across other DCIs (if standard spans multiple DCIs)
-        _append_from(
-            [
-                it
-                for it in all_candidates
-                if it.item_id not in selected_set
-                and _item_matches_standard(it, standard_filter)
-            ],
-            use_full_vec=False,
-            mark_fallback=False,
-        )
-        # 4) DCI fallback: same DCI cluster across adjacent standards (Block B/C ≈ SP)
-        _append_from(
-            [
-                it
-                for it in all_candidates
-                if it.item_id not in selected_set and it.dci_primary == target_dci
-            ],
-            use_full_vec=False,
-            mark_fallback=True,
-        )
-    else:
-        # Stage 1: same DCI (+ optional SP preference) ranked by Block B/C similarity
-        if sp_filter:
-            _append_from(
+                False,
+                False,
+            ))
+            # 3) Same standard across other DCIs (if standard spans multiple DCIs)
+            stages.append((
                 [
                     it
                     for it in all_candidates
                     if it.item_id not in selected_set
-                    and it.dci_primary == target_dci
-                    and it.sp_primary == sp_filter
+                    and _item_matches_standard(it, standard_filter)
                 ],
-                use_full_vec=False,
-                mark_fallback=False,
-            )
-        _append_from(
-            [
-                it
-                for it in all_candidates
-                if it.item_id not in selected_set and it.dci_primary == target_dci
-            ],
-            use_full_vec=False,
-            mark_fallback=bool(sp_filter),
-        )
-
-    # Same-discipline fallback via Block A+B+C (only when same-standard/DCI has fewer than `count` items)
-    if len(selected) < count:
-        _append_from(
+                False,
+                False,
+            ))
+            # 4) DCI fallback: same DCI cluster across adjacent standards (Block B/C ≈ SP)
+            stages.append((
+                [
+                    it
+                    for it in all_candidates
+                    if it.item_id not in selected_set and it.dci_primary == target_dci
+                ],
+                False,
+                True,
+            ))
+        else:
+            # Stage 1: same DCI (+ optional SP preference) ranked by Block B/C similarity
+            if sp_filter:
+                stages.append((
+                    [
+                        it
+                        for it in all_candidates
+                        if it.item_id not in selected_set
+                        and it.dci_primary == target_dci
+                        and it.sp_primary == sp_filter
+                    ],
+                    False,
+                    False,
+                ))
+            stages.append((
+                [
+                    it
+                    for it in all_candidates
+                    if it.item_id not in selected_set and it.dci_primary == target_dci
+                ],
+                False,
+                bool(sp_filter),
+            ))
+        # Same-discipline fallback via Block A+B+C (only when same-standard/DCI has fewer than `count` items)
+        stages.append((
             [
                 it
                 for it in all_candidates
                 if it.item_id not in selected_set and it.discipline == anchor.discipline
             ],
-            use_full_vec=True,
-            mark_fallback=True,
-        )
-
-    # Emergency global fallback (only if synthetic mini-store has < count items in entire discipline)
-    if len(selected) < count:
-        _append_from(
+            True,
+            True,
+        ))
+        # Emergency global fallback (only if synthetic mini-store has < count items in entire discipline)
+        stages.append((
             [it for it in all_candidates if it.item_id not in selected_set],
-            use_full_vec=True,
-            mark_fallback=True,
-        )
+            True,
+            True,
+        ))
+        return stages
+
+    def _append_from(
+        pool: list[PastItem],
+        *,
+        limit: int,
+        use_full_vec: bool = False,
+        mark_fallback: bool = False,
+        wildcard: bool = False,
+    ) -> None:
+        nonlocal fallback_used, wildcard_id
+        if len(selected) >= limit or not pool:
+            return
+        key_fn = _wildcard_sort_key if wildcard else _partner_sort_key
+        ordered = sorted(pool, key=lambda c: key_fn(c, use_full_vec=use_full_vec))
+        added_any = False
+        for cand in ordered:
+            if len(selected) >= limit:
+                break
+            if cand.item_id in selected_set:
+                continue
+            selected.append(cand.item_id)
+            selected_set.add(cand.item_id)
+            if wildcard and wildcard_id is None:
+                wildcard_id = cand.item_id
+            added_any = True
+        if added_any and mark_fallback:
+            fallback_used = True
+
+    similar_limit = (count - 1) if (explore_mode and count >= 4) else count
+    for pool, use_full_vec, mark_fallback in _build_stage_specs():
+        if len(selected) >= similar_limit:
+            break
+        _append_from(pool, limit=similar_limit, use_full_vec=use_full_vec, mark_fallback=mark_fallback)
+
+    if len(selected) < count:
+        for pool, use_full_vec, mark_fallback in _build_stage_specs():
+            if len(selected) >= count:
+                break
+            _append_from(
+                pool,
+                limit=count,
+                use_full_vec=use_full_vec,
+                mark_fallback=mark_fallback,
+                wildcard=explore_mode,
+            )
 
     mean_sim = _mean_pairwise_bc_sim(store, selected)
     rng.shuffle(selected)
@@ -342,6 +399,7 @@ def sample_past_set(
         mean_bc_sim=mean_sim,
         standard_id=standard_filter,
         sp_id=sp_filter,
+        wildcard_id=wildcard_id,
     )
 
 

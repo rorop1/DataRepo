@@ -545,6 +545,76 @@
     .schema-chip.kv { border-color: rgba(79, 209, 139, 0.55); color: var(--ok); }
     .hist-preview { font-family: Consolas, monospace; font-size: 10.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; white-space: pre-wrap; max-height: 46px; overflow: hidden; }
     .hist-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    /* Find (기출 찾기) view */
+    .find-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .find-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .find-filter-row input[type="text"] {
+      min-width: 240px;
+      flex: 1 1 240px;
+    }
+    .find-filter-row select {
+      max-width: 280px;
+    }
+    .find-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .find-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .find-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .find-card-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .find-card-grid { grid-template-columns: 1fr; }
+    }
+    .find-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .find-img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+    .find-meta-col .prop-block {
+      margin-top: 0;
+    }
   </style>
 </head>
 <body>
@@ -556,6 +626,7 @@
     </div>
     <nav class="nav-tabs">
       <button class="btn btn-tab" data-route="#/play">⚔️ 평가</button>
+      <button class="btn btn-tab" data-route="#/find">🔍 찾기</button>
       <button class="btn btn-tab" data-route="#/history">🕘 방문기록</button>
       <button class="btn btn-tab" data-route="#/leaderboard">🏆 리더보드</button>
       <button class="btn btn-tab" data-route="#/playbook">📖 플레이북</button>
@@ -619,6 +690,14 @@
       notifications: [],
       hud: { completed_sessions: 0, covered_items: 0, total_items: 287, unapplied_reviews: 0, review_nudge_threshold: 12, ai_queue_remaining: 0, playbook_version: "v0" },
       historyFilters: { mode: "", dci: "", flag: "", has_ai: "", status: "all", q: "" },
+      find: {
+        options: null,
+        filters: { q: "", standard: "", dci: "", sp: "", source_tier: "", sub_source: "", discipline: "", pat: "", hops: "" },
+        results: null,
+        totalCount: 287,
+        showTextById: {},
+        loading: false,
+      },
       copyHistory: loadCopyHistory(),
       propUi: {},
       propCards: {},
@@ -844,21 +923,28 @@
     async function executeVectorSeedCopy(cardKey, viewType, sessionId) {
       const card = state.propCards[cardKey];
       if (!card) return;
-      const ui = getPropUi(cardKey, card.slot);
-      const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
-      const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
-
-      const openedCards = await ensureTargetCardsLoaded(sessionId, finalTargets, viewType);
-      const skippedUnopened = finalTargets.length - openedCards.length;
+      let openedCards;
+      let skippedUnopened = 0;
+      if (viewType === "find") {
+        openedCards = [card];
+      } else {
+        const ui = getPropUi(cardKey, card.slot);
+        const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
+        const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
+        openedCards = await ensureTargetCardsLoaded(sessionId, finalTargets, viewType);
+        skippedUnopened = finalTargets.length - openedCards.length;
+      }
 
       const { payload, dbCards, excludedAi } = buildVectorSeedPayload(openedCards);
       if (!payload) {
         showToast("DB 기출 카드가 없어 Vector Seed를 생성할 수 없습니다 (AI 카드 제외).");
         return;
       }
-      const targetLabel = dbCards.length === 1
-        ? `카드 ${dbCards[0].slot}`
-        : `카드 ${dbCards.map(c => c.slot).join(",")}`;
+      const targetLabel = viewType === "find"
+        ? (dbCards[0].item_id || "문항")
+        : (dbCards.length === 1
+          ? `카드 ${dbCards[0].slot}`
+          : `카드 ${dbCards.map(c => c.slot).join(",")}`);
       const notes = [`${dbCards.length}문항`];
       if (excludedAi.length) notes.push(`AI ${excludedAi.length}건 제외`);
       if (skippedUnopened > 0) notes.push(`미공개 ${skippedUnopened}건 제외`);
@@ -993,6 +1079,8 @@
       }
       if (viewType === "play") {
         renderPlayView();
+      } else if (viewType === "find") {
+        renderFindView();
       } else if (viewType === "reveal" && state.revealCache[sessionId]) {
         const fromHistory = (window.location.hash || "").startsWith("#/history/");
         renderRevealViewFromData(state.revealCache[sessionId], fromHistory);
@@ -1002,22 +1090,29 @@
     async function executePropertyCopy(cardKey, schema, labelNote, viewType, sessionId) {
       const card = state.propCards[cardKey];
       if (!card || !schema.length) return;
-      const ui = getPropUi(cardKey, card.slot);
-      const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
-      const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
-      const targetCards = await ensureTargetCardsLoaded(sessionId, finalTargets, viewType);
+      let targetCards;
+      if (viewType === "find") {
+        targetCards = [card];
+      } else {
+        const ui = getPropUi(cardKey, card.slot);
+        const orderedTargets = SLOTS.filter(s => ui.targetSlots.includes(s));
+        const finalTargets = orderedTargets.length ? orderedTargets : [card.slot];
+        targetCards = await ensureTargetCardsLoaded(sessionId, finalTargets, viewType);
+      }
       if (!targetCards.length) return;
 
       const payload = buildMultiCardCopyPayload(targetCards, schema);
-      const targetLabel = targetCards.length === 1
-        ? `카드 ${targetCards[0].slot}`
-        : `카드 ${targetCards.map(c => c.slot).join(",")}`;
+      const targetLabel = viewType === "find"
+        ? (targetCards[0].item_id || "문항")
+        : (targetCards.length === 1
+          ? `카드 ${targetCards[0].slot}`
+          : `카드 ${targetCards.map(c => c.slot).join(",")}`);
       await copyTextWithToast(payload, `✓ 복사됨 — ${targetLabel} (${labelNote}, ${payload.length}자)`);
       const entry = {
         id: "ch_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         time: new Date().toTimeString().slice(0, 8),
-        slot: targetCards.length === 1 ? targetCards[0].slot : targetCards.map(c => c.slot).join(","),
-        targetSlots: targetCards.map(c => c.slot),
+        slot: viewType === "find" ? (targetCards[0].item_id || "item") : (targetCards.length === 1 ? targetCards[0].slot : targetCards.map(c => c.slot).join(",")),
+        targetSlots: viewType === "find" ? [] : targetCards.map(c => c.slot),
         itemId: targetCards.length === 1 ? targetCards[0].item_id : `${targetCards.length}문항`,
         schema: schema.map(s => ({ fieldKey: s.fieldKey, mode: s.mode })),
         summary: summarizeSchema(schema),
@@ -1047,8 +1142,9 @@
     }
 
     function renderPropertyBlockHtml(sessionId, card, viewType) {
-      const slot = card.slot;
-      const cardKey = `${sessionId}:${slot}`;
+      const isFind = viewType === "find";
+      const slot = isFind ? (card.item_id || "item") : card.slot;
+      const cardKey = isFind ? `find:${card.item_id}` : `${sessionId}:${slot}`;
       state.propCards[cardKey] = card;
       const ui = getPropUi(cardKey);
       const props = buildCardProps(card);
@@ -1063,9 +1159,9 @@
         return `
           <div class="prop-row">
             <div class="prop-key-cell ${keyCls}"
-                 data-prop-action="click-key" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}"
+                 data-prop-action="click-key" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}"
                  data-field="${def.key}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}"
-                 data-testid="prop-key-${slot}-${def.key}"
+                 data-testid="prop-key-${escapeHtml(slot)}-${def.key}"
                  title="${ui.selectMode ? "클릭해 Key 선택/해제" : "클릭해 Key만 복사 (토큰 절약)"}">
               <div class="prop-key-top">
                 ${ui.selectMode && selMode === "key" ? `<span class="sel-pill k">K</span>` : ""}
@@ -1074,9 +1170,9 @@
               <div class="prop-key-code">${escapeHtml(p.shortKey)}</div>
             </div>
             <div class="prop-val-cell ${valCls}"
-                 data-prop-action="click-val" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}"
+                 data-prop-action="click-val" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}"
                  data-field="${def.key}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}"
-                 data-testid="prop-val-${slot}-${def.key}"
+                 data-testid="prop-val-${escapeHtml(slot)}-${def.key}"
                  title="${ui.selectMode ? "클릭해 Key+Value 선택/해제" : "클릭해 Key+Value 속성 전체 복사"}">
               <div class="prop-val-text">${escapeHtml(p.value)}</div>
               ${ui.selectMode && selMode === "full" ? `<span class="sel-pill kv">K+V</span>` : ""}
@@ -1090,12 +1186,12 @@
         <div class="prop-select-banner">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span><b>지정 모드</b> — 왼쪽(Key) / 오른쪽(K+V)</span>
-            ${renderTargetChipsHtml(cardKey, slot, viewType, sessionId, ui, "prop-sel-target")}
+            ${isFind ? "" : renderTargetChipsHtml(cardKey, slot, viewType, sessionId, ui, "prop-sel-target")}
           </div>
           <div class="prop-toolbar-group">
-            <button class="btn btn-xs btn-primary" data-prop-action="copy-selected" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-selected-${slot}" ${selCount === 0 ? "disabled" : ""}>✓ ${selCount}개 선택 복사 (${escapeHtml(targetSummary)})</button>
-            <button class="btn btn-xs" data-prop-action="clear-selected" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">초기화</button>
-            <button class="btn btn-xs" data-prop-action="toggle-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">닫기</button>
+            <button class="btn btn-xs btn-primary" data-prop-action="copy-selected" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-selected-${escapeHtml(slot)}" ${selCount === 0 ? "disabled" : ""}>✓ ${selCount}개 선택 복사${isFind ? "" : ` (${escapeHtml(targetSummary)})`}</button>
+            <button class="btn btn-xs" data-prop-action="clear-selected" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">초기화</button>
+            <button class="btn btn-xs" data-prop-action="toggle-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">닫기</button>
           </div>
         </div>
       ` : "";
@@ -1103,8 +1199,8 @@
       const historyPopHtml = ui.historyOpen ? `
         <div class="prop-history-pop">
           <div class="prop-history-head">
-            <span>📋 복사 히스토리 → 카드 ${slot}에 적용</span>
-            <button class="btn btn-xs" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">닫기</button>
+            <span>📋 복사 히스토리 → ${isFind ? escapeHtml(card.item_id) : `카드 ${escapeHtml(slot)}`}에 적용</span>
+            <button class="btn btn-xs" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}">닫기</button>
           </div>
           <div class="prop-history-list">
             ${state.copyHistory.length ? state.copyHistory.map((h, idx) => `
@@ -1121,8 +1217,8 @@
                 </div>
                 <div class="hist-preview">${escapeHtml(h.payload)}</div>
                 <div class="hist-actions">
-                  <button class="btn btn-xs btn-accent-soft" data-prop-action="hist-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-hid="${escapeHtml(h.id)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="hist-select-${slot}-${idx}">🎯 이 형식으로 지정</button>
-                  <button class="btn btn-xs btn-ok-soft" data-prop-action="hist-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-hid="${escapeHtml(h.id)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="hist-copy-${slot}-${idx}">⚡ 이 형식으로 복사</button>
+                  <button class="btn btn-xs btn-accent-soft" data-prop-action="hist-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-hid="${escapeHtml(h.id)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="hist-select-${escapeHtml(slot)}-${idx}">🎯 이 형식으로 지정</button>
+                  <button class="btn btn-xs btn-ok-soft" data-prop-action="hist-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-hid="${escapeHtml(h.id)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="hist-copy-${escapeHtml(slot)}-${idx}">⚡ 이 형식으로 복사</button>
                   <button class="btn btn-xs" data-prop-action="hist-recopy" data-hid="${escapeHtml(h.id)}">📋 원본 재복사</button>
                 </div>
               </div>
@@ -1135,20 +1231,21 @@
         <div class="prop-block ${ui.selectMode ? "select-active" : ""}" data-prop-host="${escapeHtml(cardKey)}">
           <div class="prop-toolbar">
             <div class="prop-toolbar-group">
-              <button class="btn btn-xs ${ui.selectMode ? "btn-primary" : ""}" data-prop-action="toggle-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-select-${slot}">${ui.selectMode ? "☑ 지정 중" : "☐ 지정"}</button>
-              <button class="btn btn-xs btn-accent-soft" data-prop-action="last-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-select-${slot}" ${hasHistory ? "" : "disabled"}>🎯 직전 지정</button>
-              <button class="btn btn-xs btn-ok-soft" data-prop-action="last-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-copy-${slot}" ${hasHistory ? "" : "disabled"}>⚡ 직전 복사</button>
+              <button class="btn btn-xs ${ui.selectMode ? "btn-primary" : ""}" data-prop-action="toggle-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-select-${escapeHtml(slot)}">${ui.selectMode ? "☑ 지정 중" : "☐ 지정"}</button>
+              <button class="btn btn-xs btn-accent-soft" data-prop-action="last-select" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-select-${escapeHtml(slot)}" ${hasHistory ? "" : "disabled"}>🎯 직전 지정</button>
+              <button class="btn btn-xs btn-ok-soft" data-prop-action="last-copy" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-last-copy-${escapeHtml(slot)}" ${hasHistory ? "" : "disabled"}>⚡ 직전 복사</button>
             </div>
             <div class="prop-toolbar-group">
-              <button class="btn btn-xs btn-ok-soft" data-prop-action="copy-vector-seed" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-vector-seed-${slot}" title="선택한 대상 카드로 Track 1 LLM 검색 시드 + 실행 커맨드 복사">🌱 Vector Seed 복사</button>
-              <button class="btn btn-xs" data-prop-action="copy-all" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-all-${slot}" title="선택한 대상 카드의 출제용 속성 전부 일괄 복사">📦 전부 복사</button>
-              <button class="btn btn-xs ${ui.historyOpen ? "btn-accent-soft" : ""}" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${slot}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-history-btn-${slot}">📋 히스토리 (${state.copyHistory.length})</button>
+              <button class="btn btn-xs btn-ok-soft" data-prop-action="copy-vector-seed" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-vector-seed-${escapeHtml(slot)}" title="Track 1 LLM 검색 시드 + 실행 커맨드 복사">🌱 Vector Seed 복사</button>
+              <button class="btn btn-xs" data-prop-action="copy-all" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-copy-all-${escapeHtml(slot)}" title="출제용 속성 전부 일괄 복사">📦 전부 복사</button>
+              <button class="btn btn-xs ${ui.historyOpen ? "btn-accent-soft" : ""}" data-prop-action="toggle-history" data-card-key="${escapeHtml(cardKey)}" data-slot="${escapeHtml(slot)}" data-view="${viewType}" data-sid="${escapeHtml(sessionId)}" data-testid="prop-history-btn-${escapeHtml(slot)}">📋 히스토리 (${state.copyHistory.length})</button>
             </div>
           </div>
+          ${isFind ? "" : `
           <div class="prop-target-bar">
             ${renderTargetChipsHtml(cardKey, slot, viewType, sessionId, ui, "prop-target")}
             <span style="font-size:10.5px;color:var(--muted)">선택한 문항에 동일 형식으로 일괄 복사</span>
-          </div>
+          </div>`}
           ${selectBannerHtml}
           ${historyPopHtml}
           <div class="prop-list">${rowsHtml}</div>
@@ -1486,6 +1583,7 @@
         <section class="toolbar">
           <div class="toolbar-group">
             <span class="dci-badge">${escapeHtml(sess.dci_label)}</span>
+            ${sess.deck_progress && sess.deck_progress.pool_total > 0 ? `<span class="hud-pill" data-testid="deck-progress" title="비복원 탐색 덱 진행률 (유사 3 + 외곽 1)">탐색 ${sess.deck_progress.seen_in_round}/${sess.deck_progress.pool_total} (${sess.deck_progress.round_num}회차 · 3+1)</span>` : ""}
             ${sess.resumed ? `<span class="hud-pill" style="border-color:var(--warn);color:var(--warn)">유보 재개</span>` : ""}
             <select id="modeSelect" onchange="changeMode(this.value)">
               <option value="blind_search" ${state.selectedMode === "blind_search" ? "selected" : ""}>blind n search (기출 탐색 · 평가 중 자유 오픈)</option>
@@ -2196,6 +2294,274 @@
       document.getElementById("inspectContent").innerHTML = "";
     }
 
+    async function ensureFindOptionsLoaded() {
+      if (state.find.options) return true;
+      const resp = await fetch("/api/items/search?meta_only=1");
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      state.find.options = data.options || {};
+      state.find.totalCount = Number(data.total_count || 0);
+      updateHudAndNotifications(data.hud, data.notifications);
+      return true;
+    }
+
+    function readFindFiltersFromDom() {
+      const getVal = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? String(el.value || "") : fallback;
+      };
+      const f = state.find.filters;
+      return {
+        q: getVal("findQuery", f.q).trim(),
+        standard: getVal("findStandard", f.standard),
+        dci: getVal("findDci", f.dci),
+        sp: getVal("findSp", f.sp),
+        source_tier: getVal("findTier", f.source_tier),
+        sub_source: getVal("findSubSource", f.sub_source),
+        discipline: getVal("findDiscipline", f.discipline),
+        pat: getVal("findPat", f.pat),
+        hops: getVal("findHops", f.hops),
+      };
+    }
+
+    async function applyFindSearch() {
+      state.find.filters = readFindFiltersFromDom();
+      state.find.loading = true;
+      renderFindView();
+
+      const qs = new URLSearchParams();
+      for (const [k, v] of Object.entries(state.find.filters)) {
+        if (v) qs.set(k, v);
+      }
+      const resp = await fetch(`/api/items/search?${qs.toString()}`);
+      const data = await resp.json();
+      state.find.loading = false;
+      if (!resp.ok) {
+        showToast(data.error || "기출문항 검색 실패");
+        renderFindView();
+        return;
+      }
+      state.find.options = data.options || state.find.options || {};
+      state.find.totalCount = Number(data.total_count || 0);
+      state.find.results = Array.isArray(data.items) ? data.items : [];
+      state.find.showTextById = {};
+      updateHudAndNotifications(data.hud, data.notifications);
+      renderFindView();
+    }
+
+    function resetFindFilters() {
+      state.find.filters = { q: "", standard: "", dci: "", sp: "", source_tier: "", sub_source: "", discipline: "", pat: "", hops: "" };
+      state.find.results = null;
+      state.find.showTextById = {};
+      renderFindView();
+    }
+
+    function toggleFindCardText(itemId) {
+      const next = !state.find.showTextById[itemId];
+      state.find.showTextById[itemId] = next;
+      const cardEl = document.querySelector(`.find-card[data-item-id="${CSS.escape(itemId)}"]`);
+      const item = (state.find.results || []).find(it => it.item_id === itemId);
+      if (cardEl && item) {
+        const btn = cardEl.querySelector(`[data-testid="find-text-btn-${CSS.escape(itemId)}"]`);
+        if (btn) btn.textContent = next ? "📝 텍스트 숨기기" : "📝 텍스트 보기";
+        const mediaCol = cardEl.querySelector(".find-media-col");
+        if (mediaCol) {
+          const existing = mediaCol.querySelector(".find-text-wrap");
+          if (next && !existing) {
+            const div = document.createElement("div");
+            div.className = "find-text-wrap";
+            div.setAttribute("data-testid", `find-text-body-${itemId}`);
+            div.innerHTML = renderCanonicalBody(item.canonical || {});
+            mediaCol.appendChild(div);
+          } else if (!next && existing) {
+            existing.remove();
+          }
+        }
+        const allBtn = document.getElementById("btnFindToggleAllText");
+        if (allBtn && state.find.results && state.find.results.length) {
+          const allShown = state.find.results.every(it => Boolean(state.find.showTextById[it.item_id]));
+          allBtn.textContent = allShown ? "📝 텍스트 모두 숨기기" : "📝 텍스트 모두 보기";
+        }
+        return;
+      }
+      renderFindView();
+    }
+
+    function toggleAllFindText() {
+      const items = state.find.results || [];
+      if (!items.length) return;
+      const anyHidden = items.some(it => !state.find.showTextById[it.item_id]);
+      for (const it of items) {
+        state.find.showTextById[it.item_id] = anyHidden;
+      }
+      renderFindView();
+    }
+
+    function buildFindSubSourceOptionsHtml(selectedTier, selectedSub) {
+      const allSubs = (state.find.options && state.find.options.sub_source_options) || [];
+      const filtered = selectedTier ? allSubs.filter(o => o.source_tier === selectedTier) : allSubs;
+      const defaultLabel = selectedTier === "KICE"
+        ? "전체 (25예시문항 / 12draft)"
+        : (selectedTier ? "전체 출시월" : "전체 출시월 / 25예시·12draft");
+      return [
+        `<option value="">${defaultLabel}</option>`,
+        ...filtered.map(o =>
+          `<option value="${escapeHtml(o.value)}" ${selectedSub === o.value ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+    }
+
+    function onFindTierDropdownChange(tierVal) {
+      const subEl = document.getElementById("findSubSource");
+      if (!subEl) return;
+      const prevSub = subEl.value || "";
+      const allSubs = (state.find.options && state.find.options.sub_source_options) || [];
+      const stillValid = !prevSub || allSubs.some(o => o.value === prevSub && (!tierVal || o.source_tier === tierVal));
+      const nextSub = stillValid ? prevSub : "";
+      subEl.innerHTML = buildFindSubSourceOptionsHtml(tierVal, nextSub);
+      subEl.value = nextSub;
+    }
+
+    async function renderFindView() {
+      const root = document.getElementById("appRoot");
+      if (!state.find.options) {
+        root.innerHTML = `<div class="placeholder-box">기출문항 필터 옵션을 불러오는 중...</div>`;
+        const ok = await ensureFindOptionsLoaded();
+        if (!ok) {
+          root.innerHTML = `<div class="placeholder-box">필터 옵션을 불러오지 못했습니다.</div>`;
+          return;
+        }
+      }
+
+      const opts = state.find.options || {};
+      const f = state.find.filters;
+      const stdOpts = [
+        `<option value="">전체 성취기준</option>`,
+        ...(opts.standard_options || []).map(o =>
+          `<option value="${escapeHtml(o.standard_id)}" ${f.standard === o.standard_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const dciOpts = [
+        `<option value="">전체 DCI</option>`,
+        ...(opts.dci_options || []).map(o =>
+          `<option value="${escapeHtml(o.dci_id)}" ${f.dci === o.dci_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const spOpts = [
+        `<option value="">전체 SP</option>`,
+        ...(opts.sp_options || []).map(o =>
+          `<option value="${escapeHtml(o.sp_id)}" ${f.sp === o.sp_id ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const tierOpts = [
+        `<option value="">전체 (고1 / 고2 / 평가원)</option>`,
+        ...(opts.source_tier_options || []).map(o =>
+          `<option value="${escapeHtml(o.value)}" ${f.source_tier === o.value ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const subOpts = buildFindSubSourceOptionsHtml(f.source_tier, f.sub_source);
+      const discOpts = [
+        `<option value="">전체 과목/영역</option>`,
+        ...(opts.discipline_options || []).map(o =>
+          `<option value="${escapeHtml(o.value)}" ${f.discipline === o.value ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const patOpts = [
+        `<option value="">전체 패턴 (pat_6way)</option>`,
+        ...(opts.pat_options || []).map(o =>
+          `<option value="${escapeHtml(o.value)}" ${f.pat === o.value ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+      const hopsOpts = [
+        `<option value="">전체 Hops</option>`,
+        ...(opts.hops_options || []).map(o =>
+          `<option value="${escapeHtml(o.value)}" ${f.hops === o.value ? "selected" : ""}>${escapeHtml(o.label)}</option>`
+        )
+      ].join("");
+
+      let resultsHtml = "";
+      if (state.find.loading) {
+        resultsHtml = `<div class="placeholder-box">기출문항을 불러오는 중...</div>`;
+      } else if (state.find.results === null) {
+        resultsHtml = `
+          <div class="placeholder-box" data-testid="find-empty-prompt">
+            문항 ID를 입력하거나 원하는 드롭다운 조건을 모두 선택한 뒤 <b>확인</b>을 누르세요.<br/>
+            <span style="font-size:12px">조건을 선택하지 않고 확인을 누르면 전체 기출 ${state.find.totalCount}문항이 표시됩니다.</span>
+          </div>`;
+      } else if (state.find.results.length === 0) {
+        resultsHtml = `<div class="placeholder-box" data-testid="find-no-results">조건에 맞는 기출문항이 없습니다.</div>`;
+      } else {
+        const items = state.find.results;
+        const allTextShown = items.every(it => Boolean(state.find.showTextById[it.item_id]));
+        const cardsHtml = items.map((it, idx) => {
+          const textShown = Boolean(state.find.showTextById[it.item_id]);
+          const imgHtml = it.has_image && it.image_url
+            ? `<img class="find-img" loading="lazy" src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.item_id)} 원본 PNG" onclick="openImageZoom('${escapeHtml(it.image_url)}')" />`
+            : `<div class="reveal-meta">원본 이미지 없음</div>`;
+          return `
+            <article class="find-card" data-item-id="${escapeHtml(it.item_id)}">
+              <div class="card-header">
+                <div class="slot-title">
+                  <span class="hud-pill">#${idx + 1}</span>
+                  <span class="tier-badge tier-${escapeHtml(it.source_tier || "G1")}">${escapeHtml(it.source_tier || "")}</span>
+                  <span>${escapeHtml(it.item_id)}</span>
+                  <span class="hud-pill">${escapeHtml(it.sub_source || "-")}</span>
+                  <span class="hud-pill">정답: <b>${escapeHtml(it.answer_key || "-")}</b></span>
+                </div>
+                <div class="toolbar-group">
+                  <button class="btn" data-testid="find-text-btn-${escapeHtml(it.item_id)}" onclick="toggleFindCardText('${escapeHtml(it.item_id)}')">${textShown ? "📝 텍스트 숨기기" : "📝 텍스트 보기"}</button>
+                  ${it.has_image && it.image_url ? `<button class="btn" onclick="openImageZoom('${escapeHtml(it.image_url)}')">🔍 이미지 확대</button>` : ""}
+                </div>
+              </div>
+              <div class="find-card-grid">
+                <div class="find-media-col">
+                  ${imgHtml}
+                  ${textShown ? `<div class="find-text-wrap" data-testid="find-text-body-${escapeHtml(it.item_id)}">${renderCanonicalBody(it.canonical || {})}</div>` : ""}
+                </div>
+                <div class="find-meta-col">
+                  ${renderPropertyBlockHtml("find", it, "find")}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        resultsHtml = `
+          <section class="find-status-bar">
+            <span class="dci-badge" data-testid="find-result-count">검색 결과 ${items.length}문항 / 전체 ${state.find.totalCount}문항</span>
+            <div class="toolbar-group">
+              <button class="btn" id="btnFindToggleAllText" data-testid="find-toggle-all-text" onclick="toggleAllFindText()">${allTextShown ? "📝 텍스트 모두 숨기기" : "📝 텍스트 모두 보기"}</button>
+            </div>
+          </section>
+          <section class="find-list" data-testid="find-list">${cardsHtml}</section>
+        `;
+      }
+
+      root.innerHTML = `
+        <section class="find-toolbar">
+          <div class="find-filter-row">
+            <input type="text" id="findQuery" data-testid="find-query"
+                   placeholder="문항 ID 검색 (부분 일치 또는 쉼표로 여러 ID 입력, 예: kice-2028-draft-01)"
+                   value="${escapeHtml(f.q)}"
+                   onkeydown="if(event.key==='Enter') applyFindSearch()" />
+            <button class="btn btn-primary" id="btnFindConfirm" data-testid="find-confirm" onclick="applyFindSearch()">확인</button>
+            <button class="btn" id="btnFindReset" data-testid="find-reset" onclick="resetFindFilters()">초기화</button>
+          </div>
+          <div class="find-filter-row">
+            <select id="findTier" data-testid="find-tier" title="고1 / 고2 / 평가원" onchange="onFindTierDropdownChange(this.value)">${tierOpts}</select>
+            <select id="findSubSource" data-testid="find-sub-source" title="출시월 / 25예시문항 / 12draft">${subOpts}</select>
+            <select id="findStandard" data-testid="find-standard" title="성취기준">${stdOpts}</select>
+            <select id="findDci" data-testid="find-dci" title="DCI 클러스터">${dciOpts}</select>
+            <select id="findSp" data-testid="find-sp" title="SP 추론유형">${spOpts}</select>
+            <select id="findDiscipline" data-testid="find-discipline" title="과목/영역">${discOpts}</select>
+            <select id="findPat" data-testid="find-pat" title="구조 패턴 (pat_6way)">${patOpts}</select>
+            <select id="findHops" data-testid="find-hops" title="추론 단계 (hops)">${hopsOpts}</select>
+          </div>
+        </section>
+        ${resultsHtml}
+      `;
+    }
+
     function renderRoute() {
       const hash = window.location.hash || "#/play";
       document.querySelectorAll(".btn-tab").forEach(btn => {
@@ -2213,6 +2579,8 @@
         resumeDeferredSession(decodeURIComponent(hash.slice("#/resume/".length)));
       } else if (hash.startsWith("#/history/")) {
         renderRevealView(decodeURIComponent(hash.slice("#/history/".length)), true);
+      } else if (hash === "#/find") {
+        renderFindView();
       } else if (hash === "#/history") {
         renderHistoryView();
       } else if (hash === "#/leaderboard") {

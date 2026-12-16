@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-STUDIO_ROOT = Path(r"C:\Data\rank4_studio")
+STUDIO_ROOT = Path(r"C:\Workspace\rank4_studio")
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 
@@ -714,11 +714,11 @@ def test_v4_standards_enriched_db_and_dci_secondary_formatting(live_server) -> N
             assert set(rc_obj.keys()) == {"core_concepts", "context_materials"}
             assert len(rc_obj["core_concepts"]) > 0
             for c in rc_obj["core_concepts"]:
-                assert isinstance(c, dict) and {"term", "df"}.issubset(c.keys()) and c["df"] > 0
+                assert isinstance(c, dict) and {"term", "textbook_count"}.issubset(c.keys()) and c["textbook_count"] > 0
             for m in rc_obj["context_materials"]:
-                assert isinstance(m, dict) and set(m.keys()) == {"term", "df"} and m["df"] > 0
+                assert isinstance(m, dict) and set(m.keys()) == {"term", "textbook_count"} and m["textbook_count"] > 0
             for sv in json.loads(sv_raw):
-                assert isinstance(sv.get("df"), int) and sv["df"] > 0
+                assert isinstance(sv.get("textbook_count"), int) and sv["textbook_count"] > 0
                 assert len(sv.get("example_visuals") or []) <= 3
                 for ev in sv.get("example_visuals") or []:
                     assert not any(ev.startswith(p) for p in ("동아출판", "미래엔", "비상교육", "지학사", "천재교과서"))
@@ -827,6 +827,132 @@ def test_track2_role_split_meta_and_canonical_standards(live_server) -> None:
 
     # Discipline labels loaded from vector_recipes.json without v3 JSON
     assert item.discipline.startswith("disc_")
+
+
+def test_blind_search_defer_counts_toward_explore_deck_coverage(live_server) -> None:
+    from urllib.parse import quote
+
+    base_url, app, _data_dir = live_server
+    std_id = "10통과2-01-02"
+    expected_ids = {
+        it.item_id
+        for it in app.store.items.values()
+        if it.primary_standard == std_id or std_id in it.standard_ids
+    }
+    assert len(expected_ids) == 14
+    assert "kice-2028-sample-08" in expected_ids
+
+    seen_ids: set[str] = set()
+    expected_seen_counts = [4, 8, 12, 14]
+    for step, exp_seen in enumerate(expected_seen_counts):
+        code, data = _http_json(f"{base_url}/api/session/next?mode=blind_search&standard={quote(std_id)}")
+        assert code == 200
+        assert data["deck_progress"] == {
+            "seen_in_round": exp_seen,
+            "pool_total": 14,
+            "round_num": 1,
+        }
+        assert data["wildcard_slot"] in ("A", "B", "C", "D")
+        sid = data["session_id"]
+
+        # Open ALL cards to inspect actual item_ids, then defer (유보)
+        open_code, open_data = _http_json(f"{base_url}/api/session/open?session_id={sid}&slot=ALL")
+        assert open_code == 200
+        for card in open_data["cards"]:
+            seen_ids.add(card["item_id"])
+
+        skip_code, _ = _http_json(
+            f"{base_url}/api/session/skip",
+            method="POST",
+            body={"session_id": sid, "reason": "user_defer"},
+        )
+        assert skip_code == 200
+
+    assert seen_ids == expected_ids
+
+    # 5th session starts round 2 cleanly (2 padding items from session 4 already have exp=2 + 4 new = 6/14)
+    code5, data5 = _http_json(f"{base_url}/api/session/next?mode=blind_search&standard={quote(std_id)}")
+    assert code5 == 200
+    assert data5["deck_progress"] == {
+        "seen_in_round": 6,
+        "pool_total": 14,
+        "round_num": 2,
+    }
+
+
+def test_find_past_items_search_and_image_endpoint(live_server) -> None:
+    from urllib.parse import quote
+
+    base_url, _app, _data_dir = live_server
+
+    # 1) meta_only=1 returns filter options and empty items list
+    code, meta_res = _http_json(f"{base_url}/api/items/search?meta_only=1")
+    assert code == 200
+    assert meta_res["total_count"] == 287
+    assert meta_res["filtered_count"] == 0
+    assert meta_res["items"] == []
+    opts = meta_res["options"]
+    assert len(opts["standard_options"]) >= 30
+    assert len(opts["dci_options"]) >= 20
+    assert len(opts["sp_options"]) >= 10
+    assert [o["value"] for o in opts["source_tier_options"]] == ["G1", "G2", "KICE"]
+    assert opts["source_tier_options"][0]["label"].startswith("고1")
+    assert opts["source_tier_options"][1]["label"].startswith("고2")
+    assert opts["source_tier_options"][2]["label"].startswith("평가원")
+    kice_subs = [o for o in opts["sub_source_options"] if o["source_tier"] == "KICE"]
+    assert [o["value"] for o in kice_subs] == ["exam_25", "draft_12"]
+    assert len(opts["sub_source_options"]) == 12
+
+    # 2) Search by item_id substring and comma-separated IDs
+    code_q, res_q = _http_json(f"{base_url}/api/items/search?q=kice-2028-draft-01")
+    assert code_q == 200
+    assert res_q["filtered_count"] == 1
+    it0 = res_q["items"][0]
+    assert it0["item_id"] == "kice-2028-draft-01"
+    assert it0["has_image"] is True
+    assert it0["image_url"] == "/api/item-image/kice-2028-draft-01"
+    assert it0["meta"]["block_a"]["dci_primary"]
+    assert it0["meta"]["block_b"]["sp_primary"]
+    assert it0["canonical"]["stem"]
+
+    code_multi, res_multi = _http_json(
+        f"{base_url}/api/items/search?q=kice-2028-draft-01,kice-2028-draft-02"
+    )
+    assert code_multi == 200
+    assert [it["item_id"] for it in res_multi["items"]] == [
+        "kice-2028-draft-01",
+        "kice-2028-draft-02",
+    ]
+
+    # 3) Combined dropdown filters narrow results accurately
+    std_id = "10통과2-01-02"
+    code_f, res_f = _http_json(
+        f"{base_url}/api/items/search?standard={quote(std_id)}&source_tier=KICE"
+    )
+    assert code_f == 200
+    assert res_f["filtered_count"] >= 1
+    for it in res_f["items"]:
+        assert it["source_tier"] == "KICE"
+        ba = it["meta"]["block_a"]
+        assert std_id == ba["primary_standard"] or std_id in ba["standard_ids"]
+
+    # 3b) Grouped sub_source=exam_25 returns all 25 KICE sample items, draft_12 returns 12
+    code_ex, res_ex = _http_json(f"{base_url}/api/items/search?source_tier=KICE&sub_source=exam_25")
+    assert code_ex == 200
+    assert res_ex["filtered_count"] == 25
+    code_dr, res_dr = _http_json(f"{base_url}/api/items/search?source_tier=KICE&sub_source=draft_12")
+    assert code_dr == 200
+    assert res_dr["filtered_count"] == 12
+
+    # 4) Direct item image endpoint returns PNG bytes and 404 for unknown ID
+    img_code, img_bytes, _ = _http_raw(f"{base_url}/api/item-image/kice-2028-draft-01")
+    assert img_code == 200
+    assert img_bytes.startswith(b"\x89PNG")
+
+    miss_code, _ = _http_json(f"{base_url}/api/item-image/nonexistent-item-999")
+    assert miss_code == 404
+
+
 
 
 

@@ -58,8 +58,8 @@ def combine_block_vectors(
     return _v4_combine_block_vectors(block_a, block_b, block_c, weights)
 
 DEFAULT_PROCESSED_IMAGE_DIRS: list[str] = [
-    r"C:\Data\corpus\datasets\kice2028_37\processed",
-    r"C:\Data\corpus\datasets\mocks2022_250\processed",
+    r"C:\Workspace\corpus\datasets\kice2028_37\processed",
+    r"C:\Workspace\corpus\datasets\mocks2022_250\processed",
 ]
 
 DEFAULT_SETTINGS: dict[str, Any] = {

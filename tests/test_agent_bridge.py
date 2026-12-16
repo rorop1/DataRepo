@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-STUDIO_ROOT = Path(r"C:\Data\rank4_studio")
+STUDIO_ROOT = Path(r"C:\Workspace\rank4_studio")
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 

@@ -1,0 +1,1233 @@
+{
+  "schema_version": "mock_blueprint_25q_v1",
+  "blueprint_id": "blueprint_25q_B_high_discrimination",
+  "title": "안 2: 고변별·BC 구조 변주·투영 발굴안",
+  "created_at": "2026-12-16",
+  "rationale": "Block BC 추론·표상 구조 우선(alpha_a=0.25, w_pos=0.07) 및 고1/시안 투영 풀 발굴(투영 시드 13/21). 25개 고유 성취기준, 20/22 DCI, 10/11 SP, 3홉(5개)·다중패널 연계(16개)·은닉 마스킹(18개) 강화로 상위권 변별력 극대화.",
+  "source_missing_slots": "C:/Workspace/aiglab/missing_q_score_slot_v1.json",
+  "source_selected": "C:/Workspace/aiglab/selected/selected_items_v4.json",
+  "toolkit_params": {
+    "alpha_a": 0.25,
+    "w_pos": 0.07,
+    "include_projected": true
+  },
+  "summary": {
+    "total_items": 25,
+    "locked_count": 4,
+    "planned_count": 21,
+    "total_score": 50.0,
+    "score_counts": {
+      "1.5": 8,
+      "2.0": 9,
+      "2.5": 8
+    },
+    "slot_counts": {
+      "SLOT_01": 5,
+      "SLOT_02": 3,
+      "SLOT_03": 3,
+      "SLOT_04": 4,
+      "SLOT_05": 2,
+      "SLOT_06": 2,
+      "SLOT_07": 3,
+      "SLOT_08": 3
+    },
+    "domain_counts": {
+      "10통과1-01": 2,
+      "10통과1-02": 6,
+      "10통과1-03": 5,
+      "10통과2-01": 5,
+      "10통과2-02": 5,
+      "10통과2-03": 2
+    },
+    "unique_standards": 25,
+    "unique_dcis": 20,
+    "unique_sps": 10,
+    "sp_counts": {
+      "SP_01": 4,
+      "SP_02": 2,
+      "SP_03": 3,
+      "SP_04": 4,
+      "SP_05": 4,
+      "SP_07": 2,
+      "SP_08": 1,
+      "SP_09": 1,
+      "SP_10": 1,
+      "SP_11": 3
+    },
+    "hops_counts": {
+      "1": 7,
+      "2": 13,
+      "3": 5
+    },
+    "cross_panel_count": 16,
+    "hidden_masking_ge_0_5_count": 18,
+    "avg_kernel_rank_score_21q": 0.7443,
+    "projected_seed_count_21q": 13
+  },
+  "items": [
+    {
+      "expected_q_num": 1,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_01",
+      "page": 1,
+      "block_a": {
+        "primary_standard": "10통과1-01-01",
+        "domain": "과학의 기초",
+        "dci_primary": "DCI_02"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_photo_illust",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_05",
+        "sp_label": "직접 개념·공간모형형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2025-06-g1-04",
+        "slot_source": "projected_dual",
+        "rank_score": 0.8538,
+        "pos_fit": null,
+        "a_fit": 0.6559,
+        "bc_fit": 0.8924,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-10-g2-02",
+            "primary_standard": "10통과1-03-02",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-09-g1-03",
+            "primary_standard": "10통과1-01-04",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 2,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_01",
+      "page": 1,
+      "block_a": {
+        "primary_standard": "10통과1-01-02",
+        "domain": "과학의 기초",
+        "dci_primary": "DCI_02"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_05",
+        "sp_label": "직접 개념·공간모형형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "kice-2028-draft-01",
+        "slot_source": "projected_dual",
+        "rank_score": 0.87,
+        "pos_fit": null,
+        "a_fit": 0.6428,
+        "bc_fit": 0.9184,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-09-g1-16",
+            "primary_standard": "10통과1-03-02",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-09-g1-20",
+            "primary_standard": "10통과1-03-05",
+            "sp_primary": "SP_02",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 3,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_01",
+      "page": 1,
+      "block_a": {
+        "primary_standard": "10통과1-03-02",
+        "domain": "시스템과 상호작용",
+        "dci_primary": "DCI_10"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_05",
+        "sp_label": "직접 개념·공간모형형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-09-g1-16",
+        "slot_source": "projected_dual",
+        "rank_score": 0.7533,
+        "pos_fit": null,
+        "a_fit": 0.3205,
+        "bc_fit": 0.8782,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-10-g1-18",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          },
+          {
+            "item_id": "kice-2028-draft-01",
+            "primary_standard": "10통과1-01-02",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 4,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_01",
+      "page": 1,
+      "block_a": {
+        "primary_standard": "10통과1-02-05",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_21"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_05",
+        "sp_label": "직접 개념·공간모형형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2025-09-g1-13",
+        "slot_source": "projected_dual",
+        "rank_score": 0.8241,
+        "pos_fit": null,
+        "a_fit": 0.517,
+        "bc_fit": 0.896,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-10-g1-08",
+            "primary_standard": "10통과1-03-03",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-09-g1-25",
+            "primary_standard": "10통과2-01-02",
+            "sp_primary": "SP_05",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 5,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_01",
+      "page": 2,
+      "block_a": {
+        "primary_standard": "10통과2-02-01",
+        "domain": "환경과 에너지",
+        "dci_primary": "DCI_09"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_photo_illust",
+          "b_text_narrative"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_02",
+        "sp_label": "직접 개념·지문/대화형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "kice-2028-sample-05",
+        "slot_source": "observed",
+        "rank_score": 0.8399,
+        "pos_fit": 1.0,
+        "a_fit": 0.509,
+        "bc_fit": 0.8569,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-06-g1-02",
+            "primary_standard": "10통과1-01-02",
+            "sp_primary": "SP_02",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2025-09-g1-02",
+            "primary_standard": "10통과1-01-01",
+            "sp_primary": "SP_02",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 6,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_03",
+      "page": 2,
+      "block_a": {
+        "primary_standard": "10통과2-02-02",
+        "domain": "환경과 에너지",
+        "dci_primary": "DCI_09"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_process_schema",
+          "b_text_narrative",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_01",
+        "sp_label": "인과·메커니즘 추론 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_causal_mech",
+        "cross_panel_link": 1,
+        "hidden_masking": 0.5
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2025-10-g1-11",
+        "slot_source": "projected_dual",
+        "rank_score": 0.6317,
+        "pos_fit": null,
+        "a_fit": 0.4575,
+        "bc_fit": 0.6833,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "kice-2028-draft-10",
+            "primary_standard": "10통과2-01-02",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-10-g1-18",
+            "primary_standard": "10통과1-03-05",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 7,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_03",
+      "page": 2,
+      "block_a": {
+        "primary_standard": "10통과2-01-05",
+        "domain": "변화와 다양성",
+        "dci_primary": "DCI_07"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_text_narrative"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_01",
+        "sp_label": "인과·메커니즘 추론 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_causal_mech",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.5
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "kice-2028-sample-07",
+        "slot_source": "observed",
+        "rank_score": 0.7578,
+        "pos_fit": 1.0,
+        "a_fit": 0.6073,
+        "bc_fit": 0.7146,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-03-g2-07",
+            "primary_standard": "10통과2-01-04",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-03-g2-08",
+            "primary_standard": "10통과2-01-02",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 8,
+      "actual_q_num": 8,
+      "status": "locked",
+      "locked_item_id": "aig-2026-12-15-q08-natsel",
+      "score": 2.0,
+      "slot_id": "SLOT_03",
+      "page": 2,
+      "block_a": {
+        "primary_standard": "10통과2-01-02",
+        "secondary_standards": [
+          "10통과2-02-02"
+        ],
+        "domain": "변화와 다양성",
+        "dci_primary": "DCI_09"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_01",
+        "sp_label": "인과·메커니즘 추론 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_causal_mech",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      }
+    },
+    {
+      "expected_q_num": 9,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_06",
+      "page": 2,
+      "block_a": {
+        "primary_standard": "10통과2-02-05",
+        "domain": "환경과 에너지",
+        "dci_primary": "DCI_05"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_10",
+        "sp_label": "탐구 설계·실험/표형 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_inquiry_design",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-03-g2-09",
+        "slot_source": "observed",
+        "rank_score": 0.8006,
+        "pos_fit": 1.0,
+        "a_fit": 0.4803,
+        "bc_fit": 0.8141,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "kice-2028-draft-09",
+            "primary_standard": "10통과1-03-05",
+            "sp_primary": "SP_10",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-03-g2-16",
+            "primary_standard": "10통과2-01-05",
+            "sp_primary": "SP_10",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 10,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_02",
+      "page": 3,
+      "block_a": {
+        "primary_standard": "10통과2-02-04",
+        "domain": "환경과 에너지",
+        "dci_primary": "DCI_06"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_process_schema",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_09",
+        "sp_label": "직접 개념·과정도식형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-03-g2-10",
+        "slot_source": "observed",
+        "rank_score": 0.7541,
+        "pos_fit": 1.0,
+        "a_fit": 0.6394,
+        "bc_fit": 0.699,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-06-g1-23",
+            "primary_standard": "10통과1-03-01",
+            "sp_primary": "SP_09",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2025-09-g1-05",
+            "primary_standard": "10통과1-02-01",
+            "sp_primary": "SP_09",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 11,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_02",
+      "page": 3,
+      "block_a": {
+        "primary_standard": "10통과2-03-03",
+        "domain": "과학과 미래 사회",
+        "dci_primary": "DCI_03"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_text_narrative"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_02",
+        "sp_label": "직접 개념·지문/대화형 (1홉)",
+        "hops": 1,
+        "pat_6way": "c_pat_direct_concept",
+        "cross_panel_link": 0,
+        "hidden_masking": 0.5
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-03-g2-11",
+        "slot_source": "observed",
+        "rank_score": 0.7225,
+        "pos_fit": 1.0,
+        "a_fit": 0.3698,
+        "bc_fit": 0.7468,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-06-g1-20",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_02",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-06-g1-21",
+            "primary_standard": "10통과1-03-02",
+            "sp_primary": "SP_02",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 12,
+      "actual_q_num": 12,
+      "status": "locked",
+      "locked_item_id": "aig-2026-12-15-q12-0104-nonmainstream-litmus-ion",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 3,
+      "block_a": {
+        "primary_standard": "10통과2-01-04",
+        "secondary_standards": [],
+        "domain": "변화와 다양성",
+        "dci_primary": "DCI_18"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_exp_setup",
+          "b_model_spatial",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_04",
+        "sp_label": "개체 매칭·공간모형형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      }
+    },
+    {
+      "expected_q_num": 13,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_06",
+      "page": 3,
+      "block_a": {
+        "primary_standard": "10통과1-02-02",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_11"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_model_spatial",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_04",
+        "sp_label": "개체 매칭·공간모형형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-10-g1-09",
+        "slot_source": "projected_dual",
+        "rank_score": 0.722,
+        "pos_fit": null,
+        "a_fit": 0.263,
+        "bc_fit": 0.8637,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-09-g2-08",
+            "primary_standard": "10통과1-02-03",
+            "sp_primary": "SP_04",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-06-g1-16",
+            "primary_standard": "10통과1-02-03",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 14,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 4,
+      "block_a": {
+        "primary_standard": "10통과1-02-06",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_12"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_exp_setup",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_03",
+        "sp_label": "개체 매칭·표/복합형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-06-g1-18",
+        "slot_source": "projected_dual",
+        "rank_score": 0.691,
+        "pos_fit": null,
+        "a_fit": 0.228,
+        "bc_fit": 0.8337,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-09-g2-10",
+            "primary_standard": "10통과2-01-03",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-09-g1-10",
+            "primary_standard": "10통과1-02-04",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 15,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_07",
+      "page": 4,
+      "block_a": {
+        "primary_standard": "10통과1-03-01",
+        "domain": "시스템과 상호작용",
+        "dci_primary": "DCI_01"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_03",
+        "sp_label": "개체 매칭·표/복합형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2025-06-g1-22",
+        "slot_source": "projected_dual",
+        "rank_score": 0.7792,
+        "pos_fit": null,
+        "a_fit": 0.5699,
+        "bc_fit": 0.8401,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2026-06-g1-23",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2025-06-g1-17",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 16,
+      "actual_q_num": 16,
+      "status": "locked",
+      "locked_item_id": "aig-2026-12-15-q16-enzyme",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 4,
+      "block_a": {
+        "primary_standard": "10통과1-03-05",
+        "secondary_standards": [],
+        "domain": "시스템과 상호작용",
+        "dci_primary": "DCI_00"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_graph",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_03",
+        "sp_label": "개체 매칭·표/복합형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 0.5
+      }
+    },
+    {
+      "expected_q_num": 17,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 4,
+      "block_a": {
+        "primary_standard": "10통과1-02-01",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_13"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_process_schema",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_04",
+        "sp_label": "개체 매칭·공간모형형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 0.5
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-10-g1-06",
+        "slot_source": "projected_dual",
+        "rank_score": 0.6616,
+        "pos_fit": null,
+        "a_fit": 0.4183,
+        "bc_fit": 0.7305,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-06-g1-16",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_04",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-10-g1-12",
+            "primary_standard": "10통과1-03-01",
+            "sp_primary": "SP_03",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 18,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 1.5,
+      "slot_id": "SLOT_02",
+      "page": 5,
+      "block_a": {
+        "primary_standard": "10통과2-01-01",
+        "domain": "변화와 다양성",
+        "dci_primary": "DCI_14"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_04",
+        "sp_label": "개체 매칭·공간모형형 (2홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "kice-2028-sample-17",
+        "slot_source": "observed",
+        "rank_score": 0.758,
+        "pos_fit": 0.6947,
+        "a_fit": 0.5896,
+        "bc_fit": 0.7602,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-10-g1-19",
+            "primary_standard": "10통과1-02-02",
+            "sp_primary": "SP_04",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-09-g2-24",
+            "primary_standard": "10통과1-02-03",
+            "sp_primary": "SP_04",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 19,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_07",
+      "page": 5,
+      "block_a": {
+        "primary_standard": "10통과1-03-06",
+        "domain": "시스템과 상호작용",
+        "dci_primary": "DCI_17"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_process_schema",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_11",
+        "sp_label": "고난도 복합 개체 퍼즐 (3홉)",
+        "hops": 3,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-10-g2-19",
+        "slot_source": "observed",
+        "rank_score": 0.8137,
+        "pos_fit": 1.0,
+        "a_fit": 0.6482,
+        "bc_fit": 0.7756,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "kice-2028-sample-14",
+            "primary_standard": "10통과1-02-04",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-06-g1-24",
+            "primary_standard": "10통과1-02-04",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 20,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_07",
+      "page": 5,
+      "block_a": {
+        "primary_standard": "10통과1-02-04",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_15"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_process_schema",
+          "b_text_narrative",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_11",
+        "sp_label": "고난도 복합 개체 퍼즐 (3홉)",
+        "hops": 3,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-06-g1-24",
+        "slot_source": "projected_dual",
+        "rank_score": 0.6174,
+        "pos_fit": null,
+        "a_fit": 0.2605,
+        "bc_fit": 0.7271,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-10-g1-24",
+            "primary_standard": "10통과1-03-06",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-06-g2-18",
+            "primary_standard": "10통과1-03-06",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 21,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_05",
+      "page": 5,
+      "block_a": {
+        "primary_standard": "10통과2-03-02",
+        "domain": "과학과 미래 사회",
+        "dci_primary": "DCI_03"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_graph",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_08",
+        "sp_label": "자료 경향·그래프 해석 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_data_trend",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "kice-2028-draft-12",
+        "slot_source": "projected_dual",
+        "rank_score": 0.6512,
+        "pos_fit": null,
+        "a_fit": 0.5286,
+        "bc_fit": 0.6845,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-09-g1-15",
+            "primary_standard": "10통과1-03-01",
+            "sp_primary": "SP_08",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2025-09-g1-25",
+            "primary_standard": "10통과2-01-02",
+            "sp_primary": "SP_08",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 22,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.0,
+      "slot_id": "SLOT_05",
+      "page": 6,
+      "block_a": {
+        "primary_standard": "10통과2-02-03",
+        "domain": "환경과 에너지",
+        "dci_primary": "DCI_08"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_model_spatial",
+          "b_text_narrative",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_01",
+        "sp_label": "인과·메커니즘 추론 (2~3홉)",
+        "hops": 2,
+        "pat_6way": "c_pat_causal_mech",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2025-10-g1-22",
+        "slot_source": "projected_dual",
+        "rank_score": 0.7168,
+        "pos_fit": null,
+        "a_fit": 0.4046,
+        "bc_fit": 0.812,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "mock-2025-10-g1-20",
+            "primary_standard": "10통과1-03-03",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          },
+          {
+            "item_id": "kice-2028-sample-07",
+            "primary_standard": "10통과2-01-05",
+            "sp_primary": "SP_01",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 23,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_08",
+      "page": 6,
+      "block_a": {
+        "primary_standard": "10통과1-02-03",
+        "domain": "물질과 규칙성",
+        "dci_primary": "DCI_04"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_text_narrative",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_11",
+        "sp_label": "고난도 복합 개체 퍼즐 (3홉)",
+        "hops": 3,
+        "pat_6way": "c_pat_entity_matching",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-09-g1-08",
+        "slot_source": "projected_dual",
+        "rank_score": 0.6056,
+        "pos_fit": null,
+        "a_fit": 0.1489,
+        "bc_fit": 0.7488,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "kice-2028-sample-14",
+            "primary_standard": "10통과1-02-04",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2025-06-g1-18",
+            "primary_standard": "10통과1-02-05",
+            "sp_primary": "SP_11",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 24,
+      "actual_q_num": null,
+      "status": "planned",
+      "score": 2.5,
+      "slot_id": "SLOT_08",
+      "page": 6,
+      "block_a": {
+        "primary_standard": "10통과1-03-04",
+        "domain": "시스템과 상호작용",
+        "dci_primary": "DCI_16"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_graph",
+          "b_model_spatial",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_07",
+        "sp_label": "정량 계산·수치 추론 (2~3홉)",
+        "hops": 3,
+        "pat_6way": "c_pat_quant_calc",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      },
+      "toolkit_grounding": {
+        "primary_seed_id": "mock-2026-06-g2-22",
+        "slot_source": "observed",
+        "rank_score": 0.8052,
+        "pos_fit": 0.6083,
+        "a_fit": 0.5054,
+        "bc_fit": 0.8609,
+        "cross_unit_sp_refs": [
+          {
+            "item_id": "kice-2028-draft-06",
+            "primary_standard": "10통과2-01-04",
+            "sp_primary": "SP_07",
+            "sim": 0.0
+          },
+          {
+            "item_id": "mock-2026-10-g1-23",
+            "primary_standard": "10통과2-01-04",
+            "sp_primary": "SP_07",
+            "sim": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "expected_q_num": 25,
+      "actual_q_num": 25,
+      "status": "locked",
+      "locked_item_id": "aig-2026-12-15-q25-0103-nonmainstream-bar",
+      "score": 2.5,
+      "slot_id": "SLOT_08",
+      "page": 6,
+      "block_a": {
+        "primary_standard": "10통과2-01-03",
+        "secondary_standards": [],
+        "domain": "변화와 다양성",
+        "dci_primary": "DCI_07"
+      },
+      "block_b": {
+        "b_tags": [
+          "b_table",
+          "b_graph",
+          "b_multi_panel"
+        ]
+      },
+      "block_c": {
+        "sp_primary": "SP_07",
+        "sp_label": "정량 계산·수치 추론 (2~3홉)",
+        "hops": 3,
+        "pat_6way": "c_pat_quant_calc",
+        "cross_panel_link": 1,
+        "hidden_masking": 1.0
+      }
+    }
+  ]
+}

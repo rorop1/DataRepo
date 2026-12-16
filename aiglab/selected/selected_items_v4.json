@@ -1,0 +1,318 @@
+{
+  "schema_version": "aiglab_items_v4_compatible",
+  "created_at": "2026-12-15",
+  "compatible_with": [
+    "vector_toolkit/data/unified_v4_287.db",
+    "vector_toolkit/data/slot_clusters_v1.json",
+    "rank4_studio/canonical_item.py"
+  ],
+  "item_count": 4,
+  "items": [
+    {
+      "id": "aig-2026-12-15-q16-enzyme",
+      "dataset": "aiglab_selected",
+      "sub_source": "2026-12-15_aiglab_selected",
+      "exam_id": "mock-2028-aiglab-01",
+      "expected_q_num": 16,
+      "actual_q_num": 16,
+      "q_num": 16,
+      "score": 2.0,
+      "page": 4,
+      "slot_id": "SLOT_04",
+      "alt_placements": [
+        {
+          "q_num": 15,
+          "score": 2.0,
+          "page": 4,
+          "slot_id": "SLOT_04"
+        },
+        {
+          "q_num": 18,
+          "score": 2.5,
+          "page": 5,
+          "slot_id": "SLOT_07"
+        }
+      ],
+      "image_path": null,
+      "source_md": "2026-12-15_mainstream_starch_enzyme_chain_graph_v2.md",
+      "title": "[주류 변형 - 안 2] 단일 기질(녹말) 3시험관 단독·혼합 연쇄 분해 × 활성화에너지 그래프",
+      "category": "주류 변형 (실험 구조 변혁 · 그래프 필수 크로스패널형)",
+      "primary_standard": "10통과1-03-05",
+      "secondary_standards": [],
+      "domain_num": 3,
+      "dci_primary": "DCI_00",
+      "dci_secondary": [],
+      "sp_primary": "SP_03",
+      "hops": 2,
+      "pat_6way": "c_pat_entity_matching",
+      "b_tags": [
+        "b_table",
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 0.5,
+      "question_json": {
+        "stem": "이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 각 효소는 입체 구조에 맞는 특정 반응물에만 작용하며, 제시된 조건 이외의 다른 조건은 동일하다.)",
+        "stimuli": [
+          {
+            "kind": "passage",
+            "text": "다음은 녹말이 엿당을 거쳐 포도당으로 분해되는 과정에 관여하는 효소 A와 B의 작용을 알아보기 위한 실험이다. A와 B는 각각 녹말 → 엿당 반응과 엿당 → 포도당 반응 중 서로 다른 하나에 관여하는 효소이다.\n\n[실험 과정]\n물과 같은 양의 녹말이 들어 있는 시험관 Ⅰ~Ⅲ에 효소를 표와 같이 넣고 충분한 시간이 흐른 후 반응 결과를 확인한다.\n| 시험관 | Ⅰ | Ⅱ | Ⅲ |\n| :---: | :---: | :---: | :---: |\n| 첨가한 효소 | A | B | A, B |\n\n[자료]\n그림은 엿당이 포도당으로 분해되는 반응에서 효소 A를 넣었을 때와 효소 B를 넣었을 때의 에너지 변화를 나타낸 것이다.\n[fig1]"
+          }
+        ],
+        "bogi": [
+          "ㄱ. 시험관 Ⅰ에서는 엿당이 검출된다.",
+          "ㄴ. 충분한 시간이 흐른 시험관 Ⅱ에 A를 추가로 넣으면 포도당이 생성된다.",
+          "ㄷ. 시험관 Ⅲ에서는 A와 B가 모두 촉매로 작용하여 포도당이 생성된다."
+        ],
+        "choices": [
+          "① ㄱ",
+          "② ㄷ",
+          "③ ㄱ, ㄴ",
+          "④ ㄴ, ㄷ",
+          "⑤ ㄱ, ㄴ, ㄷ"
+        ],
+        "figure_description": "[fig1] 가로축 '반응의 진행', 세로축 '에너지' 그래프. 반응물(엿당)의 에너지 준위가 생성물(포도당)보다 높다. 두 곡선의 시작점(반응물)과 끝점(생성물) 높이는 동일하며, 점선(A 첨가)의 에너지 봉우리가 실선(B 첨가)의 에너지 봉우리보다 낮게 그려져 있다."
+      },
+      "answer_json": "④",
+      "intent": "활성화 에너지 그래프 해석과 효소의 기질 특이성을 연계하여 연쇄 분해 반응 결과 추론하기",
+      "explanation": "그래프에서 엿당 → 포도당 분해 반응의 활성화 에너지를 낮추는 쪽은 점선(A 첨가)이므로 A는 엿당 → 포도당 분해 효소, B는 녹말 → 엿당 분해 효소이다.\nㄱ. 시험관 Ⅰ(녹말 + A)에는 엿당 분해 효소인 A만 들어 있어 기질(녹말)과 입체 구조가 맞지 않으므로 분해 반응이 일어나지 않아 엿당이 검출되지 않는다.\nㄴ. 시험관 Ⅱ(녹말 + B)에서는 B에 의해 녹말이 엿당으로 분해되어 엿당이 존재하므로, 여기에 엿당 분해 효소인 A를 추가로 넣으면 포도당이 생성된다.\nㄷ. 시험관 Ⅲ(녹말 + A, B)에서는 B가 녹말을 엿당으로 분해하고, 이어서 A가 생성된 엿당을 포도당으로 분해하여 두 효소가 모두 촉매로 작용한다.",
+      "provenance": {
+        "seed_items": [
+          "kice-2028-draft-09",
+          "mock-2026-09-g2-07"
+        ],
+        "reference_items": [
+          "mock-2025-10-g1-21",
+          "mock-2026-03-g2-18"
+        ],
+        "audit_status": "passed (10통과1-03-05 금지항목·정량상한 준수)",
+        "slot_kernel_summary": {
+          "best_q_by_primary_seeds": 16,
+          "primary_seeds_rank_score": 0.5927,
+          "best_q_by_all4_pure_abc": 18,
+          "all4_pure_abc_q16": 0.5736,
+          "all4_pure_abc_q18": 0.5749
+        }
+      }
+    },
+    {
+      "id": "aig-2026-12-15-q08-natsel",
+      "dataset": "aiglab_selected",
+      "sub_source": "2026-12-15_aiglab_selected",
+      "exam_id": "mock-2028-aiglab-01",
+      "expected_q_num": 8,
+      "actual_q_num": 8,
+      "q_num": 8,
+      "score": 2.0,
+      "page": 2,
+      "slot_id": "SLOT_03",
+      "alt_placements": [
+        {
+          "q_num": 7,
+          "score": 2.0,
+          "page": 2,
+          "slot_id": "SLOT_03"
+        }
+      ],
+      "image_path": null,
+      "source_md": "2026-12-15_nonmainstream_natural_selection_foodchain_B.md",
+      "title": "[비주류 변형 - 개선안 B] 가뭄에 따른 지면 색 변화 · 풀벌레 자연선택 · 먹이사슬 변동",
+      "category": "비주류 변형 (융합 유지 · 기호 은닉 제거형)",
+      "primary_standard": "10통과2-01-02",
+      "secondary_standards": [
+        "10통과2-02-02"
+      ],
+      "domain_num": 4,
+      "dci_primary": "DCI_09",
+      "dci_secondary": [],
+      "sp_primary": "SP_01",
+      "hops": 2,
+      "pat_6way": "c_pat_causal_mech",
+      "b_tags": [
+        "b_table",
+        "b_text_narrative"
+      ],
+      "cross_panel_link": 0,
+      "hidden_masking": 0.0,
+      "question_json": {
+        "stem": "이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 요인은 고려하지 않는다.)",
+        "stimuli": [
+          {
+            "kind": "passage",
+            "text": "지역 P의 먹이사슬은 식물 → 풀벌레 X → 새 Y이다. 풀벌레 X는 유전되는 날개 색에 따라 밝은 개체와 어두운 개체로 나뉘며, 새 Y는 지면 색과 대비되는 개체를 더 쉽게 잡아먹는다. 표는 가뭄으로 지면 색이 변하기 전(t1)과 후(t2) 지역 P에서 조사한 풀벌레 X의 표현형 비율(%)을 나타낸 것이다.\n| 시기 | 어두운 개체(%) | 밝은 개체(%) |\n| :---: | :---: | :---: |\n| t1 (가뭄 전) | 80 | 20 |\n| t2 (가뭄 후) | 30 | 70 |"
+          }
+        ],
+        "bogi": [
+          "ㄱ. 가뭄 이후 지역 P의 지면 색은 이전보다 어두워졌다.",
+          "ㄴ. t1에서 t2로 변하는 동안 풀벌레 X 집단에서는 자연선택이 일어났다.",
+          "ㄷ. t2 이후 새 Y의 개체 수가 일시적으로 감소하면, 직후에 풀벌레 X의 개체 수는 증가하고 식물의 개체 수는 감소한다."
+        ],
+        "choices": [
+          "① ㄱ",
+          "② ㄴ",
+          "③ ㄱ, ㄷ",
+          "④ ㄴ, ㄷ",
+          "⑤ ㄱ, ㄴ, ㄷ"
+        ],
+        "figure_description": ""
+      },
+      "answer_json": "④",
+      "intent": "표현형 비율 변화로부터 환경 변화와 자연선택을 추론하고 먹이사슬 개체 수 변동과 연계하기",
+      "explanation": "ㄱ. 새 Y는 지면 색과 대비되는 개체를 더 쉽게 잡아먹는다. t1에서 t2로 가면서 밝은 개체의 비율이 20%에서 70%로 증가하고 어두운 개체의 비율이 80%에서 30%로 감소했으므로, 가뭄 이후 지역 P의 지면 색은 밝은 개체가 생존에 유리하도록 이전보다 밝아졌다.\nㄴ. 유전되는 날개 색 변이가 있는 풀벌레 X 집단에서 가뭄으로 바뀐 지면 환경에 유리한 형질(밝은 날개 색)을 가진 개체가 더 많이 살아남아 비율이 높아졌으므로 자연선택이 일어났다.\nㄷ. 먹이사슬(식물 → 풀벌레 X → 새 Y)에서 포식자인 새 Y의 개체 수가 일시적으로 감소하면 포식 압력이 줄어 풀벌레 X의 개체 수는 증가하고, 이에 따라 먹이인 식물의 개체 수는 일시적으로 감소한다.",
+      "provenance": {
+        "seed_items": [
+          "mock-2026-09-g1-25",
+          "mock-2026-06-g2-21"
+        ],
+        "reference_items": [
+          "mock-2026-09-g2-23",
+          "mock-2025-10-g1-11",
+          "kice-2028-sample-08"
+        ],
+        "audit_status": "passed (10통과2-01-02, 10통과2-02-02 금지항목·정량상한 준수)",
+        "slot_kernel_summary": {
+          "best_q_by_analogues": 8,
+          "analogues_rank_score_q08": 0.6133,
+          "analogues_pure_abc_q08": 0.5566,
+          "second_best_q": 7,
+          "analogues_rank_score_q07": 0.6085
+        }
+      }
+    },
+    {
+      "id": "aig-2026-12-15-q25-0103-nonmainstream-bar",
+      "dataset": "aiglab_candidate",
+      "sub_source": "2026-12-15_aiglab_candidate",
+      "exam_id": "mock-2028-aiglab-01",
+      "expected_q_num": 25,
+      "actual_q_num": 25,
+      "q_num": 25,
+      "score": 2.5,
+      "page": 6,
+      "slot_id": "SLOT_08",
+      "alt_placements": [],
+      "image_path": null,
+      "source_md": "2026-12-15_0103_nonmainstream_redox_stacked_bar.md",
+      "title": "[0103 비주류 1] 복수 비커(Ⅰ·Ⅱ) × 미지 이온 누적 막대그래프 역추론",
+      "category": "비주류 변형 (표상 전환 · 누적 막대그래프×관찰 표 크로스패널형)",
+      "primary_standard": "10통과2-01-03",
+      "secondary_standards": [],
+      "domain_num": 4,
+      "dci_primary": "DCI_07",
+      "dci_secondary": [],
+      "sp_primary": "SP_07",
+      "hops": 3,
+      "pat_6way": "c_pat_quant_calc",
+      "b_tags": [
+        "b_table",
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 1.0,
+      "question_json": {
+        "stem": "이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, X~Z는 임의의 원소 기호이며, a, b, c는 자연수이고, 물과 음이온은 반응하지 않는다.)",
+        "stimuli": [
+          {
+            "kind": "passage",
+            "text": "동일한 XCl_a 수용액이 같은 부피씩 들어 있는 두 비커 Ⅰ과 Ⅱ에 각각 금속 Y와 금속 Z를 넣어 반응시켰다. 표는 반응 후 관찰 결과를, 그림은 반응 후 각 비커에 존재하는 모든 이온의 수(상댓값)를 나타낸 것이다. A~D는 Cl⁻, Xᵃ⁺, Yᵇ⁺, Zᶜ⁺를 순서 없이 나타낸 것이다.\n\n| 비커 | 첨가한 금속 | 반응 후 관찰 결과 |\n| :---: | :---: | :--- |\n| Ⅰ | Y | 금속 X가 석출되고, 반응 전보다 수용액 속 전체 이온 수가 증가하였다. |\n| Ⅱ | Z | 금속 X가 석출되고, 수용액 속 양이온은 1종류만 존재한다. |\n\n[fig1]"
+          }
+        ],
+        "bogi": [
+          "ㄱ. C는 Yᵇ⁺이다.",
+          "ㄴ. a : b : c = 2 : 1 : 3이다.",
+          "ㄷ. 석출된 금속 X 원자 수의 비는 비커 Ⅰ : 비커 Ⅱ = 1 : 3이다."
+        ],
+        "choices": [
+          "① ㄱ",
+          "② ㄷ",
+          "③ ㄱ, ㄴ",
+          "④ ㄴ, ㄷ",
+          "⑤ ㄱ, ㄴ, ㄷ"
+        ],
+        "figure_description": "[fig1] 가로축 '비커 Ⅰ, 비커 Ⅱ', 세로축 '이온 수(상댓값)' 누적 막대그래프. 비커 Ⅰ 막대는 아래부터 A(0~6, 높이 6), B(6~7, 높이 1), C(7~11, 높이 4)로 총합 11. 비커 Ⅱ 막대는 아래부터 A(0~6, 높이 6), D(6~8, 높이 2)로 총합 8."
+      },
+      "answer_json": "③",
+      "intent": "복수 비커의 누적 막대그래프와 전체 이온 수 증감 관찰 결과를 연계해 미지 이온 A~D와 전하수 비 및 석출 원자 수 비 추론하기",
+      "explanation": "구경꾼 이온 및 c 확정: 두 비커에 같은 수(6)로 공통 존재하는 A가 구경꾼 이온 Cl⁻이다. 비커 Ⅱ에는 A(6)와 D(2)만 존재하므로 D = Zᶜ⁺이고, 전하량 보존(2c = 6)에서 c = 3이다.\nㄱ (참): 비커 Ⅰ에서 A(Cl⁻) = 6이므로 양이온 B(1)와 C(4)의 총 양전하량은 6이어야 한다. 1×(B 전하) + 4×(C 전하) = 6을 만족하는 유일한 자연수 해는 B(2+), C(1+)이다. 반응 전보다 전체 이온 수가 증가하여 11이 되려면 반응 전 전체 이온 수가 11보다 작아야 하므로, 초기 양이온은 2+(X²⁺ 3개, 반응 전 총 9개 → 11개로 증가)이다. (만약 X⁺였다면 반응 전 총 12개 → 11개로 감소한다.) 따라서 B = X²⁺(a = 2), C = Y⁺(b = 1)이다.\nㄴ (참): a = 2, b = 1, c = 3이므로 a : b : c = 2 : 1 : 3이다.\nㄷ (거짓): 반응 전 각 비커에 들어 있던 X²⁺는 3개이다. 비커 Ⅰ에는 X²⁺가 1개 남았으므로 2개가 환원되어 X 2개가 석출되었고, 비커 Ⅱ에는 X²⁺가 모두 환원되어 X 3개가 석출되었다. 따라서 석출된 X 원자 수의 비는 Ⅰ : Ⅱ = 2 : 3이다.",
+      "provenance": {
+        "seed_items": [
+          "kice-2028-sample-12",
+          "mock-2026-10-g1-23"
+        ],
+        "reference_items": [
+          "mock-2026-09-g2-10"
+        ],
+        "audit_status": "passed (10통과2-01-03 금지항목·정량상한 준수)"
+      }
+    },
+    {
+      "id": "aig-2026-12-15-q12-0104-nonmainstream-litmus-ion",
+      "dataset": "aiglab_selected",
+      "sub_source": "2026-12-15_aiglab_selected",
+      "exam_id": "mock-2028-aiglab-01",
+      "expected_q_num": 12,
+      "actual_q_num": 12,
+      "q_num": 12,
+      "score": 2.0,
+      "page": 3,
+      "slot_id": "SLOT_04",
+      "alt_placements": [],
+      "image_path": null,
+      "source_md": "2026-12-15_0104_nonmainstream_litmus_ion_migration.md",
+      "title": "[0104 비주류 1] 리트머스 종이 위 산·염기 이온의 전극 이동 탐구",
+      "category": "비주류 변형 (교과서 합의 실험 소재 · 이온 전극 이동 모형)",
+      "primary_standard": "10통과2-01-04",
+      "secondary_standards": [],
+      "domain_num": 4,
+      "dci_primary": "DCI_18",
+      "dci_secondary": [],
+      "sp_primary": "SP_04",
+      "hops": 2,
+      "pat_6way": "c_pat_entity_matching",
+      "b_tags": [
+        "b_exp_setup",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 1.0,
+      "question_json": {
+        "stem": "이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.0점]",
+        "stimuli": [
+          {
+            "kind": "passage",
+            "text": "다음은 산성과 염기성을 나타내는 이온을 확인하기 위한 실험이다. 수용액 X와 Y는 묽은 염산(HCl)과 수산화 나트륨(NaOH) 수용액을 순서 없이 나타낸 것이며, 전극 A와 B는 전원 장치의 (+)극과 (-)극 중 서로 다른 하나이다.\n\n**[실험 과정 및 결과]**\n그림과 같이 질산 칼륨(KNO₃) 수용액에 충분히 적신 푸른색 리트머스 종이와 붉은색 리트머스 종이의 중앙에 각각 X와 Y를 적신 실을 올려놓고, 양 끝에 전극 A와 B를 연결하여 전류를 흘려 주었다.\n\n[fig1]"
+          }
+        ],
+        "bogi": [
+          "ㄱ. 전극 A는 (+)극이다.",
+          "ㄴ. 수용액 X 속 Cl⁻은 전극 B 쪽으로 이동한다.",
+          "ㄷ. KNO₃ 수용액은 리트머스 종이에 전류가 잘 흐르게 하는 역할을 한다."
+        ],
+        "choices": [
+          "① ㄱ",
+          "② ㄴ",
+          "③ ㄱ, ㄴ",
+          "④ ㄴ, ㄷ",
+          "⑤ ㄱ, ㄴ, ㄷ"
+        ],
+        "figure_description": "[fig1] 두 유리판 위에 각각 'KNO₃ 수용액에 적신 푸른색 리트머스 종이(중앙에 X 적신 실)'와 'KNO₃ 수용액에 적신 붉은색 리트머스 종이(중앙에 Y 적신 실)'가 나란히 놓여 있고, 왼쪽 끝은 모두 전극 A, 오른쪽 끝은 모두 전극 B에 집게로 연결되어 있다. 푸른색 리트머스 종이에서는 실에서 전극 A 쪽으로 붉은색 띠가, 붉은색 리트머스 종이에서는 실에서 전극 B 쪽으로 푸른색 띠가 이동하는 모습이다."
+      },
+      "answer_json": "④",
+      "intent": "질산 칼륨 수용액에 적신 리트머스 종이 위 색 변화 이동 방향으로부터 산·염기 원인 이온과 전극의 극성 및 구경꾼 이온의 이동 방향 추론하기",
+      "explanation": "수용액 및 전극 극성 판별: 푸른색 리트머스 종이를 붉게 변화시키는 X는 산성 수용액인 묽은 염산(HCl)이고, 붉은색 리트머스 종이를 푸르게 변화시키는 Y는 염기성 수용액인 수산화 나트륨(NaOH) 수용액이다.\nㄱ (거짓): 산성을 나타내는 이온은 양이온인 수소 이온(H⁺)이므로, 붉은색이 이동한 전극 A는 (-)극이고, 수산화 이온(OH⁻)에 의해 푸른색이 이동한 전극 B는 (+)극이다.\nㄴ (참): 수용액 X(HCl) 속 염화 이온(Cl⁻)은 음이온이므로 (+)극인 전극 B 쪽으로 이동한다.\nㄷ (참): 질산 칼륨(KNO₃) 수용액은 리트머스 종이의 색을 변화시키지 않으면서 이온을 공급해 전류가 잘 흐르게 하는 전해질 역할을 한다.",
+      "provenance": {
+        "seed_items": [
+          "mock-2026-06-g2-09",
+          "mock-2026-03-g2-07"
+        ],
+        "reference_items": [
+          "mock-2025-10-g1-23"
+        ],
+        "audit_status": "passed (10통과2-01-04 금지항목·정량상한 준수)"
+      }
+    }
+  ]
+}

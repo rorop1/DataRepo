@@ -182,8 +182,28 @@ def stop_server() -> str:
         )
         if rc == 0:
             stopped.append(str(pid))
-    time.sleep(0.25)
+    for _ in range(15):
+        if not get_server_pids():
+            break
+        time.sleep(0.15)
     return f"로컬 서버 종료 완료 (PID: {', '.join(stopped)})."
+
+
+def restart_services(st: dict[str, Any]) -> str:
+    lines: list[str] = []
+    if st["funnel_on"]:
+        lines.append(stop_funnel())
+        if st["server_on"]:
+            lines.append(stop_server())
+        lines.append(start_server())
+        lines.append(start_funnel())
+    elif st["server_on"]:
+        lines.append(stop_server())
+        lines.append(start_server())
+    else:
+        lines.append("실행 중인 서비스가 없어 로컬 서버를 시작합니다.")
+        lines.append(start_server())
+    return "\n".join(lines)
 
 
 def start_funnel() -> str:
@@ -283,6 +303,12 @@ def render_ui(st: dict[str, Any], message: str) -> None:
     all_on = st["server_on"] and st["funnel_on"]
     toggle_label = "전체 끄기 (서버 + 모바일 HTTPS)" if all_on else "전체 켜기 (서버 + 모바일 HTTPS)"
 
+    restart_label = (
+        "재시작 (로컬 서버 + 모바일 HTTPS 껐다 켜기)"
+        if st["funnel_on"]
+        else ("재시작 (로컬 서버만 껐다 켜기)" if st["server_on"] else "로컬 서버 시작 (현재 꺼짐)")
+    )
+
     menu = Text()
     menu.append("  [1] ", style="bold yellow")
     menu.append(f"{toggle_label}\n")
@@ -294,6 +320,8 @@ def render_ui(st: dict[str, Any], message: str) -> None:
     menu.append("모바일 URL 클립보드 복사\n")
     menu.append("  [5] ", style="bold magenta")
     menu.append("스모크 테스트 실행\n")
+    menu.append("  [6] ", style="bold green")
+    menu.append(f"{restart_label}\n")
     menu.append("  [r] ", style="bold white")
     menu.append("상태 새로고침   ")
     menu.append("[x] ", style="bold red")
@@ -343,6 +371,8 @@ def run_tui() -> int:
             message = copy_to_clipboard(st["mobile_url"])
         elif key == "5":
             message = run_smoke_test(st)
+        elif key == "6":
+            message = restart_services(st)
         elif key == "r":
             message = "상태를 새로고침했습니다."
         elif key == "x":
@@ -354,7 +384,7 @@ def run_tui() -> int:
             console.print("\n[dim]현재 서버/Funnel 상태를 유지하고 TUI를 종료합니다.[/]")
             return 0
         else:
-            message = "알 수 없는 키입니다. [1~5, r, x, q] 중에서 눌러주세요."
+            message = "알 수 없는 키입니다. [1~6, r, x, q] 중에서 눌러주세요."
 
 
 def main() -> int:
@@ -370,11 +400,12 @@ def main() -> int:
             "local-off",
             "mobile-on",
             "mobile-off",
+            "restart",
             "status",
             "smoke",
         ],
         default="tui",
-        help="tui (default), on, off, local-on, local-off, mobile-on, mobile-off, status, smoke",
+        help="tui (default), on, off, local-on, local-off, mobile-on, mobile-off, restart, status, smoke",
     )
     args = parser.parse_args()
 
@@ -409,6 +440,11 @@ def main() -> int:
 
     if args.action == "mobile-off":
         print(stop_funnel())
+        return 0
+
+    if args.action == "restart":
+        st = get_status()
+        print(restart_services(st))
         return 0
 
     if args.action == "status":

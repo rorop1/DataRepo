@@ -7,7 +7,7 @@
   "empty_review_warning": true,
   "default_mode": "blind_search",
   "processed_image_dirs": [
-    "C:\\Data\\corpus\\datasets\\kice2028_37\\processed",
-    "C:\\Data\\corpus\\datasets\\mocks2022_250\\processed"
+    "C:\\Workspace\\corpus\\datasets\\kice2028_37\\processed",
+    "C:\\Workspace\\corpus\\datasets\\mocks2022_250\\processed"
   ]
 }

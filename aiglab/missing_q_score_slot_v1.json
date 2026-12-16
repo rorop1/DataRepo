@@ -1,0 +1,1193 @@
+{
+  "schema_version": "missing_q_score_slot_v1",
+  "created_at": "2026-12-16",
+  "source_selected": "C:/Workspace/aiglab/selected/selected_items_v4.json",
+  "source_toolkit": [
+    "vector_toolkit/data/unified_v4_287.db",
+    "vector_toolkit/data/slot_clusters_v1.json"
+  ],
+  "derivation_method": "5? ??? ?? ???(125??)? ????? (score, slot_id, page) ??? ??? ??? ???? + ?? ?? ???(L2=2.08, ?? ??? ?? ???? >= 2/5). ?? 4??(Q08, Q12, Q16, Q25)? ???? ? ?? ??(1.5? 8?, 2.0? 9?, 2.5? 8?, ? 50.0?)? ?? ??.",
+  "summary": {
+    "total_items": 25,
+    "locked_count": 4,
+    "missing_count": 21,
+    "total_score": 50.0,
+    "full_25q_score_counts": {
+      "1.5": 8,
+      "2.0": 9,
+      "2.5": 8
+    },
+    "missing_21q_score_counts": {
+      "1.5": 8,
+      "2.0": 6,
+      "2.5": 7
+    },
+    "full_25q_slot_counts": {
+      "SLOT_01": 5,
+      "SLOT_02": 3,
+      "SLOT_03": 3,
+      "SLOT_04": 4,
+      "SLOT_05": 2,
+      "SLOT_06": 2,
+      "SLOT_07": 3,
+      "SLOT_08": 3
+    },
+    "missing_21q_slot_counts": {
+      "SLOT_01": 5,
+      "SLOT_02": 3,
+      "SLOT_03": 2,
+      "SLOT_04": 2,
+      "SLOT_05": 2,
+      "SLOT_06": 2,
+      "SLOT_07": 3,
+      "SLOT_08": 2
+    },
+    "full_25q_page_counts": {
+      "1": 4,
+      "2": 5,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    }
+  },
+  "locked_items": [
+    {
+      "q_num": 8,
+      "status": "locked",
+      "id": "aig-2026-12-15-q08-natsel",
+      "score": 2.0,
+      "slot_id": "SLOT_03",
+      "page": 2,
+      "primary_standard": "10통과2-01-02",
+      "secondary_standards": [
+        "10통과2-02-02"
+      ],
+      "dci_primary": "DCI_09",
+      "sp_primary": "SP_01",
+      "hops": 2,
+      "pat_6way": "c_pat_causal_mech",
+      "b_tags": [
+        "b_table",
+        "b_text_narrative"
+      ],
+      "cross_panel_link": 0,
+      "hidden_masking": 0.0
+    },
+    {
+      "q_num": 12,
+      "status": "locked",
+      "id": "aig-2026-12-15-q12-0104-nonmainstream-litmus-ion",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 3,
+      "primary_standard": "10통과2-01-04",
+      "secondary_standards": [],
+      "dci_primary": "DCI_18",
+      "sp_primary": "SP_04",
+      "hops": 2,
+      "pat_6way": "c_pat_entity_matching",
+      "b_tags": [
+        "b_exp_setup",
+        "b_model_spatial",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 1.0
+    },
+    {
+      "q_num": 16,
+      "status": "locked",
+      "id": "aig-2026-12-15-q16-enzyme",
+      "score": 2.0,
+      "slot_id": "SLOT_04",
+      "page": 4,
+      "primary_standard": "10통과1-03-05",
+      "secondary_standards": [],
+      "dci_primary": "DCI_00",
+      "sp_primary": "SP_03",
+      "hops": 2,
+      "pat_6way": "c_pat_entity_matching",
+      "b_tags": [
+        "b_table",
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 0.5
+    },
+    {
+      "q_num": 25,
+      "status": "locked",
+      "id": "aig-2026-12-15-q25-0103-nonmainstream-bar",
+      "score": 2.5,
+      "slot_id": "SLOT_08",
+      "page": 6,
+      "primary_standard": "10통과2-01-03",
+      "secondary_standards": [],
+      "dci_primary": "DCI_07",
+      "sp_primary": "SP_07",
+      "hops": 3,
+      "pat_6way": "c_pat_quant_calc",
+      "b_tags": [
+        "b_table",
+        "b_graph",
+        "b_multi_panel"
+      ],
+      "cross_panel_link": 1,
+      "hidden_masking": 1.0
+    }
+  ],
+  "missing_items": [
+    {
+      "q_num": 1,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_01",
+      "slot_label_ko": "도입 1.5점 (Q01~Q08 · P1~P2)",
+      "derived_page": 1,
+      "observed_freq": "5/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.27,
+        "avg_masking": 0.2,
+        "cross_panel_rate": 0.0,
+        "top_dci": [
+          [
+            "DCI_09",
+            5
+          ],
+          [
+            "DCI_02",
+            5
+          ],
+          [
+            "DCI_21",
+            4
+          ],
+          [
+            "DCI_10",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_06",
+            6
+          ],
+          [
+            "SP_05",
+            5
+          ],
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_01",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 2,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_01",
+      "slot_label_ko": "도입 1.5점 (Q01~Q08 · P1~P2)",
+      "derived_page": 1,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.27,
+        "avg_masking": 0.2,
+        "cross_panel_rate": 0.0,
+        "top_dci": [
+          [
+            "DCI_09",
+            5
+          ],
+          [
+            "DCI_02",
+            5
+          ],
+          [
+            "DCI_21",
+            4
+          ],
+          [
+            "DCI_10",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_06",
+            6
+          ],
+          [
+            "SP_05",
+            5
+          ],
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_01",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 3,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_01",
+      "slot_label_ko": "도입 1.5점 (Q01~Q08 · P1~P2)",
+      "derived_page": 1,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.27,
+        "avg_masking": 0.2,
+        "cross_panel_rate": 0.0,
+        "top_dci": [
+          [
+            "DCI_09",
+            5
+          ],
+          [
+            "DCI_02",
+            5
+          ],
+          [
+            "DCI_21",
+            4
+          ],
+          [
+            "DCI_10",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_06",
+            6
+          ],
+          [
+            "SP_05",
+            5
+          ],
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_01",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 4,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_01",
+      "slot_label_ko": "도입 1.5점 (Q01~Q08 · P1~P2)",
+      "derived_page": 1,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.27,
+        "avg_masking": 0.2,
+        "cross_panel_rate": 0.0,
+        "top_dci": [
+          [
+            "DCI_09",
+            5
+          ],
+          [
+            "DCI_02",
+            5
+          ],
+          [
+            "DCI_21",
+            4
+          ],
+          [
+            "DCI_10",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_06",
+            6
+          ],
+          [
+            "SP_05",
+            5
+          ],
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_01",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 5,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_01",
+      "slot_label_ko": "도입 1.5점 (Q01~Q08 · P1~P2)",
+      "derived_page": 2,
+      "observed_freq": "4/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.27,
+        "avg_masking": 0.2,
+        "cross_panel_rate": 0.0,
+        "top_dci": [
+          [
+            "DCI_09",
+            5
+          ],
+          [
+            "DCI_02",
+            5
+          ],
+          [
+            "DCI_21",
+            4
+          ],
+          [
+            "DCI_10",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_06",
+            6
+          ],
+          [
+            "SP_05",
+            5
+          ],
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_01",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 6,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_03",
+      "slot_label_ko": "초반 2.0점 (Q02~Q08 · P1~P2)",
+      "derived_page": 2,
+      "observed_freq": "2/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.53,
+        "avg_masking": 0.27,
+        "cross_panel_rate": 0.07,
+        "top_dci": [
+          [
+            "DCI_09",
+            3
+          ],
+          [
+            "DCI_07",
+            2
+          ],
+          [
+            "DCI_11",
+            2
+          ],
+          [
+            "DCI_02",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_02",
+            3
+          ],
+          [
+            "SP_03",
+            2
+          ],
+          [
+            "SP_05",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 7,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_03",
+      "slot_label_ko": "초반 2.0점 (Q02~Q08 · P1~P2)",
+      "derived_page": 2,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.53,
+        "avg_masking": 0.27,
+        "cross_panel_rate": 0.07,
+        "top_dci": [
+          [
+            "DCI_09",
+            3
+          ],
+          [
+            "DCI_07",
+            2
+          ],
+          [
+            "DCI_11",
+            2
+          ],
+          [
+            "DCI_02",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_02",
+            3
+          ],
+          [
+            "SP_03",
+            2
+          ],
+          [
+            "SP_05",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 9,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_06",
+      "slot_label_ko": "초·중반 2.5점 스파이크 (Q04~Q13 · P1~P3)",
+      "derived_page": 2,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.18,
+        "avg_masking": 0.73,
+        "cross_panel_rate": 0.64,
+        "top_dci": [
+          [
+            "DCI_12",
+            1
+          ],
+          [
+            "DCI_03",
+            1
+          ],
+          [
+            "DCI_11",
+            1
+          ],
+          [
+            "DCI_05",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_08",
+            3
+          ],
+          [
+            "SP_04",
+            2
+          ],
+          [
+            "SP_01",
+            2
+          ],
+          [
+            "SP_03",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 10,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_02",
+      "slot_label_ko": "중반 1.5점 (Q09~Q18 · P2~P5)",
+      "derived_page": 3,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.61,
+        "avg_masking": 0.44,
+        "cross_panel_rate": 0.22,
+        "top_dci": [
+          [
+            "DCI_06",
+            5
+          ],
+          [
+            "DCI_03",
+            3
+          ],
+          [
+            "DCI_14",
+            2
+          ],
+          [
+            "DCI_07",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_07",
+            3
+          ],
+          [
+            "SP_03",
+            3
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 11,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_02",
+      "slot_label_ko": "중반 1.5점 (Q09~Q18 · P2~P5)",
+      "derived_page": 3,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.61,
+        "avg_masking": 0.44,
+        "cross_panel_rate": 0.22,
+        "top_dci": [
+          [
+            "DCI_06",
+            5
+          ],
+          [
+            "DCI_03",
+            3
+          ],
+          [
+            "DCI_14",
+            2
+          ],
+          [
+            "DCI_07",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_07",
+            3
+          ],
+          [
+            "SP_03",
+            3
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 13,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_06",
+      "slot_label_ko": "초·중반 2.5점 스파이크 (Q04~Q13 · P1~P3)",
+      "derived_page": 3,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.18,
+        "avg_masking": 0.73,
+        "cross_panel_rate": 0.64,
+        "top_dci": [
+          [
+            "DCI_12",
+            1
+          ],
+          [
+            "DCI_03",
+            1
+          ],
+          [
+            "DCI_11",
+            1
+          ],
+          [
+            "DCI_05",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_08",
+            3
+          ],
+          [
+            "SP_04",
+            2
+          ],
+          [
+            "SP_01",
+            2
+          ],
+          [
+            "SP_03",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 14,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_04",
+      "slot_label_ko": "중반 2.0점 (Q10~Q17 · P3~P4)",
+      "derived_page": 4,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.94,
+        "avg_masking": 0.53,
+        "cross_panel_rate": 0.38,
+        "top_dci": [
+          [
+            "DCI_07",
+            4
+          ],
+          [
+            "DCI_05",
+            2
+          ],
+          [
+            "DCI_15",
+            2
+          ],
+          [
+            "DCI_04",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            4
+          ],
+          [
+            "SP_10",
+            3
+          ],
+          [
+            "SP_03",
+            2
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 15,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_07",
+      "slot_label_ko": "준킬러 2.5점 (Q14~Q21 · P4~P5)",
+      "derived_page": 4,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.29,
+        "avg_masking": 0.46,
+        "cross_panel_rate": 0.29,
+        "top_dci": [
+          [
+            "DCI_17",
+            3
+          ],
+          [
+            "DCI_20",
+            2
+          ],
+          [
+            "DCI_00",
+            2
+          ],
+          [
+            "DCI_04",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_11",
+            4
+          ],
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_03",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 17,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_04",
+      "slot_label_ko": "중반 2.0점 (Q10~Q17 · P3~P4)",
+      "derived_page": 4,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.94,
+        "avg_masking": 0.53,
+        "cross_panel_rate": 0.38,
+        "top_dci": [
+          [
+            "DCI_07",
+            4
+          ],
+          [
+            "DCI_05",
+            2
+          ],
+          [
+            "DCI_15",
+            2
+          ],
+          [
+            "DCI_04",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            4
+          ],
+          [
+            "SP_10",
+            3
+          ],
+          [
+            "SP_03",
+            2
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 18,
+      "status": "missing",
+      "derived_score": 1.5,
+      "derived_slot_id": "SLOT_02",
+      "slot_label_ko": "중반 1.5점 (Q09~Q18 · P2~P5)",
+      "derived_page": 5,
+      "observed_freq": "2/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.61,
+        "avg_masking": 0.44,
+        "cross_panel_rate": 0.22,
+        "top_dci": [
+          [
+            "DCI_06",
+            5
+          ],
+          [
+            "DCI_03",
+            3
+          ],
+          [
+            "DCI_14",
+            2
+          ],
+          [
+            "DCI_07",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_02",
+            4
+          ],
+          [
+            "SP_07",
+            3
+          ],
+          [
+            "SP_03",
+            3
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 19,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_07",
+      "slot_label_ko": "준킬러 2.5점 (Q14~Q21 · P4~P5)",
+      "derived_page": 5,
+      "observed_freq": "2/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.29,
+        "avg_masking": 0.46,
+        "cross_panel_rate": 0.29,
+        "top_dci": [
+          [
+            "DCI_17",
+            3
+          ],
+          [
+            "DCI_20",
+            2
+          ],
+          [
+            "DCI_00",
+            2
+          ],
+          [
+            "DCI_04",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_11",
+            4
+          ],
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_03",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 20,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_07",
+      "slot_label_ko": "준킬러 2.5점 (Q14~Q21 · P4~P5)",
+      "derived_page": 5,
+      "observed_freq": "4/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.29,
+        "avg_masking": 0.46,
+        "cross_panel_rate": 0.29,
+        "top_dci": [
+          [
+            "DCI_17",
+            3
+          ],
+          [
+            "DCI_20",
+            2
+          ],
+          [
+            "DCI_00",
+            2
+          ],
+          [
+            "DCI_04",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_11",
+            4
+          ],
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_03",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 21,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_05",
+      "slot_label_ko": "후반 2.0점 (Q18~Q24 · P5~P6)",
+      "derived_page": 5,
+      "observed_freq": "4/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.71,
+        "avg_masking": 0.43,
+        "cross_panel_rate": 0.14,
+        "top_dci": [
+          [
+            "DCI_03",
+            3
+          ],
+          [
+            "DCI_08",
+            2
+          ],
+          [
+            "DCI_16",
+            1
+          ],
+          [
+            "DCI_17",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            4
+          ],
+          [
+            "SP_02",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 22,
+      "status": "missing",
+      "derived_score": 2.0,
+      "derived_slot_id": "SLOT_05",
+      "slot_label_ko": "후반 2.0점 (Q18~Q24 · P5~P6)",
+      "derived_page": 6,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 1.71,
+        "avg_masking": 0.43,
+        "cross_panel_rate": 0.14,
+        "top_dci": [
+          [
+            "DCI_03",
+            3
+          ],
+          [
+            "DCI_08",
+            2
+          ],
+          [
+            "DCI_16",
+            1
+          ],
+          [
+            "DCI_17",
+            1
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_01",
+            4
+          ],
+          [
+            "SP_02",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_04",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 23,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_08",
+      "slot_label_ko": "최종 킬러 2.5점 (Q22~Q25 · P6 중심)",
+      "derived_page": 6,
+      "observed_freq": "5/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.67,
+        "avg_masking": 0.6,
+        "cross_panel_rate": 0.53,
+        "top_dci": [
+          [
+            "DCI_18",
+            4
+          ],
+          [
+            "DCI_16",
+            3
+          ],
+          [
+            "DCI_17",
+            2
+          ],
+          [
+            "DCI_08",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_07",
+            8
+          ],
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_10",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "q_num": 24,
+      "status": "missing",
+      "derived_score": 2.5,
+      "derived_slot_id": "SLOT_08",
+      "slot_label_ko": "최종 킬러 2.5점 (Q22~Q25 · P6 중심)",
+      "derived_page": 6,
+      "observed_freq": "3/5",
+      "slot_empirical_profile": {
+        "avg_hops": 2.67,
+        "avg_masking": 0.6,
+        "cross_panel_rate": 0.53,
+        "top_dci": [
+          [
+            "DCI_18",
+            4
+          ],
+          [
+            "DCI_16",
+            3
+          ],
+          [
+            "DCI_17",
+            2
+          ],
+          [
+            "DCI_08",
+            2
+          ]
+        ],
+        "top_sp": [
+          [
+            "SP_07",
+            8
+          ],
+          [
+            "SP_01",
+            3
+          ],
+          [
+            "SP_08",
+            2
+          ],
+          [
+            "SP_10",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

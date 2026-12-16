@@ -2,15 +2,15 @@
 Idempotent builder for E1 (choice structure) and E2 (empirical response/distractor stats)
 tables and separated pre-exam / post-exam views in unified_v4_287.db.
 
-Design invariants (post doubt-driven-development v2):
-- Existing tables (`standards`, `questions`, `fair_vectors`) are NEVER modified.
-- `e1_choice_structure`: pure deterministic pre-exam features (no E2-supervised MOO/clustering).
+Design invariants:
+- Read-only on existing tables (`standards`, `questions`, `fair_vectors`).
+- `e1_choice_structure`: deterministic pre-exam features only.
 - `e2_choice_observations`: long-format choice-level observations preserving subset bitmasks.
 - `e2_item_metrics`: Megastudy single-source core (250 rows) to avoid rank-15 regime discontinuity;
   conditional distractor metrics use `sum(d_i)` as denominator.
 - `e2_source_diagnostics`: overlap-only (150 rows) Megastudy vs EBSi diagnostics, excluded from core E2.
 - Three separated views (`v_pre_exam_intrinsic`, `v_pre_exam_slotted`, `v_post_exam_analysis`)
-  prevent accidental target leakage and preserve strict 1:1 (287-row) item grain.
+  isolate pre/post-exam columns and preserve strict 1:1 (287-row) item grain.
 """
 
 from __future__ import annotations
@@ -228,7 +228,6 @@ def build(db_path: Path = DB_PATH, csv_path: Path = CSV_PATH) -> None:
         c_masks = item_choice_masks[iid]
         k_mask = item_key_mask[iid]
 
-        # Megastudy observations (5 choices)
         mp = [float(row[f"mega_p{i}"]) for i in range(1, 6)]
         m_err = 100.0 - float(row["mega_correct_rate"])
         for c_idx in range(1, 6):
@@ -251,7 +250,6 @@ def build(db_path: Path = DB_PATH, csv_path: Path = CSV_PATH) -> None:
                 )
             )
 
-        # Core E2 item metrics (Megastudy single-source)
         sum_d, conc, ent, max_d_choice, max_d_pct = compute_conditional_distractor_stats(
             mp, ans_num
         )
@@ -287,7 +285,6 @@ def build(db_path: Path = DB_PATH, csv_path: Path = CSV_PATH) -> None:
             )
         )
 
-        # EBSi overlap (150 items)
         if row.get("ebsi_error_rate", "") not in ("", None):
             ebsi_rank = int(row["ebsi_rank"])
             ebsi_err = float(row["ebsi_error_rate"])
@@ -331,7 +328,6 @@ def build(db_path: Path = DB_PATH, csv_path: Path = CSV_PATH) -> None:
                 )
             )
 
-    # 3. Atomic DDL + Insert + Views
     with conn:
         conn.executescript(
             """
@@ -451,7 +447,6 @@ def build(db_path: Path = DB_PATH, csv_path: Path = CSV_PATH) -> None:
             diag_rows,
         )
 
-        # Separated Read Views (1:1 287-row grain)
         conn.executescript(
             """
             CREATE VIEW v_pre_exam_intrinsic AS

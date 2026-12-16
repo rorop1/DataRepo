@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-STUDIO_ROOT = Path(r"C:\Data\rank4_studio")
+STUDIO_ROOT = Path(r"C:\Workspace\rank4_studio")
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 
@@ -257,4 +257,62 @@ def test_standard_plus_sp_filter_respects_sp_and_falls_back_cleanly(store: core_
         assert len(res_fb.item_ids) == 4
         assert len(set(res_fb.item_ids)) == 4
         assert res_fb.fallback_used is True
+
+
+def test_explore_mode_deck_and_wildcard_cover_standard_in_minimal_sessions(store: core_store.CoreStore) -> None:
+    std_id = "10통과2-01-02"
+    std_items = {
+        it.item_id
+        for it in store.items.values()
+        if it.primary_standard == std_id or std_id in it.standard_ids
+    }
+    assert len(std_items) == 14
+    assert "kice-2028-sample-08" in std_items
+
+    rng = random.Random(2026)
+    exposure: dict[str, int] = {}
+    recent: set[str] = set()
+    seen_all: set[str] = set()
+
+    # 14 items / 4 slots -> ceil(14/4) = 4 sessions must cover 100% of items
+    for step in range(4):
+        res = sampler.sample_past_set(
+            store,
+            count=4,
+            standard_filter=std_id,
+            exposure_counts=exposure,
+            recent_item_ids=recent,
+            reeval_ratio=0.5,  # must be ignored in explore_mode
+            explore_mode=True,
+            rng=rng,
+        )
+        assert len(res.item_ids) == 4
+        assert len(set(res.item_ids)) == 4
+        assert res.fallback_used is False
+        assert res.wildcard_id in res.item_ids
+        assert res.wildcard_id != res.anchor_id
+
+        # On step 0 (all unseen), verify wildcard is genuinely farthest from the 3 similar items
+        if step == 0:
+            others = [iid for iid in res.item_ids if iid != res.wildcard_id]
+            w_max_sim = max(
+                sampler.cosine_sim(store.items[o].block_bc, store.items[res.wildcard_id].block_bc)
+                for o in others
+            )
+            remaining = [iid for iid in std_items if iid not in set(res.item_ids)]
+            for cand_id in remaining:
+                cand_max_sim = max(
+                    sampler.cosine_sim(store.items[o].block_bc, store.items[cand_id].block_bc)
+                    for o in others
+                )
+                assert w_max_sim <= cand_max_sim + 1e-9
+
+        for iid in res.item_ids:
+            exposure[iid] = exposure.get(iid, 0) + 1
+        seen_all.update(res.item_ids)
+        recent = set(res.item_ids)
+
+    assert seen_all == std_items
+    assert "kice-2028-sample-08" in seen_all
+
 

@@ -1,4 +1,4 @@
-"""Track 1 LLM Search/Generate/Audit CLI over unified_v4_287.db.
+"""LLM Search/Generate/Audit CLI over unified_v4_287.db.
 
 Usage examples (PowerShell 5.1 & POSIX safe):
   python vector_toolkit/llm_search.py neighbors --items "mock-2026-09-g2-07,kice-2028-draft-09" --preset structure --top-k 10
@@ -608,7 +608,7 @@ def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="llm_search.py",
-        description="Track 1 LLM search, role-separated standards, and fusion-pack CLI over unified_v4_287.db.",
+        description="Search, role-separated standards, and fusion-pack CLI over unified_v4_287.db.",
     )
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Path to unified_v4_287.db")
     parser.add_argument(
@@ -626,26 +626,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
-    # neighbors
     p_n = sub.add_parser("neighbors", help="Find top-K similar past items via late-fusion (A cosine, B weighted Jaccard, C Gower, D slot)")
-    p_n.add_argument("--items", nargs="+", default=None, help="Seed item_id(s) (optional if --query-* / --target-* attributes are given)")
-    p_n.add_argument("--structure-items", nargs="+", default=None, help="Optional orthogonal Practice/Structure (Block B+C) seed item_id(s)")
-    p_n.add_argument("--query-b-tags", nargs="+", default=None, help="Query Block B tag(s) for weighted Jaccard similarity (core=1.0, multi_panel=0.2)")
-    p_n.add_argument("--query-pres", default=None, help="Query Block B presentation_type (gnd_combo, student_abc_combo, other; w=0.1)")
-    p_n.add_argument("--query-pat", default=None, help="Query Block C pat_6way for Gower similarity")
-    p_n.add_argument("--query-hops", type=int, default=None, help="Query Block C hops (1..3) for Gower similarity")
-    p_n.add_argument("--query-masking", type=float, default=None, help="Query Block C hidden_masking (0.0..1.0) for Gower similarity")
-    p_n.add_argument("--query-cross-panel", type=int, choices=[0, 1], default=None, help="Query Block C cross_panel_link (0 or 1)")
-    p_n.add_argument("--target-q", type=int, default=None, help="Query Block D target question number (1..25)")
-    p_n.add_argument("--target-page", type=int, default=None, help="Query Block D target page (1..6)")
-    p_n.add_argument("--target-score", type=float, default=None, help="Query Block D target score (1.5, 2.0, 2.5)")
+    p_n.add_argument("--items", nargs="+", default=None, help="Seed item_id(s) (optional with --query-* / --target-*)")
+    p_n.add_argument("--structure-items", nargs="+", default=None, help="Orthogonal Block B+C seed item_id(s)")
+    p_n.add_argument("--query-b-tags", nargs="+", default=None, help="Block B tag(s) (core=1.0, multi_panel=0.2)")
+    p_n.add_argument("--query-pres", default=None, help="Block B presentation_type (gnd_combo|student_abc_combo|other; w=0.1)")
+    p_n.add_argument("--query-pat", default=None, help="Block C pat_6way")
+    p_n.add_argument("--query-hops", type=int, default=None, help="Block C hops (1..3)")
+    p_n.add_argument("--query-masking", type=float, default=None, help="Block C hidden_masking (0.0..1.0)")
+    p_n.add_argument("--query-cross-panel", type=int, choices=[0, 1], default=None, help="Block C cross_panel_link (0|1)")
+    p_n.add_argument("--target-q", type=int, default=None, help="Block D target question number (1..25)")
+    p_n.add_argument("--target-page", type=int, default=None, help="Block D target page (1..6)")
+    p_n.add_argument("--target-score", type=float, default=None, help="Block D target score (1.5|2.0|2.5)")
     p_n.add_argument("--preset", default="balanced", help="Preset name from vector_recipes.json")
     p_n.add_argument("--weights", default=None, help="Custom A:B:C weights (overrides --preset)")
     p_n.add_argument("--w-d", type=float, default=None, help="Optional weight for Block D slot distance (auto 0.25 when --target-* set)")
     p_n.add_argument("--top-k", type=int, default=10, help="Number of neighbors to return")
     p_n.add_argument("--min-sim", type=float, default=None, help="Minimum combined similarity (all) for band-pass search")
     p_n.add_argument("--max-sim", type=float, default=None, help="Maximum combined similarity (all) for band-pass search")
-    p_n.add_argument("--min-kice", type=int, default=0, help="Guarantee at least N kice2028 items in top-K when available (KICE floor)")
+    p_n.add_argument("--min-kice", type=int, default=0, help="Guarantee at least N kice2028 items in top-K when available")
     p_n.add_argument("--exclude-items", nargs="+", default=None, help="Item ID(s) to exclude from results")
     p_n.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
     p_n.add_argument("--primary-only", action="store_true", help="Match --std against primary_standard only")
@@ -659,13 +658,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_n.add_argument("--with-answer", action="store_true", help="Include answer/intent/explanation")
     p_n.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
 
-    # standards
     p_s = sub.add_parser("standards", help="Query standards with role separation (generate / audit / full)")
     p_s.add_argument("--stds", nargs="+", default=None, help="Standard ID(s) (omit for all 31)")
     p_s.add_argument("--role", choices=list(VALID_ROLES), default="generate", help="Projection role")
     p_s.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
 
-    # fusion-pack
     p_f = sub.add_parser("fusion-pack", help="One-shot bundle: seeds + neighbors + role-projected standards")
     p_f.add_argument("--items", nargs="+", required=True, help="1..4 seed item_id(s), comma or space separated")
     p_f.add_argument("--stds", nargs="+", default=None, help="Target standard ID(s); defaults to seed primary standards")
@@ -682,14 +679,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_f.add_argument("--with-answer", action="store_true", help="Include answer/intent/explanation")
     p_f.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
 
-    # presets
     p_p = sub.add_parser("presets", help="List available vector presets from vector_recipes.json")
     p_p.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
 
-    # slot (3rd axis: discrete SLOT_01..08 + continuous 1..25 kernel field)
     p_sl = sub.add_parser(
         "slot",
-        help="Search by Exam-Slot (SLOT_01..08) or continuous 1..25 kernel field (Block A/B/C read-only)",
+        help="Search by Exam-Slot (SLOT_01..08) or continuous 1..25 kernel field",
     )
     p_sl.add_argument("--list", action="store_true", help="List all 8 discrete exam slots with metadata")
     p_sl.add_argument("--slot", default=None, help="Discrete slot ID (e.g. SLOT_08 or 8)")
@@ -700,9 +695,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_sl.add_argument("--sigma-q", type=float, default=None, help="Kernel bandwidth for q_num (default 0.14)")
     p_sl.add_argument("--sigma-p", type=float, default=None, help="Kernel bandwidth for page (default 0.25)")
     p_sl.add_argument("--sigma-s", type=float, default=None, help="Kernel bandwidth for score (default 0.15)")
-    p_sl.add_argument("--include-projected", action="store_true", help="Include 162 projected G1/draft items alongside 125 observed full-range items")
-    p_sl.add_argument("--max-proj-ratio", type=float, default=0.40, help="Max projected item ratio in top-K for kernel search when --include-projected is set (default 0.40)")
-    p_sl.add_argument("--w-pos", type=float, default=0.13, help="Observed PosFit^1.5 bonus weight in kernel search (default 0.13)")
+    p_sl.add_argument("--include-projected", action="store_true", help="Include 162 projected G1/draft items (default: 125 observed only)")
+    p_sl.add_argument("--max-proj-ratio", type=float, default=0.40, help="Max projected ratio in kernel top-K (default 0.40)")
+    p_sl.add_argument("--w-pos", type=float, default=0.13, help="Observed PosFit^1.5 bonus weight (default 0.13)")
     p_sl.add_argument("--min-prob", type=float, default=0.15, help="Min dual probability for projected items in discrete --slot search")
     p_sl.add_argument("--top-k", type=int, default=15, help="Max items to return")
     p_sl.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
