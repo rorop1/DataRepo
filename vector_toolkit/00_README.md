@@ -1,65 +1,65 @@
-# Vector Toolkit v4 가이드 (`unified_v4_287.db` SSOT · 2-Track)
+# Vector Toolkit v4 (`unified_v4_287.db` SSOT)
 
-> **DB SSOT:** `vector_toolkit/data/unified_v4_287.db` (Read-Only, 287문항 · 31성취기준, Raw L2 블록 · 스키마/재빌드: `data/README.md`)  
-> **스키마·태그 사전·프리셋:** `vector_toolkit/vector_recipes.json` (`v2.3.0`)  
-> **공통 검색 엔진:** `vector_toolkit/v4_search.py` (Track 1 CLI · Track 2 Rank4 Studio 공유)
+사람과 LLM이 기출 287문항의 연속 벡터(Block A/B'/C')와 성취기준 31종 위에서 자유롭게 탐색·비교하는 경량 조회 도구입니다.
 
----
+- **DB SSOT:** `vector_toolkit/data/unified_v4_287.db` (Read-Only, 287문항 · 31성취기준 · 실측 오답률 250건 · 스키마: `data/README.md`)
+- **프리셋·태그 사전:** `vector_toolkit/vector_recipes.json` · **엔진:** `vector_toolkit/v4_search.py`
+- **제3축 슬롯 사이드카:** `vector_toolkit/data/slot_clusters_v1.json` (전범위 실측 125 + 투영 162)
+- **암묵지 메모:** `vector_toolkit/data/tacit.md`
 
-## 1. 벡터 결합 원칙
+## 1. 연속 벡터 결합 및 직관 표시 원칙
+- `fair_vectors`의 **Block A(820D 교과 개념)** / **Block B'(8D 제시자료)** / **Block C'(11D 추론 구조)**를 블록별 L2 정규화 후 $\sqrt{w_A}, \sqrt{w_B}, \sqrt{w_C}$로 연속 결합합니다.
+- 일반 프리셋과 `--weights`는 보조 3축(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`)에 `aux_damp`(0.2)를 적용합니다.
+- 다중 시드(`--items A,B`)는 블록별 평균 → L2 정규화 → $\sqrt{w}$ 결합으로 에너지 비율을 유지합니다.
+- 조회 결과는 임의 클러스터 라벨(SP/DCI) 대신 **직접 속성(대단원 · 성취기준 · 홉수 · 유형 · 제시자료 · 은닉도 · 실측 오답률)**과 **연속 유사도 3분할(`A / B / C`)**으로 표시합니다.
 
-- `fair_vectors`의 Block A(820D) / B'(8D) / C'(11D)를 런타임에 블록별 L2 정규화 후 $\sqrt{w_A}, \sqrt{w_B}, \sqrt{w_C}$로 결합합니다. (각 차원 정의·불변식은 `vector_recipes.json` 참조)
-- **기본 모드 (`aux_damp`):** 일반 프리셋과 `--weights` 커스텀 검색에는 보조 3축(`b_multi_panel`, `c_cross_panel_link`, `c_hidden_masking`)에 `aux_damp`(0.2)가 적용됩니다.
-- **다중 시드(`--items A,B`):** 블록별 평균 → 블록별 L2 정규화 → $\sqrt{w}$ 결합으로 이종 단원 시드에서도 에너지 비율을 유지합니다.
+## 2. 프리셋 (`vector_recipes.json`)
 
----
-
-## 2. 주요 프리셋 (`vector_recipes.json`)
-
-| 프리셋 | 가중치 (`A:B:C`) | 예외 모드 | 용도 |
+| 프리셋 | 가중치 (`A:B:C`) | 모드 | 용도 |
 | :--- | :---: | :---: | :--- |
-| `balanced` (`default`) | `40 : 30 : 30` | - | 종합 유사 기출 검색 |
-| `concept` | `60 : 20 : 20` | - | 교과 개념·성취기준 중심 검색 |
-| `structure` | `20 : 40 : 40` | - | 제시자료·추론 구조 중심 변형/융합 검색 |
-| `sp_axis` | `0 : 23.5 : 76.5` | `sp` | 확정 SP 열 축 기준 단원 횡단 뼈대 검색 |
-| `stimulus_only` | `0 : 100 : 0` | `core_7d` | `b_multi_panel` 제외 핵심 7D 제시자료 비교 |
-| `block_a_axis` | `100 : 0 : 0` | `raw` | 교과 내용(DCI) 축 동일 개념 검색 |
-| `solving_only` | `0 : 0 : 100` | - | 순수 추론·인지 구조(Block C') 비교 |
+| `balanced` (기본) | `40:30:30` | `aux_damp` | 종합 유사 기출 |
+| `concept` | `60:20:20` | `aux_damp` | 교과 개념·성취기준 중심 |
+| `structure` | `20:40:40` | `aux_damp` | 제시자료·추론 구조 변형/융합 |
+| `cross_unit_structure` | `0:30:70` | `aux_damp` | 타 단원 유사 풀이 구조 차용 |
+| `same_std_variant` | `0:40:60` | `aux_damp` | 동일 성취기준 내 자료·추론 변형 비교 |
+| `stimulus_only` | `0:100:0` | `core_7d` | 핵심 7D 제시자료 비교 |
+| `block_a_axis` | `100:0:0` | `raw` | 교과 내용(Block A) 단독 비교 |
+| `solving_only` | `0:0:100` | `aux_damp` | 순수 추론·인지 구조(Block C') 비교 |
 
----
+## 3. CLI (`vector_toolkit/llm_search.py`)
 
-## 3. Track 1 — LLM CLI (`vector_toolkit/llm_search.py`)
+- 다중 인자(`--items`, `--stds`, `--b-tag`)는 CSV(`"A,B"`)와 공백(`A B`) 모두 허용하며 UTF-8로 출력합니다. (전체 옵션: `llm_search.py <subcmd> --help`)
+- **공통 필터:**
+  - `--std <ID...>` 성취기준 필터 (`--primary-only`: 주성취기준만 일치)
+  - `--min-hops <1..3>` 최소 추론 단계 · `--b-tag <TAG...>` 제시자료 태그(AND) · `--cross-panel <0|1>` 다중패널 연계 여부 · `--dataset <NAME>` 데이터셋 제한
+  - `--with-text` 문항 본문 JSON 포함 · `--with-answer` 정답/출제의도/해설 포함 · `--format <json|md>` 출력 형식
 
-`--items`/`--stds`는 따옴표 CSV(`"A,B"`)와 공백 분할(`A B`) 모두 허용하며 UTF-8 출력을 강제합니다. 숫자 벡터 배열은 출력하지 않습니다.
-
-### 3.1 유사 기출 탐색 (`neighbors`)
+### 3.1 유사 기출 (`neighbors`) — 시드 문항 기준 연속 유사도 Top-K 검색
 ```powershell
-python vector_toolkit/llm_search.py neighbors `
-  --items "mock-2026-09-g2-07,kice-2028-draft-09" `
-  --preset structure --min-hops 2 --b-tag table --top-k 10 --format md
+python vector_toolkit/llm_search.py neighbors --items <ITEM_ID...> [--preset <PRESET> | --weights <A:B:C>] [--top-k <N>] [공통필터]
 ```
-- 필터: `--std "1-02-04"`(`--primary-only` 지원), `--exclude-seed-stds`, `--min-hops 2`, `--b-tag table,multi_panel`(AND), `--cross-panel 1`, `--dataset kice2028`, `--with-text`, `--with-answer`.
-- 잘못된 ID·중복 ID·비정상 가중치는 종료코드 `2`로 실패하며, 0건 시 필터를 묵시적으로 완화하지 않습니다.
+- `--items`: 기준 문항 1개 이상 · `--weights`: `A:B:C` 커스텀 비율 (`--preset` 덮어씀)
+- `--exclude-seed-stds`: 시드와 같은 주성취기준 문항 제외 (이종 단원 구조 차용) · `--include-seeds`: 결과에 시드 문항 포함
 
-### 3.2 성취기준 역할 분리 조회 (`standards`)
+### 3.2 성취기준 조회 (`standards`) — 출제/검수 역할 분리 조회
 ```powershell
-python vector_toolkit/llm_search.py standards --stds "10통과1-02-04,10통과1-03-05" --role generate
-python vector_toolkit/llm_search.py standards --stds "10통과1-02-04,10통과1-03-05" --role audit
+python vector_toolkit/llm_search.py standards [--stds <STD_ID...>] --role <generate|audit|full> [--format <json|md>]
 ```
-- `df` (`2..5`): 2022 개정 통합과학 검정 교과서 **5종 중 합의 수록 출판사 수** (`4~5` = 전/대다수 교과서 공통 핵심, `2~3` = 일부 교과서 소재·확장 맥락). 모든 `standards` JSON 응답 최상단에 `df_scale` 힌트가 자동 포함됩니다.
+- `--role`: `generate`(출제용 핵심/소재) · `audit`(검수용 금지·오개념·평가기준) · `full`(전체)
+- `textbook_count` (`2..5`): 검정 교과서 5종 중 수록 출판사 수 (`4~5` 공통 핵심, `2~3` 확장 소재)
 
-### 3.3 원샷 변형·융합 번들 (`fusion-pack`)
+### 3.3 원샷 변형·융합 번들 (`fusion-pack`) — 시드 + 이웃 + 성취기준 일괄 반환
 ```powershell
-python vector_toolkit/llm_search.py fusion-pack `
-  --items "mock-2026-09-g2-07,kice-2028-draft-09" `
-  --stds "10통과1-02-04,10통과1-03-05" `
-  --preset structure --role generate --top-k 8
+python vector_toolkit/llm_search.py fusion-pack --items <ITEM_ID_1..4> [--stds <STD_ID...>] [--preset <PRESET> | --weights <A:B:C>] --role <generate|audit> [--top-k <N>] [--filter-by-stds] [공통필터]
 ```
-- 1~4개 `--items`와 타깃 `--stds`(생략 시 시드의 `primary_standard`)로 시드 본문 + 이웃 Top-K + 출제용 성취기준 + 후속 `audit_cmd`를 한 번에 출력합니다.
+- 시드 본문 + 이웃 Top-K + 성취기준 + 후속 `audit_cmd`를 한 번에 반환합니다. (`--stds` 생략 시 시드의 주성취기준 사용)
 
----
-
-## 4. Track 2 — Rank4 Studio 연동
-
-1. `rank4_studio/rank4_tui.bat`으로 서버를 실행해 카드를 공개한 뒤 대상 문항(`1·A`~`4·D`/`모두`)을 선택해 **`🌱 Vector Seed 복사`** 클릭(미공개·AI 카드 자동 제외).
-2. 복사된 블록의 `next_cmd`(`fusion-pack --role generate`)와 `audit_cmd`(`standards --role audit`)로 2단계 출제·검수를 이어갑니다.
+### 3.4 번호·배점 제3축 검색 (`slot`) — 시험지 위치·배점 기준 연속 커널 검색
+```powershell
+python vector_toolkit/llm_search.py slot --list [--format <json|md>]
+python vector_toolkit/llm_search.py slot --slot <SLOT_01..SLOT_08> [--include-projected] [--min-prob <0..1>] [--top-k <N>] [공통필터]
+python vector_toolkit/llm_search.py slot --target-q <1..25> [--target-score <1.5|2.0|2.5>] [--target-page <1..6>] [--include-projected] [--max-proj-ratio <0..1>] [--w-pos <0..0.3>] [--alpha-a <0..1>] [--top-k <N>] [공통필터]
+```
+- `--target-q`: 1~25번 연속 커널 검색 (287문항 전체 점수화 · `PosFit`/`AFit`/`BCFit` 3분할)
+- `--include-projected`: 고1/시안 투영 162문항 포함 · `--max-proj-ratio`: Top-K 내 투영 비중 상한 (기본 `0.40`)
+- `--w-pos`: 실측 위치 보너스 강도 (기본 `0.13`) · `--alpha-a`: Block A(단원) vs BC(구조) 비중 (실측 기본 `0.40`, 투영 포함 기본 `0.45`)

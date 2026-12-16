@@ -1,6 +1,6 @@
 {
   "version": "2.3.0",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "schema": "v4_block_abc_839d",
   "paths": {
     "vectors_db": "vector_toolkit/data/unified_v4_287.db",
@@ -126,8 +126,8 @@
     "SP 공간(w_c=0.765)은 동일 추론 원형 내 유사도가 밀집하므로 복합 표상 경계는 stimulus_only나 secondary_hint.margin으로 확인."
   ],
   "standards_schema": {
-    "df_scale": "2..5 (2022 개정 통합과학 검정 교과서 5종 중 합의 수록 수; 4~5=공통 핵심, 2~3=일부 교과서 소재·확장 맥락)",
-    "ring_concepts": "core_concepts(핵심 개념: term, df, 선택적 긍정 role) / context_materials(사례·소재: term, df)",
+    "textbook_count_scale": "2..5 (2022 개정 통합과학 검정 교과서 5종 중 합의 수록 수; 4~5=공통 핵심, 2~3=일부 교과서 소재·확장 맥락)",
+    "ring_concepts": "core_concepts(핵심 개념: term, textbook_count, 선택적 긍정 role) / context_materials(사례·소재: term, textbook_count)",
     "audit_guards": "forbidden_items(절대 금지) / material_boundaries(material, limit, textbook_trap=교과서 언급 심화 함정)"
   }
 }

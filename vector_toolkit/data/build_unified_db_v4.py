@@ -76,7 +76,7 @@ def _clean_inquiry_activities(items: list[object] | None) -> list[str]:
     return out
 
 
-_RING_CONCEPT_KEYS = ("canonical_term", "aliases", "df", "allowed_role")
+_RING_CONCEPT_KEYS = ("canonical_term", "aliases", "textbook_count", "allowed_role")
 
 
 def _clean_ring_concepts(items: dict | list[dict] | None) -> dict | list[dict]:
@@ -88,13 +88,16 @@ def _clean_ring_concepts(items: dict | list[dict] | None) -> dict | list[dict]:
                     term = str(r.get("term") or r.get("canonical_term") or "").strip()
                     if not term:
                         continue
-                    obj: dict[str, object] = {"term": term, "df": int(r.get("df") or 0)}
+                    raw_tc = r.get("textbook_count")
+                    if isinstance(raw_tc, bool) or not isinstance(raw_tc, int) or not (2 <= raw_tc <= 5):
+                        raise ValueError(f"Invalid or missing textbook_count for ring concept {term!r}: {raw_tc!r}")
+                    obj: dict[str, object] = {"term": term, "textbook_count": raw_tc}
                     role = str(r.get("role") or "").strip()
                     if allow_role and role:
                         obj["role"] = role
                     out.append(obj)
                 elif isinstance(r, str) and r.strip():
-                    out.append({"term": r.strip(), "df": 0})
+                    raise ValueError(f"Ring concept entry must be a dict with textbook_count (2..5), got string {r!r}")
             return out
 
         return {

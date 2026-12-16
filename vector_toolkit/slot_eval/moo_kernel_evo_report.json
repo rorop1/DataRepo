@@ -1,0 +1,1256 @@
+{
+  "total_evaluated": 237,
+  "total_pareto": 110,
+  "objectives": [
+    "obs_pos_ndcg10",
+    "crowd_safety",
+    "dual_fit_ret",
+    "proj_purity",
+    "loeo_unseen_rec10"
+  ],
+  "topsis_weights": {
+    "obs_pos_ndcg10": 0.24,
+    "crowd_safety": 0.24,
+    "dual_fit_ret": 0.16,
+    "proj_purity": 0.14,
+    "loeo_unseen_rec10": 0.22
+  },
+  "generation_summaries": [
+    {
+      "gen": 0,
+      "description": "Baseline (unconstrained dual_fit)",
+      "evaluated_new": 1,
+      "pareto_count_in_gen": 1,
+      "best_name": "G0_Baseline_Current",
+      "best_topsis": 0.0,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.33169,
+        "crowd_safety": 0.54846,
+        "dual_fit_ret": 1.0,
+        "proj_purity": 0.49618,
+        "loeo_unseen_rec10": 0.072
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 0.624,
+        "slot01_obs_share": 0.3409,
+        "worst_obs_count": 2,
+        "mean_proj_ratio": 0.3968,
+        "raw_proj_purity": 0.4962,
+        "q1_15_proj_in_top10": 8,
+        "avg_high_posfit_obs_in_top10": 2.088,
+        "kice_unseen_rec10": 0.04,
+        "loeo_unseen_mrr10": 0.018
+      },
+      "best_cfg": {
+        "name": "G0_Baseline_Current",
+        "gen": 0,
+        "w_pos": 0.0,
+        "pos_gamma": 1.0,
+        "max_proj_ratio": 1.0,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 0,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      }
+    },
+    {
+      "gen": 1,
+      "description": "Linear PosFit Bonus x Hard Cap",
+      "evaluated_new": 25,
+      "pareto_count_in_gen": 24,
+      "best_name": "G1_wp05_cap40",
+      "best_topsis": 0.68747,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.54838,
+        "crowd_safety": 0.9552,
+        "dual_fit_ret": 0.99387,
+        "proj_purity": 0.50133,
+        "loeo_unseen_rec10": 0.056
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 0.888,
+        "slot01_obs_share": 0.6318,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2872,
+        "raw_proj_purity": 0.5013,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.424,
+        "kice_unseen_rec10": 0.04,
+        "loeo_unseen_mrr10": 0.0091
+      },
+      "best_cfg": {
+        "name": "G1_wp05_cap40",
+        "gen": 1,
+        "w_pos": 0.05,
+        "pos_gamma": 1.0,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 0,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      }
+    },
+    {
+      "gen": 2,
+      "description": "Non-linear PosFit + Slot-Prob Alignment",
+      "evaluated_new": 56,
+      "pareto_count_in_gen": 45,
+      "best_name": "G2_45_g15_pr00_m00",
+      "best_topsis": 0.68385,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.66226,
+        "crowd_safety": 0.9968,
+        "dual_fit_ret": 0.98492,
+        "proj_purity": 0.5049,
+        "loeo_unseen_rec10": 0.04
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 0.992,
+        "slot01_obs_share": 0.7227,
+        "worst_obs_count": 7,
+        "mean_proj_ratio": 0.2328,
+        "raw_proj_purity": 0.5049,
+        "q1_15_proj_in_top10": 3,
+        "avg_high_posfit_obs_in_top10": 4.144,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0054
+      },
+      "best_cfg": {
+        "name": "G2_45_g15_pr00_m00",
+        "gen": 2,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.3,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 0,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      }
+    },
+    {
+      "gen": 3,
+      "description": "Top-N Anchor + Adaptive Cap + Score Match",
+      "evaluated_new": 56,
+      "pareto_count_in_gen": 13,
+      "best_name": "G3_15_a2_ad1_sc00",
+      "best_topsis": 0.68498,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.66296,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98502,
+        "proj_purity": 0.50475,
+        "loeo_unseen_rec10": 0.04
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.7227,
+        "worst_obs_count": 5,
+        "mean_proj_ratio": 0.2344,
+        "raw_proj_purity": 0.5047,
+        "q1_15_proj_in_top10": 3,
+        "avg_high_posfit_obs_in_top10": 4.144,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0054
+      },
+      "best_cfg": {
+        "name": "G3_15_a2_ad1_sc00",
+        "gen": 3,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.3,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      }
+    },
+    {
+      "gen": 4,
+      "description": "Proj-Trust Calibration + Alpha-A Co-Opt",
+      "evaluated_new": 60,
+      "pareto_count_in_gen": 25,
+      "best_name": "G4_52_tr100_aa45_c40",
+      "best_topsis": 0.70549,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.65404,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98693,
+        "proj_purity": 0.50175,
+        "loeo_unseen_rec10": 0.048
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6636,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2632,
+        "raw_proj_purity": 0.5018,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.016,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0066
+      },
+      "best_cfg": {
+        "name": "G4_52_tr100_aa45_c40",
+        "gen": 4,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      }
+    },
+    {
+      "gen": 5,
+      "description": "Fine-Grained Local Polish & Convergence",
+      "evaluated_new": 39,
+      "pareto_count_in_gen": 35,
+      "best_name": "G5_25_polish",
+      "best_topsis": 0.7198,
+      "best_objectives": {
+        "obs_pos_ndcg10": 0.69386,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98147,
+        "proj_purity": 0.50189,
+        "loeo_unseen_rec10": 0.048
+      },
+      "best_diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6182,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.276,
+        "raw_proj_purity": 0.5019,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.32,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "best_cfg": {
+        "name": "G5_25_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      }
+    }
+  ],
+  "finalists": {
+    "baseline": {
+      "name": "G0_Baseline_Current",
+      "gen": 0,
+      "cfg": {
+        "name": "G0_Baseline_Current",
+        "gen": 0,
+        "w_pos": 0.0,
+        "pos_gamma": 1.0,
+        "max_proj_ratio": 1.0,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 0,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.33169,
+        "crowd_safety": 0.54846,
+        "dual_fit_ret": 1.0,
+        "proj_purity": 0.49618,
+        "loeo_unseen_rec10": 0.072
+      },
+      "diagnostics": {
+        "top3_obs_rate": 0.624,
+        "slot01_obs_share": 0.3409,
+        "worst_obs_count": 2,
+        "mean_proj_ratio": 0.3968,
+        "raw_proj_purity": 0.4962,
+        "q1_15_proj_in_top10": 8,
+        "avg_high_posfit_obs_in_top10": 2.088,
+        "kice_unseen_rec10": 0.04,
+        "loeo_unseen_mrr10": 0.018
+      },
+      "is_pareto": true,
+      "topsis": 0.44617
+    },
+    "champion_balanced": {
+      "name": "G5_25_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_25_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.69386,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98147,
+        "proj_purity": 0.50189,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6182,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.276,
+        "raw_proj_purity": 0.5019,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.32,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "is_pareto": true,
+      "topsis": 0.7198
+    },
+    "champion_obs_safe": {
+      "name": "G1_wp30_cap30",
+      "gen": 1,
+      "cfg": {
+        "name": "G1_wp30_cap30",
+        "gen": 1,
+        "w_pos": 0.3,
+        "pos_gamma": 1.0,
+        "max_proj_ratio": 0.3,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 0,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.4
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.91064,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.91857,
+        "proj_purity": 0.08264,
+        "loeo_unseen_rec10": 0.0
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 1.0,
+        "worst_obs_count": 7,
+        "mean_proj_ratio": 0.028,
+        "raw_proj_purity": 0.4427,
+        "q1_15_proj_in_top10": 0,
+        "avg_high_posfit_obs_in_top10": 6.24,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0
+      },
+      "is_pareto": true,
+      "topsis": 0.52688
+    },
+    "champion_discovery": {
+      "name": "G5_09_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_09_polish",
+        "gen": 5,
+        "w_pos": 0.07,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.56583,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.99217,
+        "proj_purity": 0.49829,
+        "loeo_unseen_rec10": 0.064
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.328,
+        "raw_proj_purity": 0.4983,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.576,
+        "kice_unseen_rec10": 0.04,
+        "loeo_unseen_mrr10": 0.0108
+      },
+      "is_pareto": true,
+      "topsis": 0.69939
+    }
+  },
+  "stress_tests": {
+    "baseline": {
+      "q01_15": {
+        "obs_count": 2,
+        "proj_count": 8,
+        "top3_sources": [
+          "proj",
+          "obs",
+          "proj"
+        ],
+        "top5_items": [
+          {
+            "item_id": "kice-2028-draft-01",
+            "dataset": "kice2028_37",
+            "src": "proj",
+            "q_num": 1,
+            "score": null,
+            "pos_fit": null
+          },
+          {
+            "item_id": "mock-2026-06-g2-06",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 6,
+            "score": 1.5,
+            "pos_fit": 0.24
+          },
+          {
+            "item_id": "mock-2025-06-g1-04",
+            "dataset": "mocks2022_250",
+            "src": "proj",
+            "q_num": 4,
+            "score": 1.5,
+            "pos_fit": null
+          },
+          {
+            "item_id": "mock-2026-10-g1-01",
+            "dataset": "mocks2022_250",
+            "src": "proj",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": null
+          },
+          {
+            "item_id": "mock-2025-06-g1-02",
+            "dataset": "mocks2022_250",
+            "src": "proj",
+            "q_num": 2,
+            "score": 1.5,
+            "pos_fit": null
+          }
+        ]
+      },
+      "q24_25": {
+        "obs_count": 8,
+        "proj_count": 2,
+        "top3_sources": [
+          "proj",
+          "obs",
+          "proj"
+        ]
+      },
+      "scarce_filter_dci08_h2": {
+        "total_returned": 8,
+        "obs_count": 5,
+        "proj_count": 3
+      }
+    },
+    "champion_balanced": {
+      "q01_15": {
+        "obs_count": 6,
+        "proj_count": 4,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "obs"
+        ],
+        "top5_items": [
+          {
+            "item_id": "mock-2026-10-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          },
+          {
+            "item_id": "kice-2028-sample-03",
+            "dataset": "kice2028_37",
+            "src": "obs",
+            "q_num": 3,
+            "score": 1.5,
+            "pos_fit": 0.838
+          },
+          {
+            "item_id": "kice-2028-sample-02",
+            "dataset": "kice2028_37",
+            "src": "obs",
+            "q_num": 2,
+            "score": 1.5,
+            "pos_fit": 0.957
+          },
+          {
+            "item_id": "mock-2026-06-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          },
+          {
+            "item_id": "kice-2028-draft-01",
+            "dataset": "kice2028_37",
+            "src": "proj",
+            "q_num": 1,
+            "score": null,
+            "pos_fit": null
+          }
+        ]
+      },
+      "q24_25": {
+        "obs_count": 8,
+        "proj_count": 2,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "proj"
+        ]
+      },
+      "scarce_filter_dci08_h2": {
+        "total_returned": 8,
+        "obs_count": 5,
+        "proj_count": 3
+      }
+    },
+    "champion_obs_safe": {
+      "q01_15": {
+        "obs_count": 10,
+        "proj_count": 0,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "obs"
+        ],
+        "top5_items": [
+          {
+            "item_id": "mock-2026-10-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          },
+          {
+            "item_id": "mock-2026-06-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          },
+          {
+            "item_id": "kice-2028-sample-02",
+            "dataset": "kice2028_37",
+            "src": "obs",
+            "q_num": 2,
+            "score": 1.5,
+            "pos_fit": 0.957
+          },
+          {
+            "item_id": "kice-2028-sample-03",
+            "dataset": "kice2028_37",
+            "src": "obs",
+            "q_num": 3,
+            "score": 1.5,
+            "pos_fit": 0.838
+          },
+          {
+            "item_id": "mock-2026-03-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          }
+        ]
+      },
+      "q24_25": {
+        "obs_count": 10,
+        "proj_count": 0,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "obs"
+        ]
+      },
+      "scarce_filter_dci08_h2": {
+        "total_returned": 8,
+        "obs_count": 5,
+        "proj_count": 3
+      }
+    },
+    "champion_discovery": {
+      "q01_15": {
+        "obs_count": 6,
+        "proj_count": 4,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "proj"
+        ],
+        "top5_items": [
+          {
+            "item_id": "kice-2028-sample-03",
+            "dataset": "kice2028_37",
+            "src": "obs",
+            "q_num": 3,
+            "score": 1.5,
+            "pos_fit": 0.838
+          },
+          {
+            "item_id": "mock-2026-10-g2-01",
+            "dataset": "mocks2022_250",
+            "src": "obs",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": 1.0
+          },
+          {
+            "item_id": "kice-2028-draft-01",
+            "dataset": "kice2028_37",
+            "src": "proj",
+            "q_num": 1,
+            "score": null,
+            "pos_fit": null
+          },
+          {
+            "item_id": "mock-2025-06-g1-04",
+            "dataset": "mocks2022_250",
+            "src": "proj",
+            "q_num": 4,
+            "score": 1.5,
+            "pos_fit": null
+          },
+          {
+            "item_id": "mock-2026-10-g1-01",
+            "dataset": "mocks2022_250",
+            "src": "proj",
+            "q_num": 1,
+            "score": 1.5,
+            "pos_fit": null
+          }
+        ]
+      },
+      "q24_25": {
+        "obs_count": 8,
+        "proj_count": 2,
+        "top3_sources": [
+          "obs",
+          "obs",
+          "proj"
+        ]
+      },
+      "scarce_filter_dci08_h2": {
+        "total_returned": 8,
+        "obs_count": 5,
+        "proj_count": 3
+      }
+    }
+  },
+  "top_15_overall": [
+    {
+      "name": "G5_25_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_25_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.69386,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98147,
+        "proj_purity": 0.50189,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6182,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.276,
+        "raw_proj_purity": 0.5019,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.32,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "is_pareto": true,
+      "topsis": 0.7198
+    },
+    {
+      "name": "G5_20_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_20_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.69087,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98198,
+        "proj_purity": 0.49995,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6273,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2864,
+        "raw_proj_purity": 0.4999,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.304,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "is_pareto": true,
+      "topsis": 0.71875
+    },
+    {
+      "name": "G5_17_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_17_polish",
+        "gen": 5,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.62876,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98764,
+        "proj_purity": 0.49951,
+        "loeo_unseen_rec10": 0.056
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.312,
+        "raw_proj_purity": 0.4995,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.976,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0085
+      },
+      "is_pareto": true,
+      "topsis": 0.71405
+    },
+    {
+      "name": "G5_26_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_26_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.67824,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98234,
+        "proj_purity": 0.50017,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.3032,
+        "raw_proj_purity": 0.5002,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.288,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0064
+      },
+      "is_pareto": true,
+      "topsis": 0.71296
+    },
+    {
+      "name": "G5_51_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_51_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.69386,
+        "crowd_safety": 0.95,
+        "dual_fit_ret": 0.9815,
+        "proj_purity": 0.50176,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6182,
+        "worst_obs_count": 4,
+        "mean_proj_ratio": 0.2776,
+        "raw_proj_purity": 0.5018,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.32,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "is_pareto": true,
+      "topsis": 0.70606
+    },
+    {
+      "name": "G4_52_tr100_aa45_c40",
+      "gen": 4,
+      "cfg": {
+        "name": "G4_52_tr100_aa45_c40",
+        "gen": 4,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.65404,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98693,
+        "proj_purity": 0.50175,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6636,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2632,
+        "raw_proj_purity": 0.5018,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.016,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0066
+      },
+      "is_pareto": true,
+      "topsis": 0.70549
+    },
+    {
+      "name": "G5_46_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_46_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.69087,
+        "crowd_safety": 0.95,
+        "dual_fit_ret": 0.98199,
+        "proj_purity": 0.4998,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6273,
+        "worst_obs_count": 4,
+        "mean_proj_ratio": 0.288,
+        "raw_proj_purity": 0.4998,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.304,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0061
+      },
+      "is_pareto": true,
+      "topsis": 0.70496
+    },
+    {
+      "name": "G5_50_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_50_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 0.98,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.71706,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.9788,
+        "proj_purity": 0.51233,
+        "loeo_unseen_rec10": 0.04
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6636,
+        "worst_obs_count": 5,
+        "mean_proj_ratio": 0.2152,
+        "raw_proj_purity": 0.5123,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.416,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.005
+      },
+      "is_pareto": true,
+      "topsis": 0.70293
+    },
+    {
+      "name": "G5_24_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_24_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 0.98,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.71706,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.97878,
+        "proj_purity": 0.51244,
+        "loeo_unseen_rec10": 0.04
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6636,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2144,
+        "raw_proj_purity": 0.5124,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.416,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.005
+      },
+      "is_pareto": true,
+      "topsis": 0.70291
+    },
+    {
+      "name": "G5_43_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_43_polish",
+        "gen": 5,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.62876,
+        "crowd_safety": 0.95,
+        "dual_fit_ret": 0.98766,
+        "proj_purity": 0.49938,
+        "loeo_unseen_rec10": 0.056
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 4,
+        "mean_proj_ratio": 0.3136,
+        "raw_proj_purity": 0.4994,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.976,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0085
+      },
+      "is_pareto": true,
+      "topsis": 0.70042
+    },
+    {
+      "name": "G5_16_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_16_polish",
+        "gen": 5,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.64226,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98742,
+        "proj_purity": 0.50053,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.2912,
+        "raw_proj_purity": 0.5005,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.0,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0073
+      },
+      "is_pareto": true,
+      "topsis": 0.69983
+    },
+    {
+      "name": "G5_09_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_09_polish",
+        "gen": 5,
+        "w_pos": 0.07,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.56583,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.99217,
+        "proj_purity": 0.49829,
+        "loeo_unseen_rec10": 0.064
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.328,
+        "raw_proj_purity": 0.4983,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.576,
+        "kice_unseen_rec10": 0.04,
+        "loeo_unseen_mrr10": 0.0108
+      },
+      "is_pareto": true,
+      "topsis": 0.69939
+    },
+    {
+      "name": "G5_52_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_52_polish",
+        "gen": 5,
+        "w_pos": 0.13,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": true,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.67824,
+        "crowd_safety": 0.95,
+        "dual_fit_ret": 0.98236,
+        "proj_purity": 0.50004,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 4,
+        "mean_proj_ratio": 0.3048,
+        "raw_proj_purity": 0.5,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.288,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0064
+      },
+      "is_pareto": true,
+      "topsis": 0.69907
+    },
+    {
+      "name": "G5_12_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_12_polish",
+        "gen": 5,
+        "w_pos": 0.1,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.0,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.02,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.64121,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.98728,
+        "proj_purity": 0.49919,
+        "loeo_unseen_rec10": 0.048
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6045,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.3008,
+        "raw_proj_purity": 0.4992,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 4.008,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0071
+      },
+      "is_pareto": false,
+      "topsis": 0.69905
+    },
+    {
+      "name": "G5_08_polish",
+      "gen": 5,
+      "cfg": {
+        "name": "G5_08_polish",
+        "gen": 5,
+        "w_pos": 0.07,
+        "pos_gamma": 1.5,
+        "max_proj_ratio": 0.4,
+        "w_prob": 0.04,
+        "min_proj_prob": 0.0,
+        "min_obs_top": 2,
+        "adaptive_cap": false,
+        "w_score_exact": 0.0,
+        "proj_trust": 1.0,
+        "alpha_a": 0.45
+      },
+      "objectives": {
+        "obs_pos_ndcg10": 0.58286,
+        "crowd_safety": 1.0,
+        "dual_fit_ret": 0.9915,
+        "proj_purity": 0.49977,
+        "loeo_unseen_rec10": 0.056
+      },
+      "diagnostics": {
+        "top3_obs_rate": 1.0,
+        "slot01_obs_share": 0.6,
+        "worst_obs_count": 6,
+        "mean_proj_ratio": 0.3056,
+        "raw_proj_purity": 0.4998,
+        "q1_15_proj_in_top10": 4,
+        "avg_high_posfit_obs_in_top10": 3.672,
+        "kice_unseen_rec10": 0.0,
+        "loeo_unseen_mrr10": 0.0092
+      },
+      "is_pareto": true,
+      "topsis": 0.69171
+    }
+  ]
+}

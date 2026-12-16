@@ -60,7 +60,7 @@ def render_all() -> dict[str, object]:
         props = ci.get("core_propositions") or []
         lines.append(f"- **핵심 명제 (`core_propositions`, {len(props)}개):**")
         for p in props:
-            lines.append(f"  - ({p.get('df', '?')}/5종) {p.get('proposition', '')}")
+            lines.append(f"  - ({p.get('textbook_count', '?')}/5종) {p.get('proposition', '')}")
         extra_ci = {k: v for k, v in ci.items() if k not in ("curriculum_keywords", "core_propositions")}
         if extra_ci:
             lines.append(f"- **기타 잔여 키 (`core_indicators`):** `{json.dumps(extra_ci, ensure_ascii=False)}`")
@@ -74,32 +74,32 @@ def render_all() -> dict[str, object]:
             for c in cc:
                 if isinstance(c, dict):
                     role = f": {c['role']}" if c.get("role") else ""
-                    lines.append(f"  - {c.get('term', '')} ({c.get('df', '?')}/5){role}")
+                    lines.append(f"  - {c.get('term', '')} ({c.get('textbook_count', '?')}/5){role}")
                 else:
                     lines.append(f"  - {c}")
             mat_strs = [
-                f"{m.get('term', '')}({m.get('df', '?')}/5)" if isinstance(m, dict) else str(m)
+                f"{m.get('term', '')}({m.get('textbook_count', '?')}/5)" if isinstance(m, dict) else str(m)
                 for m in cm
             ]
             lines.append(f"- **맥락·관측 소재 (`context_materials`, {len(cm)}개):** " + (", ".join(mat_strs) if mat_strs else "(없음)"))
         else:
             lines.append(f"## 2. 주변 개념 (`ring_concepts`, {len(rc)}개)")
-            lines.append("| 개념 (`canonical_term`) | 유의어/표기 (`aliases`) | 출판사 수 (`df`) | 허용 역할 (`allowed_role`) |")
+            lines.append("| 개념 (`canonical_term`) | 유의어/표기 (`aliases`) | 교과서 수 (`textbook_count`) | 허용 역할 (`allowed_role`) |")
             lines.append("|---|---|---|---|")
             for c in rc:
                 al = ", ".join(c.get("aliases") or []) or "-"
                 lines.append(
-                    f"| {_esc(c.get('canonical_term', ''))} | {_esc(al)} | {c.get('df', '?')}/5 | {_esc(c.get('allowed_role', ''))} |"
+                    f"| {_esc(c.get('canonical_term', ''))} | {_esc(al)} | {c.get('textbook_count', '?')}/5 | {_esc(c.get('allowed_role', ''))} |"
                 )
         lines.append("")
 
         lines.append(f"## 3. 시각 자료 Semi-Verbs (`consensus_semi_verbs`, {len(sv)}개)")
-        lines.append("| 유형 (`visual_kind`) | Semi-Verb (`canonical_semi_verb`) | 출판사 수 (`df`) | 대표 자료 예시 (`example_visuals`) |")
+        lines.append("| 유형 (`visual_kind`) | Semi-Verb (`canonical_semi_verb`) | 교과서 수 (`textbook_count`) | 대표 자료 예시 (`example_visuals`) |")
         lines.append("|---|---|---|---|")
         for v in sv:
             evs = ", ".join(v.get("example_visuals") or []) or "-"
             lines.append(
-                f"| `{_esc(v.get('visual_kind', ''))}` | {_esc(v.get('canonical_semi_verb', ''))} | {v.get('df', '?')}/5 | {_esc(evs)} |"
+                f"| `{_esc(v.get('visual_kind', ''))}` | {_esc(v.get('canonical_semi_verb', ''))} | {v.get('textbook_count', '?')}/5 | {_esc(evs)} |"
             )
         lines.append("")
 

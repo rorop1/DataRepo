@@ -1,33 +1,42 @@
-# 통합과학 벡터·DB (`unified_v4_287.db`)
+# 통합과학 벡터·DB (`vector_toolkit/data/`)
 
-> **LLM 안내:** 이 폴더(`vector_toolkit/data/`)는 Read-Only DB·원천·빌드 스크립트 저장소입니다. 기출 검색·성취기준 조회·변형/융합 출제는 DB를 직접 쿼리하지 말고 상위 폴더의 [`00_README.md`](file:///C:/Data/vector_toolkit/00_README.md)와 [`llm_search.py`](file:///C:/Data/vector_toolkit/llm_search.py) CLI를 사용하세요.
->
-> **원천 격리 원칙:** `vector_toolkit/data/sources/standards_enriched.json`(MOO 정본), `vector_toolkit/data/sources/drop_candidates_backup.json`(격리된 비평가 실험 소품 20건), v3 백업(`Archive/unified_v3_287_final_backup_20261214.db`), MOO 이전 성취기준 원본(`Archive/standards_pre_moo_20261215.json`)은 Read-Only 원천으로 유지합니다.
+- **검색 진입점:** 기출·성취기준·슬롯 검색은 상위 폴더의 `../00_README.md`와 `../llm_search.py` CLI를 사용합니다.
+- **Read-Only 원천:** `sources/standards_enriched.json`(성취기준 정본), `sources/drop_candidates_backup.json`(격리 소품 20건), `Archive/unified_v3_287_final_backup_20261214.db`는 수정 없이 원천으로 유지합니다.
 
 ## 1. 벡터 구성 (`v4_block_abc_839d`)
 
-| 블록 | 차원 | 슬라이스 | 원천 |
+| 블록 | 차원 | 슬라이스 | 내용 |
 |---|---:|---|---|
-| **Block A'** (내용·성취기준·교과·TF-IDF) | **820D** | `[0, 820)` | `Archive/legacy_20261215/` 이관 전 `fair_vectors_v2_287.json` (0 diff) |
-| **Block B'** (자료·표상 구조 8-Enum) | **8D** | `[820, 828)` | `Archive/legacy_20261215/block_bc_audit/master_287_v3_19d.json` (Raw L2) |
-| **Block C'** (풀이·추론 구조 11D) | **11D** | `[828, 839)` | `Archive/legacy_20261215/block_bc_audit/master_287_v3_19d.json` (Raw L2) |
+| **Block A'** | **820D** | `[0, 820)` | 교과 내용·성취기준·TF-IDF (Raw L2) |
+| **Block B'** | **8D** | `[820, 828)` | 제시자료·표상 구조 8-Enum (Raw L2) |
+| **Block C'** | **11D** | `[828, 839)` | 풀이·추론 구조 11D (Raw L2) |
 
-*(런타임 결합 프리셋·19D 태그 사전·SP 라벨은 `vector_toolkit/vector_recipes.json`에서 관리합니다.)*
+*(런타임 결합 프리셋·태그 사전은 `vector_toolkit/vector_recipes.json`에서 관리합니다.)*
 
 ## 2. 산출물 및 DB 스키마
 
-- **`build_unified_db_v4.py`**: v3 백업 DB와 `standards_enriched.json`을 읽어 `unified_v4_287.db`를 결정론적으로 빌드·검증합니다.
-- **`render_standards_v4_preview.py`**: `standards` 테이블을 `corpus/curriculum/standards/preview_v4/`(31개 `.md`)로 렌더링합니다.
-- **`unified_v4_287.db`** (`2,818,048 B`, v3 대비 `-46.67%`):
-  - `standards` (31행, 12컬럼): 성취기준 원문·해설·탐구활동·핵심지표(`core_indicators`)·주변개념(`ring_concepts`: `core_concepts`/`context_materials`, 정수 `df` `2..5`)·시각동사(`consensus_semi_verbs`: `df` + `example_visuals[:3]`)·출제범위(`generation_scope`)·검수경계(`audit_guards`: `forbidden_items` + `material_boundaries(textbook_trap)`)
-  - `questions` (287행, 14컬럼): 문항 메타·이미지 경로·정제된 `question_json`·정답·출제의도·해설 (`standard_ids_json`은 `primary_standard + secondary` 정본으로 동기화)
-  - `fair_vectors` (287행, 14컬럼): `primary_standard`, `block_a/b/c_json`(Raw L2), `dci_primary`, `dci_secondary_json`, `sp_primary`, `hops`, `pat_6way`, `b_tags_json`, `cross_panel_link`, `hidden_masking`
+- **`unified_v4_287.db`** (Read-Only SSOT):
+  - `standards` (31행): 성취기준 원문·해설·탐구활동·`core_indicators`·`ring_concepts`(`textbook_count` `2..5`)·`consensus_semi_verbs`·`generation_scope`·`audit_guards`
+  - `questions` (287행): 문항 메타(`q_num`, `score`, `dataset`, `exam_id`)·이미지 경로·정제된 `question_json`·정답·출제의도·해설
+  - `fair_vectors` (287행): `primary_standard`, `block_a/b/c_json`, `hops`, `pat_6way`, `b_tags_json`, `cross_panel_link`, `hidden_masking` *(레거시 호환 컬럼 `dci_primary`/`sp_primary`는 `rank4_studio` 호환용으로만 보존)*
   - `v_items_full` (287행 뷰): `questions` + `fair_vectors` + `standards.domain` 조인
+  - **실측 선지·오답률 테이블** (`../build_e1_e2_tables.py`):
+    - `e1_choice_structure` (287행): 선지 구조(`presentation_type`, `canonical_equiv_class`, `mean_statements_per_choice`)
+    - `e2_choice_observations` (2,000행) · `e2_item_metrics` (250행, Megastudy 실측 오답률) · `e2_source_diagnostics` (150행, EBSi 교차진단)
+- **`slot_clusters_v1.json`** (제3축 시험지 위치·배점 사이드카, DB 독립):
+  - 전범위 실측 125문항(`SLOT_01~08` 이산 컷) + 고1/시안 162문항 투영 및 연속 커널 기본값 저장.
+- **빌드·렌더 스크립트:** `build_unified_db_v4.py`(DB 빌드), `render_standards_v4_preview.py`(성취기준 `.md` 31종 렌더).
+- **암묵지 메모:** `tacit.md`
 
-## 3. 재빌드 및 검증
+## 3. 재빌드
 
 ```powershell
-python C:\Data\vector_toolkit\data\build_unified_db_v4.py
+# 1) 기반 DB 재빌드 (standards / questions / fair_vectors / v_items_full)
+python vector_toolkit/data/build_unified_db_v4.py
+# 2) 실측 선지·오답률 테이블 적재 (e1_choice_structure / e2_item_metrics)
+python vector_toolkit/build_e1_e2_tables.py
+# 3) 제3축 슬롯 사이드카 재빌드 (DB Read-Only)
+python vector_toolkit/slot_eval/finalize_slot_clusters.py
 ```
 
-- 무결성: `standards=31`, `questions=287`, `fair_vectors=287`, `v_items_full=287`, `PRAGMA foreign_key_check=[]`, `integrity_check=ok`
+- DB 무결성 기준: `standards=31`, `questions=287`, `fair_vectors=287`, `v_items_full=287`, `e1_choice_structure=287`, `e2_item_metrics=250`, `foreign_key_check=[]`, `integrity_check=ok`.

@@ -25,6 +25,7 @@ if str(_DATA_ROOT) not in sys.path:
 from vector_toolkit.v4_search import (  # noqa: E402
     DEFAULT_DB_PATH,
     DEFAULT_RECIPES_PATH,
+    DEFAULT_SLOT_CLUSTERS_PATH,
     VALID_ROLES,
     V4SearchEngine,
     split_cli_tokens,
@@ -54,16 +55,17 @@ def _render_neighbors_md(payload: dict[str, Any]) -> str:
     if not payload["neighbors"]:
         lines.append("_No matching neighbors._")
         return "\n".join(lines)
-    lines.append("| # | item_id | all | A | B | C | std | DCI | SP | hops | pat | b_tags | mask |")
-    lines.append("|---:|---|---:|---:|---:|---:|---|---|---|---:|---|---|---:|")
+    lines.append("| # | item_id | all | A | B | C | 대단원 | 성취기준 | hops | 유형 | 자료 | 은닉 | 오답률 |")
+    lines.append("|---:|---|---:|---:|---:|---:|---|---|---:|---|---|---:|---:|")
     for idx, hit in enumerate(payload["neighbors"], start=1):
         sim = hit["similarity"]
-        b_tags = ",".join(hit["b_tags"])
+        b_tags = ",".join(t.removeprefix("b_") for t in hit["b_tags"])
+        err_s = f"{hit['error_rate']:.1f}%" if hit.get("error_rate") is not None else "-"
+        dom_s = hit.get("domain") or "-"
         lines.append(
             f"| {idx} | `{hit['item_id']}` | {sim['all']:.3f} | {sim['A']:.3f} | "
-            f"{sim['B']:.3f} | {sim['C']:.3f} | `{hit['primary_standard']}` | "
-            f"`{hit['dci_primary']}` | `{hit['sp_primary']}` | {hit['hops']} | "
-            f"`{hit['pat_6way']}` | `{b_tags}` | {hit['hidden_masking']:.1f} |"
+            f"{sim['B']:.3f} | {sim['C']:.3f} | {dom_s} | `{hit['primary_standard']}` | "
+            f"{hit['hops']} | `{hit['pat_6way']}` | `{b_tags}` | {hit['hidden_masking']:.1f} | {err_s} |"
         )
     if any("question" in h for h in payload["neighbors"]):
         lines.append("")
@@ -106,9 +108,11 @@ def _render_fusion_pack_md(payload: dict[str, Any]) -> str:
         "## 1. Seed Items",
     ]
     for seed in payload["seeds"]:
+        err_s = f" | 오답률 {seed['error_rate']:.1f}%" if seed.get("error_rate") is not None else ""
+        b_tags = ",".join(t.removeprefix("b_") for t in seed["b_tags"])
         lines.append(
-            f"### `{seed['item_id']}` | `{seed['primary_standard']}` | `{seed['dci_primary']}` | "
-            f"`{seed['sp_primary']}` | {seed['hops']}hops | `{seed['pat_6way']}`"
+            f"### `{seed['item_id']}` | {seed.get('domain', '')} | `{seed['primary_standard']}` | "
+            f"{seed['hops']}hops | `{seed['pat_6way']}` | `{b_tags}` | mask={seed['hidden_masking']:.1f}{err_s}"
         )
         lines.append("```json")
         lines.append(json.dumps(seed, ensure_ascii=False, indent=2))
@@ -297,6 +301,156 @@ def _cmd_presets(engine: V4SearchEngine) -> dict[str, Any]:
     }
 
 
+def _render_slot_md(payload: dict[str, Any]) -> str:
+    mode = payload.get("mode")
+    lines: list[str] = []
+    if mode == "list":
+        lines.append(
+            f"# Exam-Slot Summary (`{payload['champion_name']}`, observed={payload['observed_count']}, projected={payload['projected_count']})"
+        )
+        lines.append("")
+        lines.append("| slot | 설명 | Q범위 | 배점 | 실측(KICE) | 투영 | 평균 hops | 평균 은닉 |")
+        lines.append("|---|---|---|---:|---:|---:|---:|---:|")
+        for s in payload["slots"]:
+            lines.append(
+                f"| `{s['slot_id']}` | {s['label_ko']} | Q{s['q_min']:02d}-Q{s['q_max']:02d} | {s['score']} | "
+                f"{s['n_observed']}({s['n_kice']}) | {s['n_projected']} | {s['avg_hops']:.2f} | {s['avg_masking']:.2f} |"
+            )
+        return "\n".join(lines)
+
+    q = payload["query"]
+    if mode == "discrete_slot":
+        lines.append(f"# Slot Search: `{q['slot_id']}` — {q['label_ko']} (count={payload['count']})")
+    else:
+        sc_str = f", score={q['target_score']}" if q.get("target_score") is not None else ""
+        proj_str = f", max_proj={q['max_proj_ratio']:.2f}" if q.get("include_projected") else ""
+        lines.append(
+            f"# Kernel Field Search: `Q{q['target_q']:02d}` (P{q['target_page']}{sc_str}, αA={q['alpha_a']:.2f}{proj_str}, nearest=`{q['nearest_slot']}`, count={payload['count']})"
+        )
+    lines.append("")
+    if not payload["hits"]:
+        lines.append("_No matching items._")
+        return "\n".join(lines)
+    lines.append("| # | item_id | src | slot | P/Q/Sc | rank | PosFit | AFit | BCFit | 대단원 | 성취기준 | hops | 유형 | 자료 | 은닉 | 오답률 |")
+    lines.append("|---:|---|---|---|---|---:|---:|---:|---:|---|---|---:|---|---|---:|---:|")
+    for idx, h in enumerate(payload["hits"], start=1):
+        p_str = f"P{h['page']}" if h.get("page") is not None else "-"
+        q_str = f"Q{h['q_num']:02d}" if h.get("q_num") is not None else "-"
+        s_str = f"{h['score']:.1f}" if h.get("score") is not None else "-"
+        pos_s = f"{h['pos_fit']:.2f}" if h.get("pos_fit") is not None else "-"
+        src_s = "obs" if h["slot_source"] == "observed" else "proj"
+        b_tags = ",".join(t.removeprefix("b_") for t in h["b_tags"])
+        err_s = f"{h['error_rate']:.1f}%" if h.get("error_rate") is not None else "-"
+        dom_s = h.get("domain") or "-"
+        lines.append(
+            f"| {idx} | `{h['item_id']}` | {src_s} | `{h['slot_id']}` | `{p_str}/{q_str}/{s_str}` | "
+            f"{h['rank_score']:.3f} | {pos_s} | {h['a_fit']:.3f} | {h['bc_fit']:.3f} | "
+            f"{dom_s} | `{h['primary_standard']}` | {h['hops']} | `{h['pat_6way']}` | `{b_tags}` | {h['hidden_masking']:.1f} | {err_s} |"
+        )
+    if any("question" in h for h in payload["hits"]):
+        lines.append("")
+        lines.append("## Item Texts")
+        for h in payload["hits"]:
+            qobj = h.get("question")
+            if not qobj:
+                continue
+            lines.append(f"### `{h['item_id']}` (`{h['slot_id']}`, `{h['primary_standard']}`)")
+            lines.append("```json")
+            lines.append(json.dumps(qobj, ensure_ascii=False, indent=2))
+            lines.append("```")
+    return "\n".join(lines)
+
+
+def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any]:
+    if args.list:
+        data = engine.list_slots()
+        data["mode"] = "list"
+        return data
+
+    has_slot = bool(args.slot)
+    has_q = args.target_q is not None
+    if has_slot == has_q:
+        raise ValueError("Specify exactly one of --list, --slot <SLOT_ID>, or --target-q <1..25>")
+
+    stds = split_cli_tokens(args.std) or None
+    dcis = split_cli_tokens(args.dci) or None
+    b_tags = split_cli_tokens(args.b_tag) or None
+
+    if has_slot:
+        slot_meta, hits = engine.search_by_slot(
+            args.slot,
+            include_projected=args.include_projected,
+            min_prob=args.min_prob,
+            top_k=args.top_k,
+            stds=stds,
+            primary_only=args.primary_only,
+            dcis=dcis,
+            min_hops=args.min_hops,
+            b_tags=b_tags,
+            cross_panel=args.cross_panel,
+            dataset=args.dataset,
+        )
+        mode = "discrete_slot"
+        query_meta = {
+            "slot_id": slot_meta["slot_id"],
+            "label_ko": slot_meta["label_ko"],
+            "include_projected": args.include_projected,
+            "min_prob": args.min_prob,
+        }
+    else:
+        query_meta, hits = engine.search_by_kernel(
+            args.target_q,
+            target_score=args.target_score,
+            target_page=args.target_page,
+            alpha_a=args.alpha_a,
+            sigma_q=args.sigma_q,
+            sigma_p=args.sigma_p,
+            sigma_s=args.sigma_s,
+            include_projected=args.include_projected,
+            max_proj_ratio=args.max_proj_ratio,
+            w_pos=args.w_pos,
+            top_k=args.top_k,
+            stds=stds,
+            primary_only=args.primary_only,
+            dcis=dcis,
+            min_hops=args.min_hops,
+            b_tags=b_tags,
+            cross_panel=args.cross_panel,
+            dataset=args.dataset,
+        )
+        mode = "kernel_field"
+
+    records = []
+    for h in hits:
+        rec = engine.format_item_record(
+            h.item,
+            with_text=args.with_text,
+            with_answer=args.with_answer,
+        )
+        rec.update(
+            {
+                "slot_id": h.slot_id,
+                "slot_source": h.slot_source,
+                "page": h.page,
+                "rank_score": h.rank_score,
+                "pos_fit": h.pos_fit,
+                "a_fit": h.a_fit,
+                "bc_fit": h.bc_fit,
+                "prob_dual": h.prob_dual,
+                "prob_a": h.prob_a,
+                "prob_bc": h.prob_bc,
+            }
+        )
+        records.append(rec)
+
+    return {
+        "mode": mode,
+        "query": query_meta,
+        "count": len(records),
+        "hits": records,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="llm_search.py",
@@ -308,6 +462,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=DEFAULT_RECIPES_PATH,
         help="Path to vector_recipes.json",
+    )
+    parser.add_argument(
+        "--slots-json",
+        type=Path,
+        default=DEFAULT_SLOT_CLUSTERS_PATH,
+        help="Path to slot_clusters_v1.json",
     )
 
     sub = parser.add_subparsers(dest="command", required=True)
@@ -357,6 +517,36 @@ def build_parser() -> argparse.ArgumentParser:
     p_p = sub.add_parser("presets", help="List available vector presets from vector_recipes.json")
     p_p.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
 
+    # slot (3rd axis: discrete SLOT_01..08 + continuous 1..25 kernel field)
+    p_sl = sub.add_parser(
+        "slot",
+        help="Search by Exam-Slot (SLOT_01..08) or continuous 1..25 kernel field (Block A/B/C read-only)",
+    )
+    p_sl.add_argument("--list", action="store_true", help="List all 8 discrete exam slots with metadata")
+    p_sl.add_argument("--slot", default=None, help="Discrete slot ID (e.g. SLOT_08 or 8)")
+    p_sl.add_argument("--target-q", type=int, default=None, help="Target question number (1..25) for continuous kernel search")
+    p_sl.add_argument("--target-score", type=float, default=None, help="Optional target score (1.5, 2.0, or 2.5)")
+    p_sl.add_argument("--target-page", type=int, default=None, help="Optional target page (1..6); inferred from target-q if omitted")
+    p_sl.add_argument("--alpha-a", type=float, default=None, help="Kernel blend weight for Block A vs BC (default 0.40)")
+    p_sl.add_argument("--sigma-q", type=float, default=None, help="Kernel bandwidth for q_num (default 0.14)")
+    p_sl.add_argument("--sigma-p", type=float, default=None, help="Kernel bandwidth for page (default 0.25)")
+    p_sl.add_argument("--sigma-s", type=float, default=None, help="Kernel bandwidth for score (default 0.15)")
+    p_sl.add_argument("--include-projected", action="store_true", help="Include 162 projected G1/draft items alongside 125 observed full-range items")
+    p_sl.add_argument("--max-proj-ratio", type=float, default=0.40, help="Max projected item ratio in top-K for kernel search when --include-projected is set (default 0.40)")
+    p_sl.add_argument("--w-pos", type=float, default=0.13, help="Observed PosFit^1.5 bonus weight in kernel search (default 0.13)")
+    p_sl.add_argument("--min-prob", type=float, default=0.15, help="Min dual probability for projected items in discrete --slot search")
+    p_sl.add_argument("--top-k", type=int, default=15, help="Max items to return")
+    p_sl.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
+    p_sl.add_argument("--primary-only", action="store_true", help="Match --std against primary_standard only")
+    p_sl.add_argument("--dci", nargs="+", default=None, help="Filter by DCI cluster ID(s) (e.g. DCI_18)")
+    p_sl.add_argument("--min-hops", type=int, default=None, help="Minimum reasoning hops (1..3)")
+    p_sl.add_argument("--b-tag", nargs="+", default=None, help="Required b_tag(s) (AND semantics)")
+    p_sl.add_argument("--cross-panel", type=int, choices=[0, 1], default=None, help="Filter by cross_panel_link (0 or 1)")
+    p_sl.add_argument("--dataset", default=None, help="Filter by dataset")
+    p_sl.add_argument("--with-text", action="store_true", help="Include sanitized question_json text")
+    p_sl.add_argument("--with-answer", action="store_true", help="Include answer/intent/explanation")
+    p_sl.add_argument("--format", choices=["json", "md"], default="json", help="Output format")
+
     return parser
 
 
@@ -366,7 +556,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        engine = V4SearchEngine(db_path=args.db, recipes_path=args.recipes)
+        engine = V4SearchEngine(
+            db_path=args.db,
+            recipes_path=args.recipes,
+            slot_clusters_path=args.slots_json,
+        )
         if args.command == "neighbors":
             payload = _cmd_neighbors(engine, args)
             out = _render_neighbors_md(payload) if args.format == "md" else json.dumps(payload, ensure_ascii=False, indent=2)
@@ -387,6 +581,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 out = "\n".join(lines)
             else:
                 out = json.dumps(payload, ensure_ascii=False, indent=2)
+        elif args.command == "slot":
+            payload = _cmd_slot(engine, args)
+            out = _render_slot_md(payload) if args.format == "md" else json.dumps(payload, ensure_ascii=False, indent=2)
         else:
             parser.error(f"Unknown command: {args.command}")
             return 2
