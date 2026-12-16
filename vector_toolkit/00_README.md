@@ -9,9 +9,9 @@
 
 ## 1. 이질 블록 후기 융합(Late-Fusion) 및 직관 표시 원칙
 - 각 블록의 데이터 기하학에 맞는 `[0, 1]` 유사도를 따로 계산한 뒤 가중 평균합니다:
-  - **Block A (820D 교과 개념):** 코사인 유사도 (`max-abs` 수치 안정화)
-  - **Block B (제시자료 + 선지 포맷):** 가중 Jaccard 유사도 (핵심 자료 7종 `1.0` · `b_multi_panel` `0.2` · 선지 포맷 3종 `0.1`)
-  - **Block C (인지·추론 구조):** 중복 제거 Gower 유사도 (`pat_6way` 0.35 · `hops` 0.25 · `hidden_masking` 0.25 · `cross_panel_link` 0.15)
+  - **Block A (820D 교과 개념):** 코사인 유사도(`0.85`) + 주/부 성취기준 가중 Jaccard(`0.15`, `max(primary=1.0, secondary=0.5)`; `block_a_axis` `raw` 모드는 순수 코사인)
+  - **Block B (제시자료 + 선지 포맷):** 가중 Jaccard 유사도 (핵심 자료 7종 `1.0` · `b_multi_panel` `0.2` · 선지 포맷 3종 `0.1`; `stimulus_only` `core_7d` 모드는 핵심 7종만 비교)
+  - **Block C (인지·추론 구조):** 중복 제거 선형 Gower 유사도 (`pat_6way` 0.35 · `hops` 0.25 · `hidden_masking` 0.25 · `cross_panel_link` 0.15)
   - **Block D (배치 슬롯, 선택):** 연속 정규화 Gower 거리 (`q_num` 0.30 · `page_num` 0.25 · `score` 0.45)
 - **결측 블록 자동 재정규화:** 시드 없이 속성 조각만 던지거나 특정 블록이 비어 있으면 해당 블록 가중치를 `0`으로 내리고 활성 블록만으로 재정규화합니다.
 - **근거 부재 기권(`abstain_no_support`):** `--min-sim` 기준을 넘긴 후보가 없으면 억지 Top-K 대신 기권 상태와 참고용 최상위 1건(`best_below_threshold`)을 반환합니다.
@@ -46,7 +46,7 @@ python vector_toolkit/llm_search.py neighbors [--items <ITEM_ID...>] [--structur
 - `--structure-items`: **실천·구조(Block B+C) 시드**를 별도로 지정해 내용(A) × 구조(BC) 직교 합성 검색
 - `--query-b-tags` / `--query-pres` / `--query-pat` / `--query-hops` / `--query-masking`: 시드 없이(또는 시드 일부를 덮어써) 속성 기반 탐색
 - `--target-q` / `--target-page` / `--target-score` (`--w-d`): 연속 정규화 슬롯 거리(Block D)로 유사 번호·페이지·배점대 기출 탐색
-- `--min-sim` / `--max-sim`: 적정 거리 대역 필터 및 근거 부재 기권(`abstain_no_support`) 판정 · `--exclude-items`: 기탐색 문항 제외
+- `--min-sim` / `--max-sim`: 적정 거리 대역 필터 및 근거 부재 기권(`abstain_no_support`) 판정 · `--min-kice <N>`: Top-K 내 평가원(`kice2028`) 최소 N문항 보장 · `--exclude-items`: 기탐색 문항 제외
 
 ### 3.2 성취기준 조회 (`standards`) — 출제/검수 역할 분리 조회
 ```powershell

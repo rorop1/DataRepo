@@ -180,16 +180,47 @@ def sim_block_a_cosine(a1: np.ndarray, a2: np.ndarray) -> float:
     return max(0.0, min(1.0, val))
 
 
+def _std_weight_map(items: Sequence[SearchItem]) -> dict[str, float]:
+    """Build standard weight map using max(primary=1.0, secondary=0.5)."""
+    out: dict[str, float] = {}
+    for it in items:
+        if it.primary_standard:
+            out[it.primary_standard] = max(out.get(it.primary_standard, 0.0), 1.0)
+        for sec in it.secondary_standards:
+            if sec:
+                out[sec] = max(out.get(sec, 0.0), 0.5)
+    return out
+
+
+def sim_std_weighted_jaccard(m1: dict[str, float], m2: dict[str, float]) -> float:
+    """Weighted Jaccard on primary(1.0)/secondary(0.5) curriculum standards."""
+    if not m1 or not m2:
+        return 0.0
+    keys = set(m1.keys()) | set(m2.keys())
+    inter = sum(min(m1.get(k, 0.0), m2.get(k, 0.0)) for k in keys)
+    union = sum(max(m1.get(k, 0.0), m2.get(k, 0.0)) for k in keys)
+    return (inter / union) if union > 0.0 else 0.0
+
+
 def _weighted_b_map(
     tags: Iterable[str] | None,
     presentation_type: str | None = None,
+    *,
+    core_only: bool = False,
 ) -> dict[str, float]:
-    """Build weighted Block B surface-form map: core tags=1.0, multi_panel=0.2, presentation=0.1."""
+    """Build weighted Block B surface-form map: core=1.0, multi_panel=0.2, presentation=0.1.
+
+    When `core_only=True` (`mode='core_7d'`), excludes `b_multi_panel` and `presentation_type`.
+    """
     out: dict[str, float] = {}
     if tags is not None:
         for t in tags:
-            out[t] = BLOCK_B_PANEL_WEIGHT if t == "b_multi_panel" else BLOCK_B_CORE_WEIGHT
-    if presentation_type:
+            if t == "b_multi_panel":
+                if not core_only:
+                    out[t] = BLOCK_B_PANEL_WEIGHT
+            else:
+                out[t] = BLOCK_B_CORE_WEIGHT
+    if presentation_type and not core_only:
         out[f"pres:{presentation_type}"] = BLOCK_B_PRES_WEIGHT
     return out
 
@@ -200,6 +231,7 @@ def sim_block_b_jaccard(
     *,
     pres1: str | None = None,
     pres2: str | None = None,
+    core_only: bool = False,
 ) -> float:
     """Weighted Jaccard similarity on Block B surface form (core=1.0, multi_panel=0.2, pres=0.1).
 
@@ -207,9 +239,9 @@ def sim_block_b_jaccard(
     If query omits `pres1` (tags-only seedless query), compares b_tags only without penalizing pres2.
     """
     use_tags = tags1 is not None and tags2 is not None
-    use_pres = pres1 is not None and pres2 is not None
-    m1 = _weighted_b_map(tags1 if use_tags else None, pres1 if use_pres else None)
-    m2 = _weighted_b_map(tags2 if use_tags else None, pres2 if use_pres else None)
+    use_pres = (not core_only) and pres1 is not None and pres2 is not None
+    m1 = _weighted_b_map(tags1 if use_tags else None, pres1 if use_pres else None, core_only=core_only)
+    m2 = _weighted_b_map(tags2 if use_tags else None, pres2 if use_pres else None, core_only=core_only)
     if not m1 and not m2:
         return 1.0
     keys = set(m1.keys()) | set(m2.keys())
@@ -219,7 +251,7 @@ def sim_block_b_jaccard(
 
 
 def sim_block_c_gower(c1: dict[str, Any], c2: dict[str, Any]) -> float | None:
-    """Deduplicated Gower similarity on structured Block C (no c_hops_1 double-count).
+    """Deduplicated linear Gower similarity on structured Block C (no c_hops_1 double-count).
 
     Automatically re-normalizes over overlapping non-null fields for partial queries.
     """
@@ -800,6 +832,7 @@ class V4SearchEngine:
         exclude_items: Sequence[str] | None = None,
         min_sim: float | None = None,
         max_sim: float | None = None,
+        min_kice: int = 0,
         min_hops: int | None = None,
         b_tags: Sequence[str] | None = None,
         cross_panel: int | None = None,
@@ -808,6 +841,8 @@ class V4SearchEngine:
     ) -> tuple[PresetSpec, list[SearchItem], list[NeighborHit]]:
         if top_k <= 0:
             raise ValueError(f"top_k must be > 0, got {top_k}")
+        if min_kice < 0:
+            raise ValueError(f"min_kice must be >= 0, got {min_kice}")
         if cross_panel is not None and cross_panel not in (0, 1):
             raise ValueError(f"cross_panel must be 0 or 1, got {cross_panel!r}")
         if min_sim is not None and max_sim is not None and min_sim > max_sim:
@@ -924,6 +959,7 @@ class V4SearchEngine:
         q_a: np.ndarray | None = (
             _l2(np.mean([_l2(s.block_a) for s in seeds], axis=0)) if seeds else None
         )
+        q_std_map: dict[str, float] = _std_weight_map(seeds) if seeds else {}
         # Block B unified surface form: list of (tags_set | None, pres | None) pairs
         q_b_specs: list[tuple[frozenset[str] | None, str | None]] | None
         if q_b_override is not None or q_pres_override is not None:
@@ -1019,11 +1055,23 @@ class V4SearchEngine:
             sim_d: float | None = None
 
             if q_a is not None:
-                sim_a = sim_block_a_cosine(q_a, cand.block_a)
+                cos_a = sim_block_a_cosine(q_a, cand.block_a)
+                if q_std_map and spec.mode != "raw":
+                    std_j = sim_std_weighted_jaccard(q_std_map, _std_weight_map([cand]))
+                    sim_a = 0.85 * cos_a + 0.15 * std_j
+                else:
+                    sim_a = cos_a
             if q_b_specs is not None:
                 cand_b = frozenset(cand.b_tags)
+                is_core_7d = spec.mode == "core_7d"
                 sim_b = sum(
-                    sim_block_b_jaccard(qb_tags, cand_b, pres1=qb_pres, pres2=cand.presentation_type)
+                    sim_block_b_jaccard(
+                        qb_tags,
+                        cand_b,
+                        pres1=qb_pres,
+                        pres2=cand.presentation_type,
+                        core_only=is_core_7d,
+                    )
                     for qb_tags, qb_pres in q_b_specs
                 ) / len(q_b_specs)
             if q_c_dicts is not None:
@@ -1077,7 +1125,25 @@ class V4SearchEngine:
         else:
             passing = scored
 
-        final_hits = [entry[2] for entry in passing[:top_k]]
+        top_entries = list(passing[:top_k])
+        if min_kice > 0 and top_entries:
+            kice_in_top = sum(1 for e in top_entries if e[2].item.dataset.startswith("kice"))
+            need = min(min_kice, len(top_entries)) - kice_in_top
+            if need > 0:
+                extra_kice = [
+                    e for e in passing[top_k:] if e[2].item.dataset.startswith("kice")
+                ][:need]
+                if extra_kice:
+                    non_kice_idxs = [
+                        idx
+                        for idx in range(len(top_entries) - 1, -1, -1)
+                        if not top_entries[idx][2].item.dataset.startswith("kice")
+                    ]
+                    for rep_idx, kice_entry in zip(non_kice_idxs, extra_kice):
+                        top_entries[rep_idx] = kice_entry
+                    top_entries.sort(key=lambda entry: (-entry[0], entry[1]))
+
+        final_hits = [entry[2] for entry in top_entries]
         if not final_hits:
             support_status = "abstain_no_support"
         elif len(final_hits) < top_k:

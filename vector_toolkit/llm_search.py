@@ -278,6 +278,7 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
         exclude_items=exclude_ids,
         min_sim=args.min_sim,
         max_sim=args.max_sim,
+        min_kice=args.min_kice,
         min_hops=args.min_hops,
         b_tags=b_tags,
         cross_panel=args.cross_panel,
@@ -297,6 +298,8 @@ def _cmd_neighbors(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str
         filters["min_sim"] = args.min_sim
     if args.max_sim is not None:
         filters["max_sim"] = args.max_sim
+    if args.min_kice > 0:
+        filters["min_kice"] = args.min_kice
     if args.min_hops is not None:
         filters["min_hops"] = args.min_hops
     if b_tags:
@@ -642,6 +645,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_n.add_argument("--top-k", type=int, default=10, help="Number of neighbors to return")
     p_n.add_argument("--min-sim", type=float, default=None, help="Minimum combined similarity (all) for band-pass search")
     p_n.add_argument("--max-sim", type=float, default=None, help="Maximum combined similarity (all) for band-pass search")
+    p_n.add_argument("--min-kice", type=int, default=0, help="Guarantee at least N kice2028 items in top-K when available (KICE floor)")
     p_n.add_argument("--exclude-items", nargs="+", default=None, help="Item ID(s) to exclude from results")
     p_n.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
     p_n.add_argument("--primary-only", action="store_true", help="Match --std against primary_standard only")
