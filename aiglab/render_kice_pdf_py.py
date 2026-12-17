@@ -1600,7 +1600,7 @@ class KiceBlockRenderer:
                 bx, bt, bw, bh = payload
                 c.saveState()
                 c.setStrokeColorRGB(0.0, 0.0, 0.0)
-                c.setLineWidth(0.36)  # Official KICE box stroke = 0.36pt
+                c.setLineWidth(0.52)  # Matches official KICE 2028 visual weight (0.36pt x2 overdrawn)
                 c.rect(bx, PAGE_H - (y_offset + bt + bh), bw, bh, stroke=1, fill=0)
                 c.restoreState()
             elif op_kind == "bogi_box":
@@ -1614,7 +1614,7 @@ class KiceBlockRenderer:
                 gap_half = tw / 2.0 + 4.5
                 c.saveState()
                 c.setStrokeColorRGB(0.0, 0.0, 0.0)
-                c.setLineWidth(0.36)  # Official KICE <보 기> stroke = 0.36pt!
+                c.setLineWidth(0.52)  # Matches official KICE 2028 <보 기> visual weight (0.36pt x2 overdrawn)
                 # Top-left segment
                 c.line(bx, top_rl, cx - gap_half, top_rl)
                 # Top-right segment
@@ -1630,7 +1630,7 @@ class KiceBlockRenderer:
                 bx, bw, col_ws, row_layouts, t_fs, t_dy, pad_x = payload
                 c.saveState()
                 c.setStrokeColorRGB(0.0, 0.0, 0.0)
-                c.setLineWidth(0.36)  # Official 12-PDF KICE table stroke: uniform 0.36pt, NO double-drawn lines, NO gray fill!
+                c.setLineWidth(0.48)  # Crisp single-pass table stroke matching KICE visual weight
                 t_top = y_offset + row_layouts[0][0]
                 t_bot = y_offset + row_layouts[-1][0] + row_layouts[-1][1]
                 # Draw outer border ONCE
@@ -1735,7 +1735,7 @@ def draw_page_chrome(
         # Single crisp 1.14pt header divider rule (official KICE = 1.14pt)
         c.setLineWidth(1.14)
         c.line(MARGIN_X, PAGE_H - 199.0, PAGE_W - MARGIN_X, PAGE_H - 199.0)
-        div_top = 205.0
+        div_top = 199.0
     else:
         # Exact 2028 KICE Pages 2~N Running Header:
         # Center: '과학탐구 영역' (TESGR 26pt)
@@ -1759,32 +1759,33 @@ def draw_page_chrome(
 
         c.setLineWidth(1.14)
         c.line(MARGIN_X, PAGE_H - 147.4, PAGE_W - MARGIN_X, PAGE_H - 147.4)
-        div_top = 152.0
+        div_top = 147.4
 
-    # Center vertical column divider (0.36pt)
-    c.setLineWidth(0.36)
+    # Center vertical column divider (official 2028 KICE = 1.14pt, legacy 2021 = 0.96pt)
+    c.setLineWidth(1.14)
     c.line(CENTER_X, PAGE_H - div_top, CENTER_X, PAGE_H - BODY_BOTTOM)
 
-    # Official KICE bottom-center diagonal-split page box (50.5pt x 22pt, 0.36pt thin border!)
+    # Official KICE bottom-center diagonal-split page box (50.5pt x 22pt, GMJ 11.7pt bold-serif numerals)
     bx = CENTER_X - 25.25
     by_top = 1083.5
     bw, bh = 50.5, 22.0
-    c.setLineWidth(0.36)
+    c.setLineWidth(0.52)
     c.rect(bx, PAGE_H - (by_top + bh), bw, bh, stroke=1, fill=0)
+    c.setLineWidth(0.42)
     c.line(bx, PAGE_H - (by_top + bh), bx + bw, PAGE_H - by_top)
-    draw_text_simple(c, fm, str(page_num), bx + 12.0, by_top + 11.8, "TEJMJ", 11.5, 0.95, align="center")
-    draw_text_simple(c, fm, str(total_pages), bx + 38.5, by_top + 19.6, "TEJMJ", 11.5, 0.95, align="center")
+    draw_text_simple(c, fm, str(page_num), bx + 11.5, by_top + 12.2, "GMJ", 11.7, 0.95, align="center")
+    draw_text_simple(c, fm, str(total_pages), bx + 39.0, by_top + 19.6, "GMJ", 11.7, 0.95, align="center")
 
     c.restoreState()
 
 
 def draw_confirm_box(c: rl_canvas.Canvas, fm: KiceFontMetrics, col_x: float, y_bottom: float) -> float:
-    """Official KICE '* 확인 사항' box at bottom of final page right column (full col width, 0.36pt, JGT 10.6pt)."""
+    """Official KICE '* 확인 사항' box at bottom of final page right column (full col width, 0.52pt, JGT 10.6pt)."""
     bh = 62.0
     bt = y_bottom - bh
     c.saveState()
     c.setStrokeColorRGB(0.0, 0.0, 0.0)
-    c.setLineWidth(0.36)
+    c.setLineWidth(0.52)
     c.rect(col_x, PAGE_H - (bt + bh), COL_W, bh, stroke=1, fill=0)
     c.restoreState()
     fs = 10.6
