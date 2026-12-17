@@ -838,6 +838,36 @@ def parse_q_body_blocks(qnum: int, body_html: str) -> list[Block]:
     return blocks
 
 
+def _auto_box_material_blocks(blocks: list[Block]) -> list[Block]:
+    """Wrap (가)/(나) phenomenon bullets and [실험 과정]/[자료] + bullet blocks in KICE 0.36pt boxes."""
+    out: list[Block] = []
+    i = 0
+    n = len(blocks)
+    while i < n:
+        blk = blocks[i]
+        # Case 1: Bracketed subheading (e.g. [실험 과정 및 결과]) immediately followed by bullet list
+        if (
+            blk.kind == "p"
+            and i + 1 < n
+            and blocks[i + 1].kind == "ul"
+            and re.fullmatch(r'\s*<span class="box-subhead">\[[^\]]+\]</span>\s*', blk.data["html"])
+        ):
+            q_items = [("p", blk.data["html"])] + [("li", it) for it in blocks[i + 1].data["items"]]
+            out.append(Block("quote", {"items": q_items}))
+            i += 2
+            continue
+        # Case 2: Bullet list whose items represent (가)/(나)/(다) phenomena or reactions
+        if blk.kind == "ul" and blk.data["items"]:
+            first_plain = re.sub(r"<[^>]+>", "", blk.data["items"][0]).strip()
+            if re.match(r"^\([가나다라]\)", first_plain):
+                out.append(Block("quote", {"items": [("li", it) for it in blk.data["items"]]}))
+                i += 1
+                continue
+        out.append(blk)
+        i += 1
+    return out
+
+
 def extract_pages_from_html(html_text: str) -> list[dict]:
     page_matches = re.findall(
         r'<section class="exam-page" id="page-(\d+)">(.*?)</section>',
@@ -865,7 +895,7 @@ def extract_pages_from_html(html_text: str) -> list[dict]:
             ):
                 items.append({
                     "qnum": int(qnum),
-                    "blocks": parse_q_body_blocks(int(qnum), qbody.strip()),
+                    "blocks": _auto_box_material_blocks(parse_q_body_blocks(int(qnum), qbody.strip())),
                 })
             return items
 
@@ -1067,6 +1097,7 @@ def extract_pages_from_json(json_data: dict[str, Any]) -> list[dict]:
         if choices_list:
             blocks.append(Block("choices", {"options": [_md_inline_to_html(str(c).strip()) for c in choices_list]}))
 
+        blocks = _auto_box_material_blocks(blocks)
         by_page.setdefault(pnum, []).append({"qnum": qnum, "col": it.get("col"), "blocks": blocks})
 
     pages: list[dict] = []
