@@ -838,33 +838,52 @@ def parse_q_body_blocks(qnum: int, body_html: str) -> list[Block]:
     return blocks
 
 
+def _is_subhead_block(blk: Block) -> bool:
+    return blk.kind == "p" and bool(
+        re.fullmatch(r'\s*<span class="box-subhead">\[[^\]]+\]</span>\s*', blk.data["html"])
+    )
+
+
+def _is_closing_prompt(blk: Block) -> bool:
+    if blk.kind in ("bogi", "choices"):
+        return True
+    if blk.kind == "p":
+        plain = re.sub(r"<[^>]+>", "", blk.data["html"]).strip()
+        if "?" in plain or re.search(r"\[\d(?:\.\d)?점\]", plain):
+            return True
+    return False
+
+
 def _auto_box_material_blocks(blocks: list[Block]) -> list[Block]:
-    """Wrap (가)/(나) phenomenon bullets and [실험 과정]/[자료] + bullet blocks in KICE 0.36pt boxes."""
+    """
+    General KICE material-box grouping rule:
+      1) If a question contains any bracketed subheading ([자료], [실험 과정], [실험 과정 및 결과],
+         [탐구 과정], [원자 모형] 등), wrap the entire contiguous material slice after the intro stem
+         and before the closing question prompt / <보기> / choices in ONE unified 0.36pt composite_box.
+      2) Otherwise, wrap any standalone (가)/(나)/(다) phenomenon/reaction bullet list in a composite_box.
+    """
+    if any(_is_subhead_block(b) for b in blocks):
+        start = 1 if (blocks and blocks[0].kind == "stem") else 0
+        end = len(blocks)
+        for idx in range(start, len(blocks)):
+            if _is_closing_prompt(blocks[idx]):
+                end = idx
+                break
+        if end > start:
+            return (
+                blocks[:start]
+                + [Block("composite_box", {"blocks": blocks[start:end]})]
+                + blocks[end:]
+            )
+
     out: list[Block] = []
-    i = 0
-    n = len(blocks)
-    while i < n:
-        blk = blocks[i]
-        # Case 1: Bracketed subheading (e.g. [실험 과정 및 결과]) immediately followed by bullet list
-        if (
-            blk.kind == "p"
-            and i + 1 < n
-            and blocks[i + 1].kind == "ul"
-            and re.fullmatch(r'\s*<span class="box-subhead">\[[^\]]+\]</span>\s*', blk.data["html"])
-        ):
-            q_items = [("p", blk.data["html"])] + [("li", it) for it in blocks[i + 1].data["items"]]
-            out.append(Block("quote", {"items": q_items}))
-            i += 2
-            continue
-        # Case 2: Bullet list whose items represent (가)/(나)/(다) phenomena or reactions
+    for blk in blocks:
         if blk.kind == "ul" and blk.data["items"]:
             first_plain = re.sub(r"<[^>]+>", "", blk.data["items"][0]).strip()
             if re.match(r"^\([가나다라]\)", first_plain):
-                out.append(Block("quote", {"items": [("li", it) for it in blk.data["items"]]}))
-                i += 1
+                out.append(Block("composite_box", {"blocks": [blk]}))
                 continue
         out.append(blk)
-        i += 1
     return out
 
 
@@ -1116,6 +1135,28 @@ def extract_pages_from_json(json_data: dict[str, Any]) -> list[dict]:
 # =============================================================================
 # 5. BLOCK MEASUREMENT & RENDERING ENGINE
 # =============================================================================
+def _shift_ops_y(ops: list[tuple[str, Any]], dy: float) -> list[tuple[str, Any]]:
+    """Vertically shift all draw operations by `dy` (for recursive composite_box layout)."""
+    shifted: list[tuple[str, Any]] = []
+    for kind, data in ops:
+        if kind == "line":
+            ln, ly = data
+            shifted.append((kind, (ln, ly + dy)))
+        elif kind in ("placeholder_rect", "quote_rect"):
+            bx, by, bw, bh = data
+            shifted.append((kind, (bx, by + dy, bw, bh)))
+        elif kind == "bogi_box":
+            bx, by, bw, bh, bfs = data
+            shifted.append((kind, (bx, by + dy, bw, bh, bfs)))
+        elif kind == "table":
+            tx, tw, col_ws, row_layouts, t_fs, t_dy, pad_x = data
+            new_rows = [(ry + dy, rh, is_hdr, cl) for (ry, rh, is_hdr, cl) in row_layouts]
+            shifted.append((kind, (tx, tw, col_ws, new_rows, t_fs, t_dy, pad_x)))
+        else:
+            shifted.append((kind, data))
+    return shifted
+
+
 class KiceBlockRenderer:
     """Measures and renders every KICE question block with 0.01pt coordinate accuracy."""
 
@@ -1136,10 +1177,38 @@ class KiceBlockRenderer:
         Pre-layout all blocks of a question starting at local y=0.
         Returns (total_height, draw_ops) where draw_ops are relative to local y=0.
         """
+        return self._layout_blocks(
+            q["blocks"],
+            col_x=col_x,
+            text_x=col_x + INDENT_AXIS,
+            text_w=COL_W - INDENT_AXIS,
+            box_x_default=col_x + BOX_LEFT_REL,
+            box_w_default=BOX_W,
+            fs=fs,
+            dy=dy,
+            ph_fs=ph_fs,
+            ph_dy=ph_dy,
+            block_gap=block_gap,
+        )
+
+    def _layout_blocks(
+        self,
+        blocks: list[Block],
+        col_x: float,
+        text_x: float,
+        text_w: float,
+        box_x_default: float,
+        box_w_default: float,
+        fs: float = BODY_FS,
+        dy: float = STEM_DY,
+        ph_fs: float = 8.4,
+        ph_dy: float = 11.4,
+        block_gap: float = 5.5,
+    ) -> tuple[float, list[tuple[str, Any]]]:
         ops: list[tuple[str, Any]] = []
         y = 0.0
 
-        for b_idx, blk in enumerate(q["blocks"]):
+        for b_idx, blk in enumerate(blocks):
             if b_idx > 0:
                 y += block_gap
 
@@ -1175,10 +1244,10 @@ class KiceBlockRenderer:
                 p_glyphs = runs_to_glyphs(parse_inline(blk.data["html"]), self.fm, base_fs=fs)
                 lines = layout_paragraph(
                     p_glyphs,
-                    first_line_w=COL_W - INDENT_AXIS,
-                    cont_line_w=COL_W - INDENT_AXIS,
-                    first_x=col_x + INDENT_AXIS,
-                    cont_x=col_x + INDENT_AXIS,
+                    first_line_w=text_w,
+                    cont_line_w=text_w,
+                    first_x=text_x,
+                    cont_x=text_x,
                     justify=True,
                 )
                 y += fs * 0.86
@@ -1189,8 +1258,8 @@ class KiceBlockRenderer:
                 y += fs * 0.24
 
             elif blk.kind == "placeholder":
-                box_x = col_x + BOX_LEFT_REL
-                box_w = BOX_W
+                box_x = box_x_default
+                box_w = box_w_default
                 pad_x = 7.0
                 pad_top = 5.0
                 pad_bot = 5.0
@@ -1274,8 +1343,8 @@ class KiceBlockRenderer:
                 if not rows:
                     continue
                 n_cols = max(len(r[1]) for r in rows)
-                box_x = col_x + BOX_LEFT_REL
-                box_w = BOX_W
+                box_x = box_x_default
+                box_w = box_w_default
                 # Official 12-PDF KICE tables: JGT 10.02pt for Korean + SMJ/HYHWPEQ for Latin/digits
                 t_fs = min(10.02, fs * 0.90)
                 t_dy = t_fs * 1.38
@@ -1372,9 +1441,35 @@ class KiceBlockRenderer:
                 ops.append(("table", (tbl_x, tbl_w, col_ws, row_layouts, t_fs, t_dy, pad_x)))
                 y = cur_y
 
+            elif blk.kind == "composite_box":
+                box_x = box_x_default
+                box_w = box_w_default
+                pad_x = 8.2
+                pad_y = 6.5
+                inner_x = box_x + pad_x
+                inner_w = box_w - 2 * pad_x
+                box_top = y
+                inner_h, inner_ops = self._layout_blocks(
+                    blk.data["blocks"],
+                    col_x=col_x,
+                    text_x=inner_x,
+                    text_w=inner_w,
+                    box_x_default=inner_x,
+                    box_w_default=inner_w,
+                    fs=fs,
+                    dy=dy,
+                    ph_fs=ph_fs,
+                    ph_dy=ph_dy,
+                    block_gap=max(3.5, block_gap * 0.85),
+                )
+                box_h = inner_h + 2 * pad_y
+                ops.append(("quote_rect", (box_x, box_top, box_w, box_h)))
+                ops.extend(_shift_ops_y(inner_ops, box_top + pad_y))
+                y = box_top + box_h
+
             elif blk.kind == "quote":
-                box_x = col_x + BOX_LEFT_REL
-                box_w = BOX_W
+                box_x = box_x_default
+                box_w = box_w_default
                 pad_x = 8.2
                 pad_y = 6.5
                 inner_w = box_w - 2 * pad_x
@@ -1417,11 +1512,11 @@ class KiceBlockRenderer:
                     if idx_i > 0:
                         cur_y += dy
                     bul = runs_to_glyphs([InlineRun(text="◦", font="BATANG")], self.fm, base_fs=fs)
-                    ops.append(("line", (TypesetLine(bul, col_x + INDENT_AXIS, 10.0, False), cur_y)))
+                    ops.append(("line", (TypesetLine(bul, text_x, 10.0, False), cur_y)))
                     lg = runs_to_glyphs(parse_inline(shtml), self.fm, base_fs=fs)
                     llines = layout_paragraph(
-                        lg, first_line_w=COL_W - INDENT_AXIS - 11.5, cont_line_w=COL_W - INDENT_AXIS - 11.5,
-                        first_x=col_x + INDENT_AXIS + 11.5, cont_x=col_x + INDENT_AXIS + 11.5, justify=True
+                        lg, first_line_w=text_w - 11.5, cont_line_w=text_w - 11.5,
+                        first_x=text_x + 11.5, cont_x=text_x + 11.5, justify=True
                     )
                     for li, ln in enumerate(llines):
                         if li > 0:
