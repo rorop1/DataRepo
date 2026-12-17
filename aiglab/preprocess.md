@@ -1,6 +1,6 @@
-# KICE 시험지 HTML 전처리·경고 워크플로 (`preprocess.md`)
+# KICE 시험지 JSON 전처리·경고 워크플로 (`preprocess.md`)
 
-> **원칙:** 과잉 코드·과잉 지침을 피한다. 코드는 입력 HTML을 절대 자동 수정하지 않고 **읽기 전용 경고**만 출력하며, 실제 탐색·수정은 에이전트가 **원본 HTML 파일에 직접(in-place)** 수행한다.
+> **원칙:** **정본(Source of Truth)은 시험지 JSON**([exam_25q_6pages_final_v4.json](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.json))이다. 과잉 코드·과잉 지침을 피하고, 코드는 입력 JSON을 절대 자동 수정하지 않고 **읽기 전용 경고**만 출력하며, 실제 탐색·수정은 에이전트가 **정본 JSON에 직접(in-place)** 수행한다. *(레거시 `.html` 입력도 하위 호환 지원)*
 
 ---
 
@@ -20,12 +20,12 @@
 
 1. **사전 경고 확인:**
    ```powershell
-   python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.html --body-only
+   python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.json --body-only
    ```
-   *(필요 시 `--body-only` 없이 `[그림 설명]` 영역까지 함께 확인, `--json`으로 기계 판독 가능)*
-2. **원본 HTML in-place 수정:** 에이전트가 경고 항목의 문맥을 확인해 원본 HTML을 직접 수정하고 변경 내역을 요약.
-3. **PDF 렌더링:** `render_kice_pdf_py.py` 실행.
-4. **렌더 후 확인:** 렌더링해봐야 드러나는 시각·줄바꿈·기호 이상이 있으면 원본 HTML을 추가 수정하고 1회 재렌더링.
+   *(필요 시 `--body-only` 없이 `figure_description`까지 함께 확인, `--json`으로 기계 판독 가능)*
+2. **정본 JSON in-place 수정:** 에이전트가 경고 항목의 문맥을 확인해 정본 JSON을 직접 수정하고 변경 내역을 요약.
+3. **PDF 렌더링:** `render_kice_pdf_py.py --input <exam.json> --output <exam_kice.pdf>` 실행.
+4. **렌더 후 확인:** 렌더링해봐야 드러나는 시각·줄바꿈·기호 이상이 있으면 정본 JSON을 추가 수정하고 1회 재렌더링.
 
 ### 운영 강도 가이드
 - **초반 (1~10회차 시험지):** 아직 안 겪어본 새 입력 오류가 나올 수 있으므로, 4단계 Vision 확인을 꼼꼼히 수행한다. 실제로 1번 이상 터진 반복 가능한 실수 유형만 `warning.py`에 3~5줄씩 경험 기반으로 추가한다(미리 상상해서 규칙을 쌓지 않는다).

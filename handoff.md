@@ -8,7 +8,7 @@
 
 ## 1. 프로젝트 목표 및 핵심 원칙 (Hard Constraints)
 
-1. **목표:** [exam_25q_6pages_final_v4.html](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.html) (25문항, B4 6페이지 통합과학 모의고사) 및 향후 생성될 시험지 HTML을 **실제 한국교육과정평가원(KICE) 공식 PDF와 동일한 수준의 PDF**로 렌더링하는 **재사용 가능한 조판 파이프라인** 구축.
+1. **목표:** 정본 시험지 JSON([exam_25q_6pages_final_v4.json](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.json), 25문항 B4 6페이지 통합과학 모의고사) 및 향후 생성될 시험지 JSON을 **실제 한국교육과정평가원(KICE) 공식 PDF와 동일한 수준의 PDF**로 직접 렌더링하는 **재사용 가능한 조판 파이프라인** 구축. *(레거시 `.html` 입력도 하위 호환 유지)*
 2. **Chromium 완전 배제 (Approach B 채택):**
    - 초기 Approach A(Patched TTF + HTML/CSS → Chromium PDF)는 Chromium의 줄 단위 자간/어간 분배 한계(`㉠은` vs `㉡과 ㉢은`, `(가)` 주변 공백, `A 시기` vs `B 시기` 비일관성)로 인해 폐기.
    - **현재 엔진은 Pure-Python 직접 PDF 생성 (`ReportLab` + `fontTools` + `PyMuPDF`)**으로 모든 글리프 좌표·장평(`95% Tz`)·자간/어간 압축 및 균등 배분을 0.001pt 단위로 직접 제어.
@@ -25,13 +25,14 @@
 
 | 경로 | 역할 | 상태 |
 |---|---|---|
-| `C:\Workspace\aiglab\render_kice_pdf_py.py` | **메인 Pure-Python KICE 직접 PDF 조판 엔진** (재사용 가능 CLI) | **Active (Canonical)** |
-| `C:\Workspace\aiglab\warning.py` | **읽기 전용 사전 경고 체커** (`--body-only`, `--json`, `--strict`, 10개 경고 코드) | **Active (Canonical)** |
-| `C:\Workspace\preprocess.md` | **전처리·경고 워크플로 및 단일 파이프라인 운영 강도 가이드** (1~10회차 vs 11+회차) | **Active** |
-| `C:\Workspace\tests\test_warning.py` | `warning.py` 회귀 테스트 (`pytest`, 3 passed) | **Active** |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.html` | 정리 완료된 입력 시험지 HTML (25문항, 6페이지, `warning.py` 0 warnings) | **Canonical Input** |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.orig.bak.html` | 수정 전 초기 버그 원본 HTML 백업 (회귀 테스트 픽스처) | Backup Fixture |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4_kice.pdf` | **최종 출력 PDF** (B4 6페이지, Type3 0개, 검색 가능, Q23 조건 박스 포함 전 페이지 Vision 통과) | **Canonical Output** |
+| `C:\Workspace\aiglab\render_kice_pdf_py.py` | **메인 Pure-Python KICE 직접 PDF 조판 엔진** (`.json` 정본 직접 입력 + `.html` 하위 호환) | **Active (Canonical)** |
+| `C:\Workspace\aiglab\warning.py` | **읽기 전용 사전 경고 체커** (`.json` 정본 + `.html` 지원, `--body-only`, `--json`, `--strict`) | **Active (Canonical)** |
+| `C:\Workspace\aiglab\preprocess.md` | **전처리·경고 워크플로 및 단일 파이프라인 운영 강도 가이드** (1~10회차 vs 11+회차) | **Active** |
+| `C:\Workspace\tests\test_warning.py` | `warning.py` JSON + HTML 회귀 테스트 (`pytest`) | **Active** |
+| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.json` | **정본 입력 시험지 JSON** (25문항, 6페이지, `warning.py` 0 warnings) | **Canonical Input** |
+| `C:\Workspace\aiglab\old\selected\selected_items_v4.json` | 수정 전 초기 버그 원본 JSON (회귀 테스트 픽스처) | Backup Fixture |
+| `C:\Workspace\aiglab\exam_25q_6pages_final_v4_kice.pdf` | **최종 출력 PDF** (JSON 직접 렌더링, B4 6페이지, Type3 0개, 전 페이지 Vision 통과) | **Canonical Output** |
+| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.html` | 파생 검수용 HTML (레거시 하위 호환 참고) | Legacy Preview |
 | `C:\Workspace\aiglab\kice_render_assets\` | Archive에서 선별 추출한 Tier 1·2 렌더링 에셋 묶음 | Active Assets |
 | ├─ `fonts\hft_ttf\` | `SMJ.ttf`, `JGT.ttf`, `GMJ.ttf`, `TEJMJ.ttf`, `TEJGT.ttf`, `TEDNR.ttf`, `TESGR.ttf` | Active |
 | ├─ `fonts\native_ttf\` | `HYHWPEQ.TTF`, `batang.ttf` | Active |
@@ -45,18 +46,18 @@
 
 ### 실행 커맨드
 ```powershell
-# 1) 사전 경고 확인 (읽기 전용; 이상 발견 시 에이전트가 원본 HTML in-place 수정)
-python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.html --strict
+# 1) 사전 경고 확인 (읽기 전용; 이상 발견 시 에이전트가 정본 JSON in-place 수정)
+python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.json --strict
 
-# 2) KICE PDF 직접 조판 렌더링
+# 2) KICE PDF 직접 조판 렌더링 (정본 JSON 직접 입력)
 python C:\Workspace\aiglab\render_kice_pdf_py.py `
-  --input C:\Workspace\aiglab\exam_25q_6pages_final_v4.html `
+  --input C:\Workspace\aiglab\exam_25q_6pages_final_v4.json `
   --output C:\Workspace\aiglab\exam_25q_6pages_final_v4_kice.pdf
 
-# 3) warning.py 회귀 테스트
+# 3) warning.py 회귀 테스트 (JSON + HTML)
 pytest C:\Workspace\tests\test_warning.py -v
 ```
-*(전처리·경고 루프 상세 및 1~10회차/11+회차 운영 강도는 [preprocess.md](file:///C:/Workspace/preprocess.md) 참고)*
+*(전처리·경고 루프 상세 및 1~10회차/11+회차 운영 강도는 [preprocess.md](file:///C:/Workspace/aiglab/preprocess.md) 참고)*
 
 ---
 

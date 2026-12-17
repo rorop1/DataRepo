@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import html as html_lib
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -859,6 +860,211 @@ def extract_pages_from_html(html_text: str) -> list[dict]:
     return pages
 
 
+def _latex_to_html(expr: str) -> str:
+    """Convert lightweight inline LaTeX math (e.g. \\text{H}_2\\text{O}, 20^\\circ\\text{C}) to inline HTML."""
+    s = expr.strip()
+    s = re.sub(r"\^\\circ\s*\\text\{C\}|\^\\circ\s*\\mathrm\{C\}|\^\\circ\s*C", "℃", s)
+    s = s.replace(r"\circ", "°")
+    s = s.replace(r"\sim", "∼")
+    s = s.replace(r"\mu", "μ")
+    s = s.replace(r"\times", "×").replace(r"\cdot", "·")
+    s = s.replace(r"\,", " ")
+    # Unwrap \text{...} and \mathrm{...}
+    s = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", s)
+    s = html_lib.escape(s, quote=False)
+    # Braced & single-char sub/superscripts
+    s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"_([A-Za-z0-9+-])", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^([A-Za-z0-9+-])", r"<sup>\1</sup>", s)
+    return f'<span class="math">{s}</span>'
+
+
+def _md_inline_to_html(text: str) -> str:
+    """Convert inline Markdown + $...$ LaTeX from canonical JSON into inline HTML for parse_inline()."""
+    if not text:
+        return ""
+    tokens: list[str] = []
+
+    def _stash(html_snip: str) -> str:
+        idx = len(tokens)
+        tokens.append(html_snip)
+        return f"\x00T{idx}\x00"
+
+    # 1. Stash $...$ math spans first
+    s = re.sub(r"\$([^$\n]+)\$", lambda m: _stash(_latex_to_html(m.group(1))), text)
+    # 2. Stash explicit HTML <sub>/<sup> if already present in JSON
+    s = re.sub(
+        r"<(sub|sup)>(.*?)</\1>",
+        lambda m: _stash(f"<{m.group(1).lower()}>{html_lib.escape(m.group(2), quote=False)}</{m.group(1).lower()}>"),
+        s,
+        flags=re.I,
+    )
+    # 3. Stash bracketed subheadings **[자료]**, **[실험 과정]**
+    s = re.sub(
+        r"\*\*(\[[^\]\n]+\])\*\*",
+        lambda m: _stash(f'<span class="box-subhead">{html_lib.escape(m.group(1), quote=False)}</span>'),
+        s,
+    )
+    # 4. Strip stray **bold** and `code` spans (KICE body has no inline bold/code styling)
+    s = re.sub(r"\*\*([^\n*]+)\*\*", r"\1", s)
+    s = re.sub(r"`([^`\n]+)`", r"\1", s)
+    # 5. Escape raw text and restore stashed HTML tokens
+    s = html_lib.escape(s, quote=False)
+    for idx, tok in enumerate(tokens):
+        s = s.replace(f"\x00T{idx}\x00", tok)
+    return s
+
+
+def _parse_md_blocks(text: str, fig_desc: str, fig_used: list[bool]) -> list[Block]:
+    """Parse a Markdown stimulus/stem string into ordered semantic Blocks."""
+    blocks: list[Block] = []
+    if not text or not text.strip():
+        return blocks
+
+    chunks = [c.strip() for c in re.split(r"\n\s*\n", text.strip()) if c.strip()]
+    for chunk in chunks:
+        lines = [ln.rstrip() for ln in chunk.splitlines() if ln.strip()]
+        if not lines:
+            continue
+
+        # Standalone [fig1] anchor
+        if len(lines) == 1 and re.fullmatch(r"\[fig\d*\]", lines[0].strip(), re.I):
+            desc_clean = re.sub(r"^\s*\[fig\d*\]\s*", "", fig_desc.strip(), flags=re.I)
+            blocks.append(Block("placeholder", {"html": _md_inline_to_html(desc_clean)}))
+            fig_used[0] = True
+            continue
+
+        # Markdown pipe table
+        if len(lines) >= 2 and lines[0].lstrip().startswith("|") and re.match(r"^\s*\|[\s:\-|]+\|\s*$", lines[1]):
+            rows = []
+            for r_idx, ln in enumerate(lines):
+                if r_idx == 1:
+                    continue  # separator row
+                cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+                rows.append((r_idx == 0, [_md_inline_to_html(c) for c in cells]))
+            blocks.append(Block("table", {"rows": rows}))
+            continue
+
+        # Blockquote (> ...)
+        if all(ln.lstrip().startswith(">") for ln in lines):
+            q_items = []
+            for ln in lines:
+                body = re.sub(r"^\s*>\s*", "", ln)
+                if re.match(r"^[-◦•]\s+", body):
+                    q_items.append(("li", _md_inline_to_html(re.sub(r"^[-◦•]\s+", "", body))))
+                else:
+                    q_items.append(("p", _md_inline_to_html(body)))
+            blocks.append(Block("quote", {"items": q_items}))
+            continue
+
+        # Bullet list (- ... or ◦ ...)
+        if all(re.match(r"^\s*[-◦•]\s+", ln) for ln in lines):
+            ul_items = [_md_inline_to_html(re.sub(r"^\s*[-◦•]\s+", "", ln)) for ln in lines]
+            blocks.append(Block("ul", {"items": ul_items}))
+            continue
+
+        # Mixed subheading + bullets or multi-line paragraph (e.g. **[실험 과정]**\n◦ ...)
+        if len(lines) >= 2 and re.match(r"^(?:\*\*\[[^\]]+\]\*\*|\[[^\]]+\])$", lines[0].strip()):
+            subhead = lines[0].strip()
+            if not subhead.startswith("**"):
+                subhead = f"**{subhead}**"
+            blocks.append(Block("p", {"html": _md_inline_to_html(subhead)}))
+            rest_lines = lines[1:]
+            if all(re.match(r"^\s*[-◦•]\s+", ln) for ln in rest_lines):
+                blocks.append(Block("ul", {"items": [_md_inline_to_html(re.sub(r"^\s*[-◦•]\s+", "", ln)) for ln in rest_lines]}))
+            else:
+                for rl in rest_lines:
+                    blocks.append(Block("p", {"html": _md_inline_to_html(rl)}))
+            continue
+
+        # Regular paragraph (join soft-wrapped lines unless trailing two spaces / explicit line breaks)
+        if len(lines) == 1:
+            txt = lines[0].strip()
+            if re.fullmatch(r"\[[^\]]+\]", txt):
+                txt = f"**{txt}**"
+            blocks.append(Block("p", {"html": _md_inline_to_html(txt)}))
+        else:
+            for ln in lines:
+                blocks.append(Block("p", {"html": _md_inline_to_html(ln.strip())}))
+
+    return blocks
+
+
+def extract_pages_from_json(json_data: dict[str, Any]) -> list[dict]:
+    """Convert canonical exam JSON (selected_items_v4 schema) into KICE renderer pages."""
+    items = json_data.get("items")
+    if not isinstance(items, list) or not items:
+        raise ValueError("No items[] found in exam JSON.")
+
+    by_page: dict[int, list[dict]] = {}
+    for it in sorted(items, key=lambda x: (int(x.get("page", 1)), int(x.get("q_num", 0)))):
+        pnum = int(it.get("page", 1))
+        qnum = int(it.get("q_num", 0))
+        qj = it.get("question_json") or {}
+        fig_desc = str(qj.get("figure_description") or "")
+        fig_used = [False]
+
+        blocks: list[Block] = []
+        for s in qj.get("stimuli") or []:
+            if isinstance(s, dict) and s.get("text"):
+                blocks.extend(_parse_md_blocks(str(s["text"]), fig_desc, fig_used))
+
+        # If figure_description exists without an explicit [fig1] anchor, insert after first "그림" paragraph
+        if fig_desc.strip() and not fig_used[0]:
+            desc_clean = re.sub(r"^\s*\[fig\d*\]\s*", "", fig_desc.strip(), flags=re.I)
+            ph_blk = Block("placeholder", {"html": _md_inline_to_html(desc_clean)})
+            ins_idx = len(blocks)
+            for idx, b in enumerate(blocks):
+                if b.kind == "p" and "그림" in str(b.data.get("html", "")):
+                    ins_idx = idx + 1
+                    break
+            blocks.insert(ins_idx, ph_blk)
+
+        # Stem block(s)
+        stem_txt = str(qj.get("stem") or "").strip()
+        if stem_txt:
+            blocks.extend(_parse_md_blocks(stem_txt, fig_desc, fig_used))
+
+        # Promote first paragraph to "stem" (carries question number)
+        for idx, b in enumerate(blocks):
+            if b.kind == "p":
+                blocks[idx] = Block("stem", {"qnum_str": f"{qnum}.", "rest_html": b.data["html"]})
+                break
+
+        # <보기>
+        bogi_list = qj.get("bogi") or []
+        if bogi_list:
+            bogi_items = []
+            for raw in bogi_list:
+                s = str(raw).strip()
+                pm = re.match(r"^([ㄱㄴㄷㄹ]\.)\s*(.*)$", s, re.S)
+                if pm:
+                    bogi_items.append((pm.group(1), _md_inline_to_html(pm.group(2).strip())))
+                else:
+                    bogi_items.append(("", _md_inline_to_html(s)))
+            blocks.append(Block("bogi", {"items": bogi_items}))
+
+        # Choices
+        choices_list = qj.get("choices") or []
+        if choices_list:
+            blocks.append(Block("choices", {"options": [_md_inline_to_html(str(c).strip()) for c in choices_list]}))
+
+        by_page.setdefault(pnum, []).append({"qnum": qnum, "col": it.get("col"), "blocks": blocks})
+
+    pages: list[dict] = []
+    for pnum in sorted(by_page):
+        p_items = by_page[pnum]
+        if any(it.get("col") in ("left", "right") for it in p_items):
+            left = [it for it in p_items if it.get("col") != "right"]
+            right = [it for it in p_items if it.get("col") == "right"]
+        else:
+            mid = len(p_items) // 2
+            left, right = p_items[:mid], p_items[mid:]
+        pages.append({"page": pnum, "left": left, "right": right})
+    return pages
+
+
 # =============================================================================
 # 5. BLOCK MEASUREMENT & RENDERING ENGINE
 # =============================================================================
@@ -1522,7 +1728,7 @@ def render_column(
 
 
 def render_exam_pdf(
-    input_html: Path,
+    input_path: Path,
     output_pdf: Path,
     assets_dir: Path = DEFAULT_ASSETS_DIR,
     exam_title: str = "2028학년도 대학수학능력시험 모의평가 문제지",
@@ -1530,8 +1736,11 @@ def render_exam_pdf(
     subject_name: str = "통합과학",
     period_label: str = "제 4 교시",
 ) -> None:
-    html_text = input_html.read_text(encoding="utf-8")
-    pages = extract_pages_from_html(html_text)
+    raw_text = input_path.read_text(encoding="utf-8")
+    if input_path.suffix.lower() == ".json":
+        pages = extract_pages_from_json(json.loads(raw_text))
+    else:
+        pages = extract_pages_from_html(raw_text)
     fm = KiceFontMetrics(assets_dir)
     br = KiceBlockRenderer(fm)
 
