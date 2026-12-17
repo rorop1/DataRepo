@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합과학 25문항 6페이지 — 최종 확정본 v4 (D·E1·E2 최적화 · 50.0점)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e5e7eb;
+    color: #111827;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.42;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .tb-title { font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-pill {
+    background: #374151;
+    color: #e5e7eb;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tb-warn { background: #0f766e; color: #fff; }
+  .tb-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .btn {
+    padding: 4px 9px;
+    border: 1px solid #4b5563;
+    border-radius: 5px;
+    background: #374151;
+    color: #f9fafb;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn.active { background: #2563eb; border-color: #3b82f6; }
+  .btn-print { background: #059669; border-color: #10b981; font-weight: 600; }
+
+  /* Layout modes */
+  .pages-wrap {
+    padding: 14px;
+    display: grid;
+    gap: 14px;
+    margin: 0 auto;
+  }
+  body.mode-grid .pages-wrap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1920px;
+  }
+  body.mode-spread .pages-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1680px;
+  }
+  body.mode-single .pages-wrap {
+    grid-template-columns: 1fr;
+    max-width: 980px;
+  }
+
+  .exam-page {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 12px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  body.mode-grid .exam-page { font-size: 9.8px; line-height: 1.35; }
+  body.mode-spread .exam-page { font-size: 11px; line-height: 1.38; }
+  body.mode-single .exam-page { font-size: 12.5px; line-height: 1.45; }
+
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1.05em;
+  }
+  .p1-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .p1-left {
+    border: 1px solid #111827;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.85em;
+  }
+  .p1-center { text-align: center; font-size: 1.15em; }
+  .p1-right { font-size: 0.9em; color: #374151; }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .col-left {
+    border-right: 1px solid #9ca3af;
+    padding-right: 10px;
+  }
+  .col-right {
+    padding-left: 2px;
+  }
+
+  .q-item {
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e5e7eb;
+    break-inside: avoid;
+  }
+  .q-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    align-items: center;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 2px 5px;
+    margin-bottom: 4px;
+    font-size: 0.82em;
+    color: #374151;
+  }
+  body.hide-meta .q-meta { display: none; }
+  .m-badge {
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+  .st-bm { background: #fef3c7; color: #92400e; }
+  .st-fix { background: #dbeafe; color: #1e40af; }
+  .st-res { background: #ccfbf1; color: #115e59; }
+  .m-std { font-weight: 700; color: #111827; }
+  .m-sec { background: #dcfce7; color: #166534; padding: 0 3px; border-radius: 2px; font-weight: 600; }
+  .m-score { font-weight: 700; color: #4b5563; }
+  .m-ans { background: #fee2e2; color: #991b1b; padding: 0 4px; border-radius: 2px; font-weight: 700; }
+  .m-file { color: #6b7280; margin-left: auto; font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
+
+  .q-num { font-weight: 800; font-size: 1.08em; }
+  .q-body p { margin: 0 0 4px; }
+  .q-body ul { margin: 3px 0 5px; padding-left: 16px; }
+  .q-body code {
+    background: #f3f4f6;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.92em;
+  }
+  .fig-box {
+    margin: 4px 0;
+    padding: 4px 6px;
+    background: #f8fafc;
+    border: 1px dashed #64748b;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: #334155;
+  }
+  .quote-box {
+    margin: 4px 0;
+    padding: 4px 6px;
+    background: #fafafa;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    font-size: 0.94em;
+  }
+  .tbl-wrap { overflow-x: auto; margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  th, td { border: 1px solid #9ca3af; padding: 2px 4px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; text-align: center; }
+
+  .bogi-box {
+    position: relative;
+    border: 1px solid #374151;
+    padding: 6px 7px 5px;
+    margin: 7px 0 5px;
+  }
+  .bogi-title {
+    position: absolute;
+    top: -0.7em;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    padding: 0 6px;
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .bogi-body { margin-top: 2px; }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-top: 4px;
+    font-size: 0.96em;
+  }
+  .math { font-family: "Times New Roman", Georgia, serif; }
+
+  .q-extra {
+    margin-top: 5px;
+    padding: 4px 6px;
+    border-radius: 3px;
+    font-size: 0.86em;
+    display: none;
+  }
+  .ans-block { background: #fefce8; border: 1px solid #fde047; }
+  .memo-block { background: #f0f9ff; border: 1px solid #bae6fd; }
+  body.show-ans .ans-block { display: block; }
+  body.show-memo .memo-block { display: block; }
+  .ex-label { font-weight: 700; margin-bottom: 2px; }
+  .q-extra ul { margin: 2px 0; padding-left: 15px; }
+  .q-extra li.sub-li { margin-left: 10px; list-style-type: circle; }
+
+  .p-foot {
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid #d1d5db;
+    text-align: center;
+    font-size: 0.82em;
+    color: #6b7280;
+  }
+
+  @media (max-width: 1200px) {
+    body.mode-grid .pages-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    body.mode-grid .pages-wrap,
+    body.mode-spread .pages-wrap { grid-template-columns: 1fr; }
+  }
+  @media print {
+    @page { size: A3 portrait; margin: 8mm; }
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .pages-wrap {
+      display: block !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+    .exam-page {
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+      break-after: page;
+      height: 100%;
+      font-size: 10.5pt !important;
+      line-height: 1.38 !important;
+      padding: 4mm 2mm;
+    }
+    .exam-page:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body class="mode-spread">
+  <div class="toolbar">
+    <div class="tb-title">
+      <span>통합과학 25문항 6페이지 — 최종 확정본 v4 (D·E1·E2 최적화 · 50.0점)</span>
+      <span class="tb-pill">총 25문항 · 50.0점</span>
+      <span class="tb-pill">배점 1.5×8 · 2.0×9 · 2.5×8 = 50.0점 | 정답 ①~⑤ 각 5개 (5·5·5·5·5)</span>
+      <span class="tb-pill tb-warn">E1: C4 21문항(84%) · C6 3문항(12%) · C5 1문항(4%) | 비정상 마스크 0건</span>
+      <span class="tb-pill">6쪽 2.5×4 킬러(PIN): 생2(Q22 DNA·Q24 카탈레이스) · 지1(Q23 판구조론) · 화1(Q25 산화환원)</span>
+    </div>
+    <div class="tb-controls">
+      <button class="btn" data-mode="mode-grid">6페이지 한눈에 (3×2)</button>
+      <button class="btn active" data-mode="mode-spread">2쪽 펼침 (2×3)</button>
+      <button class="btn" data-mode="mode-single">1쪽 크게</button>
+      <button class="btn active" id="toggleMeta">메타 표시</button>
+      <button class="btn" id="toggleAns">정답·해설</button>
+      <button class="btn" id="toggleMemo">검수 메모</button>
+      <button class="btn btn-print" onclick="window.print()">인쇄 / PDF</button>
+    </div>
+  </div>
+  <main class="pages-wrap">
+    
+        <section class="exam-page" id="page-1">
+          
+            <div class="p-head p1-head">
+              <div class="p1-left">제4교시 · 검수용</div>
+              <div class="p1-center">통합과학 25문항 6페이지 — 최종 확정본 v4 (D·E1·E2 최적화 · 50.0점)</div>
+              <div class="p1-right">1 / 6 (Q01~Q04)</div>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="1">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-02-06</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_05(1홉)</span>
+        <span class="m-ans">정답 ⑤ 학생 A, 학생 B, 학생 C</span>
+        <span class="m-file" title="[0206 비주류 2] 규소 결정의 불순물 첨가 모식도와 학생 대화">q01_0206_nonmainstream_2.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">1.</span> 그림 (가)는 순수한 규소(Si) 결정의 원자 결합 모식도를, (나)는 (가)에 원자가 전자가 5개인 인(P) 원자를 소량 첨가한 모식도를 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가)에는 원자가 전자가 4개인 규소(Si) 원자들이 격자 형태로 배열되어 이웃한 4개의 규소 원자와 각각 1쌍씩 총 4쌍의 전자쌍을 공유하며 공유 결합을 이루는 모식도가 제시되어 있다. (나)에는 (가)와 같은 규소 격자의 중심 규소 원자 1개가 인(P) 원자로 대체되어 있고, 인 원자가 이웃한 4개의 규소 원자와 공유 결합을 이룬 뒤 결합에 참여하지 않고 남은 여분의 전자 1개가 점선 화살표와 함께 &#x27;여분의 전자&#x27;로 표기되어 있다.</div>
+<p>이에 대해 세 학생이 나눈 대화 중 옳은 내용을 말한 학생만을 있는 대로 고른 것은? [1.5점]</p>
+<ul><li>학생 A: (가)에서 규소 원자는 이웃한 규소 원자들과 공유 결합을 이루고 있어.</li><li>학생 B: (나)에서는 불순물인 인을 첨가하여 결합에 참여하지 않은 여분의 전자가 생겼어.</li><li>학생 C: (나)와 같이 불순물을 첨가해 전기적 성질을 제어한 물질은 태양 전지나 디스플레이의 소재로 활용돼.</li></ul>
+<div class="choices"><span>① 학생 A</span><span>② 학생 C</span><span>③ 학생 A, 학생 B</span><span>④ 학생 B, 학생 C</span><span>⑤ 학생 A, 학생 B, 학생 C</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>⑤ 학생 A, 학생 B, 학생 C</strong></li><li><strong>해설:</strong></li><li class="sub-li">학생 A: (O) 원자가 전자가 4개인 규소 원자는 순수한 결정 상태에서 이웃한 4개의 규소 원자와 전자쌍을 공유하며 4쌍의 공유 결합을 이룬다.</li><li class="sub-li">학생 B: (O) 원자가 전자가 5개인 인 원자를 불순물로 첨가하면, 5개의 원자가 전자 중 4개는 이웃한 규소 원자들과 공유 결합을 이루고 나머지 1개는 결합에 참여하지 않는 여분의 전자로 남는다.</li><li class="sub-li">학생 C: (O) 순수한 규소에 소량의 불순물을 첨가하면 전기적 성질을 원하는 대로 쉽게 제어할 수 있어 태양 전지, 디스플레이, 발광 다이오드(LED), 센서 등 다양한 첨단기술 소재로 활용된다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> <code>10통과1-02-06</code> 핵심 지표 중 하나인 ‘규소의 4쌍 공유 결합 및 불순물(인) 첨가에 따른 여분 전자 생성과 전기적 성질 제어’를 원자 결합 모식도와 학생 대화 형식으로 시각화하여 주류안·비주류안 1과 소재 및 표상을 차별화하였다.</li><li><strong>Block BC / SP Soft 적용 내역:</strong> 표상 다양화를 위해 <code>b_diagram</code>·<code>b_dialogue</code> 및 <code>SP_05</code>를 soft 적용하였으며, 모식도에 제시된 정보를 직관적으로 해석하는 1홉 1.5점 수준을 유지하였다.</li><li><strong>20% 타 성취기준 연계 룰 준수:</strong> 비주류안 2 추첨 결과(FALSE)에 따라 <code>10통과1-02-06</code> 단독으로 출제하였다(<code>secondary_standards: []</code>).</li><li><strong>audit_guards 검수:</strong> 교육과정 금지 용어인 <code>양공</code>, <code>n형</code>, <code>p형</code>, <code>p-n 접합</code>, <code>에너지 띠</code>, <code>정류·증폭·스위치 동작</code>, <code>운반자 농도 계산</code>을 일절 배제하고 교육과정 허용 표현(‘원자가 전자’, ‘공유 결합’, ‘여분의 전자’, ‘전기적 성질 제어’)만 사용하여 검수를 완료하였다.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="2">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-02-01</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_02(1홉)</span>
+        <span class="m-ans">정답 ① ㄱ</span>
+        <span class="m-file" title="[2201 주류] 습지 생태계 구성 요소의 상호 관계와 생물 요소 구분">q06_2201_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">2.</span> 그림은 생태계를 구성하는 요소 사이의 상호 관계를 나타낸 것이고, (가)와 (나)는 연꽃, 개구리, 붕어 등이 함께 서식하는 어느 습지 생태계에서 나타나는 현상이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 왼쪽 상자에 &#x27;비생물 요소(빛, 온도, 물, 공기, 토양 등)&#x27;, 오른쪽 상자에 &#x27;생물 요소(생산자, 소비자, 분해자)&#x27;가 배치되어 있다. 왼쪽에서 오른쪽으로 향하는 화살표 위에 ㉠, 오른쪽에서 왼쪽으로 향하는 화살표 아래에 ㉡이 표기되어 있다.</div>
+<ul><li>(가) 물속 진흙에 뿌리를 내리고 자라는 연꽃은 줄기와 뿌리에 공기가 지나가는 통기 조직이 잘 발달해 있다.</li><li>(나) 토양 속 세균이 낙엽을 분해하고 지렁이가 땅속에 굴을 파면서 토양에 공기가 잘 통하고 토양이 비옥해진다.</li></ul>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 연꽃은 생산자에, 낙엽을 분해하는 세균은 분해자에 해당한다.<br>ㄴ. (가)는 ㉡에, (나)는 ㉠에 해당하는 사례이다.<br>ㄷ. 이 습지에 서식하는 연꽃, 개구리, 붕어는 모두 같은 개체군을 이룬다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>① ㄱ</strong></li><li><strong>해설:</strong></li><li class="sub-li">ㄱ. 연꽃은 빛에너지를 이용해 스스로 양분을 합성하는 생산자이고, 낙엽과 같은 생물의 사체나 배설물을 분해하여 양분을 얻는 토양 속 세균은 분해자에 해당한다. (옳음)</li><li class="sub-li">ㄴ. (가)는 물속이라는 비생물 환경(물, 산소 부족)에 맞춰 생물(연꽃)의 구조가 적응한 사례이므로 비생물 요소가 생물 요소에 영향을 주는 ㉠에 해당하고, (나)는 토양 속 세균과 지렁이 같은 생물이 토양의 통기성과 양분 상태를 변화시킨 사례이므로 생물 요소가 비생물 요소에 영향을 주는 ㉡에 해당한다. 따라서 ㉠과 ㉡이 서로 바뀌었다. (틀림)</li><li class="sub-li">ㄷ. 개체군은 일정한 지역에 서식하는 &#x27;같은 종&#x27;의 개체들로 이루어진 집단이다. 연꽃, 개구리, 붕어는 서로 다른 종이므로 같은 개체군이 아니라 여러 개체군이 모여 이루는 군집을 구성한다. (틀림)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도</strong>: <code>mock-2026-10-g2-07</code>(시드)과 <code>kice-2028-sample-05</code>, <code>mock-2026-03-g2-01</code>의 정통 KICE 2.0점 구조를 계승하여, 모식도(<code>㉠</code>, <code>㉡</code> 마스킹)와 습지 생태계 서술을 결합해 <code>10통과2-02-01</code>의 핵심 지표(생산자·분해자, 비생물↔생물 상호 작용, 개체군·군집 구분)를 1홉으로 명료하게 평가하도록 설계함.</li><li><strong>Block BC / SP Soft 적용</strong>: 블루프린트 목표(<code>SP_02</code>, <code>hops: 1</code>, <code>c_pat_direct_concept</code>, <code>hidden_masking: 0.5</code>, <code>b_photo_illust</code> + <code>b_text_narrative</code>)를 충실히 반영하여 주류안의 기준점을 확보함. 지렁이의 소비자/분해자 분류 논란을 피하기 위해 ㄱ 선지에서는 교과서적으로 명확한 연꽃(생산자)과 토양 세균(분해자)만 판정하도록 제어함.</li><li><strong>20% 룰 준수 여부</strong>: 미당첨(FALSE) 결과에 따라 <code>10통과2-02-01</code> 단독 출제(<code>secondary_standards: []</code>)를 엄격히 준수함.</li><li><strong><code>audit_guards</code> 검수 확인</strong>: 방형구법·중요치, 생장/생존 곡선 수식, 종다양성 지수, 천이 심화, 보상점/광포화점 <span class="math">CO<sub>2</sub></span> 정량, 베르그만/알렌 법칙 명칭 및 S/V비 계산, 피토크롬·체온 호르몬 피드백 등 금지 항목 위반 없음 확인 완료.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="3">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-01-02</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_06(1홉)</span>
+        <span class="m-ans">정답 ⑤ ㄱ, ㄴ, ㄷ</span>
+        <span class="m-file" title="[0102 비주류 1] 휴대용 기상·미세먼지 측정기 화면의 물리량과 접두어 비교">q03_0102_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">3.</span> 그림은 어느 날 오후 야외에서 측정한 휴대용 기상·미세먼지 측정기의 화면을 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 둥근 모서리의 휴대용 측정기 액정 화면 안에 4개의 정보 카드가 2×2 격자로 깔끔하게 배치되어 있다.<br>- 좌상단 카드: <code>㉠ 기온 (온도)</code> — <code>20 °C</code><br>- 우상단 카드: <code>㉡ 풍속 (속력)</code> — <code>4 m/s</code><br>- 좌하단 카드: <code>㉢ 초미세먼지 입자 지름 기준 (길이)</code> — <code>2.5 μm 이하</code><br>- 우하단 카드: <code>㉣ 초미세먼지 농도 (단위 부피당 질량)</code> — <code>15 μg/m³</code></div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. ㉠과 ㉢은 모두 기본량에 해당한다.<br>ㄴ. ㉡과 ㉣은 모두 기본량으로부터 도출되는 유도량이다.<br>ㄷ. ㉢의 기준값인 <span class="math">2.5 μm</span>는 <span class="math">2500 nm</span>와 같다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>⑤ ㄱ, ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li">ㄱ. ㉠은 온도, ㉢은 길이에 해당하는 물리량으로, 온도와 길이는 모두 7대 SI 기본량이다. (옳음)</li><li class="sub-li">ㄴ. ㉡ 풍속(<span class="math">m/s</span>)은 길이를 시간으로 나눈 유도량이고, ㉣ 초미세먼지 농도(<span class="math">μg/m<sup>3</sup></span>)는 질량을 부피(길이의 세제곱)로 나눈 유도량이다. (옳음)</li><li class="sub-li">ㄷ. 접두어 <span class="math">μ</span>(마이크로)는 <span class="math">10<sup>-6</sup></span>, <span class="math">n</span>(나노)은 <span class="math">10<sup>-9</sup></span>을 뜻하므로 <span class="math">1 μm = 10<sup>3</sup> nm</span>이다. 따라서 <span class="math">2.5 μm = 2.5 × 10<sup>3</sup> nm = 2500 nm</span>이다. (옳음)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 실험 기구 중심의 주류안과 차별화하기 위해 <code>mock-2025-09-g1-01</code>(전기차 사양표)의 정보 카드 형식을 참고하여 기상·미세먼지 측정기 화면 표상을 도입했다. 기본량·유도량 분류와 함께 <code>10통과1-01-02</code> 핵심 지표인 접두어(<span class="math">μ</span>, <span class="math">n</span>) <span class="math">10<sup>n</sup></span> 비교를 1홉 수준으로 결합했다.</li><li><strong>Block BC / SP Soft 적용 내역:</strong> 블루프린트의 <code>SP_05</code>·<code>b_model_spatial</code>을 soft하게 완화하여 기기 사양·정보 카드 판독형(<code>SP_06</code>, <code>b_table_spec</code>)으로 변주하되, <code>hops: 1</code>, <code>c_pat_direct_concept</code>, <code>cross_panel_link: 0</code>의 1.5점 Q03 난이도 기준은 유지했다.</li><li><strong>20% 타 성취기준 참고 룰 준수:</strong> 미당첨(FALSE) 결과에 따라 <code>10통과1-01-02</code> 단독으로만 출제했다(<code>secondary_standards: []</code>).</li><li><strong>audit_guards 검수:</strong> 다단계 연립 계산, SI 상수 암기, 차원 해석 연립방정식, 유효숫자·불확도, 몰 농도(M), 아보가드로 수, <span class="math">F=ma</span> 역학, 키르히호프 회로 등 금지 항목 위반이 없다.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="4">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-02-04</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_09(1홉)</span>
+        <span class="m-ans">정답 ④ ㄴ, ㄷ</span>
+        <span class="m-file" title="[2204 비주류 1] 태양 중심부·표면 온도 대비와 지구 에너지 전환 사례 분석">q05_2204_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">4.</span> 그림은 태양의 중심부와 표면의 온도를 나타낸 것이고, 표는 지구에 도달한 태양 에너지가 일으키는 자연 현상 및 이용 사례와 전환된 주요 에너지 형태를 정리한 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 태양의 원형 모식도가 제시되어 있다. 안쪽의 밝은 원은 &#x27;중심부(약 1,500만 K)&#x27;로 표기되어 있으며, 그 안에 수소 원자핵 4개가 헬륨 원자핵 1개로 융합하며 에너지가 생성된다는 간단한 화살표 도식이 들어 있다. 태양의 바깥 경계선은 &#x27;표면(약 6,000 K)&#x27;으로 표기되어 있고, 태양 표면에서 바깥쪽으로 빛에너지가 방출되는 화살표가 그려져 있다.</div>
+<div class="tbl-wrap"><table><thead><tr><th>구분</th><th>지구에서의 현상 및 이용 사례</th><th>전환된 주요 에너지 형태</th></tr></thead><tbody><tr><td>(A)</td><td>지표면과 대기가 불균등하게 가열되어 공기가 이동하면서 바람이 붊</td><td>㉠</td></tr><tr><td>(B)</td><td>과거 생물이 광합성으로 만든 유기물이 땅속에 묻혀 석탄·석유가 생성됨</td><td>화학 에너지</td></tr><tr><td>(C)</td><td>태양 전지판에 태양 빛이 비추어 전류가 흐름</td><td>㉡</td></tr></tbody></table></div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 태양에서 수소 핵융합 반응은 온도가 약 6,000 K인 태양 표면에서 가장 활발하게 일어난다.<br>ㄴ. (B)의 석탄·석유에 저장된 화학 에너지의 근원은 태양 에너지이다.<br>ㄷ. ㉠에는 ‘운동 에너지’, ㉡에는 ‘전기 에너지’가 적절하다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>④ ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li">ㄱ. 수소 핵융합 반응은 수소 원자핵들이 결합할 수 있을 만큼 초고온인 태양 중심부(약 1,500만 K)에서 일어난다. 온도가 약 6,000 K인 태양 표면에서는 수소 핵융합 반응이 일어나지 않는다. (틀림)</li><li class="sub-li">ㄴ. 석탄·석유 같은 화석 연료는 과거 생물이 광합성을 통해 태양의 빛에너지를 유기물의 화학 에너지로 저장한 뒤 오랜 세월 땅속에 묻혀 형성된 것이므로, 그 근원은 태양 에너지이다. (옳음)</li><li class="sub-li">ㄷ. (A)에서 바람은 공기가 이동하면서 가지는 에너지이므로 ㉠은 ‘운동 에너지’이고, (C)에서 태양 전지는 빛에너지를 직접 전류로 바꾸므로 ㉡은 ‘전기 에너지’가 적절하다. (옳음)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 단순 핵융합 반응식 모식도 반복을 피하고, 태양 중심부(약 1,500만 K)와 표면(약 6,000 K)의 온도 대비 도식에 에너지 전환 매칭 표(대기 순환·화석 연료·태양 전지)를 결합하여 비주류 변형을 구현함.</li><li><strong>Block BC / SP Soft 적용:</strong> <code>SP_09</code>, <code>hops: 1</code>, <code>pat_6way: c_pat_direct_concept</code>의 직접 개념 판별 난이도(1.5점)를 유지하면서, 두 번째 패널을 도식 대신 구조화된 매칭 표로 Soft 변형함.</li><li><strong>20% 타 성취기준 룰 준수:</strong> 미당첨(FALSE) 결과를 엄격히 준수하여 <code>10통과2-02-04</code> 단독 출제(<code>secondary_standards: []</code>).</li><li><strong>audit_guards 검수:</strong> 태양 내부 구조에서 복사층·대류층 열전달 내용을 일절 배제하고 중심부와 표면 온도 대비만 제시하였으며, <span class="math">E=mc<sup>2</sup></span> 정량 계산, p-p/CNO 다단계 반응·중간입자·원자번호/질량수 표기, 토카막 공학, 캘빈회로/ATP 정량 모두 위반 없음 확인.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 1 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q1,Q2 | Q3,Q4)</div>
+        </section>
+        
+        <section class="exam-page" id="page-2">
+          
+            <div class="p-head">
+              <span class="p-title">통합과학 검수지</span>
+              <span class="p-num">Page 2 / 6 (Q05~Q08)</span>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="5">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-01-03</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_06(1홉)</span>
+        <span class="m-ans">정답 ⑤ ㄱ, ㄴ, ㄷ</span>
+        <span class="m-file" title="[0103 비주류 2] 탐구에서의 어림 활용과 단위 불일치 사고 사례">q04_0103_nonmainstream_2.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">5.</span> 그림은 측정과 어림, 측정 표준의 필요성을 알아보기 위해 조사한 두 가지 사례 (가)와 (나)를 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 왼쪽 패널 (가)에는 한 학생이 교실 책상의 가로 길이를 한 뼘으로 가늠해 보며 &quot;한 뼘으로 재어 보니 대략 <span class="math">1 m</span>가 조금 넘겠네. 짧은 <span class="math">15 cm</span> 자 대신 줄자를 써야겠다.&quot;라고 말하는 장면이 그려져 있고, 책상 위에 짧은 자와 줄자가 나란히 놓여 있다. 오른쪽 패널 (나)에는 우주 탐사선 그림 옆에 두 연구팀의 말풍선이 배치되어 있으며, 한 팀은 &quot;국제 단위계(SI)로 계산한 자료를 보냈습니다.&quot;라고 말하고 다른 팀은 &quot;관습 단위를 사용한 자료로 입력해 탐사선이 목표 궤도를 벗어났습니다.&quot;라고 말하는 장면이 묘사되어 있다.</div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. (가)에서 어림은 측정 대상의 크기에 알맞은 측정 도구를 선택하는 데 도움을 주었다.<br>ㄴ. (가)에서 어림한 값은 줄자로 측정한 결과에 큰 실수가 없는지 합리성을 판단하는 데 활용할 수 있다.<br>ㄷ. (나)의 사례는 여러 기관이 협력할 때 통일된 측정 표준을 사용해야 단위 불일치로 인한 사고를 예방할 수 있음을 보여 준다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>⑤ ㄱ, ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ. (O)</strong> 직접 측정하기 전에 대략적인 크기를 어림하면 측정 대상에 적합한 측정 범위와 눈금을 가진 도구(짧은 자 대신 줄자)를 합리적으로 선택할 수 있다.</li><li class="sub-li"><strong>ㄴ. (O)</strong> 어림한 값은 실제 측정 과정에서 눈금을 잘못 읽거나 단위를 잘못 기록해 비합리적인 값이 나왔을 때 오류를 빠르게 점검하는 기준이 된다.</li><li class="sub-li"><strong>ㄷ. (O)</strong> 서로 다른 단위계를 혼용하면 수치 해석에 중대한 오류가 발생할 수 있으므로, 국제 단위계(SI)와 같은 통일된 측정 표준을 사용하는 것이 사고 예방과 원활한 협력을 위해 필수적이다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도</strong>: <code>mock-2025-06-g1-01</code>과 <code>mock-2025-10-g1-10</code>을 참고하여 <code>10통과1-01-03</code>의 핵심 요소 중 표 중심 문항에서 다루기 어려운 &#x27;어림의 기능(도구 선택·결과 합리성 판단)&#x27;과 &#x27;단위 불일치 사고 예방&#x27;을 삽화·대화 시나리오 형태로 결합하였다.</li><li><strong>Block BC / SP Soft 적용 내역</strong>: 블루프린트의 1홉 직접 개념 구조(<code>SP_06</code>, <code>hops: 1</code>, <code>c_pat_direct_concept</code>, <code>cross_panel_link: 0</code>, <code>hidden_masking: 0.0</code>)는 유지하되, Block BC 태그만 <code>b_table</code>에서 <code>b_illustration</code>(대화·시나리오 삽화형)으로 soft하게 변형해 3문항 간 형식 다양성을 확보하였다.</li><li><strong>20% 룰 준수 여부</strong>: 비주류안 2 미당첨 결과에 따라 <code>10통과1-01-03</code> 단독으로 출제하였으며 <code>secondary_standards: []</code>를 엄격히 준수하였다.</li><li><strong>audit_guards 검수 확인</strong>: 영미 단위계와 SI 단위계 간의 구체적 수치 환산, 특정 사고 연도·탐사선 고유명사 암기, 오차 전파·표준편차·유효숫자 연산 등 모든 금지 항목을 배제하였음을 확인하였다.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="6">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-02-05</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_05(1홉)</span>
+        <span class="m-ans">정답 ③ ㄱ, ㄷ</span>
+        <span class="m-file" title="[0205 비주류 1] 규산염 사면체의 결합 구조 3종 모형 매칭">q02_0205_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">6.</span> 그림 (가), (나), (다)는 지각을 구성하는 대표적인 규산염 광물인 감람석, 흑운모, 석영에서 규산염 사면체가 결합한 구조를 순서 없이 모형으로 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 세 개의 패널 (가), (나), (다)가 가로로 배치되어 있다. (가)는 규산염 사면체들이 서로 꼭짓점을 맞대지 않고 각각 따로 떨어져 배치된 독립형 구조 모형이다. (나)는 규산염 사면체들이 평면 위에서 꼭짓점의 산소를 공유하며 육각형 고리를 반복해 얇은 판 모양으로 넓게 펼쳐진 판상 구조 모형이다. (다)는 규산염 사면체들이 상하좌우 모든 꼭짓점의 산소를 이웃한 사면체와 공유하며 입체적인 그물 모양으로 연결된 망상 구조 모형이다.</div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. (가)는 감람석의 결합 구조이다.<br>ㄴ. (나)는 규산염 사면체가 한 줄로 길게 연결된 단사슬 구조이다.<br>ㄷ. 규산염 사면체 1개가 이웃한 사면체와 공유하는 산소의 수는 (다)가 (나)보다 많다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>③ ㄱ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li">규산염 광물은 기본 단위체인 규산염 사면체가 이웃한 사면체와 산소를 공유하는 방식에 따라 독립형, 단사슬, 복사슬, 판상, 망상 구조 등 다양한 결합 구조를 이룬다.</li><li class="sub-li">ㄱ. (가)는 규산염 사면체가 다른 사면체와 산소를 공유하지 않고 독립적으로 존재하는 독립형 구조로, 감람석이 이에 해당한다. (참)</li><li class="sub-li">ㄴ. (나)는 규산염 사면체가 산소를 공유하며 얇은 판 모양으로 넓게 결합한 판상 구조(흑운모)이다. 한 줄로 길게 연결된 단사슬 구조는 휘석에 해당한다. (거짓)</li><li class="sub-li">ㄷ. 판상 구조인 (나)는 사면체 1개가 평면상의 산소 일부를 이웃한 사면체와 공유하는 반면, 망상 구조인 (다)는 사면체의 꼭짓점에 있는 모든 산소를 이웃한 사면체와 공유하여 입체 그물 구조를 이룬다. 따라서 사면체 1개가 이웃한 사면체와 공유하는 산소의 수는 (다)가 (나)보다 많다. (참)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 시드 문항의 이종 물질 2패널 대비에서 벗어나, 규산염 광물 내부의 3가지 대표 결합 구조(독립형·판상·망상)를 3패널 공간모형(<code>mock-2026-06-g1-11</code>의 3패널 시각 구성 참고)으로 제시해 구조 판별과 정성적 공유 산소 수 비교를 평가하였다.</li><li><strong>Block BC / SP Soft 적용 내역:</strong> <code>SP_05</code>, <code>hops: 1</code>, <code>c_pat_direct_concept</code>, <code>b_tags: [&quot;b_model_spatial&quot;, &quot;b_multi_panel&quot;]</code>을 유지하면서, ㄷ 선지에서 (나)와 (다) 패널을 직접 비교하도록 <code>cross_panel_link: 1</code>로 soft하게 확장하였다.</li><li><strong>20% 타 성취기준 룰 준수:</strong> 미당첨(FALSE) 결과를 엄격히 반영하여 <code>10통과1-02-05</code> 단독 출제(<code>secondary_standards: []</code>)로 구성하였다.</li><li><strong>audit_guards 검수:</strong> 화학식·구조식, Si:O 조성비 수치 유도, 보웬의 반응 계열, 몰 환산 등 금지 항목을 일절 포함하지 않고 정성적 결합 구조와 대표 광물 매칭만으로 구성하였음을 확인하였다.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="7">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-02-04</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_01(2홉)</span>
+        <span class="m-ans">정답 ③ ㄱ, ㄷ</span>
+        <span class="m-file" title="[0204 주류] 산소·물·염화 나트륨의 2차원 전자껍질 결합 모형과 전기 전도성">q11_0204_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">7.</span> 그림 (가)~(다)는 인류의 생존에 필수적인 세 물질인 산소(<span class="math">O<sub>2</sub></span>), 물(<span class="math">H<sub>2O</sub></span>), 염화 나트륨(<span class="math">NaCl</span>)의 화학 결합 모형을 순서 없이 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 첫 번째 껍질에 전자 2개, 두 번째 껍질에 전자를 가진 동일한 두 원자가 전자쌍 2쌍을 함께 공유하여 각 원자의 가장 바깥 껍질에 전자 8개를 채운 2차원 전자껍질 모형(<span class="math">O<sub>2</sub></span>). (나) 안쪽 껍질에 전자 2개, 바깥 껍질에 전자를 가진 중심 원자 1개와 껍질이 1개인 원자 2개가 각각 전자쌍 1쌍씩 총 2쌍을 공유하여 중심 원자는 바깥 껍질 8개, 양쪽 원자는 2개를 채운 모형(<span class="math">H<sub>2O</sub></span>). (다) 껍질이 2개(2, 8)이고 전하가 <span class="math">1+</span>인 양이온과 껍질이 3개(2, 8, 8)이고 전하가 <span class="math">1-</span>인 음이온이 정전기적 인력으로 나란히 결합한 모형(<span class="math">NaCl</span>).</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. (가)와 (나)는 모두 비금속 원소들이 전자쌍을 공유하여 형성된 분자이다.<br>ㄴ. 분자 1개당 공유하는 전자쌍의 수는 (가)가 (나)보다 크다.<br>ㄷ. (다)는 고체 상태에서는 전류가 흐르지 않으나, 물에 녹아 수용액 상태가 되면 이온이 자유롭게 이동하여 전류가 흐른다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>③ ㄱ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>모형 동정:</strong> (가)는 산소 분자(<span class="math">O<sub>2</sub></span>), (나)는 물 분자(<span class="math">H<sub>2O</sub></span>), (다)는 염화 나트륨(<span class="math">NaCl</span>)이다.</li><li class="sub-li"><strong>ㄱ (옳음):</strong> <span class="math">O<sub>2</sub></span>와 <span class="math">H<sub>2O</sub></span>는 모두 비금속 원소들이 18족 원소와 같은 안정한 전자 배치를 이루기 위해 전자쌍을 공유하여 형성된 공유 결합 분자이다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> (가)(<span class="math">O<sub>2</sub></span>)는 산소 원자 사이에 2쌍의 전자쌍을 공유하고, (나)(<span class="math">H<sub>2O</sub></span>)는 산소 원자와 두 수소 원자 사이에 각각 1쌍씩 총 2쌍의 전자쌍을 공유하므로, 분자 1개당 공유 전자쌍의 수는 2쌍으로 서로 같다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 이온 결합 물질인 염화 나트륨은 고체 상태에서 양이온과 음이온이 강하게 결합해 이동할 수 없어 전류가 흐르지 않지만, 수용액 상태에서는 양이온과 음이온으로 나누어져 자유롭게 이동하므로 전류가 흐른다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> <code>Q14 / 2.0점 / SLOT_04 / SP_01 / hidden_masking=1.0</code>. 20% 추첨 미당첨(FALSE)이므로 <code>10통과1-02-04</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 루이스 전자점식, VSEPR 결합각, 녹는점·끓는점 등 금지 요소를 완전히 배제하고 2차원 전자껍질 모형과 전기 전도성만으로 구성함.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="8">
+      <div class="q-meta">
+        <span class="m-badge st-res">확정(PIN)</span>
+        <span class="m-std">10통과2-01-01</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_03(2홉)</span>
+        <span class="m-ans">정답 ② ㄴ</span>
+        <span class="m-file" title="[2101 주류] 지질 시대 해양 생물 과의 수 변화와 대멸종 시기 매칭">q07_2101_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">8.</span> 그림은 약 6억 년 전부터 현재까지 해양 생물 과의 수 변화를 나타낸 것이다. A, B, C는 각각 고생대, 중생대, 신생대 중 하나이며, ㉠과 ㉡은 지질 시대 경계에서 일어난 대멸종 시기이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 가로축은 &#x27;시간(억 년 전)&#x27;으로 왼쪽 6에서 오른쪽 0(현재)까지 1억 년 간격의 눈금이 표시되어 있고, 세로축은 &#x27;해양 생물 과의 수(상댓값)&#x27;이다. 그래프 곡선은 약 5.4억 년 전 이후 급격히 증가하여 5차례의 급감(대멸종)을 거치며 전반적으로 우상향하는 형태를 보인다. 가로축 상단에는 세 지질 시대 구간이 점선으로 구분되어 있으며, 약 5.4억 년 전~약 2.5억 년 전 구간이 <strong>A</strong>, 약 2.5억 년 전~약 0.66억 년 전 구간이 <strong>B</strong>, 약 0.66억 년 전~현재 구간이 <strong>C</strong>로 표시되어 있다. A와 B의 경계(약 2.5억 년 전, 해양 생물 과의 수가 가장 큰 폭으로 급감하는 지점)에는 화살표와 함께 <strong>㉠</strong>이, B와 C의 경계(약 0.66억 년 전, 해양 생물 과의 수가 급감하는 지점)에는 화살표와 함께 <strong>㉡</strong>이 표시되어 있다.</div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [2점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 대멸종 ㉠은 초대륙 판게아의 분리와 관련이 있다.<br>ㄴ. B 시기에 번성했던 암모나이트는 ㉡ 시기에 멸종하였다.<br>ㄷ. C 시기에는 B 시기보다 평균 기온이 전반적으로 높고 빙하기가 없었다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>② ㄴ</strong></li><li><strong>해설:</strong></li><li class="sub-li">그래프의 시간 축과 해양 생물 과의 수 급감 지점을 통해 A는 고생대(약 5.39억~2.52억 년 전), B는 중생대(약 2.52억~0.66억 년 전), C는 신생대(약 0.66억 년 전~현재)이며, ㉠은 고생대 말 최대 규모의 대멸종, ㉡은 중생대 말 대멸종임을 알 수 있다.</li><li class="sub-li">ㄱ. 고생대 말기(㉠)의 최대 규모 대멸종은 여러 대륙이 하나로 모여 초대륙 판게아가 <strong>형성</strong>되면서 해안선 길이와 대륙붕 면적이 크게 줄고 기후가 급변한 것, 대규모 화산 폭발 등이 겹쳐 일어났다. 판게아의 분리는 중생대에 진행되었다. (틀림)</li><li class="sub-li">ㄴ. 암모나이트는 중생대(B) 바다에서 크게 번성한 대표적인 표준화석이며, 중생대 말 대멸종(㉡) 시기에 공룡과 함께 멸종하였다. (옳음)</li><li class="sub-li">ㄷ. 전반적으로 기온이 온난하여 빙하기가 없었던 시기는 중생대(B)이며, 신생대(C)에는 점차 기온이 낮아져 말기에 빙하기와 간빙기가 여러 차례 반복되었다. (틀림)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 시드 문항(<code>mock-2026-06-g2-08</code>)의 정통 2.0점 평가원 스타일을 계승하여, 해양 생물 과의 수 변화 그래프에서 지질 시대(A~C)와 경계 대멸종(㉠, ㉡)을 1차로 판독한 뒤(1홉), 판게아 형성·암모나이트 멸종·빙하기 유무라는 핵심 지구 환경 및 생물다양성 지표와 매칭(2홉)하도록 설계하였다.</li><li><strong>Block BC / SP Soft 적용 내역:</strong> 목표 프로파일(<code>SP_03</code>, <code>hops: 2</code>, <code>c_pat_entity_matching</code>, <code>cross_panel_link: 0</code>, <code>hidden_masking: 0.5</code>, <code>b_graph</code>)을 충실히 유지하되, 시대 명칭(A~C)과 대멸종 지점(㉠, ㉡)을 단일 그래프 위에 통합 마스킹하여 시드 문항과의 차별성을 확보하였다.</li><li><strong>20% 룰 준수 여부:</strong> 주류안은 20% 추첨 미당첨(FALSE)이므로 <code>10통과2-01-01</code> 단독 출제(<code>secondary_standards: []</code>, <code>dci_secondary: []</code>)를 엄격히 준수하였다.</li><li><strong><code>audit_guards</code> 검수 결과:</strong> 반감기·절대연령 계산, 지사학 법칙, 기·세 세부 계통 명칭, 비공통 표준화석(필석·갑주어 등), 고지자기 정량 복원, 분류 7단계 암기, 이리듐·충격석영 정량 분석, 하루·1년 시계 환산 등 모든 금지 항목을 위반하지 않음을 확인하였다.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 2 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q5,Q6 | Q7,Q8)</div>
+        </section>
+        
+        <section class="exam-page" id="page-3">
+          
+            <div class="p-head">
+              <span class="p-title">통합과학 검수지</span>
+              <span class="p-num">Page 3 / 6 (Q09~Q13)</span>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="9">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-01-04</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_04(2홉)</span>
+        <span class="m-ans">정답 ④ ㄴ, ㄷ</span>
+        <span class="m-file" title="[0104 비주류 1] 리트머스 종이 위 산·염기 이온의 전극 이동 탐구">2026-12-15_0104_nonmainstream_litmus_ion_migration.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">9.</span> 다음은 산성과 염기성을 나타내는 이온을 확인하기 위한 실험이다. 수용액 X와 Y는 묽은 염산(HCl)과 수산화 나트륨(NaOH) 수용액을 순서 없이 나타낸 것이며, 전극 A와 B는 전원 장치의 (+)극과 (-)극 중 서로 다른 하나이다.</p>
+<p><strong>[실험 과정 및 결과]</strong><br>그림과 같이 질산 칼륨(KNO₃) 수용액에 충분히 적신 푸른색 리트머스 종이와 붉은색 리트머스 종이의 중앙에 각각 X와 Y를 적신 실을 올려놓고, 양 끝에 전극 A와 B를 연결하여 전류를 흘려 주었다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> [fig1] 두 유리판 위에 각각 &#x27;KNO₃ 수용액에 적신 푸른색 리트머스 종이(중앙에 X 적신 실)&#x27;와 &#x27;KNO₃ 수용액에 적신 붉은색 리트머스 종이(중앙에 Y 적신 실)&#x27;가 나란히 놓여 있고, 왼쪽 끝은 모두 전극 A, 오른쪽 끝은 모두 전극 B에 집게로 연결되어 있다. 푸른색 리트머스 종이에서는 실에서 전극 A 쪽으로 붉은색 띠가, 붉은색 리트머스 종이에서는 실에서 전극 B 쪽으로 푸른색 띠가 이동하는 모습이다.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 전극 A는 (+)극이다.<br>ㄴ. 수용액 X 속 Cl⁻은 전극 B 쪽으로 이동한다.<br>ㄷ. KNO₃ 수용액은 리트머스 종이에 전류가 잘 흐르게 하는 역할을 한다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>④ ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>수용액 및 전극 극성 판별:</strong> 푸른색 리트머스 종이를 붉게 변화시키는 X는 산성 수용액인 묽은 염산(HCl)이고, 붉은색 리트머스 종이를 푸르게 변화시키는 Y는 염기성 수용액인 수산화 나트륨(NaOH) 수용액이다.</li><li class="sub-li"><strong>ㄱ (거짓):</strong> 산성을 나타내는 이온은 양이온인 수소 이온(H⁺)이므로, 붉은색이 이동한 전극 A는 (-)극이고, 수산화 이온(OH⁻)에 의해 푸른색이 이동한 전극 B는 (+)극이다.</li><li class="sub-li"><strong>ㄴ (참):</strong> 수용액 X(HCl) 속 염화 이온(Cl⁻)은 음이온이므로 (+)극인 전극 B 쪽으로 이동한다.</li><li class="sub-li"><strong>ㄷ (참):</strong> 질산 칼륨(KNO₃) 수용액은 리트머스 종이의 색을 변화시키지 않으면서 이온을 공급해 전류가 잘 흐르게 하는 전해질 역할을 한다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> <code>10통과2-01-04</code> 교과서 합의 시각자료(<code>textbook_count=3</code>, 리트머스 종이 위 산·염기 이온 이동 실험)를 <code>SLOT_04</code>(Q12, 2.0점) 적정 2-hop <code>SP_04</code> 문항으로 구현. 25번 확정 문항(<code>10통과2-01-03</code>, 누적 막대그래프×표, <code>SP_07</code>)과 표상·추론 축이 겹치지 않도록 설계함.</li><li><strong>교육과정 검수(<code>audit</code>):</strong></li><li class="sub-li"><code>10통과2-01-04</code>: 아레니우스 정의(H⁺, OH⁻), 리트머스 색 변화, 전류 흐름에 따른 이온 이동 방향 수준만 사용. 금지 항목(브뢴스테드–로리, pH 수치, 몰 농도, Ka/Kb, 가수분해, 비열 정량 계산) 미사용.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="10">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-02-06</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_07(2홉)</span>
+        <span class="m-ans">정답 ⑤ ㄱ, ㄴ, ㄷ</span>
+        <span class="m-file" title="[0206 주류] 내연 기관 자동차와 전기 자동차의 에너지 흐름 및 효율 비교">q10_0206_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">10.</span> 그림 (가)는 내연 기관 자동차 A에서의 에너지 흐름을, (나)는 전기 자동차 B에서의 에너지 흐름을 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 내연 기관 자동차 A의 에너지 흐름 도식: 공급된 화석 연료의 화학 에너지 <span class="math">100E<sub>0</sub></span>가 들어가 바퀴 주행에 사용된 에너지 <span class="math">25E<sub>0</sub></span>와 버려지는 열에너지 ㉠으로 갈라짐. (나) 전기 자동차 B의 에너지 흐름 도식: 공급된 전기 에너지 <span class="math">40E<sub>0</sub></span>가 들어가 바퀴 주행에 사용된 에너지 <span class="math">30E<sub>0</sub></span>와 버려지는 열에너지 <span class="math">10E<sub>0</sub></span>로 갈라짐.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. ㉠은 <span class="math">75E<sub>0</sub></span>이다.<br>ㄴ. 공급된 에너지 중에서 바퀴 주행에 사용된 에너지의 효율은 B가 A의 3배이다.<br>ㄷ. A와 B 모두 에너지 전환 과정에서 일부가 열에너지로 버려지므로 에너지 효율은 100%보다 작다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>⑤ ㄱ, ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 에너지 보존 법칙에 따라 전환 전후 에너지의 총량은 일정하므로, <span class="math">100E<sub>0</sub> = 25E<sub>0</sub> + ㉠</span>에서 <span class="math">㉠ = 75E<sub>0</sub></span>이다.</li><li class="sub-li"><strong>ㄴ (옳음):</strong> A의 에너지 효율은 <span class="math">(25E<sub>0</sub>)/(100E<sub>0</sub>) × 100 = 25\%</span>이고, B의 에너지 효율은 <span class="math">(30E<sub>0</sub>)/(40E<sub>0</sub>) × 100 = 75\%</span>이므로 B의 효율은 A의 3배이다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 일상 기구에서 에너지를 전환할 때 일부는 항상 다시 사용하기 어려운 열에너지로 버려지므로 에너지 효율은 100%보다 작다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> <code>Q18 / 1.5점 / SLOT_02 / SP_07 / b_process_schema + b_multi_panel</code>. 20% 추첨 미당첨(FALSE)이므로 <code>10통과2-02-06</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 열기관 열효율 정식화(<span class="math">Q<sub>1</sub>, Q<sub>2</sub>, W</span>) 및 카르노 효율 수식을 배제하고 단순 사칙연산 백분율과 에너지 보존 합만 활용함.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="11">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-01-02</span> <span class="m-sec">+10통과2-02-02</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_01(2홉)</span>
+        <span class="m-ans">정답 ④ ㄴ, ㄷ</span>
+        <span class="m-file" title="[비주류 변형 - 개선안 B] 가뭄에 따른 지면 색 변화 · 풀벌레 자연선택 · 먹이사슬 변동">2026-12-15_nonmainstream_natural_selection_foodchain_B.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">11.</span> 지역 P의 먹이사슬은 <strong>식물 → 풀벌레 X → 새 Y</strong>이다. 풀벌레 X는 유전되는 날개 색에 따라 밝은 개체와 어두운 개체로 나뉘며, 새 Y는 지면 색과 대비되는 개체를 더 쉽게 잡아먹는다. 표는 가뭄으로 지면 색이 변하기 전(<span class="math">t<sub>1</sub></span>)과 후(<span class="math">t<sub>2</sub></span>) 지역 P에서 조사한 풀벌레 X의 표현형 비율(%)을 나타낸 것이다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>시기</th><th>어두운 개체(%)</th><th>밝은 개체(%)</th></tr></thead><tbody><tr><td><span class="math">t<sub>1</sub></span> (가뭄 전)</td><td>80</td><td>20</td></tr><tr><td><span class="math">t<sub>2</sub></span> (가뭄 후)</td><td>30</td><td>70</td></tr></tbody></table></div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, 제시된 조건 이외의 요인은 고려하지 않는다.)</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 가뭄 이후 지역 P의 지면 색은 이전보다 어두워졌다.<br>ㄴ. <span class="math">t<sub>1</sub></span>에서 <span class="math">t<sub>2</sub></span>로 변하는 동안 풀벌레 X 집단에서는 자연선택이 일어났다.<br>ㄷ. <span class="math">t<sub>2</sub></span> 이후 새 Y의 개체 수가 일시적으로 감소하면, 직후에 풀벌레 X의 개체 수는 증가하고 식물의 개체 수는 감소한다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>④ ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (거짓):</strong> 새 Y는 지면 색과 대비되는 개체를 더 쉽게 잡아먹는다. <span class="math">t<sub>1</sub></span>에서 <span class="math">t<sub>2</sub></span>로 가면서 밝은 개체의 비율이 20%에서 70%로 증가하고 어두운 개체의 비율이 80%에서 30%로 감소했으므로, 가뭄 이후 지역 P의 지면 색은 밝은 개체가 생존에 유리하도록 이전보다 <strong>밝아졌다</strong>.</li><li class="sub-li"><strong>ㄴ (참):</strong> 유전되는 날개 색 변이가 있는 풀벌레 X 집단에서 가뭄으로 바뀐 지면 환경에 유리한 형질(밝은 날개 색)을 가진 개체가 더 많이 살아남아 비율이 높아졌으므로 자연선택이 일어났다.</li><li class="sub-li"><strong>ㄷ (참):</strong> 먹이사슬(<code>식물 → 풀벌레 X → 새 Y</code>)에서 포식자인 새 Y의 개체 수가 일시적으로 감소하면 포식 압력이 줄어 풀벌레 X의 개체 수는 증가하고, 이에 따라 먹이인 식물의 개체 수는 일시적으로 감소한다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 기호(<code>ⓐ/ⓑ</code>) 은닉을 제거해 앞단 판독 피로도를 줄이고, 표의 표현형 비율 변화에서 지면 색 변화 방향을 역추론(1홉)한 뒤 먹이사슬 연쇄 변동(2홉)으로 연결한 비주류 융합 문항.</li><li><strong>교육과정 검수(<code>audit</code>):</strong></li><li class="sub-li"><code>10통과2-01-02</code>: 백분율(%) 대소 비교 수준 유지(하디-바인베르크·선택계수·분자 기작 미사용).</li><li class="sub-li"><code>10통과2-02-02</code>: 먹이사슬 3단계 정성 개체수 변동만 활용(로트카-볼테라·생장곡선·물질 생산 계산 미사용).</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="12">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-02-02</span>
+        <span class="m-score">1.5점</span>
+        <span class="m-sp"> · SP_04(2홉)</span>
+        <span class="m-ans">정답 ② ㄴ</span>
+        <span class="m-file" title="[0202 비주류2] 질량이 다른 두 별의 최종 내부 구조 비교와 태양계 성운의 형성">q18_0202_nonmainstream_2.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">12.</span> 그림 (가)와 (나)는 중심부에서 핵융합 반응이 끝난 직후 질량이 서로 다른 두 별의 내부 구조를 나타낸 것이다. (가)는 질량이 태양 정도인 별이고, (나)는 질량이 태양보다 훨씬 큰 별이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 바깥층부터 수소 → 헬륨 → 중심부 탄소로 이루어진 3층 동심원 구조. (나) 바깥층부터 수소 → 헬륨 → 탄소 → 산소 → 규소 → 중심부 철로 이루어진 다층 동심원 구조.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [1.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. (가)의 중심부에서는 헬륨 핵융합 반응으로 탄소가 생성된 후 철이 생성될 때까지 핵융합 반응이 계속된다.<br>ㄴ. (가)와 (나)의 중심부에서 일어난 수소 핵융합 반응은 수소 원자핵 4개가 융합하여 헬륨 원자핵 1개를 만드는 과정이다.<br>ㄷ. 태양계를 형성한 태양계 성운은 초신성 폭발로 방출된 물질을 포함하지 않고 우주 초기의 수소와 헬륨만으로 이루어졌다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>② ㄴ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (틀림):</strong> 질량이 태양 정도인 별 (가)는 중심부 온도가 철까지 핵융합을 일으킬 만큼 충분히 높아지지 않아 헬륨 핵융합으로 탄소가 생성된 뒤 중심부 핵융합이 멈춘다. 철까지 핵융합 반응이 진행되는 것은 질량이 태양보다 훨씬 큰 별 (나)이다.</li><li class="sub-li"><strong>ㄴ (옳음):</strong> 별의 중심부에서 일어나는 수소 핵융합 반응에서는 수소 원자핵(양성자) 4개가 융합하여 헬륨 원자핵(양성자 2개, 중성자 2개) 1개가 생성되며 에너지를 방출한다.</li><li class="sub-li"><strong>ㄷ (틀림):</strong> 지구와 태양계에는 철 및 철보다 무거운 원소(금, 우라늄 등)가 존재하므로, 태양계 성운은 우주 초기의 수소·헬륨뿐만 아니라 별의 진화와 초신성 폭발로 방출된 무거운 원소들을 포함하고 있었다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> 비주류안 2로 <code>SP_04</code>(두 별 내부 구조 비교). 20% 추첨 미당첨(FALSE)이므로 <code>10통과1-02-02</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> p-p 연쇄·CNO 순환·핵반응식 정량 계산 및 천체역학 공식을 완전히 배제하고 정성적 원소 생성 한계와 입자 개수 비율(4→1)만 활용함.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="13">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-03-03</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_01(1홉)</span>
+        <span class="m-ans">정답 ① ㄱ</span>
+        <span class="m-file" title="[0303 비주류2] 뉴턴의 산꼭대기 사고 실험과 지구 주위 공전 운동">q13_0303_nonmainstream_2.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">13.</span> 그림은 지구의 높은 산꼭대기에서 물체를 수평 방향으로 서로 다른 속력으로 발사했을 때의 운동 경로 A, B, C를 나타낸 것이다. 경로 A와 B를 따라 운동한 물체는 지표면에 도달하였고, 경로 C를 따라 운동한 물체는 지표면에 닿지 않고 지구 주위를 원궤도를 그리며 공전하였다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 둥근 지구 위 높은 산꼭대기에서 수평 방향으로 발사된 물체의 세 운동 경로가 하나의 그림에 제시되어 있다. 경로 A는 산꼭대기에서 비교적 가까운 지표면에 떨어지는 곡선, 경로 B는 A보다 더 멀리 날아가 지표면에 떨어지는 곡선, 경로 C는 지표면에 닿지 않고 지구를 감싸며 원궤도를 따라 공전하는 경로로 표시되어 있다.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, 공기 저항과 지구의 자전은 무시한다.) [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 경로 A와 B를 따라 운동하는 동안 물체에는 지구 중심 방향으로 중력이 작용한다.<br>ㄴ. 산꼭대기에서 수평 방향으로 발사한 순간의 속력은 A가 B보다 크다.<br>ㄷ. 경로 C를 따라 공전하는 물체는 지표면에 떨어지지 않으므로 중력이 작용하지 않는다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>① ㄱ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 지표면 근처에서 낙하하는 물체(경로 A, B)에는 운동하는 동안 항상 지구 중심 방향으로 중력이 작용한다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> 높은 곳에서 물체를 수평 방향으로 더 빠르게 발사할수록 지표면에 도달하기 전까지 더 멀리 날아간다. 경로 B가 경로 A보다 더 멀리 떨어진 후 지표면에 도달하였으므로, 발사한 순간의 속력은 B가 A보다 크다.</li><li class="sub-li"><strong>ㄷ (틀림):</strong> 경로 C를 따라 지구 주위를 공전하는 물체에도 지구 중심 방향으로 중력이 계속 작용한다. 다만 수평 방향 발사 속력이 충분히 크고 지구가 둥글기 때문에 물체가 지구 쪽으로 계속 휘어져 떨어지면서도 지표면에 닿지 않고 공전을 유지하는 것이다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> <code>mock-2026-10-g1-08</code>(10통과1-03-03 2.0점 뉴턴 사고 실험 기출) 수준으로 난이도를 하향 조정하여 물리 선택과목 이수 유불리를 제거하고, 통합과학 5종 교과서 공통 핵심(수평 발사 속력과 낙하 거리, 지상 낙하와 지구 주위 공전의 중력 통합)만으로 구성함.</li><li><strong>교육과정 검수:</strong> 구심가속도·등속 원운동 속도 벡터 구분·제1우주속도·만유인력 수식을 완전히 배제함.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 3 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q9,Q10 | Q11,Q12,Q13)</div>
+        </section>
+        
+        <section class="exam-page" id="page-4">
+          
+            <div class="p-head">
+              <span class="p-title">통합과학 검수지</span>
+              <span class="p-num">Page 4 / 6 (Q14~Q17)</span>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="14">
+      <div class="q-meta">
+        <span class="m-badge st-res">★신규변혁</span>
+        <span class="m-std">10통과2-03-01</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_08(2홉)</span>
+        <span class="m-ans">정답 ③ ㄱ, ㄷ</span>
+        <span class="m-file" title="[2301 변혁] 생활하수 내 코로나19 바이러스 농도와 임상 신규 확진자 수 시계열 비교">q14_2301_redesign_wastewater_covid.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">14.</span> 그림은 어느 지역에서 12주 동안 측정한 생활하수 내 코로나19 바이러스 농도(상댓값)와 병원 진단을 통해 집계된 주간 신규 확진자 수(상댓값)의 변화를 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 이중 세로축 시계열 그래프. 가로축은 관측 기간(1주~12주), 왼쪽 세로축은 &#x27;생활하수 바이러스 농도(상댓값)&#x27;(실선·원형 점 <code>●</code>), 오른쪽 세로축은 &#x27;주간 신규 확진자 수(상댓값)&#x27;(점선·삼각형 점 <code>▲</code>)이다. 생활하수 바이러스 농도는 1~3주차에 낮게 유지되다가 4주차부터 급격히 상승하여 <strong>6주차에 최댓값(92)</strong>에 도달한 뒤 7~12주차에 지속적으로 감소한다. 반면 주간 신규 확진자 수는 5주차부터 본격적으로 상승하여 약 2주 뒤인 <strong>8주차에 최댓값(88)</strong>에 도달한 뒤 9~12주차에 감소한다. (6~8주차 구간에서 하수 바이러스 농도는 감소하는 반면 신규 확진자 수는 계속 증가하는 위상차가 뚜렷하게 나타난다.)</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 생활하수 내 바이러스 농도가 최댓값에 도달한 시기는 주간 신규 확진자 수가 최댓값에 도달한 시기보다 빠르다.<br>ㄴ. 6주차부터 8주차까지 생활하수 내 바이러스 농도와 주간 신규 확진자 수는 모두 증가하였다.<br>ㄷ. 생활하수 기반 감염병 감시 자료는 병원 진단을 받지 않은 감염자의 배출 정보까지 반영할 수 있어 유행 확산의 조기 경보 지표로 활용된다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>③ ㄱ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 그래프에서 생활하수 내 바이러스 농도는 6주차에 최댓값에 도달하고, 주간 신규 확진자 수는 그보다 2주 뒤인 8주차에 최댓값에 도달한다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> 6주차부터 8주차까지 주간 신규 확진자 수는 증가하였으나, 생활하수 내 바이러스 농도는 6주차 정점 이후 감소하였다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 생활하수 기반 감시 체계는 병원 진단을 받지 않은 무증상·경증 감염자의 배출 바이러스까지 포괄적으로 탐지하며, 임상 확진자 집계보다 약 1~2주 선행하여 나타나므로 감염병 유행 확산의 조기 경보 지표로 활용될 수 있다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>실측 빅데이터 반영:</strong> 질병관리청(KDCA) 한국 하수 기반 감염병 감시(KOWAS)의 실제 코로나19 하수 바이러스 농도·임상 확진자 위상차(1~2주 선행) 패턴을 교과 외 암기 없이 현장 독해로 풀 수 있게 구성함.</li><li><strong>배치 최적화:</strong> KICE 2028 예시 9번(3쪽 배치)의 슬롯 물리학을 반영하여 6쪽에서 <strong>4쪽 Q14(2.0점)</strong>로 이동 배치함.</li><li><strong><code>audit_guards</code> 검수 확인:</strong> PCR 열순환 온도·Ct 로그 계산, B·T 림프구 심화 면역학, SIR/R₀ 수리모형 등 금지 항목을 완전히 배제함.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="15">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-02-03</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_10(2홉)</span>
+        <span class="m-ans">정답 ① ㄱ</span>
+        <span class="m-file" title="[0203 비주류1] 1족 알칼리 금속 반응성 탐구와 17족 할로젠 전자껍질 모형">q15_0203_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">15.</span> 다음은 알칼리 금속 A, B, C의 성질을 비교하는 실험과 두 원자의 전자 배치 모형이다. A, B, C는 리튬(<span class="math">Li</span>), 나트륨(<span class="math">Na</span>), 칼륨(<span class="math">K</span>)을 순서 없이 나타낸 것이다.</p>
+<p>[실험 과정 및 결과]<br>◦ 석유 속에 보관된 A, B, C를 각각 쌀알 크기로 잘라 같은 양의 물이 담긴 수조에 넣었을 때, 세 금속 모두 물과 반응하여 기체가 발생하고 수용액이 염기성을 띠었다.<br>◦ 물과 반응하는 격렬한 정도는 <span class="math">C > B > A</span> 순이었다.</p>
+<p>[원자 모형]</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 두 보어 원자 모형 (가), (나). (가)는 첫 번째 껍질에 전자 2개, 두 번째 껍질에 8개, 세 번째 껍질에 1개가 배치된 원자 모형(총 11개). (나)는 첫 번째 껍질에 전자 2개, 두 번째 껍질에 8개, 세 번째 껍질에 7개가 배치된 원소 D의 원자 모형(총 17개).</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. A, B, C는 모두 원자가 전자 수가 1로 같아 유사한 화학적 성질을 나타낸다.<br>ㄴ. 모형 (가)는 C에 해당하며, C는 공기 중의 산소·수분과 접촉하는 것을 막기 위해 석유나 액체 파라핀 속에 보관한다.<br>ㄷ. 모형 (나)의 원소 D는 전자 1개를 잃어 아르곤(<span class="math">Ar</span>)과 같은 안정한 전자 배치를 이룬다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄷ</span><span>④ ㄱ, ㄴ</span><span>⑤ ㄱ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>① ㄱ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>원소 동정:</strong> 알칼리 금속은 원자 번호가 클수록 물과 더 격렬하게 반응하므로 A는 리튬(3번), B는 나트륨(11번), C는 칼륨(19번)이다. 모형 (가)는 전자 11개(2, 8, 1)인 나트륨(B), 모형 (나)는 전자 17개(2, 8, 7)인 17족 할로젠 원소 염소(<span class="math">Cl</span>, D)이다.</li><li class="sub-li"><strong>ㄱ (옳음):</strong> A, B, C는 모두 1족 알칼리 금속으로 원자가 전자 수가 1로 같아 유사한 화학적 성질을 나타낸다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> C(칼륨)를 석유나 액체 파라핀 속에 보관하는 것은 맞으나, 모형 (가)는 전자 수가 11개인 나트륨(<strong>B</strong>)에 해당한다. C(칼륨)는 전자 수가 19개(전자껍질 4개)이다.</li><li class="sub-li"><strong>ㄷ (틀림):</strong> 17족 원소인 D(염소, 17번)는 가장 바깥 껍질에 전자 7개가 있으므로 전자 1개를 <strong>얻어</strong> 아르곤(<span class="math">Ar</span>, 18번)과 같은 안정한 전자 배치를 이룬다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> 비주류안 1로 <code>SP_10</code>(동족 원소 성질 탐구 + 보어 모형). 20% 추첨 미당첨(FALSE)이므로 <code>10통과1-02-03</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 1~20번(K 19번 포함) 범위에서 보어 껍질 모형과 정성 반응성 비교만 활용하고 이온화에너지·반응식 몰수 계산을 배제함.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="16">
+      <div class="q-meta">
+        <span class="m-badge st-res">★신규변혁</span>
+        <span class="m-std">10통과1-03-04</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_07(2홉)</span>
+        <span class="m-ans">정답 ① ㄱ</span>
+        <span class="m-file" title="[0304 변혁] 충돌 안전 시험 차량의 속력-시간 그래프와 충격량·관성 역추론">q16_0304_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">16.</span> 그림 (가)는 충돌 안전장치가 장착된 두 시험 차량 A, B가 수평면을 따라 각각 일정한 속력 <span class="math">3v<sub>0</sub></span>, <span class="math">2v<sub>0</sub></span>으로 운동하다가 방호벽에 충돌하여 정지하는 안전 평가 시험을 나타낸 것이다. 그림 (나)는 A와 B의 속력을 시간에 따라 나타낸 것으로, A와 B는 시각 <span class="math">t<sub>0</sub></span>에 방호벽과 충돌을 시작하여 각각 <span class="math">3t<sub>0</sub></span>, <span class="math">2t<sub>0</sub></span>에 정지하였다. 충돌하는 동안 방호벽으로부터 받은 충격량의 크기는 A와 B가 서로 같다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 수평면 위에서 시험 차량 A와 B가 각각 오른쪽 방향 화살표(<span class="math">3v<sub>0</sub></span>, <span class="math">2v<sub>0</sub></span>)로 표시되어 오른쪽 끝 방호벽을 향해 이동하는 모식도. (나) 가로축 &#x27;시간&#x27;(<span class="math">0</span>, <span class="math">t<sub>0</sub></span>, <span class="math">2t<sub>0</sub></span>, <span class="math">3t<sub>0</sub></span>), 세로축 &#x27;속력&#x27;(<span class="math">2v<sub>0</sub></span>, <span class="math">3v<sub>0</sub></span>) 그래프. A(실선)는 <span class="math">0~ t<sub>0</sub></span> 동안 속력 <span class="math">3v<sub>0</sub></span>을 유지하다가 <span class="math">t<sub>0</sub></span>부터 감소하여 <span class="math">3t<sub>0</sub></span>에서 <span class="math">0</span>이 되고, B(점선)는 <span class="math">0~ t<sub>0</sub></span> 동안 속력 <span class="math">2v<sub>0</sub></span>을 유지하다가 <span class="math">t<sub>0</sub></span>부터 감소하여 <span class="math">2t<sub>0</sub></span>에서 <span class="math">0</span>이 된다.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, 모든 마찰과 공기 저항은 무시한다.) [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 충돌하는 동안 방호벽으로부터 받은 평균 힘의 크기는 B가 A의 2배이다.<br>ㄴ. 충돌하는 동안 운동량 변화량의 크기는 A가 B보다 크다.<br>ㄷ. 관성은 A가 B보다 크다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄷ</span><span>④ ㄱ, ㄷ</span><span>⑤ ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>① ㄱ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 충돌하는 동안 A와 B가 받은 충격량의 크기는 같고, 충돌 시간은 A가 <span class="math">2t<sub>0</sub></span>(<span class="math">t<sub>0</sub> → 3t<sub>0</sub></span>), B가 <span class="math">t<sub>0</sub></span>(<span class="math">t<sub>0</sub> → 2t<sub>0</sub></span>)로 A가 B의 2배이다. 평균 힘의 크기는 <span class="math">(충격량)/(충돌 시간)</span>이므로 방호벽으로부터 받은 평균 힘의 크기는 B가 A의 2배이다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> 물체가 받은 충격량의 크기는 운동량 변화량의 크기와 같다. A와 B가 방호벽으로부터 받은 충격량의 크기가 서로 같으므로, 충돌하는 동안 운동량 변화량의 크기도 서로 같다.</li><li class="sub-li"><strong>ㄷ (틀림):</strong> 두 차량의 충돌 직전 운동량의 크기가 같으므로 <span class="math">m<sub>A</sub> · 3v<sub>0</sub> = m<sub>B</sub> · 2v<sub>0</sub></span>에서 질량은 B가 A보다 크다. 물체의 질량이 클수록 관성이 크므로 관성 역시 B가 A보다 크다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 기존 3중 중복 표를 완전히 제거하고 <code>mock-2026-09-g1-19</code>(오답률 53%)·<code>mock-2026-10-g2-23</code>(오답률 41%)의 속력-시간 그래프 역추론 구조에 교통수단 안전 평가 맥락을 결합하였다. 충격량 동일 조건에서 속력 변화량과 운동량 변화량의 혼동(ㄴ), 질량 역추론과 성취기준 전반부 핵심 개념인 관성 비교(ㄷ)를 유기적으로 엮어 2.5점 변별력을 확보하였다.</li><li><strong>블루프린트 정합:</strong> <code>SP_07</code>(2홉 비율·역추론), <code>b_graph + b_model_spatial + b_multi_panel</code>, <code>10통과1-03-04</code> 단독 출제(<code>secondary_standards: []</code>), C6 선지 마스크 및 정답 ① 유지.</li><li><strong>audit_guards 검수:</strong> 교통수단 안전 맥락을 유지하고 <span class="math">3v<sub>0</sub></span>, <span class="math">2v<sub>0</sub></span>, <span class="math">t<sub>0</sub></span>, <span class="math">2t<sub>0</sub></span>, <span class="math">3t<sub>0</sub></span>의 단순 정수 비율만 사용하였으며, <span class="math">F=ma</span> 정량 계산·운동량 보존 연립·적분·역학적 에너지 보존 등 모든 금지 항목을 배제하였다.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="17">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과1-03-01</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_03(2홉)</span>
+        <span class="m-ans">정답 ② ㄷ</span>
+        <span class="m-file" title="[0301 주류] 지구시스템 물의 순환과 바람 세기에 따른 해수 성층 구조 비교">q19_0301_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">17.</span> 그림 (가)는 지구시스템에서 일어나는 물의 순환 과정 일부를, (나)는 어느 중위도 해역에서 서로 다른 두 시기 A와 B에 측정한 깊이에 따른 수온 분포를 나타낸 것이다. (나)의 ⓐ, ⓑ, ⓒ는 각각 혼합층, 수온 약층, 심해층 중 하나이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 해양에서 대기로 올라가는 화살표 ㉠(증발)과 구름에서 지표·해양으로 내려오는 화살표 ㉡(강수), 육지에서 해양으로 흘러가는 유출 화살표가 그려진 물의 순환 모식도. (나) 가로축 수온(<span class="math">^°C</span>), 세로축 깊이(<span class="math">m</span>, 아래로 증가) 그래프. A 시기(실선)는 표층 수온 <span class="math">20^°C</span>로 깊이 <span class="math">40 m</span>까지 수온이 일정한 층(ⓐ)을 이루고 이후 급격히 낮아지는 층(ⓑ)을 거쳐 깊이 <span class="math">600 m</span> 아래에서 수온 변화가 거의 없는 층(ⓒ)을 보임. B 시기(점선)는 표층 수온 <span class="math">20^°C</span>로 깊이 <span class="math">80 m</span>까지 수온이 일정한 층(ⓐ)이 더 두껍게 나타난 뒤 수온 약층과 심해층으로 이어짐.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. (가)의 ㉠ 과정이 일어날 때 태양 에너지를 흡수하여 에너지가 기권에서 수권으로 이동한다.<br>ㄴ. 해역에 부는 바람의 세기는 A 시기가 B 시기보다 강하였다.<br>ㄷ. (나)의 ⓑ는 깊이가 깊어질수록 수온이 급격히 낮아져 매우 안정하므로 ⓐ와 ⓒ 사이의 물질 및 에너지 교환을 억제한다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>② ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>층상 구조 동정:</strong> 표층에서 깊이에 따라 수온이 일정한 ⓐ는 혼합층, 수온이 급격히 낮아지는 ⓑ는 수온 약층, 수온이 낮고 변화가 거의 없는 ⓒ는 심해층이다.</li><li class="sub-li"><strong>ㄱ (틀림):</strong> ㉠은 해양에서 물이 수증기로 변하는 증발 과정으로, 태양 에너지를 흡수하여 물과 함께 에너지가 <strong>수권에서 기권으로</strong> 이동한다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> 혼합층은 바람의 혼합 작용으로 형성되므로 바람이 강할수록 두께가 두꺼워진다. 혼합층 두께가 A 시기(<span class="math">40 m</span>)보다 B 시기(<span class="math">80 m</span>)에 더 두꺼우므로 바람의 세기는 B 시기가 A 시기보다 강하였다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 수온 약층(ⓑ)은 아래로 갈수록 수온이 낮아져 밀도가 큰 차가운 물이 아래에 놓이는 안정한 층이므로 연직 혼합이 일어나지 않아 혼합층(ⓐ)과 심해층(ⓒ) 사이의 물질과 에너지 교환을 차단·억제한다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> <code>Q15 / 2.5점 / SLOT_07 / SP_03 / b_graph + b_process_schema + b_multi_panel</code>. 20% 추첨 미당첨(FALSE)이므로 <code>10통과1-03-01</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 에크만 수송·지형류·전향력 및 에너지 수지 정량 계산을 배제하고 그래프 눈금 대소 비교와 성층 구조 특성 해석으로 구성함.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 4 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q14,Q15 | Q16,Q17)</div>
+        </section>
+        
+        <section class="exam-page" id="page-5">
+          
+            <div class="p-head">
+              <span class="p-title">통합과학 검수지</span>
+              <span class="p-num">Page 5 / 6 (Q18~Q21)</span>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="18">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-01-05</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_03(2홉)</span>
+        <span class="m-ans">정답 ② ㄷ</span>
+        <span class="m-file" title="[0105 비주류2] 반응물·생성물 에너지 도식과 일상 상태·화학 변화 사례 분류">q17_0105_nonmainstream_2.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">18.</span> 그림 (가)와 (나)는 물질 변화가 일어날 때 변화 전(반응물)과 변화 후(생성물)의 에너지 변화를 나타낸 것이고, 표는 에너지 출입을 우리 생활에 이용하는 사례 ㉠~㉢을 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 세로축 &#x27;에너지&#x27;, 가로축 &#x27;변화 진행&#x27;으로 표시된 두 정성 도식. (가)는 왼쪽 &#x27;반응물&#x27;의 에너지 높이가 오른쪽 &#x27;생성물&#x27;보다 높아 아래 방향 화살표로 &#x27;에너지 방출&#x27;을 나타내고, (나)는 왼쪽 &#x27;반응물&#x27;의 에너지 높이가 오른쪽 &#x27;생성물&#x27;보다 낮아 위 방향 화살표로 &#x27;에너지 흡수&#x27;를 나타냄.</div>
+<div class="tbl-wrap"><table><thead><tr><th>사례</th><th>내용</th></tr></thead><tbody><tr><td>㉠</td><td>겨울철 과수원에서 오렌지에 물을 뿌려 물이 얼면서 과일이 어는 것을 막는다.</td></tr><tr><td>㉡</td><td>무더운 여름날 마당에 물을 뿌려 물이 증발하면서 주변을 시원하게 한다.</td></tr><tr><td>㉢</td><td>빵을 구울 때 반죽 속 탄산수소 나트륨이 열분해되어 빵을 부풀게 한다.</td></tr></tbody></table></div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. ㉠은 물질의 상태 변화 과정에서 주위로부터 열에너지를 흡수하는 현상을 이용한 것이다.<br>ㄴ. ㉡과 ㉢은 모두 (가)와 같은 방향으로 열에너지가 출입한다.<br>ㄷ. 철 가루가 공기 중의 산소와 반응하여 따뜻해지는 휴대용 손난로는 (가)에 해당하는 에너지 출입을 이용한다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>② ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>도식 판독:</strong> (가)는 반응물의 에너지가 생성물보다 높아 주위로 에너지를 방출하는 발열 과정, (나)는 반응물의 에너지가 생성물보다 낮아 주위로부터 에너지를 흡수하는 흡열 과정이다.</li><li class="sub-li"><strong>ㄱ (틀림):</strong> ㉠은 액체 상태의 물이 고체 상태의 얼음으로 응고하면서 주위로 열에너지를 <strong>방출</strong>해 과일이 어는 것을 막는 원리를 이용한 것이다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> ㉡(물의 증발)과 ㉢(탄산수소 나트륨의 열분해)은 모두 주위로부터 열에너지를 흡수하는 흡열 과정이므로 (나)와 같은 방향으로 열에너지가 출입한다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 철 가루의 산화 반응을 이용한 휴대용 손난로는 주위로 열에너지를 방출하는 발열 반응이므로 (가)에 해당한다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> 비주류안 2로 <code>SP_03</code>(개체 매칭·에너지 도식+표) 변주. 20% 추첨 미당첨(FALSE)이므로 <code>10통과2-01-05</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 엔탈피(<span class="math">H, Δ H</span>), 활성화 에너지(<span class="math">E<sub>a</sub></span>) 표기와 몰 잠열 계산을 완전히 배제하고 정성적 에너지 높이 비교만 사용함.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="19">
+      <div class="q-meta">
+        <span class="m-badge st-fix">확정</span>
+        <span class="m-std">10통과2-02-03</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_01(2홉)</span>
+        <span class="m-ans">정답 ④ ㄱ, ㄴ</span>
+        <span class="m-file" title="[0203 주류] 복사 평형 상태의 지구 열수지 모식도와 온실효과 강화 메커니즘">q20_0203_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">19.</span> 그림 (가)는 지구에 도달하는 태양 복사 에너지양을 <span class="math">100</span>이라고 할 때 복사 평형 상태에 있는 지구 열수지를 단순화하여 나타낸 것이고, 그림 (나)는 최근 수십 년간 전 지구 대기 중 이산화 탄소(<span class="math">CO<sub>2</sub></span>) 농도 변화를 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 우주·대기·지표 3개 층으로 구성된 지구 열수지 모식도. 태양 복사 에너지 <span class="math">100</span>이 유입되어 우주 반사 <span class="math">30</span>, 대기 흡수 <span class="math">20</span>, 지표 흡수 <span class="math">50</span>으로 나뉜다. 지표에서는 총 <span class="math">130</span>을 방출하여 그중 <span class="math">120</span>이 대기에 흡수되고 <span class="math">10</span>이 우주로 직접 방출된다. 대기에서는 우주로 <span class="math">60</span>을 방출하고 지표로 A만큼 재복사한다. (나) 가로축 연도(1980~2020년), 세로축 대기 중 <span class="math">CO<sub>2</sub></span> 농도(<span class="math">ppm</span>)가 약 <span class="math">340 ppm</span>에서 <span class="math">410 ppm</span> 이상으로 꾸준히 상승하는 시계열 그래프.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 복사 평형 상태에서 A는 <span class="math">80</span>이다.<br>ㄴ. (나)와 같이 대기 중 온실 기체의 농도가 증가하면 대기가 지표로 재복사하는 에너지(A)가 증가한다.<br>ㄷ. 대기가 없을 때보다 온실 기체를 포함한 대기가 있을 때 지구의 평균 기온이 더 낮게 유지된다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄷ</span><span>④ ㄱ, ㄴ</span><span>⑤ ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>④ ㄱ, ㄴ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 복사 평형 상태에서는 각 층의 에너지 유입량과 유출량이 같다. 지표에서 유입량(<span class="math">50 + A</span>)과 유출량(<span class="math">130</span>)이 같으므로 <span class="math">A = 80</span>이며, 대기에서도 유입량(<span class="math">20 + 120 = 140</span>)과 유출량(<span class="math">60 + A = 140</span>)이 일치한다.</li><li class="sub-li"><strong>ㄴ (옳음):</strong> 대기 중 이산화 탄소와 같은 온실 기체 농도가 증가하면 대기가 지표 복사 에너지를 더 많이 흡수하고 지표로 재복사하는 에너지(A)가 증가하여 온실 효과가 강화되고 지구 평균 기온이 상승한다.</li><li class="sub-li"><strong>ㄷ (틀림):</strong> 온실 기체가 지표 복사 에너지를 흡수한 뒤 지표로 재복사하는 온실 효과 때문에, 대기가 있을 때가 대기가 없을 때보다 지구의 평균 기온이 더 높게 유지된다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> <code>Q21 / 2.0점 / SLOT_05 / SP_01 / hidden_masking=1.0</code>. 20% 추첨 미당첨(FALSE)이므로 <code>10통과2-02-03</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 우주(<span class="math">100=30+60+10</span>), 대기(<span class="math">20+120=60+80</span>), 지표(<span class="math">50+80=120+10</span>) 세 층의 수지가 100% 일치하도록 설계했고 슈테판-볼츠만 법칙 등 금지 수식을 배제함.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="20">
+      <div class="q-meta">
+        <span class="m-badge st-res">★신규변혁</span>
+        <span class="m-std">10통과2-02-05</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_08(2홉)</span>
+        <span class="m-ans">정답 ① ㄱ</span>
+        <span class="m-file" title="[2205 변혁] 막대자석의 구간별 이동에 따른 시간-유도 전류 그래프 해석과 상대 운동">q09_2205_mainstream.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">20.</span> 그림 (가)는 수평면 위에 고정된 코일에 전류 센서를 연결하고, 막대자석을 코일 중심축을 따라 움직이는 실험을 나타낸 것이다. 그림 (나)는 자석을 코일 속으로 일정한 속력으로 밀어 넣는 구간 Ⅰ, 코일 안에 잠시 정지시킨 구간 Ⅱ, 다시 코일 밖으로 일정한 속력으로 빼내는 구간 Ⅲ 동안 전류 센서에 측정된 유도 전류를 시간에 따라 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> (가) 수평면 위에 고정된 원통형 코일이 전류 센서에 연결되어 있고, 코일 왼쪽 중심축 선상에 막대자석(오른쪽이 N극)이 놓여 수평 왕복 화살표가 표시되어 있다. (나) 가로축 &#x27;시간&#x27;, 세로축 &#x27;유도 전류(상댓값)&#x27; 그래프. 구간 Ⅰ에서는 &#x27;(+)&#x27; 방향으로 봉우리가 나타나며 최댓값의 크기는 <span class="math">I<sub>1</sub></span>이다. 구간 Ⅱ에서는 전류가 <span class="math">0</span>으로 수평선을 이룬다. 구간 Ⅲ에서는 &#x27;(-)&#x27; 방향으로 봉우리가 나타나며 최댓값의 크기는 <span class="math">I<sub>2</sub></span>로, 그래프상 <span class="math">I<sub>2</sub></span>가 <span class="math">I<sub>1</sub></span>보다 뚜렷하게 크다.</div>
+<p>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 자석의 이동 속력은 구간 Ⅲ이 구간 Ⅰ보다 크다.<br>ㄴ. 구간 Ⅱ에서 코일 내부를 통과하는 자기장의 세기는 <span class="math">0</span>이다.<br>ㄷ. 구간 Ⅰ에서 자석을 정지시킨 채 코일을 자석 쪽으로 같은 속력으로 움직이면, 코일에는 유도 전류가 흐르지 않는다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>① ㄱ</strong></li><li><strong>해설:</strong></li><li class="sub-li">ㄱ. 동일한 자석과 코일을 사용하였을 때, 유도 전류의 세기는 자석이 빠르게 움직일수록 크다. 그래프에서 유도 전류 최댓값의 크기가 <span class="math">I<sub>2</sub> > I<sub>1</sub></span>이므로 자석의 이동 속력은 구간 Ⅲ이 구간 Ⅰ보다 크다. (옳음)</li><li class="sub-li">ㄴ. 구간 Ⅱ에서는 자석이 코일 <strong>안</strong>에 정지해 있으므로 코일 내부를 통과하는 자기장은 존재한다(0이 아니다). 다만 시간에 따른 자기장의 세기 <strong>변화</strong>가 없기 때문에 유도 전류가 <span class="math">0</span>인 것이다. (옳지 않음)</li><li class="sub-li">ㄷ. 전자기 유도는 자석과 코일의 상대 운동에 의해 코일을 통과하는 자기장의 세기가 변할 때 일어난다. 자석이 정지해 있더라도 코일이 자석 쪽으로 움직이면 코일을 통과하는 자기장의 세기가 변하므로 유도 전류가 흐른다. (옳지 않음)</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 기존 3변인 억지 표를 제거하고, 수평 장치도 (가)와 시간-유도 전류 그래프 (나)의 2패널 연계로 단순화하면서도 <code>자기장 = 0</code> vs <code>자기장 변화 = 0</code> 대표 오개념(ㄴ)과 <code>자석·코일 상대 운동</code>(ㄷ)을 결합해 2.5점 변별력을 확보하였다.</li><li><strong>Block BC / SP 적용:</strong> <code>SP_08</code>(그래프·자료 추세 해석, 2홉), <code>c_pat_data_trend</code>, <code>cross_panel_link: 1</code>(장치도 (가)의 구간 Ⅰ~Ⅲ 운동과 그래프 (나)의 피크 크기·0 구간 연계), <code>b_tags: [&quot;b_graph&quot;, &quot;b_exp_setup&quot;, &quot;b_multi_panel&quot;]</code>.</li><li><strong>20% 룰 준수:</strong> <code>10통과2-02-05</code> 단독 출제(<code>secondary_standards: []</code>).</li><li><strong>audit_guards 검수:</strong> 패러데이 법칙 정량 계산, 렌츠·오른나사 법칙 연역, 교류 사인파 정량 해석, 퍼텐셜/위치에너지 비교를 모두 배제하고 순수 <code>10통과2-02-05</code> 범위 내에서 검수를 완료하였다.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="21">
+      <div class="q-meta">
+        <span class="m-badge st-res">★신규변혁</span>
+        <span class="m-std">10통과2-03-03</span>
+        <span class="m-score">2.0점</span>
+        <span class="m-sp"> · SP_08(2홉)</span>
+        <span class="m-ans">정답 ③ ㄱ, ㄷ</span>
+        <span class="m-file" title="[2303 변혁] 사물 인터넷·인공지능 스마트 전력망의 누적 학습 데이터와 예측 오차율 시계열(은닉·기울기 반증형)">q21_2303_redesign_ai_bigdata.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">21.</span> 그림은 어느 도시의 사물 인터넷(IoT) 기반 인공지능 스마트 전력망에서 2020년부터 2025년까지 측정한 자료 ㉠과 ㉡의 변화를 나타낸 것이다. 이 시스템은 각 가정의 사물 인터넷 센서가 매달 수집한 전력 사용 데이터를 서버에 실시간으로 누적하여 인공지능 모델의 학습에 활용하며, ㉠과 ㉡은 각각 <strong>누적 학습 데이터 수</strong>와 <strong>전력 수요 예측 오차율</strong> 중 하나이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 이중 세로축 시계열 그래프. 가로축은 시기(2020년~2025년)이며, 2025년 중반 위치에 세로 점선 <strong>시기 T</strong>와 상단 주석 <code>[이상 폭염 발생]</code>이 표시되어 있다. 왼쪽 세로축은 <code>㉠ (상댓값)</code>(실선·원형 점 <code>●</code>), 오른쪽 세로축은 <code>㉡ (상댓값)</code>(점선·사각형 점 <code>■</code>)이다. 곡선 <strong>㉠</strong>은 2020년 12에서 2025년 말 117까지 <strong>시기 T 구간을 포함해 전 구간에서 꺾임 없이 일정한 기울기로 직선에 가깝게 계속 증가</strong>한다. 곡선 <strong>㉡</strong>은 2020년 18에서 2024년 4까지 꾸준히 감소하다가 <strong>시기 T</strong>에서 14.5로 급격히 치솟은 뒤, 시기 T 이후 다시 5로 낮아진다.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.0점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. ㉠은 누적 학습 데이터 수이다.<br>ㄴ. 시기 T에서 사물 인터넷(IoT) 센서의 데이터 수집이 중단되어 ㉡이 급증하였다.<br>ㄷ. 시기 T 이후 ㉡이 다시 감소한 것은 새로운 기상 조건의 데이터가 추가로 학습되어 예측 정확도가 회복되었기 때문이다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>③ ㄱ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 사물 인터넷 센서가 매달 수집한 데이터가 서버에 누적되므로, 누적 학습 데이터 수는 시간이 지남에 따라 감소하지 않고 지속적으로 증가한다. 따라서 전 구간에서 단조 증가하는 <strong>㉠이 누적 학습 데이터 수</strong>, 전반적으로 감소하다가 이상 폭염 시기 T에서 일시적으로 급증하는 <strong>㉡이 전력 수요 예측 오차율</strong>이다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> 만약 시기 T에서 센서의 데이터 수집이 중단되었다면 누적 학습 데이터 수(㉠)의 증가가 멈추어 그래프의 기울기가 0(수평)이 되었어야 한다. 그러나 시기 T에서도 ㉠은 이전과 동일한 기울기로 계속 증가하고 있으므로 데이터 수집은 중단되지 않았다. 시기 T의 오차율(㉡) 급증은 기존 학습 데이터에 없던 이상 폭염으로 인한 예측 한계 때문이다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 시기 T 이후에도 ㉠(누적 학습 데이터 수)이 계속 증가하면서 이상 폭염 시기의 새로운 전력 소비 패턴이 모델에 추가 학습되었고, 이에 따라 ㉡(예측 오차율)이 다시 감소하여 예측 정확도가 회복되었다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>KICE·G2G1 스타일 고도화:</strong> 기존 직설적 표(<code>정상 수집</code>)를 완전 삭제하고, <strong><code>㉠/㉡</code> 축 은닉(1홉) → <code>㉠</code> 기울기 유지로 센서 중단 가설 직접 반증(2홉) → 추가 학습 회복(3홉)</strong>의 유기적 데이터 리터러시 추론 문항으로 완성함.</li><li><strong><code>audit_guards</code> 검수 확인:</strong> AI 알고리즘 수식·코딩, 전력공학 수식, 센서 전자회로 및 통신 프로토콜 등 금지 항목을 완전히 배제함.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 5 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q18,Q19 | Q20,Q21)</div>
+        </section>
+        
+        <section class="exam-page" id="page-6">
+          
+            <div class="p-head">
+              <span class="p-title">통합과학 검수지</span>
+              <span class="p-num">Page 6 / 6 (Q22~Q25)</span>
+            </div>
+            
+          <div class="cols">
+            <div class="col col-left">
+    <article class="q-item" data-q="22">
+      <div class="q-meta">
+        <span class="m-badge st-res">확정(PIN)</span>
+        <span class="m-std">10통과1-03-06</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_11(3홉)</span>
+        <span class="m-ans">정답 ④ ㄱ, ㄷ</span>
+        <span class="m-file" title="[0306 비주류1] 명시된 DNA 전사 가닥의 빈칸 염기 역추론과 전사·번역 장소">q22_0306_nonmainstream_1.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">22.</span> 그림은 어떤 진핵세포에서 전사에 사용되는 DNA 단일 가닥으로부터 RNA가 합성되고 아미노산 서열이 만들어지는 세포 내 정보의 흐름을, 표는 일부 RNA 코돈이 지정하는 아미노산을 나타낸 것이다. DNA 전사 가닥의 ㉠은 연속된 3개의 염기로 이루어져 있다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 왼쪽에서 오른쪽으로 진행하는 전사·번역 모식도. DNA 전사 가닥: <code>TAC - AAG - [ ㉠ ] - CCG</code> → (전사) → RNA 코돈 4개 → (번역) → 합성된 아미노산 서열: <code>◆ - ▲ - ● - □</code>.</div>
+<div class="tbl-wrap"><table><thead><tr><th>RNA 코돈</th><th><code>AUG</code></th><th><code>UUC</code></th><th><code>GCA</code></th><th><code>GGC</code></th></tr></thead><tbody><tr><td>아미노산</td><td>◆</td><td>▲</td><td>●</td><td>□</td></tr></tbody></table></div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, 제시된 코돈 이외의 코돈과 돌연변이는 고려하지 않는다.) [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. ㉠의 염기서열은 <code>CGT</code>이다.<br>ㄴ. DNA로부터 RNA가 합성되는 전사 과정은 세포질의 라이보솜에서 일어난다.<br>ㄷ. 두 번째 3염기조합 <code>AAG</code>가 전사된 RNA 코돈은 <code>UUC</code>이며, 전사 과정에서 타이민(T) 대신 유라실(U)이 결합한다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄴ</span><span>④ ㄱ, ㄷ</span><span>⑤ ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>④ ㄱ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>ㄱ (옳음):</strong> 세 번째 아미노산 ●를 지정하는 RNA 코돈은 <code>GCA</code>이다. RNA의 <code>G</code>, <code>C</code>, <code>A</code>에 상보적인 DNA 전사 가닥의 염기는 각각 <code>C</code>, <code>G</code>, <code>T</code>이므로 ㉠은 <code>CGT</code>이다.</li><li class="sub-li"><strong>ㄴ (틀림):</strong> DNA는 핵 속에 보존되어 있으므로 DNA의 유전정보가 RNA로 옮겨지는 전사는 핵 속에서 일어난다. RNA가 세포질로 이동해 아미노산을 순서대로 연결하는 번역 과정이 라이보솜에서 일어난다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> DNA 전사 가닥의 <code>AAG</code>에 상보적인 RNA 염기는 <code>A→U</code>, <code>G→C</code> 규칙에 따라 <code>UUC</code>이며, RNA에는 타이민(T) 대신 유라실(U)이 결합한다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>블루프린트 정합:</strong> 비주류안 1로 <code>SP_11</code>(3홉 빈칸 역추론 퍼즐). 20% 추첨 미당첨(FALSE)이므로 <code>10통과1-03-06</code> 단독 출제.</li><li><strong>교육과정 검수:</strong> 전사 가닥을 단일 가닥으로 명시하여 주형 가닥 판정 및 5&#x27;→3&#x27; 방향성 금지 항목을 회피하고 코돈표를 동봉함.</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="23">
+      <div class="q-meta">
+        <span class="m-badge st-res">★신규변혁</span>
+        <span class="m-std">10통과1-03-02</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_11(3홉)</span>
+        <span class="m-ans">정답 ⑤ ㄱ, ㄴ, ㄷ</span>
+        <span class="m-file" title="[0302 변혁] 진앙 깊이 분포 평면도와 2줄 조건을 이용한 판 경계 ㉠·㉡·㉢ 동정 및 상대 운동 3홉 킬러">q23_0302_redesign_plate_tectonics.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">23.</span> 그림은 어느 지역의 판 A, B, C와 판의 경계 ㉠, ㉡, ㉢ 및 이 지역에서 발생한 지진의 진앙 분포를 위에서 내려다본 모습으로 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 위에서 내려다본 단일 평면도(상단 방위표 <code>북 ↑</code>, 판 이동 화살표·지형 명칭 없음). 서쪽부터 <strong>판 A</strong>, 중앙 <strong>판 B</strong>, 동쪽 <strong>판 C</strong>가 배치되어 있다. 판 A와 판 B 사이의 경계는 남북 방향의 두 분절 <strong>㉠</strong>(북쪽 분절이 서쪽, 남쪽 분절이 동쪽에 위치)과, 두 분절 ㉠을 동서 방향으로 직각 연결하는 구간 <strong>㉡</strong>으로 이루어져 있다. 판 B와 판 C 사이의 경계는 남북 방향의 직선 경계 <strong>㉢</strong>이다. 범례는 <code>○ 얕은 지진의 진앙</code>, <code>▲ 상대적으로 깊은 지진의 진앙</code> 두 가지만 제시되며, 경계 ㉠과 ㉡을 따라서는 <code>○</code>만 좁게 분포하고, 경계 ㉢ 부근에서는 경계 바로 동쪽에 <code>○</code>가, 그보다 <strong>판 C 내부 쪽으로 치우쳐 <code>▲</code>가 띠 모양으로 분포</strong>한다.</div>
+<div class="quote-box">- 세 판 A, B, C 중 두 개는 해양판이고 한 개는 대륙판이다.<br>- 경계 ㉠, ㉡, ㉢ 중 화산 활동이 가장 드문 곳은 ㉡이며, 판 B는 동쪽으로 이동하고 있다.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? [2.5점]</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. 경계 ㉠ 하부에서는 맨틀 대류가 상승하여 새로운 해양 지각이 생성된다.<br>ㄴ. 판 B는 판 C보다 평균 밀도가 크며, 경계 ㉢에서 판 C 아래로 섭입한다.<br>ㄷ. 판 B에 대한 판 C의 상대적 이동 방향은 서쪽이다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄴ</span><span>③ ㄱ, ㄷ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>⑤ ㄱ, ㄴ, ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>1단계 (경계 ㉢과 섭입 방향 동정):</strong> 경계 ㉢ 부근에서는 얕은 지진뿐만 아니라 상대적으로 깊은 지진이 판 C 쪽으로 치우쳐 분포한다. 따라서 ㉢은 수렴형 경계(섭입대)이며, 판 B가 판 C 아래로 섭입하고 있다.</li><li class="sub-li"><strong>2단계 (경계 ㉠·㉡ 동정):</strong> ㉠과 ㉡에서는 얕은 지진만 발생한다. 두 남북 분절 ㉠을 동서로 잇는 ㉡에서 화산 활동이 가장 드물므로 <strong>㉡은 보존형 경계(변환 단층)</strong>, <strong>㉠은 발산형 경계(해령)</strong>이다.</li><li class="sub-li"><strong>3단계 (판의 종류 및 상대 운동 추론):</strong> 발산형 경계 ㉠의 양쪽 판인 A와 B는 해양판이며, 세 판 중 한 개가 대륙판이므로 <strong>판 C는 대륙판</strong>이다.</li><li class="sub-li"><strong>ㄱ (옳음):</strong> ㉠은 발산형 경계(해령)이므로 하부에서 맨틀 대류가 상승하여 새로운 해양 지각이 생성된다.</li><li class="sub-li"><strong>ㄴ (옳음):</strong> 해양판인 판 B는 대륙판인 판 C보다 평균 밀도가 크므로 경계 ㉢에서 판 C 아래로 섭입한다.</li><li class="sub-li"><strong>ㄷ (옳음):</strong> 판 B가 동쪽으로 이동하면서 판 C와 경계 ㉢에서 수렴하고 있으므로, 판 B를 기준으로 볼 때 판 C의 상대적 이동 방향은 서쪽이다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>단일 평면도 + 2줄 조건 3홉 킬러:</strong> 표와 단면도를 모두 배제하고, 단일 평면도의 지진 깊이 분포와 2줄 조건만으로 발산·보존·수렴 3경계와 섭입·상대 운동을 모두 역추론하게 설계함(<code>kice-2028-sample-22</code> 계승 및 3홉 격상).</li><li><strong><code>audit_guards</code> 검수 확인:</strong> GPS 벡터 분해·합성, 70/300 km 수치 암기, SiO₂(%) 분류, 해양저 확장 속도 정량 계산 등 금지 항목을 완전히 배제함.</li></ul>
+      </div>
+    </article>
+    </div>
+            <div class="col col-right">
+    <article class="q-item" data-q="24">
+      <div class="q-meta">
+        <span class="m-badge st-res">확정(PIN)</span>
+        <span class="m-std">10통과1-03-05</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_01(3홉)</span>
+        <span class="m-ans">정답 ② ㄷ</span>
+        <span class="m-file" title="[주류 변형 - 안 3] 합성·분해 에너지 그래프 × 과산화 수소 3시험관 대조형">q24_0305_mainstream_metabolism_energy_catalase_v3.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">24.</span> 다음은 생명체 내에서 일어나는 물질대사 <code>(가)</code>, <code>(나)</code>와 이에 관여하는 효소 X, Y에 대한 자료와 실험이다. X와 Y는 각각 <code>(가)</code>와 <code>(나)</code> 중 서로 다른 하나에 관여하는 효소이다.</p>
+<ul><li><code>(가)</code> 아미노산 → 단백질</li><li><code>(나)</code> 과산화 수소 → 물 + 산소</li></ul>
+<p><strong>[자료]</strong><br>그림은 <code>(가)</code>와 <code>(나)</code> 중 <strong>어느 한 반응</strong>에서 효소 X가 있을 때와 효소 Y가 있을 때의 에너지 변화를 나타낸 것이다.</p>
+<div class="fig-box"><strong>[그림 설명]</strong> 가로축 &#x27;반응의 진행&#x27;, 세로축 &#x27;에너지&#x27; 그래프. <strong>생성물의 에너지 준위가 반응물보다 높게</strong>(에너지 흡수) 그려져 있으며, 두 곡선의 시작점과 끝점 높이는 같다. <strong>점선(X 있음)</strong>의 에너지 봉우리가 <strong>실선(Y 있음)</strong>의 에너지 봉우리보다 낮다.</div>
+<p><strong>[실험 과정]</strong><br>3% 과산화 수소수 5 mL가 담긴 시험관 Ⅰ~Ⅲ에 표와 같이 물질을 넣고 기포 발생 여부를 관찰한다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>시험관</th><th>Ⅰ</th><th>Ⅱ</th><th>Ⅲ</th></tr></thead><tbody><tr><td>첨가 물질</td><td>증류수</td><td>효소 X</td><td>효소 Y</td></tr></tbody></table></div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, 각 효소는 입체 구조에 맞는 특정 반응물에만 작용하며, 제시된 조건 이외의 다른 조건은 동일하다.)</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. <code>[자료]</code>의 그래프는 <code>(나)</code>의 에너지 변화를 나타낸 것이다.<br>ㄴ. 시험관 Ⅱ에서는 과산화 수소 분해 반응의 활성화 에너지가 시험관 Ⅰ에서보다 작다.<br>ㄷ. 시험관 Ⅲ에서 기포가 발생할 때 불씨가 꺼져 가는 향을 넣으면 불씨가 살아난다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>② ㄷ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>그래프 2중 판독 (반응 판별 + 효소 특정):</strong></li></ul>
+<p>1. <code>[자료]</code>의 그래프에서 생성물의 에너지 준위가 반응물보다 높으므로(에너지 흡수), 이 반응은 저분자에서 고분자를 합성하는 <strong><code>(가)</code>(아미노산 → 단백질)</strong>이다.<br>2. 그래프에서 활성화 에너지를 낮춘 쪽이 점선(X 있음)이므로 <strong>X는 <code>(가)</code>의 효소</strong>, <strong>Y는 <code>(나)</code>(과산화 수소 분해)의 효소</strong>이다.</p>
+<ul><li class="sub-li"><strong>ㄱ (거짓):</strong> 그래프는 에너지가 흡수되는 합성 반응인 <code>(가)</code>의 에너지 변화를 나타낸 것이다.</li><li class="sub-li"><strong>ㄴ (거짓):</strong> 시험관 Ⅱ에는 과산화 수소 분해에 관여하지 않는 효소 X가 들어 있으므로 활성화 에너지가 낮아지지 않아 대조군인 시험관 Ⅰ(증류수)과 같다.</li><li class="sub-li"><strong>ㄷ (참):</strong> 시험관 Ⅲ에는 과산화 수소 분해 효소인 Y가 들어 있어 산소 기체가 발생하므로, 불씨가 꺼져 가는 향을 넣으면 불씨가 살아난다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> 마스킹 기호를 최소화하면서도 그래프 하나로 ① 반응물·생성물 에너지 준위 비교(합성 vs 분해)와 ② 활성화에너지 봉우리 비교(효소 X vs Y)를 동시에 읽어내야 아래 3시험관 대조 실험 결과가 확정되도록 구성. 생물학적 정확성을 위해 단백질 합성 <code>(가)</code>는 세포 내 반응으로만 제시하고, 시험관 실험은 체외 효소 작용이 성립하는 과산화 수소 분해 <code>(나)</code>로만 구성.</li><li><strong>교육과정 검수(<code>audit</code>):</strong></li><li class="sub-li"><code>10통과1-03-05</code>: 물질 합성·분해 에너지 출입 정성 비교, 활성화에너지 정성 그래프, 3% 과산화 수소수·향 불씨 확인 실험 수준 준수(수치 산출·속도 곡선·개별 효소명 암기 미사용).</li></ul>
+      </div>
+    </article>
+    
+
+    <article class="q-item" data-q="25">
+      <div class="q-meta">
+        <span class="m-badge st-res">확정(PIN)</span>
+        <span class="m-std">10통과2-01-03</span>
+        <span class="m-score">2.5점</span>
+        <span class="m-sp"> · SP_07(3홉)</span>
+        <span class="m-ans">정답 ③ ㄱ, ㄴ</span>
+        <span class="m-file" title="[0103 비주류 1] 복수 비커(Ⅰ·Ⅱ) × 미지 이온 누적 막대그래프 역추론">2026-12-15_0103_nonmainstream_redox_stacked_bar.md</span>
+      </div>
+      <div class="q-body">
+        <p><span class="q-num">25.</span> 동일한 XCl_a 수용액이 같은 부피씩 들어 있는 두 비커 Ⅰ과 Ⅱ에 각각 금속 Y와 금속 Z를 넣어 반응시켰다. 표는 반응 후 관찰 결과를, 그림은 반응 후 각 비커에 존재하는 모든 이온의 수(상댓값)를 나타낸 것이다. A~D는 Cl⁻, Xᵃ⁺, Yᵇ⁺, Zᶜ⁺를 순서 없이 나타낸 것이다.</p>
+<div class="tbl-wrap"><table><thead><tr><th>비커</th><th>첨가한 금속</th><th>반응 후 관찰 결과</th></tr></thead><tbody><tr><td>Ⅰ</td><td>Y</td><td>금속 X가 석출되고, 반응 전보다 수용액 속 전체 이온 수가 증가하였다.</td></tr><tr><td>Ⅱ</td><td>Z</td><td>금속 X가 석출되고, 수용액 속 양이온은 1종류만 존재한다.</td></tr></tbody></table></div>
+<div class="fig-box"><strong>[그림 설명]</strong> [fig1] 가로축 &#x27;비커 Ⅰ, 비커 Ⅱ&#x27;, 세로축 &#x27;이온 수(상댓값)&#x27; 누적 막대그래프. 비커 Ⅰ 막대는 아래부터 A(0~6, 높이 6), B(6~7, 높이 1), C(7~11, 높이 4)로 총합 11. 비커 Ⅱ 막대는 아래부터 A(0~6, 높이 6), D(6~8, 높이 2)로 총합 8.</div>
+<p>이에 대한 설명으로 옳은 것만을 <code>&lt;보기&gt;</code>에서 있는 대로 고른 것은? (단, X~Z는 임의의 원소 기호이며, a, b, c는 자연수이고, 물과 음이온은 반응하지 않는다.)</p>
+<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div><div class='bogi-body'>ㄱ. C는 Yᵇ⁺이다.<br>ㄴ. a : b : c = 2 : 1 : 3이다.<br>ㄷ. 석출된 금속 X 원자 수의 비는 비커 Ⅰ : 비커 Ⅱ = 1 : 3이다.</div></div>
+<div class="choices"><span>① ㄱ</span><span>② ㄷ</span><span>③ ㄱ, ㄴ</span><span>④ ㄴ, ㄷ</span><span>⑤ ㄱ, ㄴ, ㄷ</span></div>
+      </div>
+      <div class="q-extra ans-block">
+        <div class="ex-label">정답 및 해설</div>
+        <ul><li><strong>정답:</strong> <strong>③ ㄱ, ㄴ</strong></li><li><strong>해설:</strong></li><li class="sub-li"><strong>구경꾼 이온 및 c 확정:</strong> 두 비커에 같은 수(6)로 공통 존재하는 A가 구경꾼 이온 Cl⁻이다. 비커 Ⅱ에는 A(6)와 D(2)만 존재하므로 D = Zᶜ⁺이고, 전하량 보존(2c = 6)에서 c = 3이다.</li><li class="sub-li"><strong>ㄱ (참):</strong> 비커 Ⅰ에서 A(Cl⁻) = 6이므로 양이온 B(1)와 C(4)의 총 양전하량은 6이어야 한다. 1×(B 전하) + 4×(C 전하) = 6을 만족하는 유일한 자연수 해는 B(2+), C(1+)이다. 반응 전보다 전체 이온 수가 증가하여 11이 되려면 반응 전 전체 이온 수가 11보다 작아야 하므로, 초기 양이온은 2+(X²⁺ 3개, 반응 전 총 9개 → 11개로 증가)이다. (만약 X⁺였다면 반응 전 총 12개 → 11개로 감소한다.) 따라서 B = X²⁺(a = 2), C = Y⁺(b = 1)이다.</li><li class="sub-li"><strong>ㄴ (참):</strong> a = 2, b = 1, c = 3이므로 a : b : c = 2 : 1 : 3이다.</li><li class="sub-li"><strong>ㄷ (거짓):</strong> 반응 전 각 비커에 들어 있던 X²⁺는 3개이다. 비커 Ⅰ에는 X²⁺가 1개 남았으므로 2개가 환원되어 X 2개가 석출되었고, 비커 Ⅱ에는 X²⁺가 모두 환원되어 X 3개가 석출되었다. 따라서 석출된 X 원자 수의 비는 Ⅰ : Ⅱ = 2 : 3이다.</li></ul>
+      </div>
+      <div class="q-extra memo-block">
+        <div class="ex-label">출제·검수 메모</div>
+        <ul><li><strong>설계 의도:</strong> <code>0104</code>의 <code>mock-2026-10-g1-23</code> 누적 막대그래프 표상을 <code>0103</code> 금속-수용액 반응에 이식하고, &quot;전체 이온 수 증가&quot;라는 관찰 단서로 <code>Xᵃ⁺</code>와 <code>Yᵇ⁺</code>를 유일 분기시키는 3-hop 비주류 킬러.</li><li><strong>교육과정 검수(<code>audit</code>):</strong></li><li class="sub-li"><code>10통과2-01-03</code>: 관찰 근거(석출·전체 이온 수 증감)와 그래프만으로 반응 방향·전하수 비 완결. 이온화 경향 암기·산화수·몰 계산 미사용.</li></ul>
+      </div>
+    </article>
+    </div>
+          </div>
+          <div class="p-foot">Page 6 / 6 · 배치 기준: 2028 평가원 예시문항 문제지 (Q22,Q23 | Q24,Q25)</div>
+        </section>
+        
+  </main>
+<script>
+  const modeBtns = document.querySelectorAll('[data-mode]');
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.classList.remove('mode-grid', 'mode-spread', 'mode-single');
+      document.body.classList.add(btn.dataset.mode);
+      modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+  document.getElementById('toggleMeta').addEventListener('click', (e) => {
+    document.body.classList.toggle('hide-meta');
+    e.currentTarget.classList.toggle('active', !document.body.classList.contains('hide-meta'));
+  });
+  document.getElementById('toggleAns').addEventListener('click', (e) => {
+    document.body.classList.toggle('show-ans');
+    e.currentTarget.classList.toggle('active', document.body.classList.contains('show-ans'));
+  });
+  document.getElementById('toggleMemo').addEventListener('click', (e) => {
+    document.body.classList.toggle('show-memo');
+    e.currentTarget.classList.toggle('active', document.body.classList.contains('show-memo'));
+  });
+</script>
+</body>
+</html>
