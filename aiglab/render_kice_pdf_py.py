@@ -324,6 +324,11 @@ def expand_unicode_scripts(runs: list[InlineRun]) -> list[InlineRun]:
     return out
 
 
+_UNIT_AFTER_SPACE_RE = re.compile(
+    r"^(mL|mol|atm|kJ|mmHg|nm|μm|cm|mm|kg|mg|μg|ppm|m/s|℃|°C|K|M|L|g|m|s|J|V|A|N|W|Pa|Hz|Ω)(?=$|[^A-Za-z])"
+)
+
+
 def runs_to_glyphs(
     runs: list[InlineRun],
     fm: KiceFontMetrics,
@@ -349,10 +354,22 @@ def runs_to_glyphs(
     while cleaned and cleaned[-1][0] == " ":
         cleaned.pop()
 
+    full_str = "".join(c for c, _ in cleaned)
     glyphs: list[GlyphItem] = []
     n = len(cleaned)
     for i, (ch, r) in enumerate(cleaned):
         next_ch = cleaned[i + 1][0] if i + 1 < n else ""
+        # Official KICE thin non-breaking space between number and unit (2021 화학Ⅱ 2.46pt / 2028 통합과학 1.50pt)
+        if ch == " " and i > 0 and cleaned[i - 1][0].isdigit() and not (r.is_sub or r.is_sup or r.is_qnum):
+            um = _UNIT_AFTER_SPACE_RE.match(full_str[i + 1 :])
+            if um:
+                unit_tok = um.group(1)
+                thin_adv = (0.072 * base_fs) if unit_tok in ("℃", "°C") else (0.175 * base_fs)
+                glyphs.append(GlyphItem(
+                    ch=" ", font="BATANG", fs=base_fs, adv=thin_adv, x_off=0.0, y_off=0.0,
+                    scale_x=scale_x, is_space=False, color=r.color,
+                ))
+                continue
         if r.is_sub or r.is_sup:
             fs = base_fs * 0.68
             fnt = fm.resolve_font(ch, base_font=r.font, is_math=r.is_math, in_table=in_table)
@@ -403,7 +420,7 @@ def _split_words(glyphs: list[GlyphItem]) -> list[list[GlyphItem]]:
 
 def _is_breakable_gap(g1: GlyphItem, g2: GlyphItem) -> bool:
     """True if inter-character justification adjustment applies between g1 and g2."""
-    if g1.is_space or g2.is_space:
+    if g1.is_space or g2.is_space or g1.ch == " " or g2.ch == " ":
         return False
     # Never stretch between base char and its sub/superscript, or inside sub/sup
     if g2.is_sub or g2.is_sup:
