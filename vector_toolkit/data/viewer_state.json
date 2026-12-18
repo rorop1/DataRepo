@@ -1,0 +1,659 @@
+{
+  "bookmarks": [],
+  "decks": {
+    "{\"b_tag\": \"\", \"bookmarked_only\": false, \"domain\": \"\", \"hops\": \"\", \"pat\": \"\", \"q\": \"\", \"source\": \"\", \"standard\": \"\"}": {
+      "round": 1,
+      "seen_ids": [
+        "kice-2028-draft-08",
+        "kice-2028-draft-12",
+        "kice-2028-sample-09",
+        "kice-2028-sample-24",
+        "mock-2025-09-g1-01",
+        "mock-2025-09-g1-08",
+        "mock-2025-09-g1-13",
+        "mock-2025-09-g1-19",
+        "mock-2025-09-g1-24",
+        "mock-2025-10-g1-02",
+        "mock-2026-06-g1-16",
+        "mock-2026-06-g2-16",
+        "mock-2026-06-g2-25",
+        "mock-2026-09-g1-08",
+        "mock-2026-09-g1-22",
+        "mock-2026-09-g2-08",
+        "mock-2026-09-g2-20",
+        "mock-2026-10-g1-21",
+        "mock-2026-10-g1-23",
+        "mock-2026-10-g2-14"
+      ],
+      "recent_ids": [
+        "mock-2026-10-g1-23",
+        "mock-2026-09-g2-20",
+        "kice-2028-sample-24",
+        "mock-2025-09-g1-13"
+      ],
+      "recent_roles": {
+        "mock-2026-10-g1-23": "anchor",
+        "mock-2026-09-g2-20": "similar",
+        "kice-2028-sample-24": "similar",
+        "mock-2025-09-g1-13": "wildcard"
+      },
+      "recent_sims": {
+        "mock-2026-10-g1-23": null,
+        "mock-2026-09-g2-20": {
+          "all": 0.899,
+          "a": 0.841,
+          "b": 1.0,
+          "c": 0.875
+        },
+        "kice-2028-sample-24": {
+          "all": 0.851,
+          "a": 0.864,
+          "b": 0.833,
+          "c": 0.85
+        },
+        "mock-2025-09-g1-13": {
+          "all": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "c": 0.0
+        }
+      }
+    },
+    "{\"b_tag\": \"\", \"bookmarked_only\": false, \"domain\": \"\", \"hops\": \"\", \"pat\": \"\", \"q\": \"\", \"source\": \"\", \"standard\": \"10통과1-01-02\"}": {
+      "round": 1,
+      "seen_ids": [
+        "mock-2025-09-g1-01",
+        "mock-2026-06-g1-10",
+        "mock-2026-10-g1-05",
+        "mock-2026-10-g2-01"
+      ],
+      "recent_ids": [
+        "mock-2026-10-g1-05",
+        "mock-2026-10-g2-01",
+        "mock-2025-09-g1-01",
+        "mock-2026-06-g1-10"
+      ],
+      "recent_roles": {
+        "mock-2026-10-g1-05": "anchor",
+        "mock-2026-10-g2-01": "similar",
+        "mock-2025-09-g1-01": "similar",
+        "mock-2026-06-g1-10": "wildcard"
+      },
+      "recent_sims": {
+        "mock-2026-10-g1-05": null,
+        "mock-2026-10-g2-01": {
+          "all": 0.855,
+          "a": 0.638,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "mock-2025-09-g1-01": {
+          "all": 0.774,
+          "a": 0.561,
+          "b": 0.833,
+          "c": 1.0
+        },
+        "mock-2026-06-g1-10": {
+          "all": 0.364,
+          "a": 0.573,
+          "b": 0.048,
+          "c": 0.4
+        }
+      }
+    },
+    "{\"b_tag\": \"\", \"bookmarked_only\": false, \"domain\": \"\", \"hops\": \"\", \"pat\": \"\", \"q\": \"\", \"source\": \"\", \"standard\": \"10통과1-03-04\"}": {
+      "round": 3,
+      "seen_ids": [
+        "mock-2025-10-g1-25",
+        "mock-2026-09-g1-19",
+        "mock-2026-09-g2-06",
+        "mock-2026-10-g2-23"
+      ],
+      "recent_ids": [
+        "mock-2026-10-g2-23",
+        "mock-2026-09-g1-19",
+        "mock-2025-10-g1-25",
+        "mock-2026-09-g2-06"
+      ],
+      "recent_roles": {
+        "mock-2026-10-g2-23": "anchor",
+        "mock-2026-09-g1-19": "similar",
+        "mock-2025-10-g1-25": "similar",
+        "mock-2026-09-g2-06": "wildcard"
+      },
+      "recent_sims": {
+        "mock-2026-10-g2-23": null,
+        "mock-2026-09-g1-19": {
+          "all": 0.953,
+          "a": 0.882,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "mock-2025-10-g1-25": {
+          "all": 0.901,
+          "a": 0.865,
+          "b": 1.0,
+          "c": 0.85
+        },
+        "mock-2026-09-g2-06": {
+          "all": 0.329,
+          "a": 0.523,
+          "b": 0.0,
+          "c": 0.4
+        }
+      }
+    },
+    "{\"b_tag\": \"\", \"bookmarked_only\": false, \"domain\": \"\", \"hops\": \"\", \"pat\": \"\", \"q\": \"\", \"source\": \"\", \"standard\": \"10통과1-03-03\"}": {
+      "round": 2,
+      "seen_ids": [
+        "kice-2028-draft-03",
+        "mock-2025-10-g1-20",
+        "mock-2026-09-g1-17",
+        "mock-2026-09-g2-25"
+      ],
+      "recent_ids": [
+        "kice-2028-draft-03",
+        "mock-2025-10-g1-20",
+        "mock-2026-09-g2-25",
+        "mock-2026-09-g1-17"
+      ],
+      "recent_roles": {
+        "kice-2028-draft-03": "anchor",
+        "mock-2025-10-g1-20": "similar",
+        "mock-2026-09-g2-25": "similar",
+        "mock-2026-09-g1-17": "wildcard"
+      },
+      "recent_sims": {
+        "kice-2028-draft-03": null,
+        "mock-2025-10-g1-20": {
+          "all": 0.48,
+          "a": 0.738,
+          "b": 0.091,
+          "c": 0.525
+        },
+        "mock-2026-09-g2-25": {
+          "all": 0.466,
+          "a": 0.704,
+          "b": 0.091,
+          "c": 0.525
+        },
+        "mock-2026-09-g1-17": {
+          "all": 0.307,
+          "a": 0.579,
+          "b": 0.0,
+          "c": 0.25
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "id": "h_1797492112540_8d7922",
+      "ts": "2026-12-17T16:21:52+09:00",
+      "filters": {
+        "standard": "10통과1-03-04",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-04",
+      "preset": "balanced",
+      "round": 1,
+      "seen_count": 11,
+      "pool_total": 11,
+      "item_ids": [
+        "kice-2028-sample-18",
+        "mock-2026-09-g1-19",
+        "mock-2026-10-g2-23",
+        "mock-2026-06-g2-22"
+      ],
+      "roles": {
+        "kice-2028-sample-18": "anchor",
+        "mock-2026-09-g1-19": "similar",
+        "mock-2026-10-g2-23": "similar",
+        "mock-2026-06-g2-22": "wildcard"
+      },
+      "sims": {
+        "kice-2028-sample-18": null,
+        "mock-2026-09-g1-19": {
+          "all": 0.572,
+          "a": 0.648,
+          "b": 0.394,
+          "c": 0.65
+        },
+        "mock-2026-10-g2-23": {
+          "all": 0.562,
+          "a": 0.622,
+          "b": 0.394,
+          "c": 0.65
+        },
+        "mock-2026-06-g2-22": {
+          "all": 0.397,
+          "a": 0.602,
+          "b": 0.394,
+          "c": 0.125
+        }
+      }
+    },
+    {
+      "id": "h_1797492141146_aa7ba3",
+      "ts": "2026-12-17T16:22:21+09:00",
+      "filters": {
+        "standard": "10통과1-03-04",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-04",
+      "preset": "balanced",
+      "round": 2,
+      "seen_count": 4,
+      "pool_total": 11,
+      "item_ids": [
+        "mock-2025-10-g1-12",
+        "mock-2026-10-g1-13",
+        "mock-2025-09-g1-17",
+        "mock-2026-03-g2-23"
+      ],
+      "roles": {
+        "mock-2025-10-g1-12": "anchor",
+        "mock-2026-10-g1-13": "similar",
+        "mock-2025-09-g1-17": "similar",
+        "mock-2026-03-g2-23": "wildcard"
+      },
+      "sims": {
+        "mock-2025-10-g1-12": null,
+        "mock-2026-10-g1-13": {
+          "all": 0.8,
+          "a": 0.616,
+          "b": 0.846,
+          "c": 1.0
+        },
+        "mock-2025-09-g1-17": {
+          "all": 0.692,
+          "a": 0.827,
+          "b": 0.455,
+          "c": 0.75
+        },
+        "mock-2026-03-g2-23": {
+          "all": 0.379,
+          "a": 0.549,
+          "b": 0.03,
+          "c": 0.5
+        }
+      }
+    },
+    {
+      "id": "h_1797492145678_0087c1",
+      "ts": "2026-12-17T16:22:25+09:00",
+      "filters": {
+        "standard": "10통과1-03-04",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-04",
+      "preset": "balanced",
+      "round": 2,
+      "seen_count": 8,
+      "pool_total": 11,
+      "item_ids": [
+        "mock-2026-09-g1-19",
+        "mock-2026-10-g2-23",
+        "mock-2025-10-g1-25",
+        "mock-2026-09-g2-06"
+      ],
+      "roles": {
+        "mock-2026-09-g1-19": "anchor",
+        "mock-2026-10-g2-23": "similar",
+        "mock-2025-10-g1-25": "similar",
+        "mock-2026-09-g2-06": "wildcard"
+      },
+      "sims": {
+        "mock-2026-09-g1-19": null,
+        "mock-2026-10-g2-23": {
+          "all": 0.953,
+          "a": 0.882,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "mock-2025-10-g1-25": {
+          "all": 0.885,
+          "a": 0.825,
+          "b": 1.0,
+          "c": 0.85
+        },
+        "mock-2026-09-g2-06": {
+          "all": 0.328,
+          "a": 0.52,
+          "b": 0.0,
+          "c": 0.4
+        }
+      }
+    },
+    {
+      "id": "h_1797492150682_ba6056",
+      "ts": "2026-12-17T16:22:30+09:00",
+      "filters": {
+        "standard": "10통과1-03-04",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-04",
+      "preset": "balanced",
+      "round": 2,
+      "seen_count": 11,
+      "pool_total": 11,
+      "item_ids": [
+        "mock-2026-10-g1-25",
+        "mock-2026-06-g2-22",
+        "kice-2028-sample-18",
+        "mock-2025-09-g1-17"
+      ],
+      "roles": {
+        "mock-2026-10-g1-25": "anchor",
+        "mock-2026-06-g2-22": "similar",
+        "kice-2028-sample-18": "similar",
+        "mock-2025-09-g1-17": "wildcard"
+      },
+      "sims": {
+        "mock-2026-10-g1-25": null,
+        "mock-2026-06-g2-22": {
+          "all": 0.551,
+          "a": 0.708,
+          "b": 0.417,
+          "c": 0.475
+        },
+        "kice-2028-sample-18": {
+          "all": 0.459,
+          "a": 0.661,
+          "b": 0.0,
+          "c": 0.65
+        },
+        "mock-2025-09-g1-17": {
+          "all": 0.326,
+          "a": 0.49,
+          "b": 0.032,
+          "c": 0.4
+        }
+      }
+    },
+    {
+      "id": "h_1797492166193_d6dbf4",
+      "ts": "2026-12-17T16:22:46+09:00",
+      "filters": {
+        "standard": "10통과1-03-04",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-04",
+      "preset": "balanced",
+      "round": 3,
+      "seen_count": 4,
+      "pool_total": 11,
+      "item_ids": [
+        "mock-2026-10-g2-23",
+        "mock-2026-09-g1-19",
+        "mock-2025-10-g1-25",
+        "mock-2026-09-g2-06"
+      ],
+      "roles": {
+        "mock-2026-10-g2-23": "anchor",
+        "mock-2026-09-g1-19": "similar",
+        "mock-2025-10-g1-25": "similar",
+        "mock-2026-09-g2-06": "wildcard"
+      },
+      "sims": {
+        "mock-2026-10-g2-23": null,
+        "mock-2026-09-g1-19": {
+          "all": 0.953,
+          "a": 0.882,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "mock-2025-10-g1-25": {
+          "all": 0.901,
+          "a": 0.865,
+          "b": 1.0,
+          "c": 0.85
+        },
+        "mock-2026-09-g2-06": {
+          "all": 0.329,
+          "a": 0.523,
+          "b": 0.0,
+          "c": 0.4
+        }
+      }
+    },
+    {
+      "id": "h_1797492171809_22d691",
+      "ts": "2026-12-17T16:22:51+09:00",
+      "filters": {
+        "standard": "10통과1-03-03",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-03",
+      "preset": "balanced",
+      "round": 1,
+      "seen_count": 4,
+      "pool_total": 12,
+      "item_ids": [
+        "mock-2026-09-g2-25",
+        "mock-2025-10-g1-20",
+        "mock-2026-03-g2-13",
+        "mock-2026-09-g1-17"
+      ],
+      "roles": {
+        "mock-2026-09-g2-25": "anchor",
+        "mock-2025-10-g1-20": "similar",
+        "mock-2026-03-g2-13": "similar",
+        "mock-2026-09-g1-17": "wildcard"
+      },
+      "sims": {
+        "mock-2026-09-g2-25": null,
+        "mock-2025-10-g1-20": {
+          "all": 0.83,
+          "a": 0.837,
+          "b": 1.0,
+          "c": 0.65
+        },
+        "mock-2026-03-g2-13": {
+          "all": 0.793,
+          "a": 0.745,
+          "b": 1.0,
+          "c": 0.65
+        },
+        "mock-2026-09-g1-17": {
+          "all": 0.386,
+          "a": 0.684,
+          "b": 0.0,
+          "c": 0.375
+        }
+      }
+    },
+    {
+      "id": "h_1797492194993_0cde42",
+      "ts": "2026-12-17T16:23:14+09:00",
+      "filters": {
+        "standard": "10통과1-03-03",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-03",
+      "preset": "balanced",
+      "round": 1,
+      "seen_count": 8,
+      "pool_total": 12,
+      "item_ids": [
+        "mock-2025-09-g1-18",
+        "mock-2026-09-g1-18",
+        "mock-2026-10-g2-15",
+        "kice-2028-draft-03"
+      ],
+      "roles": {
+        "mock-2025-09-g1-18": "anchor",
+        "mock-2026-09-g1-18": "similar",
+        "mock-2026-10-g2-15": "similar",
+        "kice-2028-draft-03": "wildcard"
+      },
+      "sims": {
+        "mock-2025-09-g1-18": null,
+        "mock-2026-09-g1-18": {
+          "all": 0.982,
+          "a": 0.955,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "mock-2026-10-g2-15": {
+          "all": 0.942,
+          "a": 0.856,
+          "b": 1.0,
+          "c": 1.0
+        },
+        "kice-2028-draft-03": {
+          "all": 0.401,
+          "a": 0.698,
+          "b": 0.03,
+          "c": 0.375
+        }
+      }
+    },
+    {
+      "id": "h_1797492222680_e4b453",
+      "ts": "2026-12-17T16:23:42+09:00",
+      "filters": {
+        "standard": "10통과1-03-03",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-03",
+      "preset": "balanced",
+      "round": 1,
+      "seen_count": 12,
+      "pool_total": 12,
+      "item_ids": [
+        "kice-2028-sample-20",
+        "mock-2026-06-g2-14",
+        "mock-2025-09-g1-16",
+        "mock-2026-10-g1-08"
+      ],
+      "roles": {
+        "kice-2028-sample-20": "anchor",
+        "mock-2026-06-g2-14": "similar",
+        "mock-2025-09-g1-16": "similar",
+        "mock-2026-10-g1-08": "wildcard"
+      },
+      "sims": {
+        "kice-2028-sample-20": null,
+        "mock-2026-06-g2-14": {
+          "all": 0.618,
+          "a": 0.623,
+          "b": 0.353,
+          "c": 0.875
+        },
+        "mock-2025-09-g1-16": {
+          "all": 0.534,
+          "a": 0.565,
+          "b": 0.5,
+          "c": 0.525
+        },
+        "mock-2026-10-g1-08": {
+          "all": 0.471,
+          "a": 0.564,
+          "b": 0.294,
+          "c": 0.525
+        }
+      }
+    },
+    {
+      "id": "h_1797492252031_99c8c2",
+      "ts": "2026-12-17T16:24:12+09:00",
+      "filters": {
+        "standard": "10통과1-03-03",
+        "domain": "",
+        "source": "",
+        "pat": "",
+        "hops": "",
+        "b_tag": "",
+        "q": "",
+        "bookmarked_only": false
+      },
+      "filter_summary": "1-03-03",
+      "preset": "balanced",
+      "round": 2,
+      "seen_count": 4,
+      "pool_total": 12,
+      "item_ids": [
+        "kice-2028-draft-03",
+        "mock-2025-10-g1-20",
+        "mock-2026-09-g2-25",
+        "mock-2026-09-g1-17"
+      ],
+      "roles": {
+        "kice-2028-draft-03": "anchor",
+        "mock-2025-10-g1-20": "similar",
+        "mock-2026-09-g2-25": "similar",
+        "mock-2026-09-g1-17": "wildcard"
+      },
+      "sims": {
+        "kice-2028-draft-03": null,
+        "mock-2025-10-g1-20": {
+          "all": 0.48,
+          "a": 0.738,
+          "b": 0.091,
+          "c": 0.525
+        },
+        "mock-2026-09-g2-25": {
+          "all": 0.466,
+          "a": 0.704,
+          "b": 0.091,
+          "c": 0.525
+        },
+        "mock-2026-09-g1-17": {
+          "all": 0.307,
+          "a": 0.579,
+          "b": 0.0,
+          "c": 0.25
+        }
+      }
+    }
+  ]
+}

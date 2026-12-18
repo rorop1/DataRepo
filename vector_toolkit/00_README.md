@@ -6,6 +6,7 @@
 - **프리셋·태그 사전:** `vector_toolkit/vector_recipes.json` · **엔진:** `vector_toolkit/v4_search.py`
 - **제3축 슬롯 사이드카:** `vector_toolkit/data/slot_clusters_v1.json` (전범위 실측 125 + 투영 162) · `vector_toolkit/data/draft_slot_estimates.json` (`kice-2028-draft` 12문항 추정 슬롯, `slot_source="estimated"` / MD `~P/Q/Sc` 표기)
 - **암묵지 메모:** `vector_toolkit/data/tacit.md`
+- **4문항 시각 탐색기 GUI (로컬 + 모바일 Tailscale):** `vector_toolkit/viewer.bat` (`viewer_tui.py` · `viewer_server.py` · `viewer_web/index.html`, 북마크·탐색이력 저장 `data/viewer_state.json`)
 
 ## 1. 이질 블록 후기 융합(Late-Fusion) 및 직관 표시 원칙
 - 블록별 `[0, 1]` 유사도를 개별 계산한 뒤 가중 평균합니다:

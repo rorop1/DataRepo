@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from rank4_studio.canonical_item import to_blind_dict
+from vector_toolkit.canonical_item import to_blind_dict
 
 DB_PATH = ROOT / "vector_toolkit" / "data" / "unified_v4_287.db"
 

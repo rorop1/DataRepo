@@ -37,7 +37,7 @@ def engine() -> V4SearchEngine:
 def test_engine_loads_v4_ssot_and_avoids_standard_ids_trap(engine: V4SearchEngine) -> None:
     assert len(engine.items) == 287
     assert len(engine.standards) == 31
-    assert len(engine.presets) >= 10
+    assert len(engine.presets) >= 9
     assert load_discipline_dims() == [
         (815, "disc_물"),
         (816, "disc_화"),
@@ -52,7 +52,7 @@ def test_engine_loads_v4_ssot_and_avoids_standard_ids_trap(engine: V4SearchEngin
 
 
 def test_vector_math_energy_and_zero_defense(engine: V4SearchEngine) -> None:
-    for preset in ("balanced", "structure", "sp_axis", "stimulus_only"):
+    for preset in ("balanced", "structure", "cross_unit_structure", "stimulus_only"):
         spec, seeds, hits = engine.search_neighbors(
             ["mock-2026-09-g2-07", "kice-2028-draft-09"],
             preset=preset,
@@ -198,7 +198,7 @@ def test_cli_fusion_pack_1_to_4_items_and_role_flag(capsys: pytest.CaptureFixtur
 
 def test_cli_subprocess_utf8_from_other_cwd() -> None:
     script = Path(__file__).resolve().parent.parent / "vector_toolkit" / "llm_search.py"
-    other_cwd = Path(__file__).resolve().parent.parent / "rank4_studio"
+    other_cwd = Path(__file__).resolve().parent.parent / "docs"
     proc = subprocess.run(
         [
             sys.executable,
@@ -223,10 +223,10 @@ def test_cli_subprocess_utf8_from_other_cwd() -> None:
     assert "ring_concepts" not in data["standards"][0]
 
 
-def test_global_aux_damp_applied_without_breaking_sp_or_stimulus(engine: V4SearchEngine) -> None:
+def test_global_aux_damp_applied_without_breaking_stimulus(engine: V4SearchEngine) -> None:
     for name in ("balanced", "default", "concept", "structure", "same_std_variant", "cross_unit_structure", "solving_only"):
         assert engine.presets[name].mode == "aux_damp"
-    assert engine.presets["sp_axis"].mode == "sp"
+    assert "sp_axis" not in engine.presets
     assert engine.presets["stimulus_only"].mode == "core_7d"
     assert engine.presets["block_a_axis"].mode == "raw"
     assert engine.resolve_spec(weights="0:50:50").mode == "aux_damp"
@@ -242,7 +242,8 @@ def test_global_aux_damp_applied_without_breaking_sp_or_stimulus(engine: V4Searc
     assert math.isclose(c_damped[9] / c_damped[0], 0.2, rel_tol=1e-6)
     assert math.isclose(c_damped[10] / c_damped[0], 0.2, rel_tol=1e-6)
 
-    # sp mode applies sp_subweights without aux_damp double-damping
-    c_sp = transform_block_c(c_raw, mode="sp", aux_damp=engine.aux_damp, sp_subweights=engine.sp_subweights)
-    expected_ratio = engine.sp_subweights["w_cross"] / engine.sp_subweights["w_pat"]
-    assert math.isclose(c_sp[9] / c_sp[0], expected_ratio, rel_tol=1e-6)
+    # Zero legacy SP/DCI leakage in slot --list
+    slots_payload = engine.list_slots()
+    for s in slots_payload["slots"]:
+        assert "top_dci" not in s
+        assert "top_sp" not in s

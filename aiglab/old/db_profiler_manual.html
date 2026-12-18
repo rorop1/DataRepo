@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>db_profiler.py 완전 가이드 &amp; LLM×Code 출제 플레이북 (26p)</title>
+  <style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #e5e7eb;
+  color: #111827;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif;
+  font-size: 9.3pt;
+  line-height: 1.52;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 13mm 14mm 14mm 14mm;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+@media print {
+  body { background: #ffffff; }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    min-height: 297mm;
+  }
+  .screen-nav { display: none !important; }
+}
+.screen-nav {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 8px 18px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #38bdf8;
+}
+.screen-nav a { color: #7dd3fc; text-decoration: none; margin-left: 12px; }
+.screen-nav a:hover { text-decoration: underline; }
+.term-more {
+  border-top: 1px dashed #334155;
+  background: #0b1220;
+}
+.term-more summary {
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 8pt;
+  font-weight: 600;
+  color: #38bdf8;
+  user-select: none;
+  list-style: none;
+}
+.term-more summary::-webkit-details-marker { display: none; }
+.term-more summary::before {
+  content: "▶ ";
+  display: inline-block;
+  margin-right: 4px;
+  transition: transform 0.15s ease;
+}
+.term-more[open] summary::before {
+  content: "▼ ";
+}
+.term-more summary:hover {
+  background: #162238;
+  color: #7dd3fc;
+}
+.term-full {
+  border-top: 1px solid #1e293b;
+  background: #090f1d;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.p-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  color: #64748b;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+.p-body { flex: 1; }
+.p-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 5px;
+  margin-top: 10px;
+}
+
+/* Cover */
+.cover {
+  background: linear-gradient(155deg, #0f172a 0%, #1e293b 58%, #1e3a5f 100%);
+  color: #f8fafc;
+  padding: 24mm 18mm 18mm 18mm;
+}
+.cover-badge {
+  display: inline-block;
+  background: rgba(56,189,248,0.18);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+.cover h1 {
+  font-size: 26pt;
+  line-height: 1.22;
+  margin: 18px 0 10px 0;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+.cover .subtitle {
+  font-size: 11.5pt;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cover-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.cover-card h4 { margin: 0 0 4px 0; color: #7dd3fc; font-size: 9pt; }
+.cover-card p { margin: 0; color: #e2e8f0; font-size: 8.2pt; line-height: 1.45; }
+
+/* Headings */
+h2 {
+  font-size: 13.5pt;
+  color: #0f172a;
+  border-left: 4px solid #2563eb;
+  padding-left: 9px;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.3px;
+}
+h3 {
+  font-size: 10.5pt;
+  color: #1e3a8a;
+  margin: 11px 0 5px 0;
+}
+h4 {
+  font-size: 9.3pt;
+  color: #334155;
+  margin: 8px 0 3px 0;
+}
+p { margin: 0 0 6px 0; }
+ul, ol { margin: 3px 0 7px 0; padding-left: 18px; }
+li { margin-bottom: 2.5px; }
+
+/* Boxes */
+.box {
+  border-radius: 6px;
+  padding: 8px 11px;
+  margin: 7px 0;
+  font-size: 8.7pt;
+}
+.box-code {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+}
+.box-llm {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-left: 4px solid #7c3aed;
+}
+.box-warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+}
+.box-ok {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #059669;
+}
+.box-title {
+  font-weight: 700;
+  margin-bottom: 3px;
+  font-size: 8.8pt;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 9px 0;
+  font-size: 8.1pt;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Code & Terminal */
+code {
+  font-family: "Consolas", "D2Coding", "Courier New", monospace;
+  font-size: 8.2pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.term {
+  border: 1px solid #334155;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 6px 0 8px 0;
+}
+.term-cmd {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Consolas", "D2Coding", monospace;
+  font-size: 7.8pt;
+  padding: 5px 9px;
+  border-bottom: 1px solid #334155;
+  word-break: break-all;
+}
+.term-cmd .prompt { color: #38bdf8; font-weight: 700; }
+.term-out {
+  margin: 0;
+  padding: 7px 9px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-family: "Consolas", "D2Coding", monospace;
+  font-size: 7.0pt;
+  line-height: 1.38;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.formula {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-family: "Consolas", "D2Coding", monospace;
+  font-size: 8.1pt;
+  margin: 5px 0 7px 0;
+  color: #0f172a;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 7.4pt;
+  font-weight: 700;
+}
+.pill-blue { background: #dbeafe; color: #1d4ed8; }
+.pill-purple { background: #ede9fe; color: #6d28d9; }
+.pill-green { background: #d1fae5; color: #047857; }
+.pill-amber { background: #fef3c7; color: #b45309; }
+.svg-wrap {
+  text-align: center;
+  margin: 7px 0;
+}
+</style>
+</head>
+<body>
+<div class="screen-nav"><span><b>db_profiler.py 완전 가이드 (26 Pages · Interactive HTML)</b></span><div><a href="#p1">표지</a><a href="#p2">철학·수학</a><a href="#p5">CLI 레퍼런스</a><a href="#p7">실측 해부</a><a href="#p15">출제 시나리오</a><a href="#p22">25문항 포트폴리오</a><a href="#p25">튜닝·프롬프트</a></div></div>
+<section class="page cover" id="p1"><div class="p-body">
+    <div class="cover-badge">TECHNICAL MANUAL &amp; AUTHORING PLAYBOOK · V1.0</div>
+    <h1>db_profiler.py<br>완전 가이드 &amp; 실전 출제 플레이북</h1>
+    <div class="subtitle">
+      <b>결정론적 코드(Deterministic Code)</b>의 통계·지형도 측정 능력과<br>
+      <b>비결정론적 LLM(Non-Deterministic LLM)</b>의 창작·변주 추론 능력을 결합한<br>
+      통합과학 기출 DB(<code>unified_v4_287.db</code>) 2단계 탐색·출제·검수 시스템 완전 해부서
+    </div>
+    <div class="cover-grid">
+      <div class="cover-card">
+        <h4>Part I. 철학 · 수학 엔진 (P2–P4)</h4>
+        <p>Raw SQL의 광활함과 기존 Toolkit의 협소함을 동시에 극복하는 4-블록 결합 수학, <code>r(A,BC)</code>, 3-앵커, <code>H4</code> 난도 잔차, 타 영역 BC 이식 원리.</p>
+      </div>
+      <div class="cover-card">
+        <h4>Part II. CLI 완전 레퍼런스 (P5–P6)</h4>
+        <p><code>profile</code>(1단계 자유 필터)과 <code>inspect</code>(2단계 풀셋 강제 조회)의 모든 옵션·조합·자동 분기 규칙·소표본 안전장치.</p>
+      </div>
+      <div class="cover-card">
+        <h4>Part III. 실측 입출력 전수 해부 (P7–P14)</h4>
+        <p>단일 성취기준, 고착/초고착형, 자유 태그 조합(그래프·평가원·C6·키워드), <code>inspect</code> 풀셋, JSON, <code>N=1/0</code> 엣지케이스 실제 실행 결과.</p>
+      </div>
+      <div class="cover-card">
+        <h4>Part IV. LLM×Code 출제 · 25문항 포트폴리오 · 튜닝 (P15–P26)</h4>
+        <p>실제 문항 출제 4대 시나리오, 5가지 분기 협업, <b>25문항 과목·페이지·난이도 배치 설계도(3p)</b>, 상단 상수 튜닝 쿡북, 마스터 프롬프트.</p>
+      </div>
+    </div>
+    <div style="margin-top:26px; border-top:1px solid rgba(255,255,255,0.2); padding-top:12px; font-size:8.5pt; color:#cbd5e1; display:flex; justify-content:space-between;">
+      <span>대상 파일: <code>C:\Workspace\aiglab\db_profiler.py</code> (독립 실행 · <code>vector_toolkit</code> 무의존)</span>
+      <span>기준 DB: <code>unified_v4_287.db</code> (287문항 · 31성취기준 · E2 250건)</span>
+    </div>
+    </div></section><section class="page" id="p2"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part I. 철학과 아키텍처</span></div><div class="p-body">
+    <h2>1. 왜 db_profiler.py를 독자적으로 만들었는가?</h2>
+    <p>LLM에게 통합과학 문항 출제·개선·검수를 맡길 때 발생하는 두 가지 극단적 실패 모드를 동시에 해결하기 위해 <code>aiglab/db_profiler.py</code>를 설계했습니다.</p>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">탐색 방식</th><th style="width:28%;">장점</th><th style="width:32%;">치명적 한계</th><th style="width:22%;">문항 품질 영향</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Raw SQLite 직접 조회</b></td>
+          <td>원하는 조건으로 DB 전체를 자유롭게 탐색 가능</td>
+          <td>컬럼이 너무 광활해 LLM이 <code>standard_text</code>만 대충 보고 <code>audit_guards_json</code>·<code>E2</code>를 누락함</td>
+          <td>교육과정 이탈(예: 위치에너지 비교), 조잡한 함정, 오답률 감각 상실</td>
+        </tr>
+        <tr>
+          <td><b>기존 vector_toolkit</b></td>
+          <td>정교한 벡터 유사도와 성취기준 역할 분리 제공</td>
+          <td>시드 문항·프리셋 가중치·슬롯 공식에 묶여 탐색 경로가 좁고 옵션 과다(오버엔지니어링)</td>
+          <td>특정 기출 클러스터 복붙/소극적 변형에 갇힘, 독자 튜닝 어려움</td>
+        </tr>
+        <tr>
+          <td><b>db_profiler.py (본 도구)</b></td>
+          <td><b>자유 필터(DB 장점)</b> + <b>핵심 컬럼 강제 &amp; 동적 통계(Toolkit 장점)</b></td>
+          <td>의도적으로 Top-K 프리셋을 배제하고 2단계(<code>profile</code>→<code>inspect</code>)만 유지</td>
+          <td>지형도·공백·금지사항을 모두 쥔 상태에서 창의적·고변별 문항 설계</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1.1 결정론적 코드 × 비결정론적 LLM의 역할 분담</h3>
+    
+<div class="svg-wrap">
+<svg width="650" height="175" viewBox="0 0 650 175" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="8" y="14" width="275" height="146" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="145" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">결정론적 코드 (db_profiler.py)</text>
+  <text x="24" y="54" font-size="9.5" fill="#1e293b">• 287문항 Read-Only DB 정밀 집계 (오차 0)</text>
+  <text x="24" y="72" font-size="9.5" fill="#1e293b">• 4-블록 결합(A×BC, B×C, D×E2, E1×E2)</text>
+  <text x="24" y="90" font-size="9.5" fill="#1e293b">• H4 난도 잔차 &amp; 타 영역 BC 공백 이식</text>
+  <text x="24" y="108" font-size="9.5" fill="#1e293b">• 성취기준 5종 스펙 + 3-앵커 누락 방지</text>
+  <text x="24" y="128" font-size="9" font-weight="700" fill="#2563eb">역할: 지형도 측정 · 경계 강제 · 근거 공급</text>
+  <text x="24" y="145" font-size="8.5" fill="#475569">"어디가 주류고, 어디가 비어 있고, 무엇이 금지인가?"</text>
+
+  <rect x="367" y="14" width="275" height="146" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="504" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">비결정론적 LLM (출제·검수 에이전트)</text>
+  <text x="383" y="54" font-size="9.5" fill="#1e293b">• 자유 필터 탐색 전략 수립 (분기 선택)</text>
+  <text x="383" y="72" font-size="9.5" fill="#1e293b">• 공백 셀(V×T)에 맞는 새 실험·그래프 창안</text>
+  <text x="383" y="90" font-size="9.5" fill="#1e293b">• 타 단원 뼈대(BC)에 현 단원 개념(A) 이식</text>
+  <text x="383" y="108" font-size="9.5" fill="#1e293b">• dist=1 FA/FR 기반 매력 오답 진술 설계</text>
+  <text x="383" y="128" font-size="9" font-weight="700" fill="#7c3aed">역할: 가설 생성 · 변주 창작 · 의미 검수</text>
+  <text x="383" y="145" font-size="8.5" fill="#475569">"이 공백을 어떤 물리·화학 시나리오로 채울까?"</text>
+
+  <path d="M 283 56 L 363 56" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="323" y="48" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">1단계 profile</text>
+  <text x="323" y="69" text-anchor="middle" font-size="7.5" fill="#475569">지형도+스펙</text>
+
+  <path d="M 367 118 L 287 118" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrP)"/>
+  <text x="327" y="110" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6d28d9">2단계 inspect</text>
+  <text x="327" y="131" text-anchor="middle" font-size="7.5" fill="#475569">선택 ID / 새 필터</text>
+</svg>
+</div>
+
+    <div class="box box-ok">
+      <div class="box-title">핵심 설계 원칙: "코드는 지도를 그리고, LLM은 길을 개척한다"</div>
+      결정론적 코드가 <b>숫자·분포·공백·금지사항</b>을 100% 정확하게 계산해 약 950자(~500토큰)로 압축해 넘겨주면, 비결정론적 LLM은 토큰 낭비나 누락 없이 <b>어떤 공백을 공략할지, 어떤 타 단원 뼈대를 이식할지, 어떤 오개념으로 킬러 진술을 짤지</b>에만 지능을 집중합니다.
+    </div>
+
+    <h3>1.2 6개 벡터·메타 축(A·B·C·D·E1·E2) → 4개 결합 묶음 변환</h3>
+    
+<div class="svg-wrap">
+<svg width="650" height="160" viewBox="0 0 650 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left 6 axes -->
+  <rect x="8" y="8" width="128" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="72" y="23" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">A: 개념·성취기준 (820D)</text>
+  <rect x="8" y="34" width="128" height="22" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="72" y="49" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">B: 제시자료·표상 (8D)</text>
+  <rect x="8" y="60" width="128" height="22" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="72" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">C: 추론·은닉·홉수 (10D)</text>
+  <rect x="8" y="86" width="128" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="72" y="101" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350f">D: 번호·배점·슬롯</text>
+  <rect x="8" y="112" width="128" height="22" rx="4" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="72" y="127" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4c1d95">E1: 선지 마스크(C1~C6)</text>
+  <rect x="8" y="138" width="128" height="20" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="72" y="152" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7f1d1d">E2: 실측 오답률·해밍플립</text>
+
+  <!-- Middle 4 bundles -->
+  <rect x="195" y="10" width="215" height="32" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="302" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">묶음 1: A × BC (개념-구조 결합)</text>
+  <text x="302" y="36" text-anchor="middle" font-size="7.8" fill="#334155">in_A · in_BC · r(A,BC) → 고착/독립 판정</text>
+
+  <rect x="195" y="48" width="215" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+  <text x="302" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">묶음 2: B × C (문항 뼈대·공백)</text>
+  <text x="302" y="74" text-anchor="middle" font-size="7.8" fill="#334155">V×T 셀(ez) · 미개척 공백 · 3-앵커</text>
+
+  <rect x="195" y="86" width="215" height="32" rx="6" fill="#fffbeb" stroke="#d97706"/>
+  <text x="302" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">묶음 3: (B+C) × D × E2 (난도 현실)</text>
+  <text x="302" y="112" text-anchor="middle" font-size="7.8" fill="#334155">배점별 ez · 고/저난도 대비 · H4 잔차</text>
+
+  <rect x="195" y="124" width="215" height="32" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="302" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">묶음 4: E1 × E2 (선지·킬러 역학)</text>
+  <text x="302" y="150" text-anchor="middle" font-size="7.8" fill="#334155">C4/C5/C6 · 참진술수 · dist=1 FA/FR</text>
+
+  <!-- Right output -->
+  <rect x="462" y="20" width="180" height="122" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="552" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7dd3fc">LLM 입력 패키지 (~950자)</text>
+  <text x="475" y="62" font-size="8.2" fill="#e2e8f0">1. 4-블록 수치 + 언어 해석</text>
+  <text x="475" y="79" font-size="8.2" fill="#e2e8f0">2. H4 난도 잔차 진단</text>
+  <text x="475" y="96" font-size="8.2" fill="#e2e8f0">3. 타 영역 BC 공백 이식 2건</text>
+  <text x="475" y="113" font-size="8.2" fill="#e2e8f0">4. 성취기준 5종 스펙 강제</text>
+  <text x="475" y="130" font-size="8.2" fill="#e2e8f0">5. 매칭 문항 전체 1줄 표</text>
+
+  <!-- Connectors -->
+  <line x1="136" y1="19" x2="195" y2="26" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="136" y1="45" x2="195" y2="60" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="136" y1="71" x2="195" y2="66" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="136" y1="97" x2="195" y2="102" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="136" y1="123" x2="195" y2="138" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="136" y1="148" x2="195" y2="144" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="410" y1="26" x2="462" y2="55" stroke="#38bdf8" stroke-width="1.3"/>
+  <line x1="410" y1="64" x2="462" y2="75" stroke="#38bdf8" stroke-width="1.3"/>
+  <line x1="410" y1="102" x2="462" y2="95" stroke="#38bdf8" stroke-width="1.3"/>
+  <line x1="410" y1="140" x2="462" y2="115" stroke="#38bdf8" stroke-width="1.3"/>
+</svg>
+</div>
+
+    <p>6개 축을 따로 나열하면 LLM은 "그래서 이 숫자들이 서로 무슨 관계지?"를 놓칩니다. 3회 진화 테스트 결과, 인과적 결합이 가장 강한 <b>4개 묶음(<code>A×BC</code>, <code>B×C</code>, <code>(B+C)×D×E2</code>, <code>E1×E2</code>)</b>으로 묶어 제시할 때 LLM의 문항 설계 정확도가 가장 높았습니다.</p>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 2 / 26</span></div></section><section class="page" id="p3"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part I. 수학 엔진 ①</span></div><div class="p-body">
+    <h2>2. 수학 엔진 완전 해부 ① — 쌍대 유사도 · A×BC 결합 · 3-앵커</h2>
+    <p><code>db_profiler.py</code>는 <code>vector_toolkit</code>을 전혀 <code>import</code>하지 않고, 모든 핵심 수학을 파일 내부에 투명하게 구현했습니다. 어떤 필터로 뽑힌 임의의 문항 부분집합 <code>S ⊆ 287</code>에 대해서도 실시간으로 작동합니다.</p>
+
+    <h3>2.1 축별 쌍대 유사도(Pairwise Similarity) 정의</h3>
+    <div class="formula">
+      <b>Block A (개념·성취기준, 820D L2 정규화):</b>  sim_A(i, j) = clip( dot(a_i, a_j), 0, 1 )<br>
+      <b>Block B (제시자료·표상, 가중 Jaccard):</b>   sim_B(i, j) = Σ(w_t · 1[t ∈ B_i ∩ B_j]) / Σ(w_t · 1[t ∈ B_i ∪ B_j])<br>
+      &nbsp;&nbsp;↳ 핵심 7종 태그 w = 1.0 · b_multi_panel w = 0.2 · 선지형식(presentation_type) 일치 w = 0.1<br>
+      <b>Block C (추론·인지, 선형 Gower):</b>        sim_C(i, j) = 0.35·1[pat=] + 0.25·(1−|Δhops|/2) + 0.25·(1−|Δmask|) + 0.15·1[cross=]<br>
+      <b>결합 뼈대 유사도 (B+C):</b>                   sim_BC(i, j) = 0.40 · sim_B(i, j) + 0.60 · sim_C(i, j)
+    </div>
+
+    <h3>2.2 묶음 1: <code>A × BC</code> 지형도 &amp; 3-레짐 자동 언어 판정</h3>
+    <p>부분집합 <code>S</code> 내 모든 문항 쌍 <code>(i, j)</code>에 대해 평균 개념 응집도 <code>in_A</code>, 평균 구조 고착도 <code>in_BC</code>, 그리고 <b>개념 유사도와 구조 유사도 사이의 상관계수 <code>r(A, BC)</code></b>를 계산합니다. 그 뒤 31개 성취기준 전체 분포 대비 백분위(<code>p0~p100</code>)로 자동 번역합니다.</p>
+    <table>
+      <thead>
+        <tr><th>지표</th><th>임계치 (튜닝 가능)</th><th>자동 언어 판정</th><th>LLM이 취해야 할 출제 전략</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>in_BC</code> 백분위</td><td><code>≥ p70</code> / <code>p30~70</code> / <code>≤ p30</code></td><td><b>고착형</b> / 균형형 / <b>다변화형</b></td><td>고착형이면 의도적으로 <code>B×C</code> 공백이나 타 단원 이식으로 차별화</td></tr>
+        <tr><td><code>r(A, BC)</code></td><td><code>≥ +0.45</code></td><td><b>개념-구조 강연동</b></td><td>특정 소재가 특정 틀을 강하게 요구함(예: 충돌 계산→그래프 필수)</td></tr>
+        <tr><td><code>r(A, BC)</code></td><td><code>≤ +0.20</code></td><td><b>개념-구조 독립</b></td><td>같은 개념이라도 표·그래프·실험장치 등 틀을 자유롭게 바꿔 끼워도 자연스러움</td></tr>
+        <tr><td><code>H_V, H_T, H_pat</code></td><td><code>0.00 ~ 1.00</code> (고정 알파벳)</td><td>표상/티어/추론 다양성</td><td><code>0.00</code>에 가까우면 단일 패턴 편중, <code>0.70+</code>이면 이미 다양하게 분산됨</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.3 Farthest-Point 3-앵커 알고리즘 (왜 Top-K보다 우월한가?)</h3>
+    
+<div class="svg-wrap">
+<svg width="620" height="145" viewBox="0 0 620 145" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left: Old Top-K -->
+  <rect x="8" y="8" width="285" height="130" rx="8" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="150" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">기존 Top-K 유사도 검색 (탐색 경로 협소)</text>
+  <circle cx="105" cy="78" r="34" fill="rgba(239,68,68,0.12)" stroke="#ef4444" stroke-dasharray="3,2"/>
+  <circle cx="105" cy="78" r="5" fill="#dc2626"/>
+  <circle cx="94" cy="68" r="4" fill="#ef4444"/>
+  <circle cx="117" cy="84" r="4" fill="#ef4444"/>
+  <circle cx="98" cy="90" r="4" fill="#ef4444"/>
+  <circle cx="215" cy="52" r="4" fill="#94a3b8"/>
+  <circle cx="240" cy="105" r="4" fill="#94a3b8"/>
+  <circle cx="185" cy="112" r="4" fill="#94a3b8"/>
+  <text x="105" y="126" text-anchor="middle" font-size="8" fill="#7f1d1d">시드 주변 1개 클러스터만 반복 추출</text>
+
+  <!-- Right: Farthest-Point 3-Anchor -->
+  <rect x="325" y="8" width="285" height="130" rx="8" fill="#ecfdf5" stroke="#059669"/>
+  <text x="467" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Farthest-Point 3-앵커 (전체 스팬 커버)</text>
+  <polygon points="420,78 532,52 558,105" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="1.4"/>
+  <circle cx="420" cy="78" r="6" fill="#059669"/>
+  <text x="420" y="98" text-anchor="middle" font-size="7.8" font-weight="700" fill="#065f46">① 대표전형(Medoid)</text>
+  <circle cx="408" cy="68" r="3.5" fill="#94a3b8"/>
+  <circle cx="432" cy="84" r="3.5" fill="#94a3b8"/>
+  <circle cx="532" cy="52" r="6" fill="#2563eb"/>
+  <text x="532" y="42" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">② 최대변주#1</text>
+  <circle cx="558" cy="105" r="6" fill="#7c3aed"/>
+  <text x="558" y="121" text-anchor="middle" font-size="7.8" font-weight="700" fill="#6d28d9">③ 최대변주#2</text>
+  <circle cx="502" cy="112" r="3.5" fill="#94a3b8"/>
+</svg>
+</div>
+
+    <div class="formula">
+      Step 1. 대표전형(Medoid):   m_0 = argmax_i  mean_{j ≠ i} sim_BC(i, j)   # 가장 전형적인 기출 1건<br>
+      Step 2. 최대변주 #1:        m_1 = argmin_i  sim_BC(i, m_0)             # 대표전형과 구조가 가장 먼 1건<br>
+      Step 3. 최대변주 #2:        m_2 = argmin_i  max(sim_BC(i, m_0), sim_BC(i, m_1))  # 앞 2건 모두와 가장 먼 1건
+    </div>
+    <p>문항이 15~20개여도 LLM이 <b>이 3건만 2단계 <code>inspect</code>로 읽으면 해당 집합의 구조적 볼록 껍질(Convex Hull) 전체를 단번에 파악</b>할 수 있습니다. (물론 전체 1줄 표도 함께 제공되므로 LLM이 원하는 다른 문항도 자유롭게 추가 조회할 수 있습니다.)</p>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 3 / 26</span></div></section><section class="page" id="p4"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part I. 수학 엔진 ②</span></div><div class="p-body">
+    <h2>3. 수학 엔진 완전 해부 ② — V×T 공백 · H4 난도 잔차 · BC 이식</h2>
+
+    <h3>3.1 묶음 2: <code>B × C</code> 표상×인지티어 2D 매트릭스 &amp; 미개척 공백</h3>
+    <p>제시자료(B)는 우선순위 <code>V1(그래프) &gt; V2(표) &gt; V3(모형·실험) &gt; V4(글·사진)</code>로, 추론·은닉(C)은 <code>T1(1h)</code> · <code>T2(2h비은닉)</code> · <code>T3(2h+은닉)</code> · <code>T4(3h+)</code>로 압축해 4×4 셀별 문항 수와 평균 <code>error_z</code>를 계산합니다.</p>
+    <div class="box box-code">
+      <div class="box-title">[결정론적 공백 탐색 규칙]</div>
+      2.0~2.5점 변별 문항의 스윗스팟인 <code>V1~V3 × T2~T3</code> (6개 핵심 셀) 중 <b>현재 부분집합에서 관측 빈도가 0인 셀</b>을 <code>B×C 공백(추천 변주)</code>으로 자동 추출합니다. 단, <code>N ≤ 5</code> 소표본에서는 공백이 과다 출력되지 않도록 상위 2개로 상한을 둡니다.
+    </div>
+
+    <h3>3.2 묶음 3 &amp; 확장 1: <code>D × E2</code> 난도 현실과 <code>H4</code> 구조기대난도 잔차</h3>
+    <p>단순 오답률(%)은 시험지 난이도 차이에 흔들리므로, 시험지 내 표준화 점수 <code>within_exam_error_z</code>(<code>ez</code>)를 핵심 난도 축으로 사용합니다. 여기에 더해 전체 E2 실측 250문항에 대해 경량 Ridge 회귀(<code>λ = 10.0</code>)를 매 실행 시 즉시 적합(In-sample <code>R² = 0.265</code>)하여 <b>구조만으로 기대되는 난도</b>와 <b>실제 난도</b>의 차이(잔차)를 산출합니다.</p>
+    <div class="formula">
+      예측 특성 X (21D): [절편, hops, hidden_masking, cross_panel, score, true_count, is_gnd, B_tags(8D), pat_6way(6D)]<br>
+      기대 난도:         êz_i = w_H4 · X_i   (전역 250문항 Ridge 해: (XᵀX + λI)⁻¹ Xᵀy)<br>
+      부분집합 잔차:     Residual(S) = mean_{i ∈ S} ( ez_i − êz_i )
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">잔차 구간</th><th style="width:34%;">물리적·인지적 의미</th><th style="width:24%;">실측 DB 대표 사례</th><th style="width:24%;">LLM 출제 처방</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><code>≥ +0.25</code></b> (양 잔차)</td>
+          <td>외형(표·그래프·홉수) 이상으로 <b>개념·오개념 자체가 어려움</b></td>
+          <td><code>10통과2-01-04</code>(중화, +0.63)<br><code>10통과1-03-03</code>(중력, +0.63)</td>
+          <td>무리한 3중 계산·과도한 은닉 자제, 깔끔한 기본 구조로도 충분한 변별력 확보</td>
+        </tr>
+        <tr>
+          <td><code>-0.25 ~ +0.25</code></td>
+          <td>구조(B+C+E1+D)와 실제 난도가 <b>정직하게 비례</b></td>
+          <td><code>10통과1-03-04</code>(+0.04)<br><code>10통과2-02-05</code>(-0.12)</td>
+          <td>목표 배점에 맞춰 <code>V×T</code>와 <code>E1</code> 조합으로 난도를 정밀 조절</td>
+        </tr>
+        <tr>
+          <td><b><code>≤ -0.25</code></b> (음 잔차)</td>
+          <td>외형(표·그래프·홉수)을 갖춰도 <b>체감 난도가 낮음</b></td>
+          <td><code>10통과2-02-06</code>(에너지 효율, -1.16)<br><code>10통과1-01-01</code>(측정, -1.03)</td>
+          <td>단순 자료 나열 금지! <b>은닉(T3) + 매력 오답(dist=1 FA)</b>을 강하게 설계해야 2.5점 유지</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 묶음 4: <code>E1 × E2</code> 선지·킬러진술 역학 &amp; 확장 2: 타 영역 BC 공백 이식</h3>
+    <ul>
+      <li><b>E1 × E2:</b> 선지 생략 유형(<code>C4/C5/C6</code>), 정답 참 진술 수(<code>1/2/3</code>), 오답 집중도, 그리고 <b>정답과 진술 1개만 다른 1위 오답(<code>dist=1</code>)</b>이 어느 위치(<code>ㄱ/ㄴ/ㄷ</code>)에서 거짓수락(<code>FA</code>) 또는 거짓기각(<code>FR</code>)으로 터졌는지 집계합니다.</li>
+      <li><b>타 영역 BC 공백 이식:</b> 현재 부분집합 <code>S</code>에 <b>없는</b> <code>(V, T)</code> 셀(<code>V4</code>·<code>T1</code> 제외)을 가진 외부 문항 중, 실측 난도가 변별 스윗스팟(<code>ez ∈ [+0.30, +1.30]</code>, 중심 <code>+0.70</code>에 가장 가까운 순)에 있는 문항 2건을 서로 다른 <code>V×T</code> 셀에서 자동 추천합니다. 시드 문항에 묶이지 않는 <b>공백 주도형(White-Space Driven) 구조 이식</b>입니다.</li>
+    </ul>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 4 / 26</span></div></section><section class="page" id="p5"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part II. CLI 레퍼런스 ①</span></div><div class="p-body">
+    <h2>4. CLI 완전 레퍼런스 ① — 1단계 <code>profile</code></h2>
+    <p><code>profile</code>은 DB에서 원하는 조건으로 문항 부분집합 <code>S</code>를 추출하고, <b>4-블록 동적 통계 + H4 잔차 + 타 영역 BC 이식 + 성취기준 풀 스펙 + 전체 1줄 메타표</b>를 단일 호출로 출력합니다. 모든 필터는 <b>AND 결합</b>이며, 복수 값을 받는 옵션은 공백(<code>A B</code>)과 CSV(<code>A,B</code>)를 모두 허용합니다.</p>
+    <div class="formula">
+      python C:\Workspace\aiglab\db_profiler.py [--db PATH] profile [필터 옵션...] [출력 제어 옵션...]
+    </div>
+
+    <table>
+      <thead>
+        <tr><th style="width:18%;">옵션</th><th style="width:20%;">입력 형식 / 예시</th><th style="width:62%;">내부 동작 및 활용 포인트</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--std</code></td><td><code>10통과1-03-04</code> (복수 가능)</td><td>주·부 성취기준 일치 문항 필터. <b>1~3개 지정 시 해당 성취기준의 5종 핵심 스펙 자동 포함</b>.</td></tr>
+        <tr><td><code>--primary-only</code></td><td>플래그</td><td><code>--std</code> 필터 시 부성취기준을 제외하고 <b>주성취기준(primary_standard)만</b> 엄격 일치.</td></tr>
+        <tr><td><code>--subject</code></td><td><code>통합과학1</code> / <code>통합과학2</code></td><td>과목 단위 광역 조회. 성취기준 스펙 덤프 대신 포함 성취기준 빈도 요약 출력.</td></tr>
+        <tr><td><code>--domain</code></td><td><code>시스템</code>, <code>에너지</code> 등</td><td>6개 대단원명 부분일치(<code>과학의 기초</code>, <code>물질과 규칙성</code>, <code>시스템과 상호작용</code>, <code>변화와 다양성</code>, <code>환경과 에너지</code>, <code>과학과 미래 사회</code>).</td></tr>
+        <tr><td><code>--dataset</code> / <code>--exam-id</code></td><td><code>kice</code> / <code>2026_09</code></td><td>데이터셋(<code>kice2028_37</code>, <code>mocks2022_250</code>) 또는 시험 회차 ID 부분일치.</td></tr>
+        <tr><td><code>--dci</code> / <code>--sp</code></td><td><code>DCI_13</code> / <code>SP_04</code></td><td>Block A·C 언어 태그 필터(DCI 주·부 개념 클러스터, SP 과학적 실천).</td></tr>
+        <tr><td><code>--score</code></td><td><code>1.5</code>, <code>2.0</code>, <code>2.5</code></td><td>배점 필터(복수 지정 시 OR, 예: <code>--score 2.0 2.5</code>).</td></tr>
+        <tr><td><code>--q-range</code></td><td><code>16-25</code> 또는 <code>20</code></td><td>시험지 문항번호 범위 필터(예: 후반부 킬러 구간 <code>18-25</code>).</td></tr>
+        <tr><td><code>--b-tag</code></td><td><code>b_graph b_table</code></td><td>Block B 제시자료 태그 <b>AND 필터</b>. 허용 8종: <code>b_graph</code>, <code>b_table</code>, <code>b_exp_setup</code>, <code>b_model_spatial</code>, <code>b_process_schema</code>, <code>b_photo_illust</code>, <code>b_text_narrative</code>, <code>b_multi_panel</code>.</td></tr>
+        <tr><td><code>--v-group</code></td><td><code>V1</code>, <code>V2</code>, <code>V3</code>, <code>V4</code></td><td>우선순위 표상 그룹 필터(<code>V1</code> 그래프, <code>V2</code> 표, <code>V3</code> 모형·실험, <code>V4</code> 글·사진).</td></tr>
+        <tr><td><code>--pat</code></td><td><code>quant_calc</code> 또는 <code>정량계산</code></td><td>Block C 6종 추론유형 부분일치(영문 키·한글명 모두 지원: 직접개념, 대상매칭, 인과·메커니즘, 정량계산, 자료경향, 탐구설계).</td></tr>
+        <tr><td><code>--hops</code> / <code>--min-hops</code></td><td><code>1</code>, <code>2</code>, <code>3</code></td><td>추론 단계 정확 일치(<code>--hops</code>) 또는 하한(<code>--min-hops</code>).</td></tr>
+        <tr><td><code>--min-mask</code> / <code>--max-mask</code></td><td><code>0.0</code>, <code>0.5</code>, <code>1.0</code></td><td>은닉도(<code>hidden_masking</code>) 범위 필터(예: 고은닉 문항만 <code>--min-mask 0.5</code>).</td></tr>
+        <tr><td><code>--e1</code></td><td><code>C2</code>, <code>C4</code>, <code>C5</code>, <code>C6</code></td><td>조합형 선지 생략 유형 필터(대소문자 무관).</td></tr>
+        <tr><td><code>--min-ez</code> / <code>--max-ez</code></td><td><code>0.5</code>, <code>-0.5</code> 등 실수</td><td>시험지 내 오답률 Z-점수(<code>within_exam_error_z</code>) 범위 필터(E2 없는 문항 제외).</td></tr>
+        <tr><td><code>--search</code></td><td><code>"중화"</code>, <code>"안전모"</code></td><td>발문·그림설명·보기·출제의도·해설 전체 텍스트 대소문자 무시 부분일치 검색.</td></tr>
+        <tr><td><code>--target-score</code></td><td><code>1.5</code> / <code>2.0</code> / <code>2.5</code></td><td>필터링은 하지 않고, 출력 헤더에 목표 배점을 명시해 LLM이 <code>D×E2</code> 대비 판단 시 기준점으로 삼게 함.</td></tr>
+        <tr><td><code>--no-transfer</code></td><td>플래그</td><td><code>[확장2] 타 영역 BC 공백 이식 힌트</code> 생략(순수 해당 집합 내부 분석만 원할 때).</td></tr>
+        <tr><td><code>--no-std-spec</code></td><td>플래그</td><td><code>--std</code> 1~3개 지정 시 자동 포함되는 성취기준 풀 스펙 출력을 생략(이미 스펙을 읽은 재조회 시 토큰 절약).</td></tr>
+        <tr><td><code>--format</code></td><td><code>md</code> (기본) / <code>json</code></td><td>LLM 대화·프롬프트용 Markdown 또는 파이프라인·후처리 스크립트용 구조화 JSON.</td></tr>
+      </tbody>
+    </table>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 5 / 26</span></div></section><section class="page" id="p6"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part II. CLI 레퍼런스 ②</span></div><div class="p-body">
+    <h2>5. CLI 완전 레퍼런스 ② — 2단계 <code>inspect</code> &amp; 안전장치</h2>
+    <p>1단계 <code>profile</code>에서 전체 지형도와 3-앵커, 1줄 목록을 본 뒤, LLM이 실제로 깊게 읽고 싶은 문항 ID만 골라 호출하는 2단계 도구입니다. <b>핵심 컬럼을 LLM이 임의로 빼먹는 문제를 구조적으로 차단</b>하기 위해, 호출 시 모든 필수 컬럼을 일괄 출력합니다.</p>
+    <div class="formula">
+      python C:\Workspace\aiglab\db_profiler.py [--db PATH] inspect --items &lt;ID1 ID2 ...&gt; [--with-std] [--format md|json]
+    </div>
+
+    <table>
+      <thead>
+        <tr><th style="width:18%;">옵션</th><th style="width:22%;">입력 형식</th><th style="width:60%;">동작</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--items</code> (필수)</td><td>공백 또는 CSV 목록</td><td>조회할 <code>item_id</code> 1개 이상. 존재하지 않는 ID가 섞여도 중단되지 않고 <code>missing_ids</code>로 별도 보고.</td></tr>
+        <tr><td><code>--with-std</code></td><td>플래그</td><td>조회된 각 문항의 주성취기준 핵심 스펙(<code>inquiry_activities</code>, <code>core_indicators</code>, <code>generation_scope</code>, <code>audit_guards</code>)을 중복 제거해 하단에 동봉.</td></tr>
+        <tr><td><code>--format</code></td><td><code>md</code> / <code>json</code></td><td>Markdown 전문 출력 또는 JSON 객체 반환.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.1 <code>inspect</code>가 누락 없이 강제 반환하는 5대 블록 체크리스트</h3>
+    <div class="two-col">
+      <div class="box box-code">
+        <div class="box-title">구조·메타 블록 (DB 4개 테이블 자동 조인)</div>
+        <ul>
+          <li><b>meta &amp; a_semantic:</b> <code>dataset</code>, <code>exam_id</code>, <code>q_num</code>, <code>score</code>, <code>image_path</code>, 주·부 성취기준, <code>DCI/SP</code></li>
+          <li><b>bc_structure:</b> <code>v_group</code>, <code>t_tier</code>, <code>b_tags</code>, <code>hops</code>, <code>pat_6way</code>, <code>hidden_masking</code>, <code>cross_panel_link</code></li>
+          <li><b>e1_structure:</b> <code>presentation_type</code>, <code>C1~C6</code>, <code>subset_pattern_mask</code>, 정답번호, 참진술수</li>
+        </ul>
+      </div>
+      <div class="box box-llm">
+        <div class="box-title">실측·콘텐츠 블록 (오답 역학 + 전문)</div>
+        <ul>
+          <li><b>e2_metrics:</b> 오답률, <code>error_z</code>, 집중도, 정답격차(<code>margin</code>), 1위 오답(번호·비율·<code>dist</code>·위치·<code>FA/FR</code>), 선지별 선택률(%) + 조건부 저신뢰·EBSi 편차 경고</li>
+          <li><b>content:</b> <code>stem</code>(발문), <code>stimuli</code>(제시문), <code>figure_description</code>(그림·표 상세 묘사), <code>bogi</code>, <code>choices</code>, <code>answer</code>, <code>intent</code>(출제의도), <code>explanation</code>(해설)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>5.2 내장 자동 분기 &amp; 소표본 안전장치</h3>
+    <table>
+      <thead>
+        <tr><th style="width:24%;">상황</th><th style="width:38%;">자동 동작</th><th style="width:38%;">설계 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--std</code> 1~3개 지정</td><td>성취기준 5종 스펙(<code>core_indicators</code> ~ <code>audit_guards</code>) 전체 자동 출력</td><td>단일/융합 출제 시 검수 금지조항 누락을 원천 차단</td></tr>
+        <tr><td><code>--std</code> 미지정 또는 4개 이상</td><td>스펙 덤프 생략 → <code>포함 성취기준 분포(상위 8개)</code>만 요약</td><td>광역 태그 조회 시 31개 스펙이 쏟아져 컨텍스트가 폭발하는 것을 방지</td></tr>
+        <tr><td>매칭 문항 <code>N = 0</code></td><td>통계 생략 + 조건 완화 안내 메시지</td><td>예외/크래시 없이 LLM이 즉시 필터를 완화해 재시도 가능</td></tr>
+        <tr><td>매칭 문항 <code>N = 1</code></td><td>쌍대 통계(<code>in_A, in_BC, r</code>) 생략, 단일표본 표시</td><td>분모 0·NaN 오류 방지</td></tr>
+        <tr><td><code>E2</code> 실측 문항 <code>&lt; 4</code></td><td>고난도 vs 저난도 대비표 자동 생략</td><td>소표본에서 착시성 대비(예: 1문항 vs 1문항)로 LLM이 오판하는 것을 방지</td></tr>
+        <tr><td><code>N ≤ 5</code></td><td><code>B×C</code> 미개척 공백 목록을 최대 2개로 제한</td><td>소표본 성취기준에서 빈 셀 6개가 나열되는 노이즈 방지</td></tr>
+      </tbody>
+    </table>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 6 / 26</span></div></section><section class="page" id="p7"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ① (10통과1-03-04)</span></div><div class="p-body">
+    <h2>6. 실측 출력 해부 ① — 단일 성취기준 정석 조회 (<code>10통과1-03-04</code>)</h2>
+    <p>운동량·충격량·충돌 안전 성취기준(<code>10통과1-03-04</code>)에 대해 2.5점 문항 출제를 목표로 1단계 <code>profile</code>을 실행한 <b>실제 출력</b>입니다.</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과1-03-04 --target-score 2.5</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과1-03-04`) — N=11 (E2=10) | 목표=2.5점
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.58`(p76) | `in_BC=0.49`(p41) | `r(A,BC)=+0.64` | `H_V=0.66, H_T=0.55, H_pat=0.51` → **균형형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_16': 11}` | `SP={'SP_07': 6, 'SP_01': 4, 'SP_08': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V1(그래프)×T2(2h비은닉):5(+1.29), V4(글·사진)×T3(2h+은닉):2(-1.03), V4(글·사진)×T2(2h비은닉):2(-1.36), V1(그래프)×T4(3h+):1(+0.64), V3(모형·실험)×T2(2h비은닉):1(+2.70)
+- **B×C 공백(추천 변주):** V1(그래프)×T3(2h+은닉), V2(표)×T2(2h비은닉), V2(표)×T3(2h+은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-09-g1-19`(대표전형(medoid) 0.61) | `mock-2025-09-g1-17`(최대변주#1 0.24) | `kice-2028-sample-18`(최대변주#2 0.55)
+- **D×E2 난도 현실:** 평균 오답률 31.8% (ez=+0.37, p80) | 1.5점:ez=-1.57(n=1), 2.0점:ez=-1.12(n=2), 2.5점:ez=+1.07(n=7)
+  - 고난도(+2.15) vs 저난도(-1.27): hops 2.0 vs 2.0 | mask 0.0 vs 0.33 | 표상 V1(그래프) vs V4(글·사진)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 7, 'other': 3, 'C5': 1} | 참진술수={1: 3, 2: 4, 3: 1} | 집중도 0.44 | dist=1 킬러={'ㄴ-FR': 1, 'ㄱ-FR': 1, 'ㄷ-FA': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.04` → **구조(B+C+E1+D)와 실제 난도가 정직하게 비례**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72)
+
+
+## 3. 매칭 문항 전체 목록 (N=11, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |
+|---|---|---|---:|---|---|---|---|
+| `mock-2026-10-g1-25` | `10통과1-03-04` | Q25/2.5 | 58.0%(+2.70) | V3(모형·실험)×T2(2h비은닉) | 정량계산 | other | 그림과 같이 마찰이 없는 수평면에서 질량이 m인 물체 A가 일정한 속력 v₁로 운동하다가 장애물을 뚫고 일정한 속력 v₂로 운동하여 벽과 충돌 후 정지한다. A가 장애물로부터 수평 방향으로 받는 충격량의 크기는 A가 벽으로부터 수평 방향으로 받는 충격량의 크기의 3배이다. v₁/v₂은? (단, A는 일직선상에서 운동한다.) |
+| `mock-2026-09-g1-19` | `10통과1-03-04` | Q19/2.5 | 53.0%(+2.35) | V1(그래프)×T2(2h비은닉) | 정량계산 | C4(2) | 그림 (가)는 마찰이 없는 수평면에서 물체 A, B가 각각 속력 4v, 3v로 운동하다가 벽과 충돌하여 정지하는 모습을 나타낸 것이고, (나)는 A, B의 속력을 시간에 따라 나타낸 것이다. A, B는 시간 t₀일 때 동시에 벽과 충돌하여 시간 3t₀, 2t₀일 때 각각 속력이 0이 된다. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 충격량의 크기는 A와 B가 같다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2025-10-g1-25` | `10통과1-03-04` | Q25/2.5 | 40.0%(+1.41) | V1(그래프)×T2(2h비은닉) | 정량계산 | C4(1) | 그림 (가)는 마찰이 없는 수평면에서 일정한 속력 v로 운동하는 물체 A가 정지해 있는 질량이 2 kg인 물체 B와 충돌한 후 A는 정지하고 B는 일정한 속력 v로 운동하는 모습을 나타낸 것이다. 그림 (나)는 (가)의 A와 B가 충돌하는 동안 A가 B로부터 받은 힘의 크기를 시간에 따라 나타낸 것이다. A와 B의 충돌 시간은 0.1초이고, 시간 축과 곡선이 만드는 면적은 6 N·s이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-10-g2-23` | `10통과1-03-04` | Q23/2.5 | 41.0%(+1.09) | V1(그래프)×T2(2h비은닉) | 정량계산 | C4(1) | 그림 (가)는 정지해 있던 물체 A, B가 수평 방향으로 크기가 F인 힘을 같은 시간 동안 받아 각각 일정한 속력 v_A, v_B로 움직이다가 벽과 충돌하여 정지한 모습을 나타낸 것이다. 그림 (나)는 A, B가 벽과 충돌하는 동안 A, B의 속력을 시간에 따라 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 물체의 크기와 마찰은 무시한다.) |
+| `mock-2026-06-g2-22` | `10통과1-03-04` | Q22/2.5 | 47.0%(+0.64) | V1(그래프)×T4(3h+) | 정량계산 | C4(3) | 그림 (가)는 시간 t=0인 순간 가만히 놓은 물체 A, B, C가 자유 낙하 한 후 수평면과 충돌하여 정지한 모습을 나타낸 것이다. 질량이 각각 m, 3m인 A, B는 같은 높이에서 낙하한다. 그림 (나)의 P, Q, R는 A, B, C가 수평면과 충돌하는 동안 받은 t에 따른 힘의 크기 F를 순서 없이 나타낸 것이다. A, B, C가 수평면과 충돌한 시간은 t₀ 또는 2t₀이고, (나)에서 P, Q가 시간 축과 이루는 면적은 S로 같다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 물체의 크기와 공기 저항은 무시한다.) |
+| `mock-2026-03-g2-23` | `10통과1-03-04` | Q23/2.5 | 38.0%(+0.30) | V1(그래프)×T2(2h비은닉) | 정량계산 | C5(2) | 그림 (가)는 속력 v로 등속 운동하던 수레 A가 정지한 수레 B와 충돌 후, A는 정지하고 B는 속력 v로 운동하여 벽과 충돌 후 정지하는 과정을 나타낸 것이다. 그림 (나)는 시간에 따른 B의 속력을 나타낸 것이고, 구간 Ⅰ과 Ⅱ는 B가 각각 A와 벽으로부터 힘을 받는 구간이다. A와 B의 질량은 m으로 같다. 이에 대한 옳은 설명만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 모든 마찰과 공기 저항은 무시한다.) |
+| `mock-2026-09-g2-06` | `10통과1-03-04` | Q6/2.5 | 17.0%(-0.99) | V4(글·사진)×T3(2h+은닉) | 인과·메커니즘 | other | 다음은 충돌과 안전 장치에 대해 교사와 학생들이 나눈 대화이다. (가)와 (나)에 들어갈 내용으로 가장 적절한 것은? (단, A, B의 크기, 공기 저항은 무시한다.) |
+| `mock-2025-09-g1-17` | `10통과1-03-04` | Q17/2.0 | 7.0%(-1.08) | V4(글·사진)×T3(2h+은닉) | 인과·메커니즘 | other | 다음은 높이뛰기 경기장에서 선수의 부상을 방지하는 원리에 대한 설명이다. ㉠과 ㉡에 들어갈 내용으로 가장 적절한 것은? |
+| `mock-2026-10-g1-13` | `10통과1-03-04` | Q13/2.0 | 9.0%(-1.16) | V4(글·사진)×T2(2h비은닉) | 인과·메커니즘 | C4(2) | 그림 (가), (나), (다)는 운동 경기에서 관찰된 선수들의 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2025-10-g1-12` | `10통과1-03-04` | Q12/1.5 | 8.0%(-1.57) | V4(글·사진)×T2(2h비은닉) | 인과·메커니즘 | C4(2) | 그림은 사람이 매트의 틈새에 걸려 넘어지는 모습을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `kice-2028-sample-18` | `10통과1-03-04` | Q18/2.0 | - | V1(그래프)×T2(2h비은닉) | 자료경향 | C4(1) | 그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 나타낸 것으로, 각각의 그래프와 시간 축이 이루는 면적은 서로 같다. |
+</pre></div>
+    <div class="box box-llm">
+      <div class="box-title">[LLM의 30초 지형도 해독] 이 출력에서 바로 뽑아내는 4가지 출제 사실</div>
+      <ol>
+        <li><b><code>r(A, BC) = +0.64</code> (강연동):</b> <code>V1(그래프)×T2</code> 5문항은 <code>ez = +1.29</code>(고변별)인 반면, <code>V4(글·사진)</code> 4문항은 <code>ez = -1.03 ~ -1.36</code>(매우 쉬움). <b>2.5점을 내려면 글·사진이 아니라 반드시 그래프/정량 표상을 써야 한다.</b></li>
+        <li><b><code>B×C 공백</code> 발견:</b> <code>V1(그래프)×T3(2h+은닉)</code>이 0건! 기존 그래프 5문항이 모두 비은닉(<code>T2</code>)이므로, <b>그래프에 순서/대상 은닉(P, Q, R)을 얹으면 기출에 없는 신선한 2.5점 문항</b>이 된다.</li>
+        <li><b>3-앵커 자동 확보:</b> 11개를 다 읽지 않고 <code>mock-2026-09-g1-19</code>(대표전형, ez +2.35), <code>mock-2025-09-g1-17</code>(최대변주#1, 글·사진), <code>kice-2028-sample-18</code>(최대변주#2, 평가원 안전모 그래프) 3개만 2단계 <code>inspect</code>하면 스펙트럼 완독.</li>
+        <li><b><code>H4</code> 잔차 <code>+0.04</code>:</b> 구조와 난도가 정직하게 비례하므로, 그래프+2홉+은닉만 깔끔하게 설계해도 의도한 2.5점 난도가 정직하게 나온다.</li>
+      </ol>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 7 / 26</span></div></section><section class="page" id="p8"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ① (스펙 강제)</span></div><div class="p-body">
+    <h2>6. (계속) 자동 포함된 성취기준 5종 핵심 스펙 해부</h2>
+    <p>같은 실행에서 <code>--std</code>가 1개 지정되었기 때문에, <code>db_profiler.py</code>가 자동으로 함께 출력한 <b>성취기준 출제·검수 핵심 스펙</b>입니다. LLM이 별도 SQL을 치지 않아도 금지사항(<code>audit_guards</code>)과 출제 경계(<code>generation_scope</code>)가 강제 주입됩니다.</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> (앞 페이지 동일 명령의 섹션 2 출력 — 아래 클릭 시 100% 원문 펼침)</div><pre class="term-out">## 2. 성취기준 출제·검수 핵심 스펙 (누락 방지 자동 포함)
+
+### `10통과1-03-04` (통합과학1 · 시스템과 상호작용)
+- **성취기준 원문:** 상호작용이 없을 때 물체가 가속되지 않음을 알고, 충격량과 운동량의 관계를 충돌 관련 안전장치와 스포츠에 적용할 수 있다.
+- **해설:** 일상생활의 역학 시스템에서 물체의 관성 및 충돌에 의한 안전사고 예방을 위한 대비책 및 장치를 고안할 때 관성 법칙과 충격량을 활용하게 한다.
+- **`inquiry_activities`:** ["교통수단과 스포츠 등에서 충격을 줄이는 방법 탐색하기"]
+- **`core_indicators`:** {"core_propositions": [{"proposition": "물체에 외부와 상호작용(알짜힘)이 작용하지 않으면 가속되지 않고, 정지해 있던 물체는 계속 정지해 있으며 운동하던 물체는 현재의 운동 상태를 유지하여 등속 직선 운동을 하는 성질을 관성(관성 법칙)이라 한다.", "textbook_count": 5}, {"proposition": "물체의 질량이 클수록 관성이 크다.", "textbook_co...
+- **`generation_scope`:** {"quant_ceiling": "그래프의 기하학적 성질(면적 동일성·폭·높이 비교)과 정성적 비례·반비례 추론을 중심으로 하며, 정량 요소는 개수, 비율, 배수(10^n 자릿수 비교), 백분율(%), 직사각형 넓이(F×t)나 운동량(p=mv)의 단순 정수 사칙연산 수준까지만 사용한다.", "allowed_material_depth": [{"material": "힘-시간 그래프 (단일 직사각형, 단일 곡선, 동...
+- **`ring_concepts`:** {"core_concepts": [{"term": "kg", "textbook_count": 5, "role": "질량·운동량 표준 단위 표기"}, {"term": "방향", "textbook_count": 5, "role": "운동량·충격량 방향 판별 기준"}, {"term": "속도", "textbook_count": 5, "role": "운동량 구성·충돌 전후 비교 변인"}, {"term": "운동 상태", "...
+- **`consensus_semi_verbs`:** [{"visual_kind": "graph", "canonical_semi_verb": "일정한 힘이 작용한 힘-시간 그래프에서 직사각형 아랫부분의 넓이(F×t)를 충격량의 크기로 해석하기", "textbook_count": 5, "example_visuals": ["시간·힘 그래프 (가로축: 시간 0~t, 세로축: 힘 F)", "충격량의 크기 (세로축: 힘 F / 가로축: 시간 t, 원점 O)", "힘...
+- **`audit_guards` (검수 필수):** {"forbidden_items": ["안전 예방 무관 순수 역학 충돌·가속도 추론", "공식 대입 및 다단계 단위 환산 정량 계산", "힘·가속도-시간 곡선의 미분·정적분 해석", "자유 낙하 등가속도·반발 계수 연립 속도 풀이", "운동량 보존 법칙 정량 계산", "뉴턴 제2법칙(F=ma) 정량 계산", "역학적 에너지 보존 정량 계산"], "material_boundaries": [{"materia...</pre><details class="term-more"><summary>상세보기 — 100% 원문 펼치기 (전체 11줄 · 10,730자)</summary><pre class="term-out term-full">## 2. 성취기준 출제·검수 핵심 스펙 (누락 방지 자동 포함)
+
+### `10통과1-03-04` (통합과학1 · 시스템과 상호작용)
+- **성취기준 원문:** 상호작용이 없을 때 물체가 가속되지 않음을 알고, 충격량과 운동량의 관계를 충돌 관련 안전장치와 스포츠에 적용할 수 있다.
+- **해설:** 일상생활의 역학 시스템에서 물체의 관성 및 충돌에 의한 안전사고 예방을 위한 대비책 및 장치를 고안할 때 관성 법칙과 충격량을 활용하게 한다.
+- **`inquiry_activities`:** ["교통수단과 스포츠 등에서 충격을 줄이는 방법 탐색하기"]
+- **`core_indicators`:** {"core_propositions": [{"proposition": "물체에 외부와 상호작용(알짜힘)이 작용하지 않으면 가속되지 않고, 정지해 있던 물체는 계속 정지해 있으며 운동하던 물체는 현재의 운동 상태를 유지하여 등속 직선 운동을 하는 성질을 관성(관성 법칙)이라 한다.", "textbook_count": 5}, {"proposition": "물체의 질량이 클수록 관성이 크다.", "textbook_count": 3}, {"proposition": "운동량은 운동하는 물체의 질량과 속도를 곱한 물리량(단위: kg·m/s)으로, 물체의 질량이 클수록, 속도가 빠를수록 크다.", "textbook_count": 5}, {"proposition": "운동량의 방향은 속도의 방향과 같고, 충격량의 방향은 물체에 작용한 힘의 방향과 같다.", "textbook_count": 2}, {"proposition": "충격량은 물체에 작용한 힘과 힘이 작용한 시간을 곱한 물리량이며, 힘-시간 그래프 아랫부분(시간 축과 이루는) 넓이는 물체가 받은 충격량과 같다.", "textbook_count": 5}, {"proposition": "물체가 받은 충격량은 물체의 운동량 변화량(나중 운동량 - 처음 운동량)과 같다.", "textbook_count": 5}, {"proposition": "충돌 시 물체가 받은 충격량(운동량의 변화량)이 같을 때, 충돌 시간이 길어지면 물체에 작용하는 힘의 크기(최댓값 또는 평균 힘)가 작아져 충격을 줄일 수 있다.", "textbook_count": 5}, {"proposition": "교통수단과 스포츠, 일상생활의 충돌 관련 안전사고를 예방·경감하기 위한 안전장치(안전띠, 에어백, 범퍼, 안전모, 보호대, 매트 등)는 관성 법칙과 충격량 원리(충돌 시간을 길게 하여 받는 힘의 크기를 줄임)를 적용한 것이며, 이를 활용해 안전장치를 고안·평가할 수 있다.", "textbook_count": 5}, {"proposition": "물체에 알짜힘이 작용하면 물체는 가속되어 운동 상태(속도·운동량)가 변한다.", "textbook_count": 3}, {"proposition": "두 물체가 충돌하여 서로 상호작용할 때 각 물체가 받는 충격량(운동량 변화량)의 크기는 같고, 운동 방향과 충격량의 방향 관계에 따라 운동량이 증감하거나 질량에 따라 속도 변화가 달라진다.", "textbook_count": 2}], "curriculum_keywords": ["상호작용", "물체", "가속", "관성", "관성 법칙", "운동", "운동량", "충격량", "충돌", "충격", "역학 시스템", "안전장치", "안전사고", "교통수단", "스포츠"]}
+- **`generation_scope`:** {"quant_ceiling": "그래프의 기하학적 성질(면적 동일성·폭·높이 비교)과 정성적 비례·반비례 추론을 중심으로 하며, 정량 요소는 개수, 비율, 배수(10^n 자릿수 비교), 백분율(%), 직사각형 넓이(F×t)나 운동량(p=mv)의 단순 정수 사칙연산 수준까지만 사용한다.", "allowed_material_depth": [{"material": "힘-시간 그래프 (단일 직사각형, 단일 곡선, 동일 면적 다중 곡선 비교)", "allowed": "그래프 아랫부분의 면적이 충격량임을 이해하고, 동일 면적 조건에서 충돌 시간이 길수록 평균 힘과 최대 힘이 작아짐을 기하학적 성질과 비율·배수로 비교·해석하며 충돌 중 운동량 변화 추세를 파악하기"}, {"material": "교통수단·스포츠·일상 안전장치 사례 및 설계도(에어백, 안전띠, 범퍼, 안전모, 보호대, 매트)", "allowed": "안전띠·에어백·범퍼·안전모·보호대·매트 등의 구조와 배치를 관성(쏠림·이탈 방지) 또는 충돌 시간 연장에 따른 힘 감소 원리에 연결하여 안전사고 예방 맥락에서 적용·비교·고안하기"}, {"material": "질량·속도가 다른 물체 비교 자료(트럭·승용차·볼링공·야구공·기차·놀이기구)", "allowed": "질량 또는 속도 중 한 변인을 통제하거나 단순 배수 수준으로 비교하여 운동량 크기의 대소와 충돌 시 충격 효과 차이를 파악하기"}, {"material": "자유 낙하 비교 실험(달걀·블록·물풍선, 단단한 바닥 vs 푹신한 방석)", "allowed": "같은 높이에서 떨어질 때 충돌 직전 운동량과 정지 시까지 받은 충격량이 같음을 바탕으로, 바닥 재질에 따른 충돌 시간과 작용 힘의 크기 차이를 정성적으로 비교하기"}, {"material": "경사면 사고 실험(갈릴레이 사고 실험) 및 버스·일상 관성 도식", "allowed": "외부 상호작용(마찰 등)이 0인 조건에서 물체가 정지 상태나 등속 직선 운동을 유지하려는 성질(관성)을 정성적으로 추론하기"}], "A_design_rules": ["[안전 맥락 구성] 충격량-운동량 원자료는 교통수단·스포츠·일상생활의 안전사고 예방과 충격 완화 사례를 중심으로 구성한다.", "[기하학적·비율 해석 중심] 힘-시간 그래프 비교 자료는 동일 면적 조건과 축의 폭(충돌 시간)·높이(힘)의 기하학적 성질, 단순 비율·배수(10^n 자릿수), 백분율(%)만으로 해석되도록 수치 조건을 설계한다.", "[단순 단위 일관성 유지] 원자료에 제시하는 물리량 수치는 일관된 기준 단위 또는 자료 내부에 명시된 단순 정수 배수 관계를 적용해 사칙연산으로 비교할 수 있게 제시한다.", "[추론 여지 확보] '같은 속력으로 충돌해 정지'와 '각 그래프와 시간 축이 이루는 면적 동일' 같은 전제 조건만 자료에 명시하고, 충돌 시간과 평균 힘의 관계 및 최대 힘 시점 해석은 학생이 자료 해석을 통해 직접 도출하도록 구성한다.", "[정성 판독 자료 제공] 스마트 기기 가속도-시간 그래프 등 보조 자료를 활용할 때는 충돌 구간과 피크 시점을 시각적으로 판독할 수 있는 정보 중심으로 제시한다."]}
+- **`ring_concepts`:** {"core_concepts": [{"term": "kg", "textbook_count": 5, "role": "질량·운동량 표준 단위 표기"}, {"term": "방향", "textbook_count": 5, "role": "운동량·충격량 방향 판별 기준"}, {"term": "속도", "textbook_count": 5, "role": "운동량 구성·충돌 전후 비교 변인"}, {"term": "운동 상태", "textbook_count": 5}, {"term": "운동량 변화량", "textbook_count": 5}, {"term": "질량", "textbook_count": 5}, {"term": "충돌 시간", "textbook_count": 5, "role": "힘-시간 그래프 축·충격 완화 변인"}, {"term": "힘-시간 그래프", "textbook_count": 5, "role": "넓이=충격량·폭과 높이 반비례 비교"}, {"term": "힘의 크기", "textbook_count": 5}, {"term": "가속도", "textbook_count": 4, "role": "정성적 운동 변화·충돌 힘 판독"}, {"term": "높이", "textbook_count": 4, "role": "낙하 통제·경사면 도달 기준 변인"}, {"term": "등속 직선 운동", "textbook_count": 4}, {"term": "거리", "textbook_count": 3, "role": "면봉 이동 비교·안전 거리 맥락"}, {"term": "마찰", "textbook_count": 2, "role": "경사면 실험 이상 조건 설정"}, {"term": "물리량", "textbook_count": 2, "role": "운동량·충격량 비교 상위 범주"}, {"term": "수평", "textbook_count": 2, "role": "경사면 실험 등속 추론 면 조건"}, {"term": "알짜힘", "textbook_count": 2}, {"term": "정지 상태", "textbook_count": 2}], "context_materials": [{"term": "스마트 기기", "textbook_count": 5}, {"term": "자동차", "textbook_count": 5}, {"term": "방석", "textbook_count": 4}, {"term": "안전띠", "textbook_count": 4}, {"term": "에어백", "textbook_count": 4}, {"term": "공기", "textbook_count": 3}, {"term": "매트", "textbook_count": 3}, {"term": "버스", "textbook_count": 3}, {"term": "안전모", "textbook_count": 3}, {"term": "야구", "textbook_count": 3}, {"term": "운동 경기", "textbook_count": 3}, {"term": "km", "textbook_count": 2}, {"term": "놀이기구", "textbook_count": 2}, {"term": "높이뛰기", "textbook_count": 2}, {"term": "단단한 바닥", "textbook_count": 2}, {"term": "달걀", "textbook_count": 2}, {"term": "면봉", "textbook_count": 2}, {"term": "범퍼", "textbook_count": 2}, {"term": "보호대", "textbook_count": 2}, {"term": "볼링공", "textbook_count": 2}, {"term": "빨대", "textbook_count": 2}, {"term": "센서", "textbook_count": 2}, {"term": "승용차·트럭", "textbook_count": 2}, {"term": "유리창", "textbook_count": 2}, {"term": "자전거", "textbook_count": 2}]}
+- **`consensus_semi_verbs`:** [{"visual_kind": "graph", "canonical_semi_verb": "일정한 힘이 작용한 힘-시간 그래프에서 직사각형 아랫부분의 넓이(F×t)를 충격량의 크기로 해석하기", "textbook_count": 5, "example_visuals": ["시간·힘 그래프 (가로축: 시간 0~t, 세로축: 힘 F)", "충격량의 크기 (세로축: 힘 F / 가로축: 시간 t, 원점 O)", "힘-시간 그래프와 충격량 (힘이 일정할 때)"]}, {"visual_kind": "photo", "canonical_semi_verb": "스포츠 안전장치(글러브·안전모·보호대·매트·스펀지) 사진에서 충돌 시간을 길게 하여 충격을 줄이는 원리 파악하기", "textbook_count": 5, "example_visuals": ["포수가 야구공을 잡는 모습", "무릎 보호대와 안전모, 운동 경기의 안전 매트", "높이뛰기 매트"]}, {"visual_kind": "diagram", "canonical_semi_verb": "급정거·급출발하는 버스 내부 승객 쏠림 도식에서 관성에 의한 운동 상태 유지 방향과 원인 해석하기", "textbook_count": 4, "example_visuals": ["급정거하는 버스에서 경험하는 관성", "관성에 의한 현상 (출발 시 vs 정지 시 버스 내부)", "버스에서 볼 수 있는 관성 법칙"]}, {"visual_kind": "graph", "canonical_semi_verb": "같은 넓이(충격량 동일) 조건의 두 힘-시간 곡선을 비교해 충돌 시간과 받는 힘의 크기(최댓값·평균 힘)의 반비례 관계 해석하기", "textbook_count": 4, "example_visuals": ["포수가 야구공을 잡을 때 시간·힘 그래프 (A 맨손 vs B 두꺼운 글러브)", "힘과 충돌 시간의 관계 그래프 (S_A=S_B)", "충돌 시간과 충돌할 때 받는 힘의 관계 (단단한 바닥 vs 푹신한 바닥)"]}, {"visual_kind": "diagram", "canonical_semi_verb": "고안한 안전장치 설계도(자전거용 에어백·다리 보호대·트램펄린 안전장치)에서 적용된 관성·충격량 원리와 특징 해석하기", "textbook_count": 3, "example_visuals": ["탐구 과정 5 예: 자전거용 에어백 설계도", "다리 보호대 안전장치 고안 예시 도식", "트램펄린을 활용한 안전장치 도식"]}, {"visual_kind": "graph", "canonical_semi_verb": "시간에 따라 힘의 크기가 변하는 힘-시간 그래프에서 곡선 아랫부분의 넓이가 충격량임을 해석하기", "textbook_count": 3, "example_visuals": ["충돌할 때 받는 힘과 시간의 관계 (가로축: 시간, 세로축: 힘)", "힘-시간 그래프와 충격량 (힘이 일정하지 않을 때)", "충돌 과정에서 힘 - 시간 그래프 (우측: 힘의 크기가 일정하지 않을 때)"]}, {"visual_kind": "photo", "canonical_semi_verb": "자동차 안전장치(에어백·범퍼·안전띠) 작동 및 충돌 시험 사진에서 관성 대비와 충돌 시간 연장 원리 파악하기", "textbook_count": 3, "example_visuals": ["자동차의 에어백", "자동차 충돌 안전 평가 실험 사진 / 자동차의 에어백 사진", "자동차 충돌 시 범퍼 변형과 에어백 작동 사진 / 교통수단에서 충격을 줄이는 안전장치 사진 (에어백·안전띠·범퍼)"]}, {"visual_kind": "photo", "canonical_semi_verb": "스마트 기기 등을 활용한 모둠 안전장치 조사·토의 활동 사진으로 탐구 수행 맥락 확인하기", "textbook_count": 3, "example_visuals": ["탐구 과정 3 안전장치 모둠 토의 사진 및 말풍선", "탐구 프로젝트 모둠 활동 사진", "탐구 활동 자료 조사 모습 사진"]}, {"visual_kind": "table", "canonical_semi_verb": "충돌 상황별 안전사고 예방 대비책·장치 및 과학적 원리를 조사·보완·고안 정리 표에 구조화하기", "textbook_count": 3, "example_visuals": ["탐구 과정 1 조사 정리 틀 / 탐구 과정 2 안전장치 보완 및 고안 정리 표", "조사 표 / 안전사고 예방 대비책·장치 분석 표", "일상생활 안전장치 고안 예시 양식 표 (3단계 활동 틀)"]}, {"visual_kind": "table", "canonical_semi_verb": "고안한 안전장치 산출물과 탐구 수행 수준을 과학 원리·실현 가능성 등의 기준에 따라 평가표로 점검하기", "textbook_count": 3, "example_visuals": ["결과 및 정리 안전장치 고안 발표 평가표", "모둠 프로젝트 활동 성과 평가표 / 스스로 평가하기 표", "나의 탐구 돌아보기 (자기 평가 표)"]}, {"visual_kind": "diagram", "canonical_semi_verb": "마찰 없는 경사면(갈릴레이 사고 실험)에서 맞은편 경사 기울기 변화에 따른 공의 운동 상태와 등속 직선 운동 추론하기", "textbook_count": 2, "example_visuals": ["자료실 갈릴레이의 사고 실험", "해 보기: 물체의 운동 상태 예상해 보기 (경사면 P, (가), (나))"]}, {"visual_kind": "diagram", "canonical_semi_verb": "속도 또는 질량 조건을 통제한 비교 모식도에서 질량·속도에 따른 운동량 크기 비례 관계 파악하기", "textbook_count": 2, "example_visuals": ["운동량의 크기 (속도가 같을 때 질량 비교 / 질량이 같을 때 속도 비교)", "질량과 속도에 따른 운동량"]}, {"visual_kind": "diagram", "canonical_semi_verb": "두 물체의 상호작용·충돌 모식도에서 서로 반대 방향으로 작용한 충격량과 운동량 변화량 비교하기", "textbook_count": 2, "example_visuals": ["운동량과 충격량의 관계 (스케이트 선수 상호 작용)", "운동량과 충격량의 관계 (트럭·승용차 충돌 전·충돌·충돌 후 모식도)"]}, {"visual_kind": "diagram", "canonical_semi_verb": "자동차 안전장치(안전띠 내부 잠금 구조·에어백·범퍼) 도식에서 관성 쏠림 방지와 충격 완화 원리 연결하기", "textbook_count": 2, "example_visuals": ["자동차의 안전장치 ((가) 안전띠, (나) 에어백, (다) 범퍼)", "안전띠의 내부 구조 (정지 상태, 감속 상태)"]}, {"visual_kind": "photo", "canonical_semi_verb": "질량 또는 속도가 다른 실제 이동 대상 사진 대비를 통해 운동량 크기 차이 비교하기", "textbook_count": 2, "example_visuals": ["150 km/h의 속도로 운동하는 야구공과 기차의 운동", "운동량의 크기 (배 모양 놀이기구 vs 물 미끄럼틀, 달리는 고속 열차 vs 정지한 고속 열차)"]}, {"visual_kind": "photo", "canonical_semi_verb": "빨대와 면봉 실험 장치 사진에서 힘의 크기와 작용 시간 조건 변화에 따른 날아간 거리(운동량 변화) 비교하기", "textbook_count": 2, "example_visuals": ["탐구 빨대로 면봉 멀리 날리기 (면봉·짧은 빨대·긴 빨대)", "해 보기(운동량의 변화 알아보기) 실험 장치 사진 (주사기·빨대·면봉)"]}, {"visual_kind": "photo", "canonical_semi_verb": "구기 종목 타격 순간 사진을 보고 힘의 크기와 접촉 시간을 통해 공에 큰 충격량(운동량 변화)이 가해짐을 파악하기", "textbook_count": 2, "example_visuals": ["충격량의 크기 (축구, 테니스)", "야구에서 볼 수 있는 충격량"]}, {"visual_kind": "photo", "canonical_semi_verb": "단단한 바닥과 푹신한 방석 위에 떨어진 물체 비교 사진에서 충돌 시간 연장에 따른 파손 차이 확인하기", "textbook_count": 2, "example_visuals": ["바닥에 떨어진 블록 사진 / 방석에 떨어진 블록 사진", "물풍선 낙하 비교 사진 (바닥 vs 방석)"]}]
+- **`audit_guards` (검수 필수):** {"forbidden_items": ["안전 예방 무관 순수 역학 충돌·가속도 추론", "공식 대입 및 다단계 단위 환산 정량 계산", "힘·가속도-시간 곡선의 미분·정적분 해석", "자유 낙하 등가속도·반발 계수 연립 속도 풀이", "운동량 보존 법칙 정량 계산", "뉴턴 제2법칙(F=ma) 정량 계산", "역학적 에너지 보존 정량 계산"], "material_boundaries": [{"material": "힘-시간 그래프(직사·곡선·다중)", "limit": "비직선 곡선 정적분·변화율 정량 해석", "textbook_trap": false}, {"material": "안전장치 사례·설계도", "limit": "제동 거리·가속도·다물체 충돌 연립 계산", "textbook_trap": false}, {"material": "질량·속도 비교(차량·공 등)", "limit": "다단계 단위 환산·충돌 후 속도 연립 풀이", "textbook_trap": false}, {"material": "자유 낙하 실험(달걀·방석)", "limit": "등가속도·역학 에너지 낙하 시간·속력 산출", "textbook_trap": false}, {"material": "경사면 사고 실험·관성 도식", "limit": "빗면 중력 분해·마찰력·가속도 정량 계산", "textbook_trap": false}, {"material": "알짜힘과 가속도(F=ma)", "limit": "공식 대입·가속도 정량 계산(힘 유무 정성 비교만)", "textbook_trap": true}, {"material": "자유 낙하 높이-속도 관계", "limit": "공식 기반 속도·운동량 정량 산출(정성 비교만)", "textbook_trap": true}, {"material": "두 물체 충돌 운동량·속도 변화", "limit": "미지 속도 연립 계산(정성·단순 비율 비교만)", "textbook_trap": true}, {"material": "스마트 기기 가속도-시간 그래프", "limit": "면적 적분·힘 정량 역산(충돌 구간·최대 시점만)", "textbook_trap": true}, {"material": "g·kg·km/h 단위 수치 사례", "limit": "다단계 단위 환산 함정(단순 비율·배수 비교만)", "textbook_trap": true}]}
+</pre></details></div>
+    <div class="box box-warn">
+      <div class="box-title">[결정론적 가드레일의 위력] 왜 이 섹션이 '조잡한 문항'과 '교육과정 이탈'을 막는가?</div>
+      <ul>
+        <li>1줄 표 상단의 고난도 기출(<code>mock-2026-09-g1-19</code> 등)만 보면 "마찰 없는 수평면 물체 충돌" 같은 순수 역학 문제를 베끼기 쉽습니다.</li>
+        <li>하지만 자동 주입된 <code>audit_guards</code>를 동시에 읽는 순간, LLM은 <b>"교통·스포츠·생활 안전 맥락 필수 / 자유낙하·반발계수 연립·운동량 보존 계산·F=ma 계산 금지"</b>라는 경계를 즉시 인지하고, <b>평가원 예시(<code>kice-2028-sample-18</code>)의 안전모/시험차량 맥락 + 고난도 그래프 추론</b>으로 정확히 합성합니다.</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 8 / 26</span></div></section><section class="page" id="p9"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ② (2-02-05)</span></div><div class="p-body">
+    <h2>7. 실측 출력 해부 ② — 고착형 성취기준 비교 (<code>2-02-05</code> vs <code>1-03-06</code>)</h2>
+    <p>같은 <b>고착형(<code>in_BC ≥ p70</code>)</b>이라도 <code>r(A, BC)</code> 값에 따라 출제 자유도가 완전히 다릅니다. 먼저 <b>고착형 + 개념-구조 독립</b>인 전자기 유도(<code>10통과2-02-05</code>)의 실측 출력입니다.</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과2-02-05 --target-score 2.5</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과2-02-05`) — N=6 (E2=4) | 목표=2.5점
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.77`(p100) | `in_BC=0.60`(p76) | `r(A,BC)=+0.09` | `H_V=0.50, H_T=0.46, H_pat=0.56` → **고착형 · 개념-구조 독립(같은 개념에 다양한 틀 적용 가능)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_05': 6}` | `SP={'SP_01': 3, 'SP_10': 2, 'SP_08': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V3(모형·실험)×T2(2h비은닉):3(+0.58), V2(표)×T3(2h+은닉):2(+0.27), V2(표)×T2(2h비은닉):1(-0.99)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `kice-2028-draft-04`(대표전형(medoid) 0.65) | `mock-2026-03-g2-09`(최대변주#1 0.47) | `mock-2026-09-g2-19`(최대변주#2 0.55)
+- **D×E2 난도 현실:** 평균 오답률 32.0% (ez=+0.03, p50) | 2.0점:ez=+1.32(n=1), 2.5점:ez=-0.40(n=3)
+  - 고난도(+0.95) vs 저난도(-0.88): hops 2.0 vs 2.0 | mask 0.25 vs 0.5 | 표상 V3(모형·실험) vs V2(표)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 4, 'C5': 1, 'C6': 1} | 참진술수={1: 3, 2: 3} | 집중도 0.42 | dist=1 킬러={'ㄴ-FA': 2, 'ㄷ-FA': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `-0.12` → **구조(B+C+E1+D)와 실제 난도가 정직하게 비례**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72)
+
+
+## 3. 매칭 문항 전체 목록 (N=6, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |
+|---|---|---|---:|---|---|---|---|
+| `mock-2026-10-g2-17` | `10통과2-02-05` | Q17/2.0 | 44.0%(+1.32) | V2(표)×T3(2h+은닉) | 인과·메커니즘 | C6(1) | 다음은 전자기 유도를 알아보기 위한 탐구이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-06-g2-24` | `10통과2-02-05` | Q24/2.5 | 46.0%(+0.58) | V3(모형·실험)×T2(2h비은닉) | 인과·메커니즘 | C4(2) | 그림은 빗면을 따라 내려온 자석이 수평인 레일을 따라 운동하며 시간 t=t₀일 때 점 a를 지나고, 코일을 통과하여 벽에 충돌한 후, t=2t₀일 때 점 b를 지나는 모습을 나타낸 것이다. 검류계에서 측정되는 유도 전류의 세기는 t=t₀일 때가 t=2t₀일 때보다 크다. 수평인 레일은 코일의 중심축에 놓여 있고, 레일 위의 점 a, b는 코일의 중심으로부터 같은 거리에 있다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 자석의 크기, 모든 마찰, 공기 저항은 무시한다.) |
+| `mock-2026-03-g2-09` | `10통과2-02-05` | Q9/2.5 | 21.0%(-0.78) | V2(표)×T3(2h+은닉) | 탐구설계 | C4(1) | 다음은 전자기 유도에 대한 실험이다. 이에 대한 옳은 설명만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-09-g2-19` | `10통과2-02-05` | Q19/2.5 | 17.0%(-0.99) | V2(표)×T2(2h비은닉) | 자료경향 | C4(2) | 다음은 전자기 유도 현상에 대한 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `kice-2028-draft-04` | `10통과2-02-05` | Q4/None | - | V3(모형·실험)×T2(2h비은닉) | 인과·메커니즘 | C4(2) | 다음은 자석이 코일을 통과하는 과정에서 유도되는 전류를 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `kice-2028-sample-16` | `10통과2-02-05` | Q16/2.0 | - | V3(모형·실험)×T2(2h비은닉) | 탐구설계 | C5(1) | 다음은 전자기 유도 현상을 알아보기 위해 설계한 실험이다. |
+</pre></div>
+    <div class="box box-ok">
+      <div class="box-title">[해독] <code>in_A=0.77(p100)</code> · <code>in_BC=0.60(p76)</code> · <code>r(A,BC)=+0.09</code>의 의미</div>
+      <ul>
+        <li><b>개념 응집도 최상(p100):</b> 6문항 전부 '자석-코일 전자기 유도'라는 단일 핵심 개념에 집중되어 있습니다.</li>
+        <li><b>그런데 <code>r(A,BC) = +0.09</code> (독립!):</b> 개념이 고정돼 있어도 <b>문항 틀(B×C)은 개념에 종속되지 않습니다</b>. 지금까지 관성적으로 실험장치(<code>V3</code>)와 표(<code>V2</code>)로만 냈을 뿐입니다.</li>
+        <li><b>즉시 행동 지침:</b> 공백 1순위인 <b><code>V1(그래프)×T2/T3</code></b>(시간-유도전류 그래프 + 상대운동)를 뚫으면 교육과정 경계를 100% 지키면서도 기존 6문항과 완전히 차별화된 2.5점 문항이 탄생합니다.</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 9 / 26</span></div></section><section class="page" id="p10"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ② (극단 비교)</span></div><div class="p-body">
+    <h2>7. (계속) 초고착형(<code>10통과1-03-06</code>) vs 극다변화형(<code>10통과2-01-01</code>)</h2>
+    <p>이번에는 정반대 극단에 있는 두 성취기준을 나란히 비교합니다. 같은 도구에서 숫자가 어떻게 극명하게 갈리는지 확인하세요.</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과1-03-06 --no-std-spec</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과1-03-06`) — N=12 (E2=10)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.56`(p66) | `in_BC=0.63`(p79) | `r(A,BC)=+0.77` | `H_V=0.49, H_T=0.41, H_pat=0.16` → **고착형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_17': 10, 'DCI_00': 2}` | `SP={'SP_11': 8, 'SP_04': 2, 'SP_03': 1, 'SP_10': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V2(표)×T4(3h+):7(+0.49), V3(모형·실험)×T3(2h+은닉):3(+0.87), V3(모형·실험)×T4(3h+):2(+0.39)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉), V2(표)×T2(2h비은닉), V2(표)×T3(2h+은닉), V3(모형·실험)×T2(2h비은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2025-09-g1-22`(대표전형(medoid) 0.74) | `mock-2025-09-g1-21`(최대변주#1 0.37) | `kice-2028-draft-11`(최대변주#2 0.61)
+- **D×E2 난도 현실:** 평균 오답률 33.6% (ez=+0.55, p87) | 1.5점:ez=+0.87(n=2), 2.5점:ez=+0.47(n=8)
+  - 고난도(+1.01) vs 저난도(+0.19): hops 2.7 vs 3.0 | mask 0.83 vs 1.0 | 표상 V2(표) vs V2(표)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 10, 'C5': 1, 'C6': 1} | 참진술수={1: 8, 2: 3, 3: 1} | 집중도 0.48 | dist=1 킬러={'ㄷ-FA': 2, 'ㄴ-FA': 2, 'ㄱ-FA': 1, 'ㄷ-FR': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.05` → **구조(B+C+E1+D)와 실제 난도가 정직하게 비례**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72) | `mock-2026-06-g2-22`(10통과1-03-04, V1(그래프)×T4(3h+), 정량계산, ez=+0.64)
+- **포함 성취기준 분포(상위):** {'10통과1-03-06': 10, '10통과1-03-05': 2}
+</pre></div>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과2-01-01 --no-std-spec</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과2-01-01`) — N=8 (E2=7)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.57`(p69) | `in_BC=0.38`(p10) | `r(A,BC)=+0.54` | `H_V=0.78, H_T=0.65, H_pat=0.58` → **다변화형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_14': 8}` | `SP={'SP_04': 2, 'SP_08': 2, 'SP_03': 2, 'SP_06': 1, 'SP_09': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V3(모형·실험)×T3(2h+은닉):2(+0.49), V1(그래프)×T3(2h+은닉):2(+0.83), V1(그래프)×T2(2h비은닉):1(-0.58), V2(표)×T1(1h):1(-1.11), V3(모형·실험)×T1(1h):1(+0.82), V2(표)×T3(2h+은닉):1(-0.76)
+- **B×C 공백(추천 변주):** V2(표)×T2(2h비은닉), V3(모형·실험)×T2(2h비은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-10-g2-24`(대표전형(medoid) 0.48) | `mock-2026-09-g1-24`(최대변주#1 0.26) | `mock-2025-09-g1-23`(최대변주#2 0.35)
+- **D×E2 난도 현실:** 평균 오답률 29.3% (ez=+0.08, p57) | 1.5점:ez=-0.14(n=1), 2.0점:ez=+0.11(n=4), 2.5점:ez=+0.12(n=2)
+  - 고난도(+1.32) vs 저난도(-0.93): hops 1.5 vs 1.5 | mask 0.25 vs 0.5 | 표상 V3(모형·실험) vs V2(표)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 6, 'C6': 1, 'other': 1} | 참진술수={1: 3, 2: 3, 3: 1} | 집중도 0.52 | dist=1 킬러={'ㄱ-FR': 1, 'ㄷ-FR': 1, 'ㄴ-FA': 1, 'ㄷ-FA': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.03` → **구조(B+C+E1+D)와 실제 난도가 정직하게 비례**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-06-g2-22`(10통과1-03-04, V1(그래프)×T4(3h+), 정량계산, ez=+0.64)
+</pre></div>
+
+    <table>
+      <thead>
+        <tr><th>비교 항목</th><th><code>10통과1-03-06</code> (유전암호 · 초고착)</th><th><code>10통과2-01-01</code> (지질시대 · 다변화)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>in_BC</code> (백분위)</td><td><b>0.72 (p93)</b> — 10문항 중 9문항이 3홉·은닉·대상매칭</td><td><b>0.38 (p10)</b> — 표상·티어·추론이 고루 분산</td></tr>
+        <tr><td><code>r(A, BC)</code></td><td><b>+0.65 (강연동)</b> — DNA/RNA 염기서열 자체가 표+과정도+은닉 강제</td><td><b>+0.54 (강연동)</b> — 화석(모형)·기온(그래프)·지층(표)별 틀 분화</td></tr>
+        <tr><td><code>E1×E2</code> 핵심</td><td>참 진술 1개(<code>true_k=1</code>)가 80%! <code>ㄴ-FA, ㄷ-FA</code> 집중</td><td>참 진술 1~3개 고르게 분포, <code>FA/FR</code> 균형</td></tr>
+        <tr><td><b>LLM 전략 차이</b></td><td>틀(<code>V2×T4</code>)을 억지로 깨면 오히려 부자연스러움 → <b>염기서열 은닉 규칙·조건 분기</b>로 변별</td><td>이미 다양한 틀이 검증됨 → 목표 난도에 맞는 <b><code>V1×T3</code>(ez +0.83)</b> 등 고변별 셀 선택</td></tr>
+      </tbody>
+    </table>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 10 / 26</span></div></section><section class="page" id="p11"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ③ (자유 태그 A·B)</span></div><div class="p-body">
+    <h2>8. 실측 출력 해부 ③ — 자유 태그·다축 크로스 필터링 (성취기준 밖으로)</h2>
+    <p><code>db_profiler.py</code>의 가장 큰 무기는 <b>성취기준을 지정하지 않아도 LLM이 원하는 아무 태그 조합에 대해 동일한 4-블록 통계와 3-앵커를 실시간 산출</b>한다는 점입니다.</p>
+
+    <h3>예제 A. 전 단원 2.5점 그래프 문항 전체 (<code>--b-tag b_graph --score 2.5</code>)</h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --b-tag b_graph --score 2.5</div><pre class="term-out"># DB 동적 프로파일 (`score=2.5 &amp; b_tag=b_graph`) — N=20 (E2=16)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.10`(p0) | `in_BC=0.48`(p38) | `r(A,BC)=+0.55` | `H_V=0.00, H_T=0.82, H_pat=0.80` → **균형형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_16': 5, 'DCI_18': 3, 'DCI_09': 3, 'DCI_03': 2, 'DCI_08': 2}` | `SP={'SP_07': 8, 'SP_08': 5, 'SP_01': 3, 'SP_11': 1, 'SP_04': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V1(그래프)×T4(3h+):10(+0.56), V1(그래프)×T2(2h비은닉):6(+0.56), V1(그래프)×T3(2h+은닉):3(+1.49), V1(그래프)×T1(1h):1(-1.27)
+- **B×C 공백(추천 변주):** V2(표)×T2(2h비은닉), V2(표)×T3(2h+은닉), V3(모형·실험)×T2(2h비은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-06-g2-25`(대표전형(medoid) 0.55) | `kice-2028-sample-24`(최대변주#1 0.32) | `mock-2026-09-g1-15`(최대변주#2 0.38)
+- **D×E2 난도 현실:** 평균 오답률 36.9% (ez=+0.62, p87) | 2.5점:ez=+0.62(n=16)
+  - 고난도(+1.84) vs 저난도(-0.59): hops 2.0 vs 2.0 | mask 0.2 vs 0.2 | 표상 V1(그래프) vs V1(그래프)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 12, 'C6': 4, 'C5': 3, 'other': 1} | 참진술수={1: 10, 2: 3, 3: 6} | 집중도 0.45 | dist=1 킬러={'ㄱ-FR': 4, 'ㄷ-FA': 3, 'ㄴ-FR': 2, 'ㄷ-FR': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.02` → **구조(B+C+E1+D)와 실제 난도가 정직하게 비례**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-10-g1-15`(10통과1-03-02, V3(모형·실험)×T3(2h+은닉), 대상매칭, ez=+0.73)
+- **포함 성취기준 분포(상위):** {'10통과1-03-04': 5, '10통과2-01-04': 3, '10통과2-02-03': 2, '10통과2-01-02': 2, '10통과1-03-01': 2, '10통과2-03-01': 1, '10통과1-02-03': 1, '10통과1-02-02': 1}
+</pre></div>
+    <p><b>발견:</b> 전 단원 2.5점 그래프 20문항의 평균 <code>ez = +0.62 (p87)</code>, 특히 <b><code>V1(그래프)×T3(2h+은닉)</code>는 평균 <code>ez = +1.49</code></b>로 최강 변별 셀입니다. 또한 <code>--std</code>를 안 주었으므로 31개 스펙 대신 <code>포함 성취기준 분포</code>만 깔끔하게 요약됩니다.</p>
+
+    <h3>예제 B. 평가원(<code>kice2028_37</code>) 2~3홉 정예 기출 (<code>--dataset kice --min-hops 2</code>)</h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --dataset kice --min-hops 2</div><pre class="term-out"># DB 동적 프로파일 (`dataset=kice &amp; min_hops=2`) — N=32 (E2=0)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.07`(p0) | `in_BC=0.38`(p7) | `r(A,BC)=+0.22` | `H_V=0.86, H_T=0.77, H_pat=0.87` → **다변화형 · 개념-구조 부분 연동**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_07': 3, 'DCI_17': 3, 'DCI_03': 3, 'DCI_13': 2, 'DCI_20': 2}` | `SP={'SP_08': 7, 'SP_07': 6, 'SP_04': 5, 'SP_10': 5, 'SP_01': 4}`
+- **B×C 뼈대(V×T, 평균ez):** V3(모형·실험)×T3(2h+은닉):7, V3(모형·실험)×T2(2h비은닉):5, V1(그래프)×T3(2h+은닉):4, V1(그래프)×T4(3h+):4, V2(표)×T4(3h+):3, V2(표)×T2(2h비은닉):3, V1(그래프)×T2(2h비은닉):3, V2(표)×T3(2h+은닉):2, V4(글·사진)×T3(2h+은닉):1
+- **B×C 공백(추천 변주):** 없음
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `kice-2028-sample-13`(대표전형(medoid) 0.45) | `kice-2028-sample-23`(최대변주#1 0.19) | `kice-2028-draft-08`(최대변주#2 0.24)
+- **D×E2 난도 현실:** E2 실측 없음 | E2 없음
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 18, 'C6': 7, 'other': 4, 'C5': 3} | 참진술수={1: 9, 2: 15, 3: 4} | dist=1 킬러={}
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-18`(10통과1-03-06, V3(모형·실험)×T4(3h+), 대상매칭, ez=+0.40)
+- **포함 성취기준 분포(상위):** {'10통과1-02-01': 2, '10통과1-03-03': 2, '10통과2-02-05': 2, '10통과2-01-03': 2, '10통과2-01-04': 2, '10통과2-02-03': 2, '10통과2-02-06': 2, '10통과2-01-02': 2}
+</pre></div>
+    <p><b>발견:</b> 평가원 기출은 E2(사설 오답률)가 없으므로 <code>D×E2</code>와 <code>H4</code> 잔차를 자동으로 생략하되, <b>평가원 고유의 <code>V×T</code> 분포, <code>E1</code> 마스크 비중, 3-앵커(대표전형 + 최대변주 2건)</b>는 그대로 살려 출제 톤앤매너 벤치마킹에 바로 쓸 수 있습니다.</p>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 11 / 26</span></div></section><section class="page" id="p12"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ③ (자유 태그 C·D)</span></div><div class="p-body">
+    <h2>8. (계속) 선지 마스크 역학 &amp; 키워드 자유 탐색</h2>
+
+    <h3>예제 C. <code>C6</code> 선지 마스크 중·고난도 문항 (<code>--e1 C6 --min-ez 0.0</code>)</h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --e1 C6 --min-ez 0.0</div><pre class="term-out"># DB 동적 프로파일 (`e1=C6 &amp; min_ez=0.0`) — N=11 (E2=11)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.10`(p0) | `in_BC=0.43`(p17) | `r(A,BC)=+0.19` | `H_V=0.72, H_T=0.67, H_pat=0.58` → **다변화형 · 개념-구조 독립(같은 개념에 다양한 틀 적용 가능)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_11': 2, 'DCI_15': 2, 'DCI_17': 2, 'DCI_18': 2, 'DCI_04': 1}` | `SP={'SP_03': 3, 'SP_11': 3, 'SP_07': 2, 'SP_04': 1, 'SP_09': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V2(표)×T3(2h+은닉):3(+1.31), V2(표)×T4(3h+):3(+0.73), V1(그래프)×T3(2h+은닉):2(+1.21), V3(모형·실험)×T4(3h+):1(+0.03), V3(모형·실험)×T1(1h):1(+1.57), V1(그래프)×T4(3h+):1(+0.26)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V2(표)×T2(2h비은닉), V3(모형·실험)×T2(2h비은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-06-g1-16`(대표전형(medoid) 0.53) | `mock-2026-06-g2-13`(최대변주#1 0.08) | `mock-2026-06-g2-23`(최대변주#2 0.28)
+- **D×E2 난도 현실:** 평균 오답률 37.1% (ez=+0.95, p97) | 1.5점:ez=+0.72(n=1), 2.0점:ez=+1.45(n=2), 2.5점:ez=+0.85(n=8)
+  - 고난도(+1.65) vs 저난도(+0.29): hops 1.7 vs 3.0 | mask 0.5 vs 1.0 | 표상 V3(모형·실험) vs V3(모형·실험)
+- **E1×E2 선지·킬러진술:** 마스크={'C6': 11} | 참진술수={1: 9, 2: 2} | 집중도 0.46 | dist=1 킬러={'ㄷ-FA': 4, 'ㄴ-FA': 1, 'ㄱ-FA': 1, 'ㄴ-FR': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.43` → **개념·오개념 자체가 외형 이상으로 난도를 끌어올림(과도한 계산·복잡도 자제)**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-10-g1-15`(10통과1-03-02, V3(모형·실험)×T3(2h+은닉), 대상매칭, ez=+0.73) | `mock-2026-03-g2-18`(10통과1-03-05, V2(표)×T2(2h비은닉), 인과·메커니즘, ez=+0.81)
+- **포함 성취기준 분포(상위):** {'10통과1-02-02': 2, '10통과1-02-04': 2, '10통과2-01-04': 2, '10통과1-02-03': 1, '10통과1-02-05': 1, '10통과1-03-06': 1, '10통과1-03-01': 1, '10통과2-02-05': 1}
+
+## 2. 매칭 문항 전체 목록 (N=11, `error_z` 내림차순)</pre><details class="term-more"><summary>상세보기 — 나머지 13줄 포함 전체 원문 펼치기 (총 29줄 · 4,170자)</summary><pre class="term-out term-full"># DB 동적 프로파일 (`e1=C6 &amp; min_ez=0.0`) — N=11 (E2=11)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.10`(p0) | `in_BC=0.43`(p17) | `r(A,BC)=+0.19` | `H_V=0.72, H_T=0.67, H_pat=0.58` → **다변화형 · 개념-구조 독립(같은 개념에 다양한 틀 적용 가능)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_11': 2, 'DCI_15': 2, 'DCI_17': 2, 'DCI_18': 2, 'DCI_04': 1}` | `SP={'SP_03': 3, 'SP_11': 3, 'SP_07': 2, 'SP_04': 1, 'SP_09': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V2(표)×T3(2h+은닉):3(+1.31), V2(표)×T4(3h+):3(+0.73), V1(그래프)×T3(2h+은닉):2(+1.21), V3(모형·실험)×T4(3h+):1(+0.03), V3(모형·실험)×T1(1h):1(+1.57), V1(그래프)×T4(3h+):1(+0.26)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V2(표)×T2(2h비은닉), V3(모형·실험)×T2(2h비은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-06-g1-16`(대표전형(medoid) 0.53) | `mock-2026-06-g2-13`(최대변주#1 0.08) | `mock-2026-06-g2-23`(최대변주#2 0.28)
+- **D×E2 난도 현실:** 평균 오답률 37.1% (ez=+0.95, p97) | 1.5점:ez=+0.72(n=1), 2.0점:ez=+1.45(n=2), 2.5점:ez=+0.85(n=8)
+  - 고난도(+1.65) vs 저난도(+0.29): hops 1.7 vs 3.0 | mask 0.5 vs 1.0 | 표상 V3(모형·실험) vs V3(모형·실험)
+- **E1×E2 선지·킬러진술:** 마스크={'C6': 11} | 참진술수={1: 9, 2: 2} | 집중도 0.46 | dist=1 킬러={'ㄷ-FA': 4, 'ㄴ-FA': 1, 'ㄱ-FA': 1, 'ㄴ-FR': 1}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.43` → **개념·오개념 자체가 외형 이상으로 난도를 끌어올림(과도한 계산·복잡도 자제)**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-10-g1-15`(10통과1-03-02, V3(모형·실험)×T3(2h+은닉), 대상매칭, ez=+0.73) | `mock-2026-03-g2-18`(10통과1-03-05, V2(표)×T2(2h비은닉), 인과·메커니즘, ez=+0.81)
+- **포함 성취기준 분포(상위):** {'10통과1-02-02': 2, '10통과1-02-04': 2, '10통과2-01-04': 2, '10통과1-02-03': 1, '10통과1-02-05': 1, '10통과1-03-06': 1, '10통과1-03-01': 1, '10통과2-02-05': 1}
+
+## 2. 매칭 문항 전체 목록 (N=11, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |
+|---|---|---|---:|---|---|---|---|
+| `mock-2025-06-g1-11` | `10통과1-02-02` | Q11/2.5 | 42.0%(+1.70) | V1(그래프)×T3(2h+은닉) | 대상매칭 | C6(1) | 그림 (가)는 중심부에서 수소 핵융합 반응이 일어나고 있는 태양의 내부 구조를, (나)는 수소(H) 원자와 원자 A, B의 첫 번째 전자 껍질과 두 번째 전자 껍질에 들어 있는 전자 수를 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, A와 B는 임의의 원소 기호이고, 전자는 원자핵에 가까운 전자 껍질부터 차례로 배치된다.) |
+| `mock-2026-06-g1-16` | `10통과1-02-03` | Q16/2.5 | 36.0%(+1.69) | V2(표)×T3(2h+은닉) | 대상매칭 | C6(1) | 다음은 주기율표의 빗금 친 부분(▨)에 해당하는 3가지 원소 X, Y, Z에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, X, Y, Z는 임의의 원소 기호이다.) |
+| `mock-2026-06-g2-13` | `10통과1-02-02` | Q13/2.0 | 63.0%(+1.57) | V3(모형·실험)×T1(1h) | 직접개념 | C6(2) | 다음은 태양의 형성 과정을 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-10-g2-17` | `10통과2-02-05` | Q17/2.0 | 44.0%(+1.32) | V2(표)×T3(2h+은닉) | 인과·메커니즘 | C6(1) | 다음은 전자기 유도를 알아보기 위한 탐구이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2025-09-g1-07` | `10통과1-02-04` | Q7/2.5 | 31.0%(+0.93) | V2(표)×T3(2h+은닉) | 대상매칭 | C6(1) | 그림은 주기율표의 일부를 나타낸 것이다. |
+| `mock-2026-06-g1-22` | `10통과1-02-05` | Q22/2.5 | 29.0%(+0.91) | V2(표)×T4(3h+) | 대상매칭 | C6(1) | 다음은 DNA를 구성하는 염기 사이의 결합 규칙성에 대한 탐구 활동의 일부이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-10-g2-11` | `10통과1-03-01` | Q11/1.5 | 36.0%(+0.72) | V1(그래프)×T3(2h+은닉) | 대상매칭 | C6(1) | 그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약층 중 하나이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-06-g2-23` | `10통과2-01-04` | Q23/2.5 | 48.0%(+0.70) | V2(표)×T4(3h+) | 정량계산 | C6(1) | 표는 HCl 수용액 A와 NaOH 수용액 B의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다. (가), (나), (다)의 액성은 모두 다르며 각각 산성, 중성, 염기성 중 하나이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 25℃이고, 혼합 용액의 부피는 혼합 전 각 수용액의 부피의 합과 같다.) |
+| `mock-2026-10-g1-21` | `10통과1-03-06` | Q21/2.5 | 31.0%(+0.58) | V2(표)×T4(3h+) | 대상매칭 | C6(1) | 다음은 세포 내 유전정보 흐름에 대한 탐구 활동이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-10-g1-23` | `10통과2-01-04` | Q23/2.5 | 27.0%(+0.26) | V1(그래프)×T4(3h+) | 정량계산 | C6(1) | 표는 HCl 수용액과 NaOH 수용액의 부피를 달리하여 혼합한 용액 (가)와 (나)에 대한 자료이고, 그림은 각 혼합 용액에 존재하는 이온 수를 나타낸 것이다. A ~ D는 H⁺, Cl⁻, Na⁺, OH⁻을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-06-g1-24` | `10통과1-02-04` | Q24/2.5 | 21.0%(+0.03) | V3(모형·실험)×T4(3h+) | 대상매칭 | C6(2) | 그림은 메테인(CH₄), 산화 마그네슘(MgO), 염화 나트륨(NaCl), 포도당(C₆H₁₂O₆)을 분류 기준 ㉠과 ㉡에 따라 분류한 것을 나타낸 것이다. (가)와 (나)는 ㉠과 ㉡을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+</pre></details></div>
+
+    <h3>예제 D. 텍스트 키워드 기반 탐색 (<code>--search 중화</code>)</h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --search 중화</div><pre class="term-out"># DB 동적 프로파일 (`search=중화`) — N=9 (E2=8)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.60`(p83) | `in_BC=0.48`(p31) | `r(A,BC)=+0.76` | `H_V=0.72, H_T=0.61, H_pat=0.47` → **균형형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_18': 7, 'DCI_07': 1, 'DCI_09': 1}` | `SP={'SP_07': 6, 'SP_02': 2, 'SP_01': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V2(표)×T4(3h+):4(+0.78), V4(글·사진)×T1(1h):2(-0.36), V1(그래프)×T4(3h+):2(+0.68), V2(표)×T3(2h+은닉):1(+1.69)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉), V2(표)×T2(2h비은닉), V3(모형·실험)×T2(2h비은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-06-g2-23`(대표전형(medoid) 0.62) | `mock-2026-09-g2-12`(최대변주#1 0.17) | `kice-2028-draft-06`(최대변주#2 0.63)
+- **D×E2 난도 현실:** 평균 오답률 36.9% (ez=+0.58, p87) | 1.5점:ez=+0.44(n=1), 2.0점:ez=-1.16(n=1), 2.5점:ez=+0.90(n=6)
+  - 고난도(+1.39) vs 저난도(-0.45): hops 2.5 vs 2.0 | mask 0.5 vs 0.75 | 표상 V1(그래프) vs V4(글·사진)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 5, 'C6': 3, 'C5': 1} | 참진술수={1: 5, 2: 2, 3: 2} | 집중도 0.46 | dist=1 킬러={'ㄷ-FR': 2}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.39` → **개념·오개념 자체가 외형 이상으로 난도를 끌어올림(과도한 계산·복잡도 자제)**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72) | `mock-2026-10-g1-15`(10통과1-03-02, V3(모형·실험)×T3(2h+은닉), 대상매칭, ez=+0.73)
+- **포함 성취기준 분포(상위):** {'10통과2-01-04': 7, '10통과2-01-05': 1, '10통과2-02-01': 1}
+
+## 2. 매칭 문항 전체 목록 (N=9, `error_z` 내림차순)</pre><details class="term-more"><summary>상세보기 — 나머지 11줄 포함 전체 원문 펼치기 (총 27줄 · 3,550자)</summary><pre class="term-out term-full"># DB 동적 프로파일 (`search=중화`) — N=9 (E2=8)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** `in_A=0.60`(p83) | `in_BC=0.48`(p31) | `r(A,BC)=+0.76` | `H_V=0.72, H_T=0.61, H_pat=0.47` → **균형형 · 개념-구조 강연동(소재가 틀을 결정)**
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_18': 7, 'DCI_07': 1, 'DCI_09': 1}` | `SP={'SP_07': 6, 'SP_02': 2, 'SP_01': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V2(표)×T4(3h+):4(+0.78), V4(글·사진)×T1(1h):2(-0.36), V1(그래프)×T4(3h+):2(+0.68), V2(표)×T3(2h+은닉):1(+1.69)
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉), V2(표)×T2(2h비은닉), V3(모형·실험)×T2(2h비은닉), V3(모형·실험)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `mock-2026-06-g2-23`(대표전형(medoid) 0.62) | `mock-2026-09-g2-12`(최대변주#1 0.17) | `kice-2028-draft-06`(최대변주#2 0.63)
+- **D×E2 난도 현실:** 평균 오답률 36.9% (ez=+0.58, p87) | 1.5점:ez=+0.44(n=1), 2.0점:ez=-1.16(n=1), 2.5점:ez=+0.90(n=6)
+  - 고난도(+1.39) vs 저난도(-0.45): hops 2.5 vs 2.0 | mask 0.5 vs 0.75 | 표상 V1(그래프) vs V4(글·사진)
+- **E1×E2 선지·킬러진술:** 마스크={'C4': 5, 'C6': 3, 'C5': 1} | 참진술수={1: 5, 2: 2, 3: 2} | 집중도 0.46 | dist=1 킬러={'ㄷ-FR': 2}
+- **[확장1] H4 구조기대난도 잔차(실측-기대):** `+0.39` → **개념·오개념 자체가 외형 이상으로 난도를 끌어올림(과도한 계산·복잡도 자제)**
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72) | `mock-2026-10-g1-15`(10통과1-03-02, V3(모형·실험)×T3(2h+은닉), 대상매칭, ez=+0.73)
+- **포함 성취기준 분포(상위):** {'10통과2-01-04': 7, '10통과2-01-05': 1, '10통과2-02-01': 1}
+
+## 2. 매칭 문항 전체 목록 (N=9, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |
+|---|---|---|---:|---|---|---|---|
+| `mock-2025-10-g1-23` | `10통과2-01-04` | Q23/2.5 | 43.0%(+1.69) | V2(표)×T3(2h+은닉) | 인과·메커니즘 | C4(1) | 다음은 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 반응 전 모든 수용액의 온도는 같다.) |
+| `mock-2026-09-g2-20` | `10통과2-01-04` | Q20/2.5 | 46.0%(+1.09) | V1(그래프)×T4(3h+) | 정량계산 | C4(1) | 다음은 HCl 수용액과 NaOH 수용액의 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 같고, 혼합 용액의 부피는 혼합 전 HCl 수용액 부피와 NaOH 수용액 부피의 합과 같으며, 혼합 용액의 밀도와 비열은 같다.) |
+| `mock-2026-10-g2-25` | `10통과2-01-04` | Q25/2.5 | 40.0%(+1.02) | V2(표)×T4(3h+) | 정량계산 | C4(3) | 표는 HCl 수용액과 NaOH 수용액의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-06-g2-23` | `10통과2-01-04` | Q23/2.5 | 48.0%(+0.70) | V2(표)×T4(3h+) | 정량계산 | C6(1) | 표는 HCl 수용액 A와 NaOH 수용액 B의 부피를 달리하여 혼합한 용액 (가), (나), (다)에 대한 자료이다. (가), (나), (다)의 액성은 모두 다르며 각각 산성, 중성, 염기성 중 하나이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 25℃이고, 혼합 용액의 부피는 혼합 전 각 수용액의 부피의 합과 같다.) |
+| `mock-2026-03-g2-25` | `10통과2-01-04` | Q25/2.5 | 43.0%(+0.62) | V2(표)×T4(3h+) | 정량계산 | C5(1) | 표는 묽은 염산(HCl)과 수산화 나트륨(NaOH) 수용액의 부피를 달리하여 혼합한 용액 (가)~(다)에 대한 자료이다. 이에 대한 옳은 설명만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 혼합 전 수용액의 온도는 모두 같고, 혼합 용액의 부피는 혼합 전 각 수용액의 부피의 합과 같다.) |
+| `mock-2026-09-g2-12` | `10통과2-01-05` | Q12/1.5 | 37.0%(+0.44) | V4(글·사진)×T1(1h) | 직접개념 | C4(2) | 다음은 물질의 상태 변화나 화학 반응을 이용하는 사례 (가)~(다)와 관련된 학생들의 대화이다. 제시한 내용이 옳은 학생만을 있는 대로 고른 것은? |
+| `mock-2026-10-g1-23` | `10통과2-01-04` | Q23/2.5 | 27.0%(+0.26) | V1(그래프)×T4(3h+) | 정량계산 | C6(1) | 표는 HCl 수용액과 NaOH 수용액의 부피를 달리하여 혼합한 용액 (가)와 (나)에 대한 자료이고, 그림은 각 혼합 용액에 존재하는 이온 수를 나타낸 것이다. A ~ D는 H⁺, Cl⁻, Na⁺, OH⁻을 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `mock-2026-10-g2-07` | `10통과2-02-01` | Q7/2.0 | 11.0%(-1.16) | V4(글·사진)×T1(1h) | 직접개념 | C4(3) | 다음은 수국에 대한 자료이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? |
+| `kice-2028-draft-06` | `10통과2-01-04` | Q6/None | - | V2(표)×T4(3h+) | 정량계산 | C6(2) | 다음은 중화 반응 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 혼합 전 모든 수용액의 온도는 같고, 혼합 용액의 부피는 혼합 전 각 수용액의 부피의 합과 같다.) |
+</pre></details></div>
+    <div class="box box-code">
+      <div class="box-title">[활용 팁] 키워드 검색 + 동적 통계의 결합</div>
+      성취기준 코드를 모르거나 특정 실험 소재(예: <code>--search 안전모</code>, <code>--search 코일</code>, <code>--search 중화</code>)가 DB에서 어떤 난도·표상·잔차(<code>중화</code>는 <code>H4 잔차 +0.63</code>!)를 보이는지 1초 만에 프로파일링할 수 있습니다.
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 12 / 26</span></div></section><section class="page" id="p13"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. 실측 해부 ④ (2단계 inspect)</span></div><div class="p-body">
+    <h2>9. 실측 출력 해부 ④ — 2단계 <code>inspect</code> 풀셋 조회</h2>
+    <p>1단계에서 추천받은 3-앵커 중 2건(<code>mock-2026-09-g1-19</code>, <code>kice-2028-sample-18</code>)을 2단계 <code>inspect</code>로 조회한 실제 결과입니다. <b>구조 태그 + E1 + E2 실측 선택률 + 발문 + 그림 묘사 + 보기 + 선지 + 정답 + 출제의도 + 해설</b>이 단 하나도 빠지지 않고 출력됩니다.</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py inspect --items mock-2026-09-g1-19 kice-2028-sample-18</div><pre class="term-out"># 문항 풀셋 조회 (`inspect`, N=2)
+
+---
+## `mock-2026-09-g1-19` (2026_09_고1_학평(인천) · Q19 · 2.5점 · `10통과1-03-04`)
+- **이미지 경로:** `images/2026_09_고1_학평(인천)_Q19.png`
+- **A·C 언어 태그:** `DCI=DCI_16` | `SP=SP_07`
+- **BC 구조:** `V1(그래프) × T2(2h비은닉)` | `pat=정량계산` | `hops=2` | `mask=0.0` | `cross=0` | `b_tags=['b_graph', 'b_model_spatial', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C4` (`1011011`) | 정답번호=4 | 참진술수=2
+- **E2 실측:** 오답률 `53.0%` (`ez=+2.35`) | 집중도 `0.45` · 정답격차 `+23.0%p` | 1위오답 `1번(24.0%, dist=3)`
+  - 선지별 선택률: 1번:24.0% / 2번:10.0%(ㄴ-FR) / 3번:10.0% / ★4번:47.0% / 5번:9.0%
+  - ⚠️ **출처 편차 주의(EBSi vs Mega):** EBSi 오답률 `63.9%` (차이 `+10.9%p`, 1위오답 일치)
+
+**발문:** 그림 (가)는 마찰이 없는 수평면에서 물체 A, B가 각각 속력 4v, 3v로 운동하다가 벽과 충돌하여 정지하는 모습을 나타낸 것이고, (나)는 A, B의 속력을 시간에 따라 나타낸 것이다. A, B는 시간 t₀일 때 동시에 벽과 충돌하여 시간 3t₀, 2t₀일 때 각각 속력이 0이 된다. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 충격량의 크기는 A와 B가 같다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?
+
+**제시문/자료:**
+[{"kind": "passage", "text": "그림 (가)는 마찰이 없는 수평면에서 물체 A, B가 각각 속력 4v, 3v로 운동하다가 벽과 충돌하여 정지하는 모습을 나타낸 것이고, (나)는 A, B의 속력을 시간에 따라 나타낸 것이다. A, B는 시간 t₀일 때 동시에 벽과 충돌하여 시간 3t₀, 2t₀일 때 각각 속력이 0이 된다. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 충격량의 크기는 A와 B가 같다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [2.5점]"}]
+
+**그림/표 설명:** [fig1] 사각형 공간 오른쪽에 세로로 '벽'이 있고, 점선 사각형으로 표시된 물체 A와 B가 각각 오른쪽 화살표와 함께 '4v', '3v'로 표시되어 점선 경로를 따라 벽에 닿아 있는 모습을 나타낸다.
+[fig2] 가로축이 '시간'(눈금 0, t₀, 2t₀, 3t₀), 세로축이 '속력'(눈금 3v, 4v)인 그래프이다. A는 속력 4v로 일정하게 유지되다가 t₀부터 감소하여 3t₀에서 0이 되고, B는 속력 3v로 일정하게 유지되다가 t₀부터 감소하여 2t₀에서 0이 된다.
+
+**보기:** ["ㄱ. A와 B가 각각 벽과 충돌하는 동안 운동량 변화량의 크기는 A가 B보다 크다.", "ㄴ. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 평균 힘의 크기는 A가 B보다 작다.", "ㄷ. 질량은 A가 B보다 작다."]
+
+**선지:** ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+
+**정답:** `④`
+**출제의도:** 운동량과 충격량 자료 변환 및 해석하기
+**해설:** A, B가 각각 벽과 충돌하는 동안 충격량의 크
+기가 같으므로 A, B의 운동량 변화량의 크기는
+같다. 따라서 충돌 시간은 A가 B보다 크므로 평
+균 힘의 크기는 A가 B보다 작고, 속도 변화량의
+크기는 A가 B보다 크므로 질량은 A가 B보다 작다.
+
+---
+## `kice-2028-sample-18` (2028학년도_수능_예시문항_평가원 · Q18 · 2.0점 · `10통과1-03-04`)
+- **이미지 경로:** `images/2028학년도_수능_예시문항_평가원_Q18.png`
+- **A·C 언어 태그:** `DCI=DCI_16` | `SP=SP_08`
+- **BC 구조:** `V1(그래프) × T2(2h비은닉)` | `pat=자료경향` | `hops=2` | `mask=0.0` | `cross=0` | `b_tags=['b_graph', 'b_exp_setup', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C4` (`1011011`) | 정답번호=2 | 참진술수=1
+- **E2 실측:** 없음(시안/예시 등)
+</pre><details class="term-more"><summary>상세보기 — 나머지 13줄 포함 전체 원문 펼치기 (총 53줄 · 3,313자)</summary><pre class="term-out term-full"># 문항 풀셋 조회 (`inspect`, N=2)
+
+---
+## `mock-2026-09-g1-19` (2026_09_고1_학평(인천) · Q19 · 2.5점 · `10통과1-03-04`)
+- **이미지 경로:** `images/2026_09_고1_학평(인천)_Q19.png`
+- **A·C 언어 태그:** `DCI=DCI_16` | `SP=SP_07`
+- **BC 구조:** `V1(그래프) × T2(2h비은닉)` | `pat=정량계산` | `hops=2` | `mask=0.0` | `cross=0` | `b_tags=['b_graph', 'b_model_spatial', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C4` (`1011011`) | 정답번호=4 | 참진술수=2
+- **E2 실측:** 오답률 `53.0%` (`ez=+2.35`) | 집중도 `0.45` · 정답격차 `+23.0%p` | 1위오답 `1번(24.0%, dist=3)`
+  - 선지별 선택률: 1번:24.0% / 2번:10.0%(ㄴ-FR) / 3번:10.0% / ★4번:47.0% / 5번:9.0%
+  - ⚠️ **출처 편차 주의(EBSi vs Mega):** EBSi 오답률 `63.9%` (차이 `+10.9%p`, 1위오답 일치)
+
+**발문:** 그림 (가)는 마찰이 없는 수평면에서 물체 A, B가 각각 속력 4v, 3v로 운동하다가 벽과 충돌하여 정지하는 모습을 나타낸 것이고, (나)는 A, B의 속력을 시간에 따라 나타낸 것이다. A, B는 시간 t₀일 때 동시에 벽과 충돌하여 시간 3t₀, 2t₀일 때 각각 속력이 0이 된다. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 충격량의 크기는 A와 B가 같다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?
+
+**제시문/자료:**
+[{"kind": "passage", "text": "그림 (가)는 마찰이 없는 수평면에서 물체 A, B가 각각 속력 4v, 3v로 운동하다가 벽과 충돌하여 정지하는 모습을 나타낸 것이고, (나)는 A, B의 속력을 시간에 따라 나타낸 것이다. A, B는 시간 t₀일 때 동시에 벽과 충돌하여 시간 3t₀, 2t₀일 때 각각 속력이 0이 된다. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 충격량의 크기는 A와 B가 같다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [2.5점]"}]
+
+**그림/표 설명:** [fig1] 사각형 공간 오른쪽에 세로로 '벽'이 있고, 점선 사각형으로 표시된 물체 A와 B가 각각 오른쪽 화살표와 함께 '4v', '3v'로 표시되어 점선 경로를 따라 벽에 닿아 있는 모습을 나타낸다.
+[fig2] 가로축이 '시간'(눈금 0, t₀, 2t₀, 3t₀), 세로축이 '속력'(눈금 3v, 4v)인 그래프이다. A는 속력 4v로 일정하게 유지되다가 t₀부터 감소하여 3t₀에서 0이 되고, B는 속력 3v로 일정하게 유지되다가 t₀부터 감소하여 2t₀에서 0이 된다.
+
+**보기:** ["ㄱ. A와 B가 각각 벽과 충돌하는 동안 운동량 변화량의 크기는 A가 B보다 크다.", "ㄴ. A와 B가 각각 벽과 충돌하는 동안 벽으로부터 받은 평균 힘의 크기는 A가 B보다 작다.", "ㄷ. 질량은 A가 B보다 작다."]
+
+**선지:** ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+
+**정답:** `④`
+**출제의도:** 운동량과 충격량 자료 변환 및 해석하기
+**해설:** A, B가 각각 벽과 충돌하는 동안 충격량의 크
+기가 같으므로 A, B의 운동량 변화량의 크기는
+같다. 따라서 충돌 시간은 A가 B보다 크므로 평
+균 힘의 크기는 A가 B보다 작고, 속도 변화량의
+크기는 A가 B보다 크므로 질량은 A가 B보다 작다.
+
+---
+## `kice-2028-sample-18` (2028학년도_수능_예시문항_평가원 · Q18 · 2.0점 · `10통과1-03-04`)
+- **이미지 경로:** `images/2028학년도_수능_예시문항_평가원_Q18.png`
+- **A·C 언어 태그:** `DCI=DCI_16` | `SP=SP_08`
+- **BC 구조:** `V1(그래프) × T2(2h비은닉)` | `pat=자료경향` | `hops=2` | `mask=0.0` | `cross=0` | `b_tags=['b_graph', 'b_exp_setup', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C4` (`1011011`) | 정답번호=2 | 참진술수=1
+- **E2 실측:** 없음(시안/예시 등)
+
+**발문:** 그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 나타낸 것으로, 각각의 그래프와 시간 축이 이루는 면적은 서로 같다.
+
+**제시문/자료:**
+[{"kind": "passage", "text": "그림 (가)는 힘 센서를 설치한 마네킹에 안전모를 씌운 후 속력 v₀으로 벽에 충돌시키는 실험을 나타낸 것이다. 그림 (나)는 안전모 A, B, C를 이용하여 각각 (가)의 실험을 했을 때 힘 센서에 측정된 결과를 나타낸 것으로, 각각의 그래프와 시간 축이 이루는 면적은 서로 같다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [2점]"}]
+
+**그림/표 설명:** [fig1] (가)는 '레일' 위에 놓인 '마네킹'(내부에 '힘 센서' 표시)이 오른쪽의 '벽'을 향해 속력 'v₀'으로 이동하는 장치도이다.
+[fig2] (나)는 가로축이 '시간'(원점 '0', 눈금 't₁' 표시), 세로축이 '힘의 크기'인 그래프이다. 원점 이후 구간에 세 곡선 A, B(점선), C가 모두 0에서 증가했다가 0으로 감소하는 종 모양으로 그려져 있다. 최댓값(높이)은 A가 가장 크고 B, C 순으로 작으며, B의 최댓값 위치가 시간 't₁'에 해당한다. 곡선이 시간축 위에서 차지하는 폭(시작부터 끝까지의 시간)은 A가 가장 좁고 B, C 순으로 넓다.
+
+**보기:** ["ㄱ. (마네킹이 받은 충격량)/(충돌 시간)의 크기가 가장 작은 경우는 A를 이용한 충돌 실험이다.", "ㄴ. B를 이용한 충돌 실험에서, 마네킹의 운동량의 크기는 시간 t₁일 때 가장 크다.", "ㄷ. 머리에 가해지는 충격을 줄이는 데에는 C가 A보다 효과적이다."]
+
+**선지:** ["① ㄱ", "② ㄷ", "③ ㄱ, ㄴ", "④ ㄴ, ㄷ", "⑤ ㄱ, ㄴ, ㄷ"]
+
+**정답:** `②`
+</pre></details></div>
+    <div class="box box-llm">
+      <div class="box-title">[LLM이 inspect 출력에서 바로 얻는 인사이트]</div>
+      <code>mock-2026-09-g1-19</code>의 선지별 선택률(<code>1번:24.0% / ★4번:47.0%</code>)을 보면, 학생 24%가 <code>ㄱ</code>을 참으로 착각해(<code>dist=3</code>) ①번을 골랐음을 정확히 알 수 있습니다. 반면 <code>kice-2028-sample-18</code>에서는 평가원이 <b>힘 센서 마네킹 + 안전모</b>라는 안전 맥락을 어떻게 그림 설명과 발문에 녹였는지 그대로 학습합니다.
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 13 / 26</span></div></section><section class="page" id="p14"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part III. JSON &amp; 엣지케이스</span></div><div class="p-body">
+    <h2>9. (계속) JSON 파이프라인 출력 &amp; 소표본 엣지케이스 검증</h2>
+    <p>자동화 스크립트나 멀티-에이전트 파이프라인에 물릴 때는 <code>--format json</code>을 사용합니다. 또한 조건을 극단적으로 좁혀 <code>N=1</code>이나 <code>N=0</code>이 되어도 예외 없이 안전하게 동작합니다.</p>
+
+    <h3>9.1 <code>--format json</code> 구조 (<code>10통과2-02-05</code> 발췌)</h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과2-02-05 --no-std-spec --format json</div><pre class="term-out">{
+  "n_items": 6,
+  "n_e2": 4,
+  "target_score": null,
+  "h4_global_r2": 0.265,
+  "a_bc_landscape": {
+    "in_a": 0.774,
+    "in_a_pct": 100.0,
+    "in_bc": 0.601,
+    "in_bc_pct": 76.0,
+    "r_a_bc": 0.09,
+    "h_v": 0.5,
+    "h_t": 0.46,
+    "h_pat": 0.56,
+    "regime": "고착형 · 개념-구조 독립(같은 개념에 다양한 틀 적용 가능)"
+  },
+  "bc_anchors": [
+    {
+      "item_id": "kice-2028-draft-04",
+      "role": "대표전형(medoid)",
+      "sim": 0.65
+    },
+    {
+      "item_id": "mock-2026-03-g2-09",</pre><details class="term-more"><summary>상세보기 — 나머지 190줄 포함 전체 원문 펼치기 (총 214줄 · 4,595자)</summary><pre class="term-out term-full">{
+  "n_items": 6,
+  "n_e2": 4,
+  "target_score": null,
+  "h4_global_r2": 0.265,
+  "a_bc_landscape": {
+    "in_a": 0.774,
+    "in_a_pct": 100.0,
+    "in_bc": 0.601,
+    "in_bc_pct": 76.0,
+    "r_a_bc": 0.09,
+    "h_v": 0.5,
+    "h_t": 0.46,
+    "h_pat": 0.56,
+    "regime": "고착형 · 개념-구조 독립(같은 개념에 다양한 틀 적용 가능)"
+  },
+  "bc_anchors": [
+    {
+      "item_id": "kice-2028-draft-04",
+      "role": "대표전형(medoid)",
+      "sim": 0.65
+    },
+    {
+      "item_id": "mock-2026-03-g2-09",
+      "role": "최대변주#1",
+      "sim": 0.47
+    },
+    {
+      "item_id": "mock-2026-09-g2-19",
+      "role": "최대변주#2",
+      "sim": 0.55
+    }
+  ],
+  "bc_cells": [
+    {
+      "cell": "V3(모형·실험)×T2(2h비은닉)",
+      "n": 3,
+      "mean_ez": 0.58
+    },
+    {
+      "cell": "V2(표)×T3(2h+은닉)",
+      "n": 2,
+      "mean_ez": 0.27
+    },
+    {
+      "cell": "V2(표)×T2(2h비은닉)",
+      "n": 1,
+      "mean_ez": -0.99
+    }
+  ],
+  "bc_white_space": [
+    "V1(그래프)×T2(2h비은닉)",
+    "V1(그래프)×T3(2h+은닉)",
+    "V3(모형·실험)×T3(2h+은닉)"
+  ],
+  "d_e2": {
+    "mean_err_pct": 32.0,
+    "mean_ez": 0.03,
+    "mean_ez_pct": 50.0,
+    "by_score": {
+      "2.0": {
+        "n": 1,
+        "mean_ez": 1.32
+      },
+      "2.5": {
+        "n": 3,
+        "mean_ez": -0.4
+      }
+    },
+    "hi_lo_contrast": {
+      "hi_ez": 0.95,
+      "lo_ez": -0.88,
+      "hi_hops": 2.0,
+      "lo_hops": 2.0,
+      "hi_mask": 0.25,
+      "lo_mask": 0.5,
+      "hi_v": "V3(모형·실험)",
+      "lo_v": "V2(표)"
+    },
+    "low_reliability_ids": []
+  },
+  "dci_sp": {
+    "dci_primary": {
+      "DCI_05": 6
+    },
+    "sp_primary": {
+      "SP_01": 3,
+      "SP_10": 2,
+      "SP_08": 1
+    }
+  },
+  "e1_e2": {
+    "masks": {
+      "C4": 4,
+      "C5": 1,
+      "C6": 1
+    },
+    "true_counts": {
+      "1": 3,
+      "2": 3
+    },
+    "mean_concentration": 0.42,
+    "dist1_killers": {
+      "ㄴ-FA": 2,
+      "ㄷ-FA": 1
+    }
+  },
+  "h4_residual": {
+    "mean": -0.12,
+    "interpretation": "구조(B+C+E1+D)와 실제 난도가 정직하게 비례"
+  },
+  "bc_transfer_hints": [
+    {
+      "item_id": "mock-2026-06-g2-23",
+      "std": "10통과2-01-04",
+      "vt": "V2(표)×T4(3h+)",
+      "pat": "정량계산",
+      "score": 2.5,
+      "error_z": 0.7
+    },
+    {
+      "item_id": "mock-2026-10-g2-11",
+      "std": "10통과1-03-01",
+      "vt": "V1(그래프)×T3(2h+은닉)",
+      "pat": "대상매칭",
+      "score": 1.5,
+      "error_z": 0.72
+    }
+  ],
+  "std_distribution": {
+    "10통과2-02-05": 6
+  },
+  "standard_specs": [],
+  "items_table": [
+    {
+      "item_id": "mock-2026-10-g2-17",
+      "std": "10통과2-02-05",
+      "q": 17,
+      "score": 2.0,
+      "err": 44.0,
+      "ez": 1.32,
+      "vt": "V2(표)×T3(2h+은닉)",
+      "pat": "인과·메커니즘",
+      "e1": "C6",
+      "tk": 1,
+      "stem_preview": "다음은 전자기 유도를 알아보기 위한 탐구이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?"
+    },
+    {
+      "item_id": "mock-2026-06-g2-24",
+      "std": "10통과2-02-05",
+      "q": 24,
+      "score": 2.5,
+      "err": 46.0,
+      "ez": 0.58,
+      "vt": "V3(모형·실험)×T2(2h비은닉)",
+      "pat": "인과·메커니즘",
+      "e1": "C4",
+      "tk": 2,
+      "stem_preview": "그림은 빗면을 따라 내려온 자석이 수평인 레일을 따라 운동하며 시간 t=t₀일 때 점 a를 지나고, 코일을 통과하여 벽에 충돌한 후, t=2t₀일 때 점 b를 지나는 모습을 나타낸 것이다. 검류계에서 측정되는 유도 전류의 세기는 t=t₀일 때가 t=2t₀일 때보다 크다. 수평인 레일은 코일의 중심축에 놓여 있고, 레일 위의 점 a, b는 코일의 중심으로부터 같은 거리에 있다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, 자석의 크기, 모든 마찰, 공기 저항은 무시한다.)"
+    },
+    {
+      "item_id": "mock-2026-03-g2-09",
+      "std": "10통과2-02-05",
+      "q": 9,
+      "score": 2.5,
+      "err": 21.0,
+      "ez": -0.78,
+      "vt": "V2(표)×T3(2h+은닉)",
+      "pat": "탐구설계",
+      "e1": "C4",
+      "tk": 1,
+      "stem_preview": "다음은 전자기 유도에 대한 실험이다. 이에 대한 옳은 설명만을 &lt;보기&gt;에서 있는 대로 고른 것은?"
+    },
+    {
+      "item_id": "mock-2026-09-g2-19",
+      "std": "10통과2-02-05",
+      "q": 19,
+      "score": 2.5,
+      "err": 17.0,
+      "ez": -0.99,
+      "vt": "V2(표)×T2(2h비은닉)",
+      "pat": "자료경향",
+      "e1": "C4",
+      "tk": 2,
+      "stem_preview": "다음은 전자기 유도 현상에 대한 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?"
+    },
+    {
+      "item_id": "kice-2028-draft-04",
+      "std": "10통과2-02-05",
+      "q": 4,
+      "score": null,
+      "err": null,
+      "ez": null,
+      "vt": "V3(모형·실험)×T2(2h비은닉)",
+      "pat": "인과·메커니즘",
+      "e1": "C4",
+      "tk": 2,
+      "stem_preview": "다음은 자석이 코일을 통과하는 과정에서 유도되는 전류를 알아보는 실험이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?"
+    },
+    {
+      "item_id": "kice-2028-sample-16",
+      "std": "10통과2-02-05",
+      "q": 16,
+      "score": 2.0,
+      "err": null,
+      "ez": null,
+      "vt": "V3(모형·실험)×T2(2h비은닉)",
+      "pat": "탐구설계",
+      "e1": "C5",
+      "tk": 1,
+      "stem_preview": "다음은 전자기 유도 현상을 알아보기 위해 설계한 실험이다."
+    }
+  ]
+}
+</pre></details></div>
+
+    <h3>9.2 엣지케이스 검증: <code>N = 1</code> 및 <code>N = 0</code></h3>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과2-03-01 --e1 C6 --no-std-spec</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과2-03-01 &amp; e1=C6`) — N=1 (E2=0)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** 표본 부족(`N&lt;2`)으로 쌍대 통계 생략
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_03': 1}` | `SP={'SP_08': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V1(그래프)×T4(3h+):1
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `kice-2028-sample-09`(단일표본)
+- **D×E2 난도 현실:** E2 실측 없음 | E2 없음
+- **E1×E2 선지·킬러진술:** 마스크={'C6': 1} | 참진술수={1: 1} | dist=1 킬러={}
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72)
+
+## 2. 매칭 문항 전체 목록 (N=1, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |</pre><details class="term-more"><summary>상세보기 — 나머지 2줄 포함 전체 원문 펼치기 (총 16줄 · 897자)</summary><pre class="term-out term-full"># DB 동적 프로파일 (`std=10통과2-03-01 &amp; e1=C6`) — N=1 (E2=0)
+
+## 1. 4-블록 결합 통계 + 동적 확장 (안1 + 안2)
+- **A×BC 지형:** 표본 부족(`N&lt;2`)으로 쌍대 통계 생략
+- **A·C 언어 태그(DCI/SP):** `DCI={'DCI_03': 1}` | `SP={'SP_08': 1}`
+- **B×C 뼈대(V×T, 평균ez):** V1(그래프)×T4(3h+):1
+- **B×C 공백(추천 변주):** V1(그래프)×T2(2h비은닉), V1(그래프)×T3(2h+은닉)
+- **BC 스팬 3-앵커(2단계 inspect 추천):** `kice-2028-sample-09`(단일표본)
+- **D×E2 난도 현실:** E2 실측 없음 | E2 없음
+- **E1×E2 선지·킬러진술:** 마스크={'C6': 1} | 참진술수={1: 1} | dist=1 킬러={}
+- **[확장2] 타 영역 BC 공백 이식 힌트:** `mock-2026-06-g2-23`(10통과2-01-04, V2(표)×T4(3h+), 정량계산, ez=+0.70) | `mock-2026-10-g2-11`(10통과1-03-01, V1(그래프)×T3(2h+은닉), 대상매칭, ez=+0.72)
+
+## 2. 매칭 문항 전체 목록 (N=1, `error_z` 내림차순)
+| item_id | 성취기준 | 번호/배점 | 오답률(ez) | V×T | 추론 | E1(참수) | 발문 미리보기 |
+|---|---|---|---:|---|---|---|---|
+| `kice-2028-sample-09` | `10통과2-03-01` | Q9/2.5 | - | V1(그래프)×T4(3h+) | 자료경향 | C6(1) | 다음은 말라리아 매개 모기 A의 발생 시기를 알아보기 위한 탐구 활동이다. |
+</pre></details></div>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py profile --std 10통과2-03-01 --b-tag b_exp_setup --no-std-spec</div><pre class="term-out"># DB 동적 프로파일 (`std=10통과2-03-01 &amp; b_tag=b_exp_setup`) — N=0 (E2=0)
+
+&gt; 조건에 일치하는 문항이 없습니다. 필터를 완화해 다시 조회하세요.
+</pre></div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 14 / 26</span></div></section><section class="page" id="p15"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 출제 시나리오 1 (10통과1-03-04)</span></div><div class="p-body">
+    <h2>10. [출제 시나리오 1] 정석 변주 루프 — "조잡한 2.5점 문항 부활시키기"</h2>
+    <p>이제부터는 <b>실제로 내가 통합과학 문항 출제자가 되었다고 가정</b>하고, 결정론적 코드(<code>db_profiler.py</code>)와 비결정론적 LLM이 어떻게 핑퐁하며 고품질 문항으로 뻗어나가는지 단계별로 추적합니다.</p>
+
+    <div class="box box-warn">
+      <div class="box-title">상황 설정: 기존 16번 문항(<code>10통과1-03-04</code>, 2.5점, 정답 ① ㄱ, C6 마스크)이 너무 조잡함</div>
+      단순 표 나열 + 자명한 안전장치 암기형이라 2.5점 변별력이 없고, 기출 감각과 동떨어져 있음. 목표: <b>배점(2.5점)·정답(① ㄱ)·C6 마스크를 유지하면서 평가원급 고변별 문항으로 전면 재설계</b>.
+    </div>
+
+    <h3>Step 1. 결정론적 코드 호출 → 4가지 팩트 고정</h3>
+    <div class="box box-code">
+      <div class="box-title">[Code Fact] <code>profile --std 10통과1-03-04 --target-score 2.5</code></div>
+      <ul>
+        <li><b>난도 분기점:</b> <code>V1(그래프)×T2</code> 평균 <code>ez = +1.29</code> vs <code>V4(글·사진)</code> 평균 <code>ez = -1.20</code> → <b>그래프 필수!</b></li>
+        <li><b>미개척 공백:</b> <code>V1(그래프)×T3(2h+은닉)</code> = 0건 → <b>그래프 + 은닉이면 신선한 고변별!</b></li>
+        <li><b>3-앵커:</b> <code>mock-2026-09-g1-19</code>(속력-시간 역추론, ez +2.35), <code>kice-2028-sample-18</code>(안전모 F-t 그래프)</li>
+        <li><b>검수 가드(<code>audit_guards</code>):</b> 교통·스포츠·생활 안전 맥락 필수 / 운동량 보존·자유낙하 연립·<code>F=ma</code> 금지</li>
+      </ul>
+    </div>
+
+    <h3>Step 2. 2단계 <code>inspect</code> → 대표 2건의 DNA 추출</h3>
+    <p>LLM이 <code>inspect --items mock-2026-09-g1-19 kice-2028-sample-18</code>을 실행해 두 문항의 본문·그림·선택률을 확보합니다.</p>
+    <ul>
+      <li><code>mock-2026-09-g1-19</code>의 강점: 충격량이 같을 때 <code>v-t</code> 그래프의 기울기·정지시간(<code>Δt</code>)과 초기속력(<code>v₀</code>)만으로 <b>평균 힘 비와 질량(관성) 비를 역추론</b>하게 만듦(오답률 53%, ez +2.35!).</li>
+      <li><code>mock-2026-09-g1-19</code>의 약점(이 성취기준 관점): '마찰 없는 수평면 물체 A, B'는 순수 역학이라 <code>audit_guards</code>의 안전 맥락에 취약함.</li>
+      <li><code>kice-2028-sample-18</code>의 강점: '힘 센서 마네킹 + 안전모'라는 완벽한 안전 실험 맥락.</li>
+    </ul>
+
+    <h3>Step 3. 비결정론적 LLM의 분기 창작 (2개 후보안 동시 생성)</h3>
+    <div class="two-col">
+      <div class="box box-llm">
+        <div class="box-title">분기안 A: 정석 고변별 (<code>V1×T2</code> 안전 맥락 이식)</div>
+        <p><b>설계:</b> <code>mock-2026-09-g1-19</code>의 <code>v-t</code> 역추론 수학 뼈대를 가져오되, 소재를 <b>충돌 안전 시험 차량 A(<code>3v₀</code>, <code>t₀→3t₀</code>), B(<code>2v₀</code>, <code>t₀→2t₀</code>) + 방호벽</b>으로 교체.</p>
+        <p><b>보기(정답 ① ㄱ, C6):</b><br>ㄱ. 평균 힘 B = 2×A (O)<br>ㄴ. 운동량 변화량 A &gt; B (X, 충격량 동일)<br>ㄷ. 관성 A &gt; B (X, <code>m_A &lt; m_B</code>)</p>
+      </div>
+      <div class="box box-llm">
+        <div class="box-title">분기안 B: 공백 공략 (<code>V1×T3</code> 그래프 은닉형)</div>
+        <p><b>설계:</b> 공백 셀 <code>V1×T3</code>를 정조준! <code>kice-2028-sample-18</code>의 안전모 실험에 <b>질량 <code>m, m, 2m</code> 안전모 A, B, C</b>와 <b>순서를 숨긴 <code>F-t</code> 곡선 P, Q, R</b>(넓이 <code>S, S, 2S</code>)을 결합.</p>
+        <p><b>보기(정답 ① ㄱ, C6):</b><br>ㄱ. 평균 힘 C = A (O)<br>ㄴ. <code>t₁</code>에서 B의 운동량 최대 (X, 충돌 전 최대)<br>ㄷ. 충격량 B &lt; A (X, 동일)</p>
+      </div>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 15 / 26</span></div></section><section class="page" id="p16"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 시나리오 1 검수</span></div><div class="p-body">
+    <h2>10. (계속) 시나리오 1 사후 검수 &amp; 결정론적 체크매트릭스</h2>
+    <p>비결정론적 LLM이 2개 분기안을 뽑아낸 뒤, 1단계 <code>profile</code>에서 받은 <b>결정론적 스펙(<code>audit_guards</code>) + 통계 기준선</b>으로 두 안을 교차 검수합니다.</p>
+    <table>
+      <thead>
+        <tr><th style="width:20%;">검수 항목</th><th style="width:24%;">코드가 준 기준</th><th style="width:28%;">분기안 A (v-t 역추론)</th><th style="width:28%;">분기안 B (F-t 순서은닉)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>안전 맥락 준수</td><td><code>audit_guards</code> 필수</td><td>충돌 안전 시험차량·방호벽 (통과)</td><td>마네킹·안전모 충격 시험 (통과)</td></tr>
+        <tr><td>금지 계산 회피</td><td><code>F=ma</code>·보존·자유낙하 금지</td><td>정수비 <code>I=FΔt=Δp</code>만 사용 (통과)</td><td>넓이 <code>S, 2S</code>·시간 <code>t₀, 2t₀</code> 비만 사용 (통과)</td></tr>
+        <tr><td>목표 난도(2.5점)</td><td><code>V1×T2</code> ez +1.29 / 공백 <code>V1×T3</code></td><td>검증된 고변별 셀 정조준</td><td>미개척 공백 셀 개척(신선도 최고)</td></tr>
+        <tr><td><code>E1×E2</code> 오답 매력</td><td><code>C6</code> · <code>dist=1 FA</code> (ㄴ/ㄷ 집중)</td><td>ㄴ(충격량≠운동량변화 착각) · ㄷ(속력 크면 관성 크다는 오개념) → 강한 <code>FA</code></td><td>ㄴ(힘 최대=운동량 최대 오개념) · ㄷ(완충 좋으면 충격량 작다는 오개념) → 최강 <code>FA</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box box-ok">
+      <div class="box-title">시나리오 1 핵심 교훈: 코드와 LLM이 만날 때 생기는 시너지</div>
+      <ul>
+        <li><b>코드만 있었으면:</b> "<code>V1×T3</code>가 비어 있고 <code>ez=+1.29</code>다"라는 숫자만 남고 문항은 못 만듭니다.</li>
+        <li><b>LLM만 있었으면:</b> 교육과정 밖 역학 계산을 넣거나, "매트에 걸려 넘어지는" 쉬운 <code>V4</code>(ez -1.57) 문항을 2.5점으로 내는 실수를 합니다.</li>
+        <li><b>둘이 결합하면:</b> 코드가 <b>정확한 좌표와 금지선</b>을 박아주고, LLM이 그 좌표 위에 <b>완벽히 새로운 2개 분기안</b>을 생성해 사람이 고르게 만듭니다.</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 16 / 26</span></div></section><section class="page" id="p17"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 출제 시나리오 2 (타 단원 이식)</span></div><div class="p-body">
+    <h2>11. [출제 시나리오 2] 고착 돌파 &amp; 타 단원 <code>BC</code> 구조 이식 (<code>10통과2-02-05</code>)</h2>
+    <p>이번에는 <b>기출이 6문항뿐이고 구조가 고착된(<code>in_BC=0.60, p76</code>)</b> 전자기 유도(<code>10통과2-02-05</code>)에서, <code>[확장2] 타 영역 BC 공백 이식 힌트</code>를 실제로 활용해 <b>완전히 새로운 2.5점 문항</b>을 만들어내는 과정입니다.</p>
+
+    <h3>Step 1. <code>profile</code>이 알려준 3가지 결정론적 신호</h3>
+    <div class="box box-code">
+      <div class="box-title">[Code Fact] <code>profile --std 10통과2-02-05 --target-score 2.5</code></div>
+      <ul>
+        <li><b>지형 판정:</b> <code>in_A=0.77(p100)</code> · <code>in_BC=0.60(p76)</code> · <code>r(A,BC)=+0.09</code> → <b>고착형이지만 개념-구조 독립!</b></li>
+        <li><b>공백:</b> <code>V1(그래프)×T2(2h비은닉)</code>, <code>V1(그래프)×T3(2h+은닉)</code>가 완전히 비어 있음.</li>
+        <li><b>타 영역 BC 공백 이식 힌트:</b> <code>mock-2026-10-g2-11</code> (<code>10통과1-03-01</code>, <b><code>V1(그래프)×T3(2h+은닉)</code></b>, 대상매칭, <code>ez = +0.72</code>)</li>
+      </ul>
+    </div>
+
+    <h3>Step 2. 타 단원 이식 후보(<code>mock-2026-10-g2-11</code>)를 <code>inspect</code>로 해부</h3>
+    <p>LLM은 전자기 유도 문항을 만들기 위해 일부러 <b>지구과학(<code>10통과1-03-01</code>) 문항</b>의 뼈대만 <code>inspect</code>합니다!</p>
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> python aiglab/db_profiler.py inspect --items mock-2026-10-g2-11</div><pre class="term-out"># 문항 풀셋 조회 (`inspect`, N=1)
+
+---
+## `mock-2026-10-g2-11` (2026_10_고2_학평(경기) · Q11 · 1.5점 · `10통과1-03-01`)
+- **이미지 경로:** `images/2026_10_고2_학평(경기)_Q11.png`
+- **A·C 언어 태그:** `DCI=DCI_01` | `SP=SP_03`
+- **BC 구조:** `V1(그래프) × T3(2h+은닉)` | `pat=대상매칭` | `hops=2` | `mask=1.0` | `cross=1` | `b_tags=['b_graph', 'b_process_schema', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C6` (`1111010`) | 정답번호=2 | 참진술수=1
+- **E2 실측:** 오답률 `36.0%` (`ez=+0.72`) | 집중도 `0.73` · 정답격차 `+37.0%p` | 1위오답 `5번(27.0%, dist=1, ㄷ-false_accept)`
+  - 선지별 선택률: 1번:3.0% / ★2번:64.0% / 3번:5.0% / 4번:2.0% / 5번:27.0%(ㄷ-FA)
+
+**발문:** 그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약층 중 하나이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?
+
+**제시문/자료:**
+[{"kind": "passage", "text": "그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약층 중 하나이다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]"}]
+
+**그림/표 설명:** [fig1] (가)는 A, B, 수권, 생물권 사이의 상호작용을 양방향 화살표로 나타낸 모식도이다. 생물권이 가운데에 있고 A, 수권, B와 각각 양방향 화살표로 연결되어 있으며, A와 수권 사이에는 '지진 해일의 발생', A와 B 사이에는 '황사의 발생과 이동', 수권과 B 사이에는 라벨 없는 양방향 화살표가 있다.
+[fig2] (나)는 가로축이 '수온(℃)'(원점 0), 세로축이 아래로 향하는 '깊이(m)'인 그래프이다. 깊이에 따라 ㉠ 구간에서는 수온이 일정하고, ㉡ 구간에서는 깊어질수록 수온이 급격히 감소하며, 그 아래 '심해층' 구간에서는 수온이 낮고 일정하다.
+
+**보기:** ["ㄱ. A는 기권이다.", "ㄴ. ㉠의 두께는 B의 영향을 받는다.", "ㄷ. ㉡은 혼합층이다."]
+
+**선지:** ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄴ", "⑤ ㄴ, ㄷ"]
+
+**정답:** `②`
+**출제의도:** 지구시스템의 상호작용 이해하기
+**해설:** ㄱ. 지진 해일의 발생은 수권과 지권이 상호작용하는
+예에 해당하고, 황사의 발생과 이동은 지권과 기권이
+상호작용하는 예에 해당하므로 A는 지권, B는 기권</pre><details class="term-more"><summary>상세보기 — 나머지 4줄 포함 전체 원문 펼치기 (총 32줄 · 1,693자)</summary><pre class="term-out term-full"># 문항 풀셋 조회 (`inspect`, N=1)
+
+---
+## `mock-2026-10-g2-11` (2026_10_고2_학평(경기) · Q11 · 1.5점 · `10통과1-03-01`)
+- **이미지 경로:** `images/2026_10_고2_학평(경기)_Q11.png`
+- **A·C 언어 태그:** `DCI=DCI_01` | `SP=SP_03`
+- **BC 구조:** `V1(그래프) × T3(2h+은닉)` | `pat=대상매칭` | `hops=2` | `mask=1.0` | `cross=1` | `b_tags=['b_graph', 'b_process_schema', 'b_multi_panel']`
+- **E1 선지:** `gnd_combo` | `C6` (`1111010`) | 정답번호=2 | 참진술수=1
+- **E2 실측:** 오답률 `36.0%` (`ez=+0.72`) | 집중도 `0.73` · 정답격차 `+37.0%p` | 1위오답 `5번(27.0%, dist=1, ㄷ-false_accept)`
+  - 선지별 선택률: 1번:3.0% / ★2번:64.0% / 3번:5.0% / 4번:2.0% / 5번:27.0%(ㄷ-FA)
+
+**발문:** 그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약층 중 하나이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?
+
+**제시문/자료:**
+[{"kind": "passage", "text": "그림 (가)는 지구시스템을 구성하는 권역 간의 상호작용을, (나)는 어느 해역에서 해수의 깊이에 따른 수온 분포를 나타낸 것이다. A와 B는 기권과 지권을 순서 없이 나타낸 것이고, ㉠과 ㉡은 각각 혼합층과 수온 약층 중 하나이다.\n(가) [fig1]\n(나) [fig2]\n이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? [1.5점]"}]
+
+**그림/표 설명:** [fig1] (가)는 A, B, 수권, 생물권 사이의 상호작용을 양방향 화살표로 나타낸 모식도이다. 생물권이 가운데에 있고 A, 수권, B와 각각 양방향 화살표로 연결되어 있으며, A와 수권 사이에는 '지진 해일의 발생', A와 B 사이에는 '황사의 발생과 이동', 수권과 B 사이에는 라벨 없는 양방향 화살표가 있다.
+[fig2] (나)는 가로축이 '수온(℃)'(원점 0), 세로축이 아래로 향하는 '깊이(m)'인 그래프이다. 깊이에 따라 ㉠ 구간에서는 수온이 일정하고, ㉡ 구간에서는 깊어질수록 수온이 급격히 감소하며, 그 아래 '심해층' 구간에서는 수온이 낮고 일정하다.
+
+**보기:** ["ㄱ. A는 기권이다.", "ㄴ. ㉠의 두께는 B의 영향을 받는다.", "ㄷ. ㉡은 혼합층이다."]
+
+**선지:** ["① ㄱ", "② ㄴ", "③ ㄷ", "④ ㄱ, ㄴ", "⑤ ㄴ, ㄷ"]
+
+**정답:** `②`
+**출제의도:** 지구시스템의 상호작용 이해하기
+**해설:** ㄱ. 지진 해일의 발생은 수권과 지권이 상호작용하는
+예에 해당하고, 황사의 발생과 이동은 지권과 기권이
+상호작용하는 예에 해당하므로 A는 지권, B는 기권
+이다. ㄴ, ㄷ. 해수의 깊이에 따른 수온 분포로 보아
+㉠은 혼합층, ㉡은 수온 약층이다. 혼합층의 두께는
+주로 바람이 강하게 불수록 두꺼워지므로 기권의 영
+향을 받는다.
+</pre></details></div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 17 / 26</span></div></section><section class="page" id="p18"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 시나리오 2 직교 합성</span></div><div class="p-body">
+    <h2>11. (계속) 타 단원 뼈대(BC) × 현 단원 개념(A) 직교 합성</h2>
+    <p>LLM은 방금 <code>inspect</code>한 <code>mock-2026-10-g2-11</code>에서 <b>교과 내용(A: 지구과학)은 전부 버리고, 오직 구조적 뼈대(B+C)만 추출</b>한 뒤, <code>10통과2-02-05</code>의 전자기 유도 개념과 <code>audit_guards</code>에 맞춰 결합합니다.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:22%;">구성 요소</th><th style="width:36%;">타 단원 도너 뼈대 (<code>mock-2026-10-g2-11</code>)</th><th style="width:42%;">전자기 유도 이식 결과 (신규 Q20 설계)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>표상 (Block B)</b></td><td><code>V1(그래프)</code> + <code>b_multi_panel</code> (실험/현상 그림 (가) + 시간에 따른 물리량 그래프 (나))</td><td>(가) 자석과 코일이 직선상에서 상대 운동하는 장치도 + (나) <b>시간-유도 전류(<code>I-t</code>) 그래프</b></td></tr>
+        <tr><td><b>추론·은닉 (Block C)</b></td><td><code>T3(2h+은닉)</code> · 구간/대상 미지 표기(㉠, ㉡)를 그래프 부호·크기 변화로 역추론</td><td>구간 I(<code>0~t₁</code>), II(<code>t₁~t₂</code>), III(<code>t₂~t₃</code>)에서 유도 전류의 <b>부호(방향)와 크기(속력·자기선속 변화율)</b>를 역해석</td></tr>
+        <tr><td><b>금지 가드 준수</b></td><td>(지구과학 가드)</td><td><b>위치에너지·역학적 에너지 높이 비교 전면 배제</b>, 패러데이/렌츠 정성 방향·크기 비례만 사용</td></tr>
+        <tr><td><b><code>E1×E2</code> 설계</b></td><td><code>dist=1 FA</code> (그래프 0 지점·방향 반전 착각 유도)</td><td><code>10통과2-02-05</code>의 <code>dist=1</code> 패턴(<code>ㄴ-FA</code>, <code>ㄷ-FA</code>)을 반영해 <b>"전류=0이면 자기장=0", "같은 방향 이동=같은 전류 방향"</b> 오개념으로 킬러 진술 배치</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box box-llm">
+      <div class="box-title">[왜 이 방식이 기존 vector_toolkit의 cross_unit_structure보다 나은가?]</div>
+      <ul>
+        <li>기존 <code>cross_unit_structure</code>는 <b>특정 시드 문항과 유사한</b> 타 단원 문항을 찾으므로 결국 시드의 낡은 틀을 복제하기 쉽습니다.</li>
+        <li>반면 <code>db_profiler.py</code>는 <b>현재 성취기준에 없는 공백 셀(<code>V×T</code>)</b>을 먼저 수학적으로 찾아낸 뒤, 그 공백을 채우는 <b>고변별(<code>ez +0.3~+1.3</code>) 타 단원 문항</b>을 추천하므로 <b>고착을 깨는 방향이 항상 보장</b>됩니다.</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 18 / 26</span></div></section><section class="page" id="p19"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 시나리오 3 (H4 난도 캘리브레이션)</span></div><div class="p-body">
+    <h2>12. [출제 시나리오 3] <code>H4</code> 난도 잔차 기반 캘리브레이션</h2>
+    <p>같은 2.5점·2홉·표 문항이라도 어떤 성취기준에서는 오답률이 45%가 나오고, 다른 성취기준에서는 15%밖에 안 나옵니다. <code>db_profiler.py</code>의 <b><code>H4</code> 구조기대난도 잔차</b>는 이 차이를 사전에 숫자로 경고해 줍니다.</p>
+
+    <h3>12.1 실측 DB 양(+) 잔차 상위 5개 — "외형 이상으로 개념 자체가 어려운 성취기준"</h3>
+    <table>
+      <thead><tr><th>성취기준</th><th>대단원</th><th class="num">N(E2)</th><th class="num">in_BC</th><th class="num">r(A,BC)</th><th class="num">실측 ez</th><th class="num">H4 잔차</th></tr></thead>
+      <tbody><tr><td><code>10통과1-03-03</code></td><td>시스템과 상호작용</td><td class='num'>12(10)</td><td class='num'>0.51</td><td class='num'>+0.58</td><td class='num'>+0.76</td><td class='num'><b>+0.63</b></td></tr><tr><td><code>10통과2-01-04</code></td><td>변화와 다양성</td><td class='num'>10(8)</td><td class='num'>0.59</td><td class='num'>+0.62</td><td class='num'>+0.97</td><td class='num'><b>+0.63</b></td></tr><tr><td><code>10통과2-03-01</code></td><td>과학과 미래 사회</td><td class='num'>4(3)</td><td class='num'>0.32</td><td class='num'>+0.42</td><td class='num'>+0.32</td><td class='num'><b>+0.62</b></td></tr><tr><td><code>10통과1-03-05</code></td><td>시스템과 상호작용</td><td class='num'>16(15)</td><td class='num'>0.49</td><td class='num'>+0.44</td><td class='num'>+0.64</td><td class='num'><b>+0.48</b></td></tr><tr><td><code>10통과2-02-03</code></td><td>환경과 에너지</td><td class='num'>8(6)</td><td class='num'>0.46</td><td class='num'>+0.43</td><td class='num'>+0.79</td><td class='num'><b>+0.46</b></td></tr></tbody>
+    </table>
+
+    <h3>12.2 실측 DB 음(-) 잔차 하위 5개 — "외형 대비 체감 난도가 낮은 성취기준"</h3>
+    <table>
+      <thead><tr><th>성취기준</th><th>대단원</th><th class="num">N(E2)</th><th class="num">in_BC</th><th class="num">r(A,BC)</th><th class="num">실측 ez</th><th class="num">H4 잔차</th></tr></thead>
+      <tbody><tr><td><code>10통과2-02-02</code></td><td>환경과 에너지</td><td class='num'>3(2)</td><td class='num'>0.24</td><td class='num'>+1.00</td><td class='num'>-0.29</td><td class='num'><b>-0.69</b></td></tr><tr><td><code>10통과2-02-01</code></td><td>환경과 에너지</td><td class='num'>5(4)</td><td class='num'>0.78</td><td class='num'>+0.21</td><td class='num'>-1.16</td><td class='num'><b>-0.79</b></td></tr><tr><td><code>10통과2-03-03</code></td><td>과학과 미래 사회</td><td class='num'>1(1)</td><td class='num'>0.00</td><td class='num'>+0.00</td><td class='num'>-1.67</td><td class='num'><b>-0.99</b></td></tr><tr><td><code>10통과1-01-01</code></td><td>과학의 기초</td><td class='num'>6(6)</td><td class='num'>0.70</td><td class='num'>-0.30</td><td class='num'>-1.43</td><td class='num'><b>-1.03</b></td></tr><tr><td><code>10통과2-02-06</code></td><td>환경과 에너지</td><td class='num'>6(4)</td><td class='num'>0.60</td><td class='num'>-0.14</td><td class='num'>-1.30</td><td class='num'><b>-1.16</b></td></tr></tbody>
+    </table>
+
+    <div class="two-col">
+      <div class="box box-warn">
+        <div class="box-title">양(+) 잔차 (예: <code>2-01-04</code> 중화, <code>+0.63</code>) 출제 전략</div>
+        <p>이미 개념 자체가 고난도입니다. LLM이 여기에 3중 은닉 + 복잡한 표 + <code>C6</code>까지 얹으면 <b>과도한 킬러(오답률 70%+)</b>가 됩니다. 기본 2홉 구조로 깔끔하게 내고 조건 모순이 없는지 검수에 집중하세요.</p>
+      </div>
+      <div class="box box-code">
+        <div class="box-title">음(-) 잔차 (예: <code>2-02-06</code> 에너지 효율, <code>-1.16</code>) 출제 전략</div>
+        <p>단순 표나 모형을 얹어도 학생들이 쉽게 풉니다. 이 성취기준을 <b>2.0~2.5점</b>으로 출제해야 한다면 반드시 <b>미지 대상 은닉(<code>T3</code>) + 다중패널 연계 + 강한 <code>dist=1 FA</code> 함정</b>을 의도적으로 설계해야 합니다.</p>
+      </div>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 19 / 26</span></div></section><section class="page" id="p20"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 시나리오 3 (E1×E2 오답 설계)</span></div><div class="p-body">
+    <h2>12. (계속) <code>E1 × E2</code> 통계로 1위 매력 오답(Killer Statement) 정밀 설계하기</h2>
+    <p><code>guide.md</code>와 <code>db_profiler.py</code>가 확인한 통합과학 선지 역학의 핵심은 <b>"1위 오답의 82%가 정답과 진술 1개만 다른 <code>dist=1</code>이며, 특히 <code>ㄴ/ㄷ</code>의 거짓수락(<code>FA</code>)이 가장 강력하다"</b>는 점입니다.</p>
+
+    <h3>12.3 <code>profile</code>의 <code>E1×E2</code> 출력을 보기(ㄱ·ㄴ·ㄷ) 설계로 번역하는 규칙</h3>
+    <table>
+      <thead>
+        <tr><th style="width:24%;">관측된 <code>E1×E2</code> 신호</th><th style="width:36%;">의미</th><th style="width:40%;">LLM 보기(ㄱ·ㄴ·ㄷ) 설계 적용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>dist=1 킬러: ㄴ-FA, ㄷ-FA</code></td><td>학생들이 <b>거짓인 ㄴ 또는 ㄷ을 참으로 착각</b>해 오답 선택</td><td>정답이 <code>① ㄱ</code>(<code>C6</code>)일 때, <b>ㄴ 또는 ㄷ에 가장 그럴듯한 교과 오개념</b>을 배치해 <code>ㄱ,ㄴ</code> 또는 <code>ㄱ,ㄷ</code>로 유도</td></tr>
+        <tr><td><code>dist=1 킬러: ㄱ-FR, ㄴ-FR</code></td><td>학생들이 <b>참인 ㄱ 또는 ㄴ을 거짓으로 버림</b></td><td>정답에 포함되는 ㄱ/ㄴ을 교과서 문장 그대로 쓰지 말고 <b>그래프·표에서 1단계 변환해야 확인되는 참 진술</b>로 작성</td></tr>
+        <tr><td><code>참진술수={1: 다수}</code></td><td>참 진술 1개형에서 평균 <code>ez = +0.38</code>로 가장 어려움</td><td>2.5점 고변별이 필요할 때 <b>참 진술 1개 + <code>C6</code> 또는 <code>C5</code></b> 조합 활용</td></tr>
+        <tr><td><code>집중도 &gt; 0.55</code></td><td>오답이 특정 1개 선지에 쏠림</td><td>1위 오답이 너무 뻔하거나 복수정답 시비가 없는지 <code>audit_guards</code>로 재확인</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box box-llm">
+      <div class="box-title">[실전 적용 예] <code>10통과2-02-05</code>의 <code>dist=1 킬러={'ㄴ-FA': 2, 'ㄷ-FA': 1}</code> 활용</div>
+      <p>전자기 유도 기출에서 학생들은 <b>거짓 진술을 참으로 착각(<code>FA</code>)</b>하는 비율이 압도적입니다. 따라서 정답 <code>① ㄱ</code> 문항을 짤 때:</p>
+      <ul>
+        <li><b>ㄱ (참):</b> 그래프 기울기·부호로 2단계 추론해 확인하는 핵심 정량/정성 명제 (참이지만 직관만으로 바로 찍기 어렵게)</li>
+        <li><b>ㄴ (거짓, <code>FA</code> 1위 오답 유도):</b> "유도 전류가 0인 순간 코일 내부의 자기장은 0이다" — 학생들이 가장 흔히 속는 오개념(자기장 자체가 아니라 <b>변화율</b>이 0!)</li>
+        <li><b>ㄷ (거짓, <code>FA</code> 2위 오답 유도):</b> "자석의 이동 속력이 일정하면 유도 전류도 0이다" — 등속 운동=힘 0과 혼동하는 전형적 오개념</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 20 / 26</span></div></section><section class="page" id="p21"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 5가지 분기 협업 패턴 ①</span></div><div class="p-body">
+    <h2>13. [출제 시나리오 4] 비결정론적 LLM × 결정론적 코드 — 5가지 분기 협업 패턴</h2>
+    <p><code>db_profiler.py</code>는 단일 선형 파이프라인이 아니라, <b>LLM이 중간 결과를 보고 다음 쿼리를 스스로 분기(Branching)</b>할 수 있게 설계되었습니다. 실전 출제에서 가장 강력한 5가지 협업 아키텍처입니다.</p>
+
+    <h3>패턴 1. 탐색 → 3-앵커 → 합성형 (표준 단일 문항 출제)</h3>
+    <div class="formula">
+      [Code] profile --std X --target-score 2.5<br>
+      &nbsp;&nbsp;↳ [LLM] 지형도·스펙 확인 → 3-앵커 ID 선택<br>
+      &nbsp;&nbsp;↳ [Code] inspect --items &lt;medoid&gt; &lt;var1&gt; &lt;var2&gt;<br>
+      &nbsp;&nbsp;↳ [LLM] 대표전형의 교과 안정성 + 변주의 신선함을 결합해 2개 시안 생성
+    </div>
+
+    <h3>패턴 2. 공백 공략형 (White-Space Driven Innovation)</h3>
+    <div class="formula">
+      [Code] profile --std X<br>
+      &nbsp;&nbsp;↳ [LLM] B×C 공백 확인 (예: V1(그래프)×T3가 비어 있음!)<br>
+      &nbsp;&nbsp;↳ [Code] profile --v-group V1 --min-mask 0.5 --score 2.5   # 전 단원에서 V1×T3 레퍼런스 즉시 색출!<br>
+      &nbsp;&nbsp;↳ [Code] inspect --items &lt;최적 레퍼런스 2건&gt;<br>
+      &nbsp;&nbsp;↳ [LLM] 타 단원 V1×T3의 시각적·인지적 장치를 성취기준 X의 개념으로 번역
+    </div>
+    <div class="box box-ok">
+      <div class="box-title">분기 포인트</div>
+      <code>profile</code>이 자유 태그를 지원하기 때문에, <b>1차 조회에서 발견한 '공백 태그'를 그대로 2차 조회의 입력 필터로 넣는 재귀 탐색</b>이 가능합니다. 기존 시드 기반 툴킷에서는 불가능했던 탐색 경로입니다.
+    </div>
+
+    <h3>패턴 3. 이종 단원 구조 이식형 (Cross-Unit BC Transfer)</h3>
+    <div class="formula">
+      [Code] profile --std X  (고착형 p75+ 확인 &amp; [확장2] 타 영역 BC 이식 힌트 2건 획득)<br>
+      &nbsp;&nbsp;↳ [Code] inspect --items &lt;이식 힌트 ID&gt; &lt;현 성취기준 medoid ID&gt;<br>
+      &nbsp;&nbsp;↳ [LLM] 도너의 B+C 뼈대 × 현 성취기준의 A 개념 + audit_guards 교차 검증
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 21 / 26</span></div></section><section class="page" id="p22"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 25문항 포트폴리오 ①</span></div><div class="p-body">
+    <h2>13. (계속) 적대적 검수형 &amp; 25문항 포트폴리오 정량 기준선 ①</h2>
+
+    <h3>패턴 4. 적대적 검수형 (Audit-Guard &amp; Residual Gatekeeper)</h3>
+    <p>문항을 새로 만들 때뿐 아니라, <b>이미 작성된 시험지 문항을 검수·진단</b>할 때도 결정론적 코드가 객관적 심판 역할을 합니다.</p>
+    <div class="formula">
+      [입력] 검수 대상 문항 초안 (예: 10통과2-02-06, 2.5점, V4 글·사진, T1 1홉)<br>
+      &nbsp;&nbsp;↳ [Code] profile --std 10통과2-02-06 --primary-only --target-score 2.5<br>
+      &nbsp;&nbsp;↳ [Code Fact] H4 잔차 = -1.16 (외형 대비 매우 쉬움), audit_guards 위반 여부 체크<br>
+      &nbsp;&nbsp;↳ [LLM 검수 판정] "음(-) 잔차 성취기준에 V4×T1을 쓰면 2.5점 변별력 붕괴 확정 → 공백 셀인 V1(그래프)+T3 은닉으로 격상 필요"
+    </div>
+
+    <h3>패턴 5. 25문항 시험지 포트폴리오 설계 — 기출 전범위 5시험지(N=125) 정량 철칙</h3>
+    <p><code>unified_v4_287.db</code>의 전범위 5개 시험지(2028 평가원 예시 25 + 26년 고2 학평 4회 100)와 <code>guide.md</code> 통계를 결합해 추출한 <b>25문항 세트 불변 제약 조건</b>입니다.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:20%;">포트폴리오 축</th><th style="width:28%;">실측 기준선 (전범위 5회)</th><th style="width:22%;">2028 평가원 예시(KICE)</th><th style="width:30%;">출제·검수 판정 규칙</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>배점 합계 (불변)</b></td><td><code>1.5×8 + 2.0×9 + 2.5×8</code></td><td><b>11/11 시험지 100% 동일</b></td><td>총 <b>50.0점</b> 엄격 고정. 단 1문항 배점 변경 시 반드시 맞교환.</td></tr>
+        <tr><td><b>통과1 : 통과2</b></td><td>평균 <code>13.2 : 11.8</code> (12~14 : 11~13)</td><td><code>13 : 12</code></td><td><b>52:48 균형</b> 유지(한쪽이 15문항 이상 쏠리지 않게 차단).</td></tr>
+        <tr><td><b>표상 <code>V1~V4</code></b></td><td>고2 평균 <code>4.8 / 7.2 / 6.8 / 6.2</code></td><td><code>V1=8 · V2=7 · V3=8 · V4=2</code></td><td><b>수능형 목표 시 <code>V4</code>(글·사진) ≤ 4문항</b>, <code>V1</code>(그래프) 6~8문항 확보.</td></tr>
+        <tr><td><b>인지티어 <code>T1~T4</code></b></td><td>고2 평균 <code>8.2 / 2.8 / 11.0 / 3.0</code></td><td><code>T1=4 · T2=7 · T3=8 · T4=6</code></td><td>평가원은 <code>T1</code>이 절반 이하, <code>T4</code>가 2배(6문항). 단순 암기 축소.</td></tr>
+        <tr><td><b>선지 <code>E1</code> 마스크</b></td><td><code>C4</code> 16~22 · <code>C5+C6</code> 3~7 · 기타 2~4</td><td><code>C4=14 · C5=2 · C6=5 · 기타=4</code></td><td>평가원은 <b><code>C5+C6</code> 7문항(28%)</b> 활용. <code>C4</code> 20문항 초과 시 단조로움 주의.</td></tr>
+        <tr><td><b>정답 번호 <code>①~⑤</code></b></td><td>번호별 <code>3~6</code>개 · <b>3연속 0건</b></td><td><code>6·4·5·4·6</code> (<code>max_run=2</code>)</td><td>목표 <code>5·5·5·5·5</code>(허용 4~6). <b>동일 정답 3연속 절대 금지</b>(인접 2~4쌍).</td></tr>
+        <tr><td><b>연속 배치 상한</b></td><td>동일 대단원 <code>max_run=2</code>(인접 4쌍)</td><td>대단원 <code>2</code> · 표상 <code>V</code> <code>2</code></td><td>동일 대단원·표상 3연속 금지. <code>2.5점</code> 연속은 P6 중심 2~4쌍 허용.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box box-code">
+      <div class="box-title">[핵심 인사이트] 고2 학평 그대로 베끼면 안 되는 이유 (KICE vs G2 격차)</div>
+      고2 학평 4회 평균은 <code>V4(글·사진)=6.2문항</code>, <code>T1(1hop)=8.2문항</code>으로 도입·중반부가 다소 느슨한 반면, <b>2028 평가원 예시문항은 <code>V4=2문항</code>, <code>T1=4문항</code>, <code>V1(그래프)=8문항</code>, <code>T4(3hop+)=6문항</code>, <code>C5+C6=7문항</code></b>으로 자료 밀도와 추론 깊이가 확연히 높습니다. 실전 25문항 포트폴리오 검수 시 <b>KICE 프로파일을 상한 목표선</b>으로 삼아야 합니다.
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 22 / 26</span></div></section><section class="page" id="p23"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 25문항 포트폴리오 ② (과목·페이지)</span></div><div class="p-body">
+    <h2>13. (계속) 25문항 과목 · 대단원 · 페이지(<code>P1~P6</code>) 공간 배치도 ②</h2>
+    <p>25문항을 6페이지(표준 <code>4-5-4-4-4-4</code> 또는 <code>4-4-5-4-4-4</code>)에 배치할 때, 기출은 무작위 섞기가 아니라 <b>과목 피크 리듬과 대단원별 번호대 지형</b>을 따릅니다(<code>guide.md</code> 4.2 + DB 125문항 교차 분석).</p>
+
+    <h3>13.1 페이지별(<code>P1~P6</code>) 물·화·생·지·<code>2-03</code> 분포 &amp; 배점 비율 (5시험지 N=125)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%;">페이지</th><th style="width:11%;">평균문항</th>
+          <th style="width:18%;">배점(1.5/2.0/2.5)</th>
+          <th style="width:9%;">물</th><th style="width:9%;">화</th><th style="width:9%;">생</th><th style="width:9%;">지</th><th style="width:8%;">2-03</th>
+          <th style="width:18%;">페이지별 배치 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b><code>P1</code></b></td><td class="num">4.4 (Q1~5)</td><td class="num"><b>68</b> / 27 / 5%</td><td class="num"><b>40.9%</b></td><td class="num">6.8%</td><td class="num">15.9%</td><td class="num"><b>36.4%</b></td><td class="num">0%</td><td><b>물+지 77.3%</b> 도입부</td></tr>
+        <tr><td><b><code>P2</code></b></td><td class="num">4.6 (Q5~10)</td><td class="num">43 / 39 / 17%</td><td class="num">21.7%</td><td class="num">21.7%</td><td class="num"><b>34.8%</b></td><td class="num">13.0%</td><td class="num">8.7%</td><td><b>생명 피크</b> · 2.5 첫등장</td></tr>
+        <tr><td><b><code>P3</code></b></td><td class="num">4.2 (Q9~14)</td><td class="num">38 / 33 / 29%</td><td class="num">28.6%</td><td class="num"><b>33.3%</b></td><td class="num">4.8%</td><td class="num">23.8%</td><td class="num">9.5%</td><td><b>화학 피크</b> (생명 최소)</td></tr>
+        <tr><td><b><code>P4</code></b></td><td class="num"><b>4.0 고정</b></td><td class="num">25 / 45 / 30%</td><td class="num">27.5%</td><td class="num">22.5%</td><td class="num">20.0%</td><td class="num">30.0%</td><td class="num">0%</td><td><b>1차 클라이맥스</b>(ez+0.33)</td></tr>
+        <tr><td><b><code>P5</code></b></td><td class="num"><b>4.0 고정</b></td><td class="num">10 / 45 / 45%</td><td class="num">25.0%</td><td class="num">15.0%</td><td class="num">25.0%</td><td class="num">20.0%</td><td class="num"><b>15.0%</b></td><td><b>2-03 피크</b> · 숨 고르기</td></tr>
+        <tr><td><b><code>P6</code></b></td><td class="num">3.8 (Q22~25)</td><td class="num">0 / 26 / <b>74%</b></td><td class="num">21.1%</td><td class="num">26.3%</td><td class="num">18.4%</td><td class="num">23.7%</td><td class="num">10.5%</td><td><b>4과목 균등</b> · 2.5 피날레</td></tr>
+        <tr style="background:#f8fafc;"><td><b>합계</b></td><td class="num"><b>25.0</b></td><td class="num"><b>8 / 9 / 8 문항</b></td><td class="num"><b>6.9</b>(27.6%)</td><td class="num"><b>5.2</b>(20.8%)</td><td class="num"><b>5.0</b>(20.0%)</td><td class="num"><b>6.1</b>(24.4%)</td><td class="num"><b>1.8</b>(7.2%)</td><td>물·지 6~7 / 화·생 5 / 2-03 2</td></tr>
+      </tbody>
+    </table>
+
+    <h3>13.2 6개 대단원별 문항 배분 × 번호대 히트맵 × 실측 난도 (전범위 5회)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">대단원 (과목)</th><th style="width:12%;">시험당 평균</th><th style="width:10%;">평균번호</th>
+          <th style="width:8%;">Q1-5</th><th style="width:8%;">Q6-10</th><th style="width:9%;">Q11-15</th><th style="width:9%;">Q16-20</th><th style="width:9%;">Q21-25</th>
+          <th style="width:15%;">평균 <code>ez</code> · 역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>과학의 기초</b> (통과1)</td><td class="num"><b>1.8</b> (1~2)</td><td class="num"><b>Q5.2</b></td><td class="num"><b>7</b></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td><code>-0.60</code> · P1 워밍업</td></tr>
+        <tr><td><b>물질과 규칙성</b> (통과1)</td><td class="num"><b>5.4</b> (4~6)</td><td class="num">Q10.9</td><td class="num"><b>8</b></td><td class="num">4</td><td class="num"><b>8</b></td><td class="num">5</td><td class="num">2</td><td><code>-0.25</code> · 전·중반 축</td></tr>
+        <tr><td><b>환경과 에너지</b> (통과2)</td><td class="num"><b>4.8</b> (4~5)</td><td class="num">Q13.5</td><td class="num">3</td><td class="num"><b>7</b></td><td class="num">3</td><td class="num">6</td><td class="num">5</td><td><code>-0.24</code> · 전구간 분산</td></tr>
+        <tr><td><b>변화와 다양성</b> (통과2)</td><td class="num"><b>5.2</b> (5~6)</td><td class="num">Q14.1</td><td class="num">3</td><td class="num"><b>7</b></td><td class="num">4</td><td class="num">6</td><td class="num"><b>6</b></td><td><code>+0.20</code> · 중후반 변별</td></tr>
+        <tr><td><b>시스템과 상호작용</b> (통과1)</td><td class="num"><b>6.0</b> (5~7)</td><td class="num"><b>Q15.1</b></td><td class="num">4</td><td class="num">3</td><td class="num"><b>9</b></td><td class="num">6</td><td class="num"><b>8</b></td><td><b><code>+0.52</code> · 최강 킬러축</b></td></tr>
+        <tr><td><b>과학과 미래 사회</b> (2-03)</td><td class="num"><b>1.8</b> (1~2)</td><td class="num">Q15.6</td><td class="num">0</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td><code>-0.46</code> · 중/후반 완충</td></tr>
+      </tbody>
+    </table>
+
+    <div class="term"><div class="term-cmd"><span class="prompt">PS C:\Workspace&gt;</span> 표준 3개 시험지 (26.10 경기 · 26.03 서울 · 2028 평가원 예시) P1~P6 × 과목 매트릭스</div><pre class="term-out">[1] 26.10 고2(경기) (페이지 문항수: 4-5-4-4-4-4)
+Page | 문항범위 |  물  |  화  |  생  |  지  | 2-03 | 계 | 겹침(0.5씩 배분)
+P1   | Q01~04   | 1.0  | 1.0  | 0.5  | 1.5  |  0   | 4  | Q03 생+지
+P2   | Q05~09   | 1.0  | 1.5  | 1.5  | 1.0  |  0   | 5  | Q07 화+생
+P3   | Q10~13   | 1.0  | 0.0  | 1.0  | 2.0  |  0   | 4  |
+P4   | Q14~17   | 2.0  | 1.5  | 0.0  | 0.5  |  0   | 4  | Q14 화+지
+P5   | Q18~21   | 0.0  | 0.5  | 1.0  | 0.5  |  2   | 4  | Q20 화+지
+P6   | Q22~25   | 1.0  | 1.0  | 1.0  | 1.0  |  0   | 4  | (4과목 완전 균등)</pre><details class="term-more"><summary>상세보기 — 나머지 21줄 포함 전체 원문 펼치기 (총 29줄 · 1,612자)</summary><pre class="term-out term-full">[1] 26.10 고2(경기) (페이지 문항수: 4-5-4-4-4-4)
+Page | 문항범위 |  물  |  화  |  생  |  지  | 2-03 | 계 | 겹침(0.5씩 배분)
+P1   | Q01~04   | 1.0  | 1.0  | 0.5  | 1.5  |  0   | 4  | Q03 생+지
+P2   | Q05~09   | 1.0  | 1.5  | 1.5  | 1.0  |  0   | 5  | Q07 화+생
+P3   | Q10~13   | 1.0  | 0.0  | 1.0  | 2.0  |  0   | 4  |
+P4   | Q14~17   | 2.0  | 1.5  | 0.0  | 0.5  |  0   | 4  | Q14 화+지
+P5   | Q18~21   | 0.0  | 0.5  | 1.0  | 0.5  |  2   | 4  | Q20 화+지
+P6   | Q22~25   | 1.0  | 1.0  | 1.0  | 1.0  |  0   | 4  | (4과목 완전 균등)
+합계 | 25문항   | 6.0  | 5.5  | 5.0  | 6.5  |  2   | 25 |
+
+[2] 26.03 고2(서울) (페이지 문항수: 4-5-4-4-4-4)
+Page | 문항범위 |  물  |  화  |  생  |  지  | 2-03 | 계 | 겹침(0.5씩 배분)
+P1   | Q01~04   | 1.5  | 0.5  | 1.0  | 1.0  |  0   | 4  | Q04 물+화
+P2   | Q05~09   | 1.0  | 1.0  | 2.5  | 0.5  |  0   | 5  | Q05 생+지
+P3   | Q10~13   | 2.0  | 1.0  | 0.0  | 0.0  |  1   | 4  |
+P4   | Q14~17   | 1.0  | 1.0  | 0.0  | 2.0  |  0   | 4  |
+P5   | Q18~21   | 1.0  | 0.0  | 1.0  | 1.0  |  1   | 4  |
+P6   | Q22~25   | 1.0  | 1.0  | 1.0  | 1.0  |  0   | 4  | (4과목 완전 균등)
+합계 | 25문항   | 7.5  | 4.5  | 5.5  | 5.5  |  2   | 25 |
+
+[3] 2028 평가원 예시 (KICE) (페이지 문항수: 4-4-5-4-4-4)
+Page | 문항범위 |  물  |  화  |  생  |  지  | 2-03 | 계 | 겹침(0.5씩 배분)
+P1   | Q01~04   | 2.5  | 0.0  | 1.0  | 0.5  |  0   | 4  | Q04 물+지
+P2   | Q05~08   | 0.0  | 1.0  | 2.0  | 0.0  |  1   | 4  |
+P3   | Q09~13   | 1.0  | 1.5  | 0.0  | 1.5  |  1   | 5  | Q11 화+지
+P4   | Q14~17   | 1.0  | 1.0  | 0.0  | 2.0  |  0   | 4  |
+P5   | Q18~21   | 2.0  | 0.5  | 1.0  | 0.5  |  0   | 4  | Q21 화+지
+P6   | Q22~25   | 0.0  | 1.0  | 1.0  | 2.0  |  0   | 4  |
+합계 | 25문항   | 6.5  | 5.0  | 5.0  | 6.5  |  2   | 25 |</pre></details></div>
+
+    <div class="box box-llm">
+      <div class="box-title">[실전 배치 레시피] 6페이지 과목·대단원 배치 체크 3원칙</div>
+      <ul>
+        <li><b>P1은 <code>과학의 기초(1~2문항) + 물·지</code>로 열어라:</b> <code>과학의 기초</code> 78%(7/9)가 Q1~5에 배치되며, P1에는 <code>2-03</code>을 두지 않습니다.</li>
+        <li><b>P2는 생명·P3은 화학으로 리듬을 만들고, P6는 물·화·생·지 각 1문항씩 균등 마감:</b> 26.03·26.10 모두 P6(Q22~25)이 정확히 <code>물1·화1·생1·지1</code>입니다.</li>
+        <li><b><code>시스템과 상호작용</code>(역학·생명시스템·지구시스템)은 25문항 중 최다(6문항)·최고난도(<code>ez +0.52</code>):</b> 77%(23/30)를 Q11~25에 배치해 중·후반 변별력을 담당시킵니다.</li>
+      </ul>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 23 / 26</span></div></section><section class="page" id="p24"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 25문항 포트폴리오 ③ (난이도·슬롯)</span></div><div class="p-body">
+    <h2>13. (계속) 25문항 난이도 곡선 · 슬롯(<code>SLOT_01~08</code>) · Multi-Query 밸런싱 ③</h2>
+    <p>기출 25문항의 난이도는 직선으로 단조 증가하지 않습니다(<code>corr(Q, ez) = +0.35</code>). <b>P4 1차 클라이맥스 → P5 숨 고르기 딥 → P6 피날레</b>의 <b>쌍봉 톱니파</b>를 형성하며, 킬러 직후에는 반드시 완충 문항이 배치됩니다.</p>
+
+    
+<div class="svg-wrap" style="padding:8px 6px;">
+<svg viewBox="0 0 680 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect x="36.0" y="24" width="96.7" height="128" fill="#f8fafc"/><text x="84.4" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P1</text><rect x="132.7" y="24" width="129.6" height="128" fill="#f1f5f9"/><text x="197.5" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P2</text><rect x="262.3" y="24" width="103.7" height="128" fill="#f8fafc"/><text x="314.1" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P3</text><rect x="366.0" y="24" width="103.7" height="128" fill="#fff7ed"/><text x="417.8" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P4(1차피크)</text><rect x="469.6" y="24" width="103.7" height="128" fill="#eff6ff"/><text x="521.5" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P5(숨고르기)</text><rect x="573.3" y="24" width="96.7" height="128" fill="#fef2f2"/><text x="621.6" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">P6(피날레)</text>
+  <line x1="42" y1="131.7" x2="664" y2="131.7" stroke="#e2e8f0" stroke-width="0.6" /><text x="37" y="134.7" text-anchor="end" font-size="7.2" fill="#64748b">-1.0</text><line x1="42" y1="91.0" x2="664" y2="91.0" stroke="#64748b" stroke-width="1.1" stroke-dasharray='3,2'/><text x="37" y="94.0" text-anchor="end" font-size="7.2" fill="#64748b">+0.0</text><line x1="42" y1="70.7" x2="664" y2="70.7" stroke="#e2e8f0" stroke-width="0.6" /><text x="37" y="73.7" text-anchor="end" font-size="7.2" fill="#64748b">+0.5</text><line x1="42" y1="50.4" x2="664" y2="50.4" stroke="#e2e8f0" stroke-width="0.6" /><text x="37" y="53.4" text-anchor="end" font-size="7.2" fill="#64748b">+1.0</text><line x1="42" y1="30.1" x2="664" y2="30.1" stroke="#e2e8f0" stroke-width="0.6" /><text x="37" y="33.1" text-anchor="end" font-size="7.2" fill="#64748b">+1.5</text>
+  <rect x="113.8" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="165.6" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="191.5" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="243.3" y="131.6" width="12" height="20.4" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="295.2" y="138.4" width="12" height="13.6" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="347.0" y="131.6" width="12" height="20.4" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="372.9" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="398.8" y="131.6" width="12" height="20.4" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="450.7" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="476.6" y="138.4" width="12" height="13.6" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="502.5" y="138.4" width="12" height="13.6" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="528.4" y="124.8" width="12" height="27.2" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="554.3" y="145.2" width="12" height="6.8" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="580.2" y="138.4" width="12" height="13.6" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="606.2" y="118.0" width="12" height="34.0" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="632.1" y="131.6" width="12" height="20.4" rx="1.5" fill="#93c5fd" opacity="0.55"/><rect x="658.0" y="118.0" width="12" height="34.0" rx="1.5" fill="#93c5fd" opacity="0.55"/>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,2" points="42.0,136.2 67.9,119.9 93.8,100.4 119.8,116.6 145.7,102.4 171.6,103.2 197.5,95.1 223.4,81.7 249.3,102.8 275.2,105.7 301.2,92.7 327.1,101.2 353.0,81.7 378.9,96.3 404.8,89.8 430.8,78.9 456.7,73.2 482.6,79.3 508.5,72.4 534.4,71.5 560.3,88.6 586.2,79.7 612.2,71.5 638.1,69.5 664.0,66.3"/>
+  <polyline fill="none" stroke="#0f172a" stroke-width="2.1" points="42.0,141.8 67.9,111.8 93.8,75.6 119.8,107.7 145.7,131.7 171.6,104.1 197.5,103.6 223.4,102.4 249.3,103.6 275.2,95.5 301.2,104.1 327.1,85.4 353.0,49.6 378.9,85.8 404.8,76.4 430.8,122.7 456.7,32.1 482.6,89.0 508.5,87.4 534.4,95.1 560.3,115.0 586.2,66.3 612.2,63.8 638.1,68.7 664.0,56.9"/>
+  <circle cx="42.0" cy="141.8" r="2.7" fill="#0284c7"/><circle cx="67.9" cy="111.8" r="2.7" fill="#0284c7"/><circle cx="93.8" cy="75.6" r="2.7" fill="#0f172a"/><circle cx="119.8" cy="107.7" r="2.7" fill="#0f172a"/><circle cx="145.7" cy="131.7" r="2.7" fill="#0284c7"/><circle cx="171.6" cy="104.1" r="2.7" fill="#0f172a"/><circle cx="197.5" cy="103.6" r="2.7" fill="#0f172a"/><circle cx="223.4" cy="102.4" r="2.7" fill="#0f172a"/><circle cx="249.3" cy="103.6" r="2.7" fill="#0f172a"/><circle cx="275.2" cy="95.5" r="2.7" fill="#0f172a"/><circle cx="301.2" cy="104.1" r="2.7" fill="#0f172a"/><circle cx="327.1" cy="85.4" r="2.7" fill="#0f172a"/><circle cx="353.0" cy="49.6" r="2.7" fill="#dc2626"/><circle cx="378.9" cy="85.8" r="2.7" fill="#0f172a"/><circle cx="404.8" cy="76.4" r="2.7" fill="#0f172a"/><circle cx="430.8" cy="122.7" r="2.7" fill="#0284c7"/><circle cx="456.7" cy="32.1" r="2.7" fill="#dc2626"/><circle cx="482.6" cy="89.0" r="2.7" fill="#0f172a"/><circle cx="508.5" cy="87.4" r="2.7" fill="#0f172a"/><circle cx="534.4" cy="95.1" r="2.7" fill="#0f172a"/><circle cx="560.3" cy="115.0" r="2.7" fill="#0284c7"/><circle cx="586.2" cy="66.3" r="2.7" fill="#dc2626"/><circle cx="612.2" cy="63.8" r="2.7" fill="#dc2626"/><circle cx="638.1" cy="68.7" r="2.7" fill="#0f172a"/><circle cx="664.0" cy="56.9" r="2.7" fill="#dc2626"/>
+  <text x="42.0" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q1</text><text x="67.9" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q2</text><text x="93.8" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q3</text><text x="119.8" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q4</text><text x="145.7" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q5</text><text x="171.6" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q6</text><text x="197.5" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q7</text><text x="223.4" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q8</text><text x="249.3" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q9</text><text x="275.2" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q10</text><text x="301.2" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q11</text><text x="327.1" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q12</text><text x="353.0" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q13</text><text x="378.9" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q14</text><text x="404.8" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q15</text><text x="430.8" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q16</text><text x="456.7" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q17</text><text x="482.6" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q18</text><text x="508.5" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q19</text><text x="534.4" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q20</text><text x="560.3" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q21</text><text x="586.2" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q22</text><text x="612.2" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q23</text><text x="638.1" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q24</text><text x="664.0" y="165" text-anchor="middle" font-size="7.2" fill="#475569">Q25</text>
+  <text x="456.7" y="26.1" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">Q17(+1.45)</text>
+  <text x="560.3" y="126.0" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0284c7">Q21(-0.59) 딥</text>
+  <text x="664.0" y="50.9" text-anchor="end" font-size="7.5" font-weight="700" fill="#dc2626">Q25(+0.84 · 5/5 2.5점)</text>
+  <g transform="translate(46,174)">
+    <line x1="0" y1="-3" x2="16" y2="-3" stroke="#0f172a" stroke-width="2.1"/><text x="20" y="0" font-size="7.5" fill="#1e293b">고2 전범위 4회 평균 error_z (N=100)</text>
+    <line x1="185" y1="-3" x2="201" y2="-3" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,2"/><text x="205" y="0" font-size="7.5" fill="#475569">전체 학평 10회 평균 error_z (N=250)</text>
+    <rect x="378" y="-8" width="11" height="8" rx="1.5" fill="#93c5fd" opacity="0.65"/><text x="393" y="0" font-size="7.5" fill="#1e40af">전범위 5회 중 2.5점 배치 빈도 (0~5/5)</text>
+  </g>
+</svg>
+</div>
+
+
+    <h3>13.3 전범위 실측 8대 슬롯(<code>SLOT_01~08</code>) 배치 기준 (<code>guide.md</code> 4.3, N=125)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">슬롯</th><th style="width:12%;">번호(페이지)</th><th style="width:14%;">배점(N)</th>
+          <th style="width:11%;"><code>T3+T4</code></th><th style="width:10%;">ㄱㄴㄷ</th><th style="width:11%;">오답률</th><th style="width:10%;"><code>error_z</code></th>
+          <th style="width:20%;">출제 역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>SLOT_01</code></td><td>Q01~08 (P1~2)</td><td>1.5점 (22)</td><td class="num">22.7%</td><td class="num">72.7%</td><td class="num">23.5%</td><td class="num"><code>-0.58</code></td><td>초반 워밍업 (T1 중심)</td></tr>
+        <tr><td><code>SLOT_02</code></td><td>Q09~18 (P2~5)</td><td>1.5점 (18)</td><td class="num">50.0%</td><td class="num">77.8%</td><td class="num">24.9%</td><td class="num"><code>-0.42</code></td><td>중반부 숨 고르기 1.5점</td></tr>
+        <tr><td><code>SLOT_03</code></td><td>Q02~08 (P1~2)</td><td>2.0점 (15)</td><td class="num">40.0%</td><td class="num">93.3%</td><td class="num">27.2%</td><td class="num"><code>-0.31</code></td><td>초반 기본 추론 2.0점</td></tr>
+        <tr style="background:#fff7ed;"><td><b><code>SLOT_04</code></b></td><td>Q10~17 (P3~4)</td><td>2.0점 (16)</td><td class="num"><b>81.3%</b></td><td class="num">100%</td><td class="num"><b>38.7%</b></td><td class="num"><b><code>+0.42</code></b></td><td><b>중반 복병 2.0점 (고은닉)</b></td></tr>
+        <tr style="background:#eff6ff;"><td><b><code>SLOT_05</code></b></td><td>Q18~24 (P5~6)</td><td>2.0점 (14)</td><td class="num">50.0%</td><td class="num">100%</td><td class="num">30.2%</td><td class="num"><code>-0.04</code></td><td><b>후반 완충 2.0점 (딥)</b></td></tr>
+        <tr><td><code>SLOT_06</code></td><td>Q04~13 (P1~3)</td><td>2.5점 (11)</td><td class="num"><b>90.9%</b></td><td class="num">81.8%</td><td class="num">28.6%</td><td class="num"><code>-0.15</code></td><td>전반부 탐색형 2.5점</td></tr>
+        <tr style="background:#fef2f2;"><td><b><code>SLOT_07</code></b></td><td>Q14~21 (P4~5)</td><td>2.5점 (14)</td><td class="num">64.3%</td><td class="num">92.9%</td><td class="num"><b>40.8%</b></td><td class="num"><b><code>+0.67</code></b></td><td><b>1차 준킬러/킬러(Q17)</b></td></tr>
+        <tr style="background:#fef2f2;"><td><b><code>SLOT_08</code></b></td><td>Q22~25 (P5~6)</td><td>2.5점 (15)</td><td class="num">73.3%</td><td class="num">93.3%</td><td class="num"><b>43.7%</b></td><td class="num"><b><code>+0.73</code></b></td><td><b>최종 피날레(Q23·Q25)</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div class="box box-warn">
+        <div class="box-title">실측 난도 배치의 3대 반직관 법칙</div>
+        <ul>
+          <li><b>킬러 폭탄은 Q25가 아니라 P4(Q15~17)에도 있다:</b> 고2 4회 최고난도 위치는 <code>Q17, Q09, Q17, Q15</code>. P3~4의 <code>SLOT_04</code>(2.0점)와 <code>SLOT_07</code>(2.5점)이 1차 변별 관문입니다.</li>
+          <li><b>킬러 직후 완충 법칙:</b> <code>ez ≥ +1.0</code> 문항 바로 다음 번호의 평균 <code>ez</code>는 <b><code>+0.04</code></b>(전체 10회 <code>+0.12</code>)로 즉시 평균선 복귀. 2.5점 킬러를 연달아 배치할 때도 중간에 <code>SLOT_05</code>나 <code>2-03</code>으로 숨을 돌리게 합니다.</li>
+          <li><b>Q23·Q25는 5/5 전원 2.5점:</b> P6(Q22~25)는 1.5점이 <b>0%</b>, 2.5점이 <b>73.7%</b>로 가장 안정적인 고난도 피날레 구간입니다.</li>
+        </ul>
+      </div>
+      <div class="box box-code">
+        <div class="box-title"><code>db_profiler.py</code> 4-Step 포트폴리오 오케스트레이션</div>
+        <ul>
+          <li><b>① 구간 기준선:</b> <code>profile --dataset kice --q-range 1-5</code> / <code>14-18</code> / <code>22-25</code>로 P1·P4·P6 목표 <code>V×T</code> 추출</li>
+          <li><b>② 회차 벤치마크:</b> <code>profile --exam-id 2026_09 --no-transfer</code>로 실전 25문항 1세트 전체 분포 즉시 확인</li>
+          <li><b>③ 킬러 캘리브레이션:</b> <code>profile --score 2.5 --e1 C6</code> &amp; <code>--domain 시스템 --score 2.5</code>로 <code>SLOT_07·08</code> 후보 검증</li>
+          <li><b>④ 멀티-에이전트 JSON 감사:</b> <code>--format json</code>을 출제·검수 에이전트가 공유해 50.0점·<code>5·5·5·5·5</code>·<code>H4</code> 잔차·<code>max_run≤2</code> 일괄 검증</li>
+        </ul>
+      </div>
+    </div>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 24 / 26</span></div></section><section class="page" id="p25"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 튜닝 쿡북</span></div><div class="p-body">
+    <h2>14. 튜닝 쿡북 — <code>db_profiler.py</code> 독자 커스터마이징 가이드</h2>
+    <p><code>db_profiler.py</code>를 <code>vector_toolkit</code>과 완전히 분리해 만든 가장 큰 이유는 <b>상단 상수 블록(31~78행)만 수정해 내 출제 철학에 맞게 즉시 튜닝</b>하기 위함입니다.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:24%;">상수명 (기본값)</th><th style="width:36%;">의미</th><th style="width:40%;">튜닝 시나리오 &amp; 효과</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>BC_W_B = 0.40</code><br><code>BC_W_C = 0.60</code></td><td>뼈대 유사도에서 제시자료(B) vs 추론(C) 비중</td><td><b>시각적 신선함(그래프·모형 변화)</b>을 더 중시하려면 <code>0.55 : 0.45</code>로 조정 → 3-앵커가 표상 다양성 중심으로 뽑힘</td></tr>
+        <tr><td><code>ANCHOR_K = 3</code></td><td>Farthest-Point 앵커 문항 수</td><td>기출이 많은 대단원/광역 태그 조회 시 <code>4~5</code>로 늘리면 더 넓은 구조 스팬 확보</td></tr>
+        <tr><td><code>H4_RIDGE_LAMBDA = 10.0</code></td><td>전역 난도 회귀 정규화 강도</td><td><code>5.0</code>으로 낮추면 개별 태그 효과에 민감, <code>20.0</code>으로 높이면 보수적·안정적 기대난도 산출</td></tr>
+        <tr><td><code>RESIDUAL_HIGH_TH = 0.25</code><br><code>RESIDUAL_LOW_TH = -0.25</code></td><td>H4 잔차 언어 판정 임계치</td><td>더 예민한 난도 경고를 원하면 <code>±0.20</code>으로, 확실한 극단치만 경고하려면 <code>±0.35</code>로 조정</td></tr>
+        <tr><td><code>TRANSFER_EZ_RANGE</code><br><code>= (0.30, 1.30)</code></td><td>타 영역 BC 이식 후보의 난도 대역</td><td><b>초고난도 킬러(21~25번)</b> 전용 이식을 원하면 <code>(0.80, 2.00)</code>, <code>CENTER = 1.20</code>으로 상향</td></tr>
+        <tr><td><code>LOCKIN_HIGH_PCT = 70.0</code><br><code>COUPLE_HIGH_R = 0.45</code></td><td>고착형·강연동 자동 판정 기준</td><td>더 공격적으로 고착을 깨고 싶다면 <code>LOCKIN_HIGH_PCT = 60.0</code>으로 낮춰 경고 빈도 증가</td></tr>
+        <tr><td><code>AUTO_STD_SPEC_MAX = 3</code></td><td>성취기준 풀 스펙 자동 포함 상한</td><td>4개 이상 융합 출제 시에도 스펙을 다 보고 싶으면 <code>5</code>로 상향</td></tr>
+      </tbody>
+    </table>
+
+    <h3>14.1 코드 확장 포인트 (필요할 때만 10~20줄로 추가)</h3>
+    <ul>
+      <li><b>새 필터 추가:</b> <code>build_parser()</code>와 <code>filter_items()</code> 두 함수만 수정하면 됨(예: <code>--true-count</code> 참 진술 수 필터, <code>--min-conc</code> 오답 집중도 필터 등).</li>
+      <li><b>사후 채점 커맨드(<code>score-draft</code>) 추가(선택):</b> 추후 LLM이 만든 초안의 <code>(V, T, pat, E1, score)</code>를 입력하면 <code>w_h4</code>로 기대 <code>error_z</code>와 기존 기출 대비 최소 BC 거리를 즉시 계산해 주는 3번째 커맨드도 30줄 이내로 확장 가능합니다.</li>
+    </ul>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 25 / 26</span></div></section><section class="page" id="p26"><div class="p-head"><span>DB_PROFILER.PY COMPLETE MANUAL &amp; LLM×CODE PLAYBOOK</span><span>Part IV. 마스터 프롬프트 &amp; 체크리스트</span></div><div class="p-body">
+    <h2>15. 복붙용 출제·검수 마스터 프롬프트 &amp; 최종 체크리스트</h2>
+    <p>아래 프롬프트 블록을 시스템 프롬프트나 스킬/지침서에 그대로 붙여넣으면, 어떤 LLM 에이전트라도 <code>db_profiler.py</code>를 활용해 누락 없이 고품질 문항을 출제·검수합니다.</p>
+
+    <div class="term">
+      <div class="term-cmd"><span class="prompt">[MASTER PROMPT TEMPLATE]</span> 통합과학 문항 출제·개선·검수 표준 프로토콜</div>
+      <pre class="term-out">[문항 출제·개선·검수 필수 프로토콜 — db_profiler.py]
+1. 탐색(1단계): 출제·개선할 성취기준이나 조건이 정해지면 반드시 아래 명령을 먼저 실행한다.
+   `python C:\Workspace\aiglab\db_profiler.py profile --std &lt;성취기준ID&gt; --target-score &lt;배점&gt;`
+   (필요 시 `--b-tag`, `--v-group`, `--e1`, `--dataset kice`, `--search` 등 자유 필터로 추가 탐색한다.)
+2. 지형도 해석: 출력된 4-블록 통계에서 다음 5가지를 먼저 요약한다.
+   ① A×BC 지형(고착/독립 여부)  ② B×C 관측 셀(ez) &amp; 미개척 공백  ③ H4 잔차(개념 난도 vs 구조 난도)
+   ④ E1×E2 킬러 진술(dist=1 FA/FR)  ⑤ 성취기준 5종 스펙(특히 generation_scope와 audit_guards 금지 조항)
+3. 심층 조회(2단계): 1단계의 'BC 스팬 3-앵커'와 필요 시 '타 영역 BC 이식 힌트' ID를 골라 실행한다.
+   `python C:\Workspace\aiglab\db_profiler.py inspect --items &lt;ID1&gt; &lt;ID2&gt; &lt;ID3&gt;`
+4. 분기 설계: 위 근거를 바탕으로 성격이 다른 2개 개선/출제안(예: 정석 고변별안 vs 공백/이식 변주안)을 제시한다.
+   - 모든 안은 audit_guards 금지 조항을 0건 위반해야 한다.
+   - 목표 배점·정답 번호·E1 마스크 제약이 있으면 정확히 일치시킨다.
+   - 보기(ㄱ·ㄴ·ㄷ) 중 오답 진술 최소 1개는 E1×E2 통계에 맞춘 dist=1 매력 오답(FA/FR)으로 설계한다.
+5. 검수: 최종안 확정 전, audit_guards 체크리스트와 H4 잔차 대비 난도 적정성을 항목별로 검증 보고한다.</pre>
+    </div>
+
+    <h3>최종 운영 체크리스트 (출제 완료 전 6항목 점검)</h3>
+    <table>
+      <thead>
+        <tr><th style="width:8%;">확인</th><th style="width:28%;">점검 항목</th><th style="width:64%;">통과 기준</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">☐ 1</td><td>성취기준 5종 스펙 확인</td><td><code>core_indicators</code> ~ <code>audit_guards</code>를 1단계 출력으로 직접 확인했는가?</td></tr>
+        <tr><td class="num">☐ 2</td><td>교육과정 경계 준수</td><td><code>audit_guards</code> 금지 계산·타 과목 개념(예: 위치에너지 비교 등)이 0건인가?</td></tr>
+        <tr><td class="num">☐ 3</td><td><code>V×T</code> &amp; <code>H4</code> 잔차 정합</td><td>목표 배점(1.5/2.0/2.5)과 음/양 잔차에 맞는 표상·은닉 수준을 선택했는가?</td></tr>
+        <tr><td class="num">☐ 4</td><td>3-앵커 / 공백 차별화</td><td>기존 기출 3-앵커를 단순 복붙하지 않고 공백 셀이나 타 단원 뼈대로 변주했는가?</td></tr>
+        <tr><td class="num">☐ 5</td><td><code>E1×E2</code> 매력 오답</td><td><code>dist=1</code> 킬러 진술(<code>FA/FR</code>)이 교과 오개념에 근거해 자연스럽게 작동하는가?</td></tr>
+        <tr><td class="num">☐ 6</td><td>시험지 전체 밸런스</td><td>배점 합계(50.0점), 정답 번호(①~⑤ 균등), E1 마스크 비율이 유지되는가?</td></tr>
+      </tbody>
+    </table>
+    </div><div class="p-foot"><span>aiglab/db_profiler.py · unified_v4_287.db (Read-Only)</span><span>Page 26 / 26</span></div></section>
+</body>
+</html>

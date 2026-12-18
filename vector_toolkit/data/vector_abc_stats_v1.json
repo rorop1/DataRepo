@@ -1,0 +1,1031 @@
+{
+  "schema_version": "vector_abc_stats_v1.0",
+  "corpus_n": 287,
+  "evolution_audit": {
+    "round1_pruned": [
+      "block_c_11_raw (c_hops_1 100% duplicate)",
+      "uncalibrated solving_only neighbors (hub_skew=3.67, 110 orphans)"
+    ],
+    "round2_pruned": [
+      "block_b pairs with count < 5"
+    ],
+    "round3_verified": {
+      "a_vs_e2_is_noise": {
+        "spearman_rho": 0.0162,
+        "perm_p": 0.0997,
+        "n_perm": 300
+      },
+      "four_science_bc_split_half_median_rho": 0.806,
+      "four_science_bc_split_half_mean_rho": 0.798
+    }
+  },
+  "dimensionality": {
+    "block_a_energy_split": {
+      "tfidf_0_784": 0.6,
+      "standard_784_815": 0.2,
+      "discipline_815_820": 0.2
+    },
+    "svd_effective_rank": {
+      "block_a_820": {
+        "raw_dim": 820,
+        "participation_ratio": 43.84,
+        "entropy_rank": 103.72,
+        "k_var50": 20,
+        "k_var80": 87,
+        "k_var90": 141,
+        "pc1_var_ratio": 0.0827
+      },
+      "block_a_tfidf_784": {
+        "raw_dim": 784,
+        "participation_ratio": 112.3,
+        "entropy_rank": 169.03,
+        "k_var50": 43,
+        "k_var80": 120,
+        "k_var90": 167,
+        "pc1_var_ratio": 0.0293
+      },
+      "block_b_8": {
+        "raw_dim": 8,
+        "participation_ratio": 5.83,
+        "entropy_rank": 6.45,
+        "k_var50": 3,
+        "k_var80": 5,
+        "k_var90": 6,
+        "pc1_var_ratio": 0.2504
+      },
+      "block_c_11_raw": {
+        "raw_dim": 11,
+        "participation_ratio": 2.87,
+        "entropy_rank": 4.36,
+        "k_var50": 1,
+        "k_var80": 4,
+        "k_var90": 5,
+        "pc1_var_ratio": 0.5561
+      },
+      "block_c_10_dedup": {
+        "raw_dim": 10,
+        "participation_ratio": 3.66,
+        "entropy_rank": 5.13,
+        "k_var50": 2,
+        "k_var80": 4,
+        "k_var90": 6,
+        "pc1_var_ratio": 0.4656
+      }
+    }
+  },
+  "geometry_and_bandpass": {
+    "single_blocks": {
+      "block_a_cos": {
+        "mean": 0.0736,
+        "sd": 0.1307,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.141,
+          "p85": 0.2,
+          "p90": 0.213,
+          "p95": 0.312,
+          "p99": 0.603
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.23,
+        "max_knn_occ": 20,
+        "orphan_count": 0
+      },
+      "block_b_wjaccard": {
+        "mean": 0.2073,
+        "sd": 0.2712,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.03,
+          "p50": 0.048,
+          "p75": 0.394,
+          "p85": 0.478,
+          "p90": 0.535,
+          "p95": 0.846,
+          "p99": 1.0
+        },
+        "knn_k": 10,
+        "hubness_skew": 1.01,
+        "max_knn_occ": 36,
+        "orphan_count": 27
+      },
+      "block_c_gower": {
+        "mean": 0.5013,
+        "sd": 0.2816,
+        "quantiles": {
+          "p10": 0.125,
+          "p25": 0.275,
+          "p50": 0.4,
+          "p75": 0.65,
+          "p85": 0.875,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 1.0
+        },
+        "knn_k": 10,
+        "hubness_skew": 3.67,
+        "max_knn_occ": 93,
+        "orphan_count": 110
+      }
+    },
+    "presets": {
+      "balanced": {
+        "mean": 0.242,
+        "sd": 0.1424,
+        "quantiles": {
+          "p10": 0.088,
+          "p25": 0.134,
+          "p50": 0.214,
+          "p75": 0.314,
+          "p85": 0.39,
+          "p90": 0.436,
+          "p95": 0.517,
+          "p99": 0.664
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.58,
+        "max_knn_occ": 23,
+        "orphan_count": 0
+      },
+      "concept": {
+        "mean": 0.1859,
+        "sd": 0.1233,
+        "quantiles": {
+          "p10": 0.059,
+          "p25": 0.09,
+          "p50": 0.169,
+          "p75": 0.244,
+          "p85": 0.303,
+          "p90": 0.342,
+          "p95": 0.416,
+          "p99": 0.599
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.23,
+        "max_knn_occ": 21,
+        "orphan_count": 0
+      },
+      "structure": {
+        "mean": 0.2982,
+        "sd": 0.1713,
+        "quantiles": {
+          "p10": 0.112,
+          "p25": 0.172,
+          "p50": 0.258,
+          "p75": 0.409,
+          "p85": 0.471,
+          "p90": 0.548,
+          "p95": 0.62,
+          "p99": 0.8
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.38,
+        "max_knn_occ": 23,
+        "orphan_count": 1
+      },
+      "cross_unit_structure": {
+        "mean": 0.4131,
+        "sd": 0.2214,
+        "quantiles": {
+          "p10": 0.17,
+          "p25": 0.276,
+          "p50": 0.377,
+          "p75": 0.58,
+          "p85": 0.707,
+          "p90": 0.714,
+          "p95": 0.822,
+          "p99": 0.954
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.32,
+        "max_knn_occ": 25,
+        "orphan_count": 4
+      },
+      "same_std_variant": {
+        "mean": 0.3837,
+        "sd": 0.2106,
+        "quantiles": {
+          "p10": 0.15,
+          "p25": 0.24,
+          "p50": 0.334,
+          "p75": 0.542,
+          "p85": 0.619,
+          "p90": 0.658,
+          "p95": 0.773,
+          "p99": 0.938
+        },
+        "knn_k": 10,
+        "hubness_skew": 0.33,
+        "max_knn_occ": 25,
+        "orphan_count": 1
+      }
+    }
+  },
+  "orthogonality": {
+    "within_vs_between_cohen_d": {
+      "primary_standard": {
+        "A": {
+          "mean_in": 0.512,
+          "mean_out": 0.057,
+          "cohen_d": 3.59
+        },
+        "B": {
+          "mean_in": 0.352,
+          "mean_out": 0.202,
+          "cohen_d": 0.51
+        },
+        "C": {
+          "mean_in": 0.631,
+          "mean_out": 0.496,
+          "cohen_d": 0.48
+        }
+      },
+      "domain": {
+        "A": {
+          "mean_in": 0.158,
+          "mean_out": 0.051,
+          "cohen_d": 0.68
+        },
+        "B": {
+          "mean_in": 0.261,
+          "mean_out": 0.192,
+          "cohen_d": 0.25
+        },
+        "C": {
+          "mean_in": 0.549,
+          "mean_out": 0.488,
+          "cohen_d": 0.21
+        }
+      },
+      "discipline": {
+        "A": {
+          "mean_in": 0.26,
+          "mean_out": 0.015,
+          "cohen_d": 2.43
+        },
+        "B": {
+          "mean_in": 0.241,
+          "mean_out": 0.197,
+          "cohen_d": 0.16
+        },
+        "C": {
+          "mean_in": 0.553,
+          "mean_out": 0.485,
+          "cohen_d": 0.24
+        }
+      },
+      "pat_6way": {
+        "A": {
+          "mean_in": 0.101,
+          "mean_out": 0.064,
+          "cohen_d": 0.26
+        },
+        "B": {
+          "mean_in": 0.254,
+          "mean_out": 0.191,
+          "cohen_d": 0.22
+        },
+        "C": {
+          "mean_in": 0.904,
+          "mean_out": 0.362,
+          "cohen_d": 3.77
+        }
+      }
+    },
+    "mantel_permutation_tests": {
+      "A_vs_B": {
+        "spearman_rho": 0.0957,
+        "perm_p": 0.0033,
+        "n_perm": 300
+      },
+      "A_vs_C": {
+        "spearman_rho": 0.0883,
+        "perm_p": 0.0033,
+        "n_perm": 300
+      },
+      "B_vs_C": {
+        "spearman_rho": 0.0945,
+        "perm_p": 0.0033,
+        "n_perm": 300
+      },
+      "A_vs_E2_prox": {
+        "spearman_rho": 0.0162,
+        "perm_p": 0.0997,
+        "n_perm": 300
+      },
+      "B_vs_E2_prox": {
+        "spearman_rho": 0.0485,
+        "perm_p": 0.0033,
+        "n_perm": 300
+      },
+      "C_vs_E2_prox": {
+        "spearman_rho": 0.0953,
+        "perm_p": 0.0033,
+        "n_perm": 300
+      }
+    }
+  },
+  "discipline_geometry": {
+    "profiles": {
+      "물리": {
+        "n": 88,
+        "n_e2": 77,
+        "in_A": 0.243,
+        "in_B": 0.211,
+        "in_C": 0.596,
+        "in_BC": 0.442,
+        "mean_hops": 1.48,
+        "mean_masking": 0.15,
+        "mean_error_rate": 23.8
+      },
+      "화학": {
+        "n": 62,
+        "n_e2": 53,
+        "in_A": 0.275,
+        "in_B": 0.246,
+        "in_C": 0.526,
+        "in_BC": 0.414,
+        "mean_hops": 2.0,
+        "mean_masking": 0.62,
+        "mean_error_rate": 29.1
+      },
+      "생명": {
+        "n": 57,
+        "n_e2": 50,
+        "in_A": 0.272,
+        "in_B": 0.242,
+        "in_C": 0.48,
+        "in_BC": 0.385,
+        "mean_hops": 1.96,
+        "mean_masking": 0.51,
+        "mean_error_rate": 26.8
+      },
+      "지구": {
+        "n": 70,
+        "n_e2": 63,
+        "in_A": 0.265,
+        "in_B": 0.28,
+        "in_C": 0.553,
+        "in_BC": 0.444,
+        "mean_hops": 1.57,
+        "mean_masking": 0.36,
+        "mean_error_rate": 26.4
+      },
+      "융합(2-03)": {
+        "n": 10,
+        "n_e2": 7,
+        "in_A": 0.374,
+        "in_B": 0.4,
+        "in_C": 0.526,
+        "in_BC": 0.475,
+        "mean_hops": 1.8,
+        "mean_masking": 0.4,
+        "mean_error_rate": 24.3
+      }
+    },
+    "inter_discipline_bc_matrix": {
+      "물리": {
+        "물리": 0.449,
+        "화학": 0.338,
+        "생명": 0.351,
+        "지구": 0.395,
+        "융합(2-03)": 0.359
+      },
+      "화학": {
+        "물리": 0.338,
+        "화학": 0.424,
+        "생명": 0.391,
+        "지구": 0.373,
+        "융합(2-03)": 0.331
+      },
+      "생명": {
+        "물리": 0.351,
+        "화학": 0.391,
+        "생명": 0.396,
+        "지구": 0.391,
+        "융합(2-03)": 0.338
+      },
+      "지구": {
+        "물리": 0.395,
+        "화학": 0.373,
+        "생명": 0.391,
+        "지구": 0.452,
+        "융합(2-03)": 0.354
+      },
+      "융합(2-03)": {
+        "물리": 0.359,
+        "화학": 0.331,
+        "생명": 0.338,
+        "지구": 0.354,
+        "융합(2-03)": 0.528
+      }
+    },
+    "four_science_split_half_median_rho": 0.806
+  },
+  "block_b_tag_synergy": {
+    "frequencies": {
+      "b_table": {
+        "label_ko": "표",
+        "count": 80,
+        "pct": 27.9
+      },
+      "b_graph": {
+        "label_ko": "그래프",
+        "count": 42,
+        "pct": 14.6
+      },
+      "b_exp_setup": {
+        "label_ko": "실험장치",
+        "count": 24,
+        "pct": 8.4
+      },
+      "b_model_spatial": {
+        "label_ko": "공간모형",
+        "count": 97,
+        "pct": 33.8
+      },
+      "b_process_schema": {
+        "label_ko": "과정도",
+        "count": 47,
+        "pct": 16.4
+      },
+      "b_photo_illust": {
+        "label_ko": "사진·삽화",
+        "count": 51,
+        "pct": 17.8
+      },
+      "b_text_narrative": {
+        "label_ko": "지문·대화",
+        "count": 83,
+        "pct": 28.9
+      },
+      "b_multi_panel": {
+        "label_ko": "복합패널",
+        "count": 138,
+        "pct": 48.1
+      }
+    },
+    "cooccurrence_lift": [
+      {
+        "tag_a": "b_table",
+        "tag_b": "b_exp_setup",
+        "pair_ko": "표 + 실험장치",
+        "count": 12,
+        "lift": 1.79
+      },
+      {
+        "tag_a": "b_photo_illust",
+        "tag_b": "b_text_narrative",
+        "pair_ko": "사진·삽화 + 지문·대화",
+        "count": 25,
+        "lift": 1.7
+      },
+      {
+        "tag_a": "b_graph",
+        "tag_b": "b_process_schema",
+        "pair_ko": "그래프 + 과정도",
+        "count": 6,
+        "lift": 0.87
+      },
+      {
+        "tag_a": "b_table",
+        "tag_b": "b_process_schema",
+        "pair_ko": "표 + 과정도",
+        "count": 11,
+        "lift": 0.84
+      },
+      {
+        "tag_a": "b_graph",
+        "tag_b": "b_model_spatial",
+        "pair_ko": "그래프 + 공간모형",
+        "count": 10,
+        "lift": 0.7
+      },
+      {
+        "tag_a": "b_process_schema",
+        "tag_b": "b_photo_illust",
+        "pair_ko": "과정도 + 사진·삽화",
+        "count": 5,
+        "lift": 0.6
+      },
+      {
+        "tag_a": "b_model_spatial",
+        "tag_b": "b_text_narrative",
+        "pair_ko": "공간모형 + 지문·대화",
+        "count": 16,
+        "lift": 0.57
+      },
+      {
+        "tag_a": "b_table",
+        "tag_b": "b_model_spatial",
+        "pair_ko": "표 + 공간모형",
+        "count": 14,
+        "lift": 0.52
+      },
+      {
+        "tag_a": "b_process_schema",
+        "tag_b": "b_text_narrative",
+        "pair_ko": "과정도 + 지문·대화",
+        "count": 7,
+        "lift": 0.51
+      },
+      {
+        "tag_a": "b_table",
+        "tag_b": "b_photo_illust",
+        "pair_ko": "표 + 사진·삽화",
+        "count": 7,
+        "lift": 0.49
+      },
+      {
+        "tag_a": "b_table",
+        "tag_b": "b_text_narrative",
+        "pair_ko": "표 + 지문·대화",
+        "count": 11,
+        "lift": 0.48
+      }
+    ]
+  },
+  "block_c_natural_archetypes": {
+    "total_unique_tuples": 40,
+    "top_archetypes": [
+      {
+        "pat": "direct_concept",
+        "pat_ko": "직접 개념",
+        "hops": 1,
+        "hidden_masking": 0.0,
+        "cross_panel_link": 0,
+        "count": 94,
+        "pct": 32.8,
+        "cum_pct": 32.8,
+        "n_e2": 89,
+        "mean_error_rate": 21.4
+      },
+      {
+        "pat": "entity_matching",
+        "pat_ko": "대상 매칭",
+        "hops": 2,
+        "hidden_masking": 0.5,
+        "cross_panel_link": 0,
+        "count": 37,
+        "pct": 12.9,
+        "cum_pct": 45.6,
+        "n_e2": 34,
+        "mean_error_rate": 28.6
+      },
+      {
+        "pat": "causal_mech",
+        "pat_ko": "인과·메커니즘",
+        "hops": 2,
+        "hidden_masking": 0.5,
+        "cross_panel_link": 0,
+        "count": 14,
+        "pct": 4.9,
+        "cum_pct": 50.5,
+        "n_e2": 12,
+        "mean_error_rate": 28.6
+      },
+      {
+        "pat": "direct_concept",
+        "pat_ko": "직접 개념",
+        "hops": 1,
+        "hidden_masking": 0.5,
+        "cross_panel_link": 0,
+        "count": 14,
+        "pct": 4.9,
+        "cum_pct": 55.4,
+        "n_e2": 14,
+        "mean_error_rate": 18.0
+      },
+      {
+        "pat": "entity_matching",
+        "pat_ko": "대상 매칭",
+        "hops": 2,
+        "hidden_masking": 1.0,
+        "cross_panel_link": 1,
+        "count": 13,
+        "pct": 4.5,
+        "cum_pct": 59.9,
+        "n_e2": 11,
+        "mean_error_rate": 29.6
+      },
+      {
+        "pat": "entity_matching",
+        "pat_ko": "대상 매칭",
+        "hops": 3,
+        "hidden_masking": 1.0,
+        "cross_panel_link": 1,
+        "count": 12,
+        "pct": 4.2,
+        "cum_pct": 64.1,
+        "n_e2": 10,
+        "mean_error_rate": 32.5
+      },
+      {
+        "pat": "entity_matching",
+        "pat_ko": "대상 매칭",
+        "hops": 2,
+        "hidden_masking": 1.0,
+        "cross_panel_link": 0,
+        "count": 11,
+        "pct": 3.8,
+        "cum_pct": 67.9,
+        "n_e2": 11,
+        "mean_error_rate": 31.5
+      },
+      {
+        "pat": "data_trend",
+        "pat_ko": "자료 경향",
+        "hops": 2,
+        "hidden_masking": 0.0,
+        "cross_panel_link": 0,
+        "count": 10,
+        "pct": 3.5,
+        "cum_pct": 71.4,
+        "n_e2": 6,
+        "mean_error_rate": 13.0
+      },
+      {
+        "pat": "causal_mech",
+        "pat_ko": "인과·메커니즘",
+        "hops": 2,
+        "hidden_masking": 0.0,
+        "cross_panel_link": 0,
+        "count": 10,
+        "pct": 3.5,
+        "cum_pct": 74.9,
+        "n_e2": 10,
+        "mean_error_rate": 26.0
+      },
+      {
+        "pat": "entity_matching",
+        "pat_ko": "대상 매칭",
+        "hops": 2,
+        "hidden_masking": 0.5,
+        "cross_panel_link": 1,
+        "count": 8,
+        "pct": 2.8,
+        "cum_pct": 77.7,
+        "n_e2": 6,
+        "mean_error_rate": 22.8
+      },
+      {
+        "pat": "quant_calc",
+        "pat_ko": "정량 계산",
+        "hops": 2,
+        "hidden_masking": 0.0,
+        "cross_panel_link": 0,
+        "count": 6,
+        "pct": 2.1,
+        "cum_pct": 79.8,
+        "n_e2": 4,
+        "mean_error_rate": 41.5
+      },
+      {
+        "pat": "causal_mech",
+        "pat_ko": "인과·메커니즘",
+        "hops": 2,
+        "hidden_masking": 1.0,
+        "cross_panel_link": 0,
+        "count": 6,
+        "pct": 2.1,
+        "cum_pct": 81.9,
+        "n_e2": 6,
+        "mean_error_rate": 27.5
+      }
+    ]
+  },
+  "standard_cohesion_map": [
+    {
+      "standard_id": "10통과1-01-01",
+      "domain": "과학의 기초",
+      "n": 6,
+      "in_A": 0.469,
+      "in_B": 0.24,
+      "in_C": 1.0,
+      "in_BC": 0.696,
+      "mean_hops": 1.0,
+      "mean_error_rate": 6.2
+    },
+    {
+      "standard_id": "10통과1-01-02",
+      "domain": "과학의 기초",
+      "n": 12,
+      "in_A": 0.481,
+      "in_B": 0.265,
+      "in_C": 0.883,
+      "in_BC": 0.636,
+      "mean_hops": 1.08,
+      "mean_error_rate": 20.1
+    },
+    {
+      "standard_id": "10통과1-01-03",
+      "domain": "과학의 기초",
+      "n": 9,
+      "in_A": 0.41,
+      "in_B": 0.299,
+      "in_C": 0.778,
+      "in_BC": 0.586,
+      "mean_hops": 1.22,
+      "mean_error_rate": 14.5
+    },
+    {
+      "standard_id": "10통과1-01-04",
+      "domain": "과학의 기초",
+      "n": 10,
+      "in_A": 0.457,
+      "in_B": 0.379,
+      "in_C": 0.88,
+      "in_BC": 0.68,
+      "mean_hops": 1.1,
+      "mean_error_rate": 19.7
+    },
+    {
+      "standard_id": "10통과1-02-01",
+      "domain": "물질과 규칙성",
+      "n": 16,
+      "in_A": 0.582,
+      "in_B": 0.386,
+      "in_C": 0.65,
+      "in_BC": 0.544,
+      "mean_hops": 1.44,
+      "mean_error_rate": 22.0
+    },
+    {
+      "standard_id": "10통과1-02-02",
+      "domain": "물질과 규칙성",
+      "n": 14,
+      "in_A": 0.521,
+      "in_B": 0.316,
+      "in_C": 0.584,
+      "in_BC": 0.477,
+      "mean_hops": 1.57,
+      "mean_error_rate": 28.2
+    },
+    {
+      "standard_id": "10통과1-02-03",
+      "domain": "물질과 규칙성",
+      "n": 15,
+      "in_A": 0.476,
+      "in_B": 0.274,
+      "in_C": 0.578,
+      "in_BC": 0.457,
+      "mean_hops": 1.93,
+      "mean_error_rate": 26.4
+    },
+    {
+      "standard_id": "10통과1-02-04",
+      "domain": "물질과 규칙성",
+      "n": 15,
+      "in_A": 0.49,
+      "in_B": 0.303,
+      "in_C": 0.724,
+      "in_BC": 0.556,
+      "mean_hops": 2.13,
+      "mean_error_rate": 24.9
+    },
+    {
+      "standard_id": "10통과1-02-05",
+      "domain": "물질과 규칙성",
+      "n": 19,
+      "in_A": 0.391,
+      "in_B": 0.385,
+      "in_C": 0.542,
+      "in_BC": 0.479,
+      "mean_hops": 1.58,
+      "mean_error_rate": 25.5
+    },
+    {
+      "standard_id": "10통과1-02-06",
+      "domain": "물질과 규칙성",
+      "n": 9,
+      "in_A": 0.508,
+      "in_B": 0.27,
+      "in_C": 0.639,
+      "in_BC": 0.491,
+      "mean_hops": 1.33,
+      "mean_error_rate": 23.3
+    },
+    {
+      "standard_id": "10통과1-03-01",
+      "domain": "시스템과 상호작용",
+      "n": 15,
+      "in_A": 0.526,
+      "in_B": 0.272,
+      "in_C": 0.518,
+      "in_BC": 0.419,
+      "mean_hops": 1.6,
+      "mean_error_rate": 22.8
+    },
+    {
+      "standard_id": "10통과1-03-02",
+      "domain": "시스템과 상호작용",
+      "n": 12,
+      "in_A": 0.512,
+      "in_B": 0.538,
+      "in_C": 0.659,
+      "in_BC": 0.61,
+      "mean_hops": 1.42,
+      "mean_error_rate": 29.5
+    },
+    {
+      "standard_id": "10통과1-03-03",
+      "domain": "시스템과 상호작용",
+      "n": 12,
+      "in_A": 0.646,
+      "in_B": 0.435,
+      "in_C": 0.552,
+      "in_BC": 0.505,
+      "mean_hops": 1.75,
+      "mean_error_rate": 36.4
+    },
+    {
+      "standard_id": "10통과1-03-04",
+      "domain": "시스템과 상호작용",
+      "n": 11,
+      "in_A": 0.579,
+      "in_B": 0.335,
+      "in_C": 0.586,
+      "in_BC": 0.486,
+      "mean_hops": 2.09,
+      "mean_error_rate": 31.8
+    },
+    {
+      "standard_id": "10통과1-03-05",
+      "domain": "시스템과 상호작용",
+      "n": 16,
+      "in_A": 0.47,
+      "in_B": 0.326,
+      "in_C": 0.601,
+      "in_BC": 0.491,
+      "mean_hops": 1.94,
+      "mean_error_rate": 34.4
+    },
+    {
+      "standard_id": "10통과1-03-06",
+      "domain": "시스템과 상호작용",
+      "n": 10,
+      "in_A": 0.685,
+      "in_B": 0.59,
+      "in_C": 0.81,
+      "in_BC": 0.722,
+      "mean_hops": 2.9,
+      "mean_error_rate": 33.9
+    },
+    {
+      "standard_id": "10통과2-01-01",
+      "domain": "변화와 다양성",
+      "n": 8,
+      "in_A": 0.573,
+      "in_B": 0.171,
+      "in_C": 0.512,
+      "in_BC": 0.375,
+      "mean_hops": 1.75,
+      "mean_error_rate": 29.3
+    },
+    {
+      "standard_id": "10통과2-01-02",
+      "domain": "변화와 다양성",
+      "n": 13,
+      "in_A": 0.465,
+      "in_B": 0.309,
+      "in_C": 0.544,
+      "in_BC": 0.45,
+      "mean_hops": 1.77,
+      "mean_error_rate": 14.8
+    },
+    {
+      "standard_id": "10통과2-01-03",
+      "domain": "변화와 다양성",
+      "n": 8,
+      "in_A": 0.42,
+      "in_B": 0.227,
+      "in_C": 0.513,
+      "in_BC": 0.399,
+      "mean_hops": 1.5,
+      "mean_error_rate": 33.3
+    },
+    {
+      "standard_id": "10통과2-01-04",
+      "domain": "변화와 다양성",
+      "n": 10,
+      "in_A": 0.71,
+      "in_B": 0.523,
+      "in_C": 0.626,
+      "in_BC": 0.585,
+      "mean_hops": 2.7,
+      "mean_error_rate": 44.6
+    },
+    {
+      "standard_id": "10통과2-01-05",
+      "domain": "변화와 다양성",
+      "n": 6,
+      "in_A": 0.445,
+      "in_B": 0.303,
+      "in_C": 0.56,
+      "in_BC": 0.457,
+      "mean_hops": 1.5,
+      "mean_error_rate": 25.6
+    },
+    {
+      "standard_id": "10통과2-02-01",
+      "domain": "환경과 에너지",
+      "n": 5,
+      "in_A": 0.492,
+      "in_B": 0.524,
+      "in_C": 0.95,
+      "in_BC": 0.78,
+      "mean_hops": 1.0,
+      "mean_error_rate": 12.8
+    },
+    {
+      "standard_id": "10통과2-02-02",
+      "domain": "환경과 에너지",
+      "n": 3,
+      "in_A": 0.504,
+      "in_B": 0.152,
+      "in_C": 0.3,
+      "in_BC": 0.241,
+      "mean_hops": 2.0,
+      "mean_error_rate": 22.5
+    },
+    {
+      "standard_id": "10통과2-02-03",
+      "domain": "환경과 에너지",
+      "n": 8,
+      "in_A": 0.533,
+      "in_B": 0.254,
+      "in_C": 0.6,
+      "in_BC": 0.462,
+      "mean_hops": 2.25,
+      "mean_error_rate": 40.2
+    },
+    {
+      "standard_id": "10통과2-02-04",
+      "domain": "환경과 에너지",
+      "n": 3,
+      "in_A": 0.662,
+      "in_B": 0.63,
+      "in_C": 0.5,
+      "in_BC": 0.552,
+      "mean_hops": 1.33,
+      "mean_error_rate": 36.0
+    },
+    {
+      "standard_id": "10통과2-02-05",
+      "domain": "환경과 에너지",
+      "n": 6,
+      "in_A": 0.774,
+      "in_B": 0.684,
+      "in_C": 0.545,
+      "in_BC": 0.601,
+      "mean_hops": 2.0,
+      "mean_error_rate": 32.0
+    },
+    {
+      "standard_id": "10통과2-02-06",
+      "domain": "환경과 에너지",
+      "n": 6,
+      "in_A": 0.576,
+      "in_B": 0.317,
+      "in_C": 0.778,
+      "in_BC": 0.594,
+      "mean_hops": 2.0,
+      "mean_error_rate": 12.0
+    },
+    {
+      "standard_id": "10통과2-03-01",
+      "domain": "과학과 미래 사회",
+      "n": 4,
+      "in_A": 0.52,
+      "in_B": 0.267,
+      "in_C": 0.362,
+      "in_BC": 0.324,
+      "mean_hops": 1.75,
+      "mean_error_rate": 34.7
+    },
+    {
+      "standard_id": "10통과2-03-02",
+      "domain": "과학과 미래 사회",
+      "n": 5,
+      "in_A": 0.585,
+      "in_B": 0.747,
+      "in_C": 0.785,
+      "in_BC": 0.77,
+      "mean_hops": 2.0,
+      "mean_error_rate": 19.7
+    },
+    {
+      "standard_id": "10통과2-03-03",
+      "domain": "과학과 미래 사회",
+      "n": 1,
+      "in_A": null,
+      "in_B": null,
+      "in_C": null,
+      "in_BC": null,
+      "mean_hops": 1.0,
+      "mean_error_rate": 7.0
+    }
+  ]
+}

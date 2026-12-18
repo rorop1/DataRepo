@@ -488,7 +488,7 @@ def _render_slot_md(payload: dict[str, Any]) -> str:
     lines.append("| # | item_id | src | slot | P/Q/Sc | rank | PosFit | AFit | BCFit | 대단원 | 성취기준 | hops | 유형 | 자료 | 은닉 | 오답률 |")
     lines.append("|---:|---|---|---|---|---:|---:|---:|---:|---|---|---:|---|---|---:|---:|")
     for idx, h in enumerate(payload["hits"], start=1):
-        p_str = f"P{h['page']}" if h.get("page") is not None else "-"
+        p_str = f"P{h['page_num']}" if h.get("page_num") is not None else "-"
         q_str = f"Q{h['q_num']:02d}" if h.get("q_num") is not None else "-"
         s_str = f"{h['score']:.1f}" if h.get("score") is not None else "-"
         pos_s = f"{h['pos_fit']:.2f}" if h.get("pos_fit") is not None else "-"
@@ -527,7 +527,6 @@ def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any
         raise ValueError("Specify exactly one of --list, --slot <SLOT_ID>, or --target-q <1..25>")
 
     stds = split_cli_tokens(args.std) or None
-    dcis = split_cli_tokens(args.dci) or None
     b_tags = split_cli_tokens(args.b_tag) or None
 
     if has_slot:
@@ -538,7 +537,6 @@ def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any
             top_k=args.top_k,
             stds=stds,
             primary_only=args.primary_only,
-            dcis=dcis,
             min_hops=args.min_hops,
             b_tags=b_tags,
             cross_panel=args.cross_panel,
@@ -566,7 +564,6 @@ def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any
             top_k=args.top_k,
             stds=stds,
             primary_only=args.primary_only,
-            dcis=dcis,
             min_hops=args.min_hops,
             b_tags=b_tags,
             cross_panel=args.cross_panel,
@@ -585,7 +582,6 @@ def _cmd_slot(engine: V4SearchEngine, args: argparse.Namespace) -> dict[str, Any
             {
                 "slot_id": h.slot_id,
                 "slot_source": h.slot_source,
-                "page": h.page,
                 "rank_score": h.rank_score,
                 "pos_fit": h.pos_fit,
                 "a_fit": h.a_fit,
@@ -702,7 +698,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_sl.add_argument("--top-k", type=int, default=15, help="Max items to return")
     p_sl.add_argument("--std", nargs="+", default=None, help="Filter by standard ID(s)")
     p_sl.add_argument("--primary-only", action="store_true", help="Match --std against primary_standard only")
-    p_sl.add_argument("--dci", nargs="+", default=None, help="Filter by DCI cluster ID(s) (e.g. DCI_18)")
     p_sl.add_argument("--min-hops", type=int, default=None, help="Minimum reasoning hops (1..3)")
     p_sl.add_argument("--b-tag", nargs="+", default=None, help="Required b_tag(s) (AND semantics)")
     p_sl.add_argument("--cross-panel", type=int, choices=[0, 1], default=None, help="Filter by cross_panel_link (0 or 1)")

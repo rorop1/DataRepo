@@ -1,0 +1,266 @@
+{
+  "source_font_family": "HyhwpEQ",
+  "match_pdf_subset_prefix": true,
+  "key_format": "normalized_font_family|source_codepoint",
+  "reference_pdf": "C:\\Workspace\\raw\\02_reference\\hwp_format\\평가원 과탐 양식.pdf",
+  "mappings": {
+    "U+E000": {
+      "character": "A",
+      "target_codepoint": "U+0041",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E001": {
+      "character": "B",
+      "target_codepoint": "U+0042",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E00A": {
+      "character": "K",
+      "target_codepoint": "U+004B",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E00D": {
+      "character": "N",
+      "target_codepoint": "U+004E",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E015": {
+      "character": "V",
+      "target_codepoint": "U+0056",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E018": {
+      "character": "Y",
+      "target_codepoint": "U+0059",
+      "category": "Latin uppercase",
+      "confidence": "high"
+    },
+    "U+E034": {
+      "character": "1",
+      "target_codepoint": "U+0031",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E035": {
+      "character": "2",
+      "target_codepoint": "U+0032",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E036": {
+      "character": "3",
+      "target_codepoint": "U+0033",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E037": {
+      "character": "4",
+      "target_codepoint": "U+0034",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E038": {
+      "character": "5",
+      "target_codepoint": "U+0035",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E039": {
+      "character": "6",
+      "target_codepoint": "U+0036",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E03A": {
+      "character": "7",
+      "target_codepoint": "U+0037",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E03B": {
+      "character": "8",
+      "target_codepoint": "U+0038",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E03C": {
+      "character": "9",
+      "target_codepoint": "U+0039",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E03D": {
+      "character": "0",
+      "target_codepoint": "U+0030",
+      "category": "digit",
+      "confidence": "high"
+    },
+    "U+E044": {
+      "character": "(",
+      "target_codepoint": "U+0028",
+      "category": "opening parenthesis",
+      "confidence": "high"
+    },
+    "U+E045": {
+      "character": ")",
+      "target_codepoint": "U+0029",
+      "category": "closing parenthesis",
+      "confidence": "high"
+    },
+    "U+E046": {
+      "character": "−",
+      "target_codepoint": "U+2212",
+      "category": "minus sign",
+      "confidence": "high"
+    },
+    "U+E047": {
+      "character": "=",
+      "target_codepoint": "U+003D",
+      "category": "equals sign",
+      "confidence": "high"
+    },
+    "U+E048": {
+      "character": "+",
+      "target_codepoint": "U+002B",
+      "category": "plus sign",
+      "confidence": "high"
+    },
+    "U+E04F": {
+      "character": ":",
+      "target_codepoint": "U+003A",
+      "category": "colon",
+      "confidence": "high"
+    },
+    "U+E053": {
+      "character": ".",
+      "target_codepoint": "U+002E",
+      "category": "decimal point / full stop",
+      "confidence": "high"
+    },
+    "U+E054": {
+      "character": "/",
+      "target_codepoint": "U+002F",
+      "category": "solidus",
+      "confidence": "high"
+    },
+    "U+E056": {
+      "character": ">",
+      "target_codepoint": "U+003E",
+      "category": "greater-than sign",
+      "confidence": "high"
+    },
+    "U+E06D": {
+      "character": "−",
+      "target_codepoint": "U+2212",
+      "category": "minus sign",
+      "confidence": "high"
+    },
+    "U+E0E5": {
+      "character": "a",
+      "target_codepoint": "U+0061",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0E6": {
+      "character": "b",
+      "target_codepoint": "U+0062",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0E7": {
+      "character": "c",
+      "target_codepoint": "U+0063",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0E8": {
+      "character": "d",
+      "target_codepoint": "U+0064",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0E9": {
+      "character": "e",
+      "target_codepoint": "U+0065",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0EF": {
+      "character": "k",
+      "target_codepoint": "U+006B",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F0": {
+      "character": "l",
+      "target_codepoint": "U+006C",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F1": {
+      "character": "m",
+      "target_codepoint": "U+006D",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F2": {
+      "character": "n",
+      "target_codepoint": "U+006E",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F4": {
+      "character": "p",
+      "target_codepoint": "U+0070",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F5": {
+      "character": "q",
+      "target_codepoint": "U+0071",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F7": {
+      "character": "s",
+      "target_codepoint": "U+0073",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0F8": {
+      "character": "t",
+      "target_codepoint": "U+0074",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0FB": {
+      "character": "w",
+      "target_codepoint": "U+0077",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0FC": {
+      "character": "x",
+      "target_codepoint": "U+0078",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E0FD": {
+      "character": "y",
+      "target_codepoint": "U+0079",
+      "category": "Latin lowercase",
+      "confidence": "high"
+    },
+    "U+E101": {
+      "character": "|",
+      "target_codepoint": "U+007C",
+      "category": "vertical separator",
+      "confidence": "high"
+    }
+  }
+}

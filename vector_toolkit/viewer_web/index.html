@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vector Toolkit — 기출 4문항 탐색기</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171d27;
+      --surface-2: #1f2735;
+      --border: #2c374b;
+      --text: #e8eef7;
+      --muted: #93a3bc;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.16);
+      --green: #38c172;
+      --green-soft: rgba(56, 193, 114, 0.16);
+      --amber: #f5b942;
+      --amber-soft: rgba(245, 185, 66, 0.16);
+      --rose: #f2647d;
+      --rose-soft: rgba(242, 100, 125, 0.16);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 19, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    .bar-row + .bar-row {
+      margin-top: 8px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    select, input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 13px;
+      outline: none;
+      max-width: 100%;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="search"] {
+      width: 170px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s, transform 0.06s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #273245;
+      border-color: #3e4e6a;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #3d7cf2;
+      border-color: #3d7cf2;
+    }
+
+    .btn-amber-on {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .btn-green-soft {
+      background: var(--green-soft);
+      border-color: rgba(56, 193, 114, 0.45);
+      color: #7ee2a8;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-kice { background: var(--rose-soft); border-color: rgba(242, 100, 125, 0.45); color: #ff99ab; }
+    .pill-g2 { background: var(--accent-soft); border-color: rgba(79, 140, 255, 0.45); color: #96bcff; }
+    .pill-g1 { background: var(--surface-2); color: var(--muted); }
+    .pill-err { background: var(--amber-soft); border-color: rgba(245, 185, 66, 0.4); color: #fbd277; }
+    .pill-slot { background: var(--green-soft); border-color: rgba(56, 193, 114, 0.4); color: #84e6ad; }
+    .pill-anchor { background: var(--accent-soft); border-color: rgba(79, 140, 255, 0.55); color: #a9c8ff; }
+    .pill-sim { background: rgba(56, 193, 114, 0.14); border-color: rgba(56, 193, 114, 0.45); color: #8be8b3; }
+    .pill-wild { background: rgba(190, 120, 255, 0.16); border-color: rgba(190, 120, 255, 0.45); color: #d8b2ff; }
+
+    .spacer { flex: 1 1 auto; }
+
+    .deck-status {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .main {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      input[type="search"] {
+        width: 140px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card.bookmarked {
+      border-color: rgba(245, 185, 66, 0.65);
+      box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.2);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-id {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bm-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bm-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .bm-btn.on {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(44, 55, 75, 0.6);
+      background: rgba(23, 29, 39, 0.6);
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
+    .img-wrap {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      cursor: zoom-in;
+      border: 1px solid #d5dde8;
+    }
+
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .text-box {
+      background: #121720;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .text-stem {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .text-stim {
+      background: rgba(79, 140, 255, 0.07);
+      border-left: 3px solid var(--accent);
+      padding: 7px 9px;
+      margin: 6px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+    }
+
+    .text-fig {
+      background: rgba(245, 185, 66, 0.08);
+      border-left: 3px solid var(--amber);
+      padding: 7px 9px;
+      margin: 6px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      color: #e6d6b3;
+    }
+
+    .text-bogi {
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    .text-choices {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+    }
+
+    .ans-box {
+      background: rgba(56, 193, 114, 0.08);
+      border: 1px solid rgba(56, 193, 114, 0.35);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.8px;
+      white-space: pre-wrap;
+    }
+
+    .ans-box strong {
+      color: #84e6ad;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      background: rgba(31, 39, 53, 0.55);
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 12, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-img-box {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      overflow: auto;
+      position: relative;
+    }
+
+    .modal-img-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .history-banner {
+      display: none;
+      max-width: 1680px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.55);
+      border-radius: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .history-banner.open {
+      display: flex;
+    }
+
+    .history-banner-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fbd277;
+    }
+
+    .history-panel {
+      width: min(760px, 96vw);
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .history-panel-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-panel-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .history-list {
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      background: #121720;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .history-row:hover {
+      border-color: var(--accent);
+      background: #182030;
+    }
+
+    .history-row.active {
+      border-color: var(--amber);
+      background: rgba(245, 185, 66, 0.08);
+    }
+
+    .history-row-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .history-row-ids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1b2434;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s, transform 0.16s;
+      z-index: 120;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hint-bar {
+      max-width: 1680px;
+      margin: 6px auto 18px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-row">
+      <div class="brand">Vector<span>Toolkit</span> · 4문항 탐색기</div>
+      <select id="fStandard" title="성취기준 (31개)" style="max-width:340px"></select>
+      <select id="fDomain" title="대단원"></select>
+      <select id="fSource" title="출처"></select>
+      <select id="fPat" title="추론유형"></select>
+      <select id="fHops" title="홉수"></select>
+      <select id="fBtag" title="제시자료"></select>
+      <input id="fQuery" type="search" placeholder="키워드 / ID 검색..." />
+      <button class="btn btn-sm" id="btnResetFilters" title="필터 초기화">초기화</button>
+    </div>
+    <div class="bar-row">
+      <button class="btn btn-primary" id="btnNext4">다음 4개 🎲 (Space)</button>
+      <button class="btn" id="btnPrev4" disabled>◀ 이전</button>
+      <span class="deck-status" id="deckStatus">로딩 중...</span>
+      <button class="btn btn-sm" id="btnHistoryOpen" title="Chrome 스타일 탐색기록 (H)">🕒 기록 (0)</button>
+      <button class="btn btn-sm" id="btnResetDeck" title="현재 필터 탐색 이력 초기화 (1회차부터 다시)">↻ 회차 초기화</button>
+
+      <button class="btn" id="btnBookmarkMode">★ 북마크만 (0)</button>
+      <button class="btn btn-green-soft" id="btnCopyBookmarkSeed" style="display:none">🌱 북마크 전체 Seed 복사</button>
+      <button class="btn btn-sm" id="btnClearBookmarks" style="display:none" title="북마크 비우기">북마크 비우기</button>
+
+      <div class="spacer"></div>
+
+      <button class="btn btn-sm" id="btnToggleImg">🖼 이미지 ON</button>
+      <button class="btn btn-sm" id="btnToggleTxt">📝 텍스트 OFF</button>
+      <button class="btn btn-sm" id="btnToggleAns">✅ 정답/해설 OFF</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="history-banner" id="historyBanner">
+      <span class="history-banner-text" id="historyBannerText"></span>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="btnHistPrev">◀ 이전 기록</button>
+      <button class="btn btn-sm" id="btnHistNext">▶ 다음 기록</button>
+      <button class="btn btn-sm btn-primary" id="btnBackToLatest">⏩ 가장 최신 화면으로 돌아가기</button>
+    </div>
+    <section id="cardsGrid" class="grid-4" style="margin-top:10px"></section>
+  </main>
+
+  <footer class="hint-bar">
+    <span>단축키: <b>Space / → / N</b> 다음 · <b>← / P</b> 이전 · <b>H</b> 탐색기록 · <b>T</b> 텍스트 · <b>A</b> 정답/해설 · <b>Esc</b> 창 닫기</span>
+    <span id="poolFoot"></span>
+  </footer>
+
+  <div class="modal-backdrop" id="historyModal">
+    <div class="history-panel" role="dialog" aria-label="탐색 기록">
+      <div class="history-panel-head">
+        <span class="history-panel-title">🕒 탐색 기록</span>
+        <input id="historySearch" type="search" placeholder="문항 ID · 성취기준 · 시각 검색..." style="flex:1 1 200px" />
+        <button class="btn btn-sm" id="btnClearHistory">기록 비우기</button>
+        <button class="btn btn-sm" id="btnCloseHistory">닫기 (Esc)</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="zoomModal">
+    <div class="modal-img-box" id="zoomBox">
+      <img id="zoomImg" src="" alt="확대 이미지" />
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PAGE_SIZE = 4;
+    const state = {
+      meta: null,
+      bookmarks: new Set(),
+      filters: {
+        standard: "",
+        domain: "",
+        source: "",
+        pat: "",
+        hops: "",
+        b_tag: "",
+        q: "",
+        bookmarked_only: false,
+      },
+      poolTotal: 0,
+      poolById: {},
+      deckRound: 1,
+      currentBatch: null,
+      historyIndex: -1,
+      historyTotal: 0,
+      historyEntries: [],
+      preset: "balanced",
+      loadingDeck: false,
+      showImage: true,
+      showText: false,
+      showAnswer: false,
+      cardTextOverride: {},
+      cardAnsOverride: {},
+      standardsCache: {},
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffleArray(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    async function copyText(text, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(`✓ ${label} 복사됨 (${text.length}자)`);
+      } catch (err) {
+        showToast(`복사 실패: ${err}`);
+      }
+    }
+
+    function buildQuestionText(item) {
+      const c = item.canonical || {};
+      const blocks = [];
+      if (c.stem) blocks.push(c.stem);
+      for (const s of (c.stimulus || [])) blocks.push(s);
+      for (const f of (c.figure_specs || [])) blocks.push(`[자료 설명]\n${f}`);
+      if (c.bogi && c.bogi.length) blocks.push(`<보기>\n${c.bogi.join("\n")}`);
+      if (c.choices && c.choices.length) {
+        const circled = ["①", "②", "③", "④", "⑤"];
+        const re = /^(?:[①②③④⑤]|\(\d\)|\d[.)])\s*/;
+        blocks.push(
+          c.choices.map((ch, idx) => (re.test(ch) ? ch : `${circled[idx] || (idx + 1) + "."} ${ch}`)).join("\n")
+        );
+      }
+      const ans = item.answer_key ? `\n\n[정답] ${item.answer_key}` : "";
+      return blocks.join("\n\n") + ans;
+    }
+
+    function buildVectorSeed(items) {
+      const itemIds = [];
+      const stdIds = [];
+      const profileLines = [];
+      for (const it of items) {
+        const m = it.meta || {};
+        if (!itemIds.includes(it.item_id)) itemIds.push(it.item_id);
+        for (const s of (m.all_standards || [])) {
+          if (s && !stdIds.includes(s)) stdIds.push(s);
+        }
+        const mask = m.hidden_masking != null ? Number(m.hidden_masking).toFixed(1) : "0.0";
+        const err = m.error_rate != null ? `err=${Number(m.error_rate).toFixed(1)}%` : "err=-";
+        const slot = it.slot_label || "-";
+        const bTags = (m.b_tags || []).join(",");
+        profileLines.push(
+          `- ${it.item_id} | ${m.domain || "-"} | ${m.primary_standard || "-"} | ${m.hops ?? 0}hops | ${m.pat_6way || "-"} | mask=${mask} | ${err} | ${slot} | ${bTags}`
+        );
+      }
+      const itemsCsv = itemIds.join(",");
+      const stdsCsv = stdIds.join(",");
+      return [
+        "[Vector Toolkit Seed]",
+        `items: ${itemIds.join(", ")}`,
+        `standards: ${stdIds.join(", ")}`,
+        "profile:",
+        ...profileLines,
+        `next_cmd: python vector_toolkit/llm_search.py fusion-pack --items "${itemsCsv}" --stds "${stdsCsv}" --preset structure --role generate`,
+      ].join("\n");
+    }
+
+    async function fetchStandardsFor(stdIds) {
+      const missing = stdIds.filter(id => id && !state.standardsCache[id]);
+      if (missing.length) {
+        const resp = await fetch(`/api/standards?ids=${encodeURIComponent(missing.join(","))}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          Object.assign(state.standardsCache, data.standards || {});
+        }
+      }
+      return stdIds.map(id => state.standardsCache[id]).filter(Boolean);
+    }
+
+    function fillSelect(el, defaultLabel, options, currentVal) {
+      const opts = [`<option value="">${escapeHtml(defaultLabel)}</option>`];
+      for (const o of options) {
+        const sel = o.id === currentVal ? "selected" : "";
+        const label = o.label ?? `${o.short_id || o.id} · ${o.domain || ""}`;
+        opts.push(`<option value="${escapeHtml(o.id)}" ${sel}>${escapeHtml(label)} (${o.count})</option>`);
+      }
+      el.innerHTML = opts.join("");
+    }
+
+    function renderFilterControls() {
+      if (!state.meta) return;
+      fillSelect(
+        document.getElementById("fStandard"),
+        "전체 성취기준 (31개)",
+        state.meta.standards.map(s => ({ id: s.id, label: s.label || `${s.short_id} · ${s.domain}`, count: `${s.count}문항` })),
+        state.filters.standard
+      );
+      fillSelect(document.getElementById("fDomain"), "대단원 (전체)", state.meta.domains, state.filters.domain);
+      fillSelect(document.getElementById("fSource"), "출처 (전체)", state.meta.sources, state.filters.source);
+      fillSelect(document.getElementById("fPat"), "추론유형 (전체)", state.meta.pats, state.filters.pat);
+      fillSelect(document.getElementById("fHops"), "홉수 (전체)", state.meta.hops, state.filters.hops);
+      fillSelect(document.getElementById("fBtag"), "제시자료 (전체)", state.meta.b_tags, state.filters.b_tag);
+      document.getElementById("fQuery").value = state.filters.q;
+      updateBookmarkButtons();
+    }
+
+    function updateBookmarkButtons() {
+      const n = state.bookmarks.size;
+      const bmBtn = document.getElementById("btnBookmarkMode");
+      bmBtn.textContent = `★ 북마크만 (${n})`;
+      bmBtn.classList.toggle("btn-amber-on", state.filters.bookmarked_only);
+      document.getElementById("btnCopyBookmarkSeed").style.display = n > 0 ? "" : "none";
+      document.getElementById("btnClearBookmarks").style.display = n > 0 ? "" : "none";
+    }
+
+    function updateGlobalToggleButtons() {
+      document.getElementById("btnToggleImg").textContent = `🖼 이미지 ${state.showImage ? "ON" : "OFF"}`;
+      document.getElementById("btnToggleTxt").textContent = `📝 텍스트 ${state.showText ? "ON" : "OFF"}`;
+      document.getElementById("btnToggleAns").textContent = `✅ 정답/해설 ${state.showAnswer ? "ON" : "OFF"}`;
+    }
+
+    function updateHistoryButton() {
+      const btn = document.getElementById("btnHistoryOpen");
+      if (btn) btn.textContent = `🕒 기록 (${state.historyTotal})`;
+    }
+
+    function isViewingPastHistory() {
+      return state.historyTotal > 0 && state.historyIndex >= 0 && state.historyIndex < state.historyTotal - 1;
+    }
+
+    function formatShortTs(iso) {
+      if (!iso) return "";
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2}:\d{2})/);
+      return m ? `${m[2]}-${m[3]} ${m[4]}` : String(iso);
+    }
+
+    async function resetDeckAndDraw() {
+      await drawNextBatch(true);
+    }
+
+    async function resetCurrentDeckProgress() {
+      if (!confirm("현재 필터 조건의 탐색 이력을 1회차부터 초기화할까요?")) return;
+      const resp = await fetch("/api/deck/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filters: state.filters }),
+      });
+      if (!resp.ok) {
+        showToast("회차 초기화 실패");
+        return;
+      }
+      showToast("현재 필터 탐색 이력을 초기화했습니다 (1회차).");
+      await drawNextBatch(false);
+    }
+
+    async function loadHistoryEntry(idx) {
+      if (state.loadingDeck) return;
+      if (idx < 0 || idx >= state.historyTotal) return;
+      state.loadingDeck = true;
+      try {
+        const resp = await fetch(`/api/history/entry?index=${encodeURIComponent(idx)}`);
+        if (!resp.ok) {
+          showToast("탐색 기록 로드 실패");
+          return;
+        }
+        const data = await resp.json();
+        state.bookmarks = new Set(data.bookmarks || []);
+        state.historyIndex = Number(data.index);
+        state.historyTotal = Number(data.total);
+        state.poolTotal = Number(data.pool_total || 0);
+        state.deckRound = Number(data.round || 1);
+        updateBookmarkButtons();
+        updateHistoryButton();
+
+        const items = data.items || [];
+        for (const it of items) {
+          state.poolById[it.item_id] = it;
+        }
+        state.currentBatch = {
+          items,
+          seen: Number(data.seen_count || items.length),
+          round: state.deckRound,
+          poolTotal: state.poolTotal,
+          preset: data.preset || state.preset,
+          ts: data.ts || "",
+          filterSummary: data.filter_summary || "전체",
+        };
+        renderCurrentBatch();
+      } finally {
+        state.loadingDeck = false;
+      }
+    }
+
+    async function drawNextBatch(resume = false) {
+      if (state.loadingDeck) return;
+      // When viewing an old history entry, "next" steps forward along history (i -> i + 1)
+      if (!resume && isViewingPastHistory()) {
+        await loadHistoryEntry(state.historyIndex + 1);
+        return;
+      }
+
+      state.loadingDeck = true;
+      try {
+        const resp = await fetch("/api/deck/next", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filters: state.filters,
+            preset: state.preset,
+            count: PAGE_SIZE,
+            resume: Boolean(resume),
+          }),
+        });
+        if (!resp.ok) {
+          showToast("다음 4문항 로드 실패");
+          return;
+        }
+        const data = await resp.json();
+        state.bookmarks = new Set(data.bookmarks || []);
+        state.poolTotal = Number(data.pool_total || 0);
+        state.deckRound = Number(data.round || 1);
+        if (data.history_total != null) {
+          state.historyTotal = Number(data.history_total);
+        }
+        if (data.history_index != null) {
+          state.historyIndex = Number(data.history_index);
+        }
+        updateBookmarkButtons();
+        updateHistoryButton();
+
+        const items = data.items || [];
+        for (const it of items) {
+          state.poolById[it.item_id] = it;
+        }
+
+        if (!items.length) {
+          state.currentBatch = null;
+          renderCards([], null);
+          return;
+        }
+
+        state.currentBatch = {
+          items,
+          seen: Number(data.seen_count || items.length),
+          round: state.deckRound,
+          poolTotal: state.poolTotal,
+          preset: data.preset || state.preset,
+          ts: "",
+          filterSummary: "",
+        };
+        renderCurrentBatch();
+      } finally {
+        state.loadingDeck = false;
+      }
+    }
+
+    async function drawPrevBatch() {
+      if (state.historyIndex <= 0) return;
+      await loadHistoryEntry(state.historyIndex - 1);
+    }
+
+    async function goBackToLatest() {
+      if (state.historyTotal <= 0) return;
+      await loadHistoryEntry(state.historyTotal - 1);
+      showToast("가장 최신 화면으로 돌아왔습니다.");
+    }
+
+    async function openHistoryModal() {
+      const resp = await fetch("/api/history");
+      if (!resp.ok) {
+        showToast("탐색 기록을 불러오지 못했습니다.");
+        return;
+      }
+      const data = await resp.json();
+      state.historyTotal = Number(data.total || 0);
+      state.historyEntries = data.entries || [];
+      updateHistoryButton();
+      document.getElementById("historySearch").value = "";
+      renderHistoryList("");
+      document.getElementById("historyModal").classList.add("open");
+      setTimeout(() => document.getElementById("historySearch").focus(), 30);
+    }
+
+    function closeHistoryModal() {
+      document.getElementById("historyModal").classList.remove("open");
+    }
+
+    function renderHistoryList(query) {
+      const listEl = document.getElementById("historyList");
+      const q = String(query || "").trim().toLowerCase();
+      const entriesDesc = state.historyEntries.slice().reverse();
+      const filtered = entriesDesc.filter(e => {
+        if (!q) return true;
+        const blob = `${e.index + 1} ${e.ts} ${e.filter_summary} ${(e.item_ids || []).join(" ")}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:30px">저장된 탐색 기록이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(e => {
+        const isCur = e.index === state.historyIndex;
+        const isLatest = e.index === state.historyTotal - 1;
+        const bmSet = new Set(e.bookmarked_ids || []);
+        const idPills = (e.item_ids || []).map(id => {
+          const star = bmSet.has(id) ? "★ " : "";
+          return `<span class="pill ${bmSet.has(id) ? "pill-err" : ""}">${star}${escapeHtml(id)}</span>`;
+        }).join("");
+        return `
+          <div class="history-row ${isCur ? "active" : ""}" onclick="selectHistoryEntry(${e.index})">
+            <div class="history-row-top">
+              <span class="pill pill-anchor">#${e.index + 1}${isLatest ? " · 최신" : ""}${isCur ? " · 현재" : ""}</span>
+              <span class="pill">${escapeHtml(formatShortTs(e.ts))}</span>
+              <span class="pill pill-slot">${escapeHtml(e.filter_summary || "전체")}</span>
+              <span class="pill">${e.round}회차 · ${e.seen_count}/${e.pool_total}</span>
+            </div>
+            <div class="history-row-ids">${idPills}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function selectHistoryEntry(idx) {
+      closeHistoryModal();
+      await loadHistoryEntry(idx);
+    }
+
+    async function clearAllHistory() {
+      if (!confirm(`탐색 기록 ${state.historyTotal}건을 모두 비울까요? (북마크와 회차 상태는 유지됩니다)`)) return;
+      const resp = await fetch("/api/history/clear", { method: "POST" });
+      if (!resp.ok) return;
+      state.historyTotal = 0;
+      state.historyIndex = -1;
+      state.historyEntries = [];
+      updateHistoryButton();
+      renderHistoryList("");
+      renderCurrentBatch();
+      showToast("탐색 기록을 비웠습니다.");
+    }
+
+    function renderCurrentBatch() {
+      const entry = state.currentBatch;
+      const items = entry ? entry.items : [];
+      renderCards(items, entry);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderCards(items, entry) {
+      const grid = document.getElementById("cardsGrid");
+      const statusEl = document.getElementById("deckStatus");
+      const prevBtn = document.getElementById("btnPrev4");
+      const nextBtn = document.getElementById("btnNext4");
+      const footEl = document.getElementById("poolFoot");
+      const banner = document.getElementById("historyBanner");
+      const bannerText = document.getElementById("historyBannerText");
+      const histPrevBtn = document.getElementById("btnHistPrev");
+      const histNextBtn = document.getElementById("btnHistNext");
+
+      const viewingPast = isViewingPastHistory();
+      prevBtn.disabled = state.historyIndex <= 0;
+      nextBtn.disabled = !viewingPast && state.poolTotal === 0;
+      nextBtn.textContent = viewingPast ? "▶ 다음 기록 (Space)" : "다음 4개 🎲 (Space)";
+
+      if (viewingPast && entry) {
+        banner.classList.add("open");
+        bannerText.textContent = `🕒 과거 탐색 기록 열람 중 — #${state.historyIndex + 1} / ${state.historyTotal} · ${formatShortTs(entry.ts)} · ${entry.filterSummary || "전체"} (${entry.round}회차)`;
+        histPrevBtn.disabled = state.historyIndex <= 0;
+        histNextBtn.disabled = state.historyIndex >= state.historyTotal - 1;
+      } else {
+        banner.classList.remove("open");
+      }
+
+      if (!items.length) {
+        statusEl.textContent = "0 / 0";
+        footEl.textContent = `조건 일치 문항 0건`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          조건에 맞는 문항이 없습니다. 필터를 완화하거나 초기화해 주세요.
+        </div>`;
+        return;
+      }
+
+      const seen = entry ? entry.seen : items.length;
+      const round = entry ? entry.round : 1;
+      const total = entry ? entry.poolTotal : state.poolTotal;
+      const presetLabel = (entry && entry.preset) || state.preset;
+      statusEl.textContent = `탐색 ${seen}/${total} (${round}회차 · 3+1 · ${presetLabel})`;
+      footEl.textContent = `현재 풀 ${total}문항 · 북마크 ${state.bookmarks.size}문항 · 프리셋 ${presetLabel}`;
+
+      grid.innerHTML = items.map(it => {
+        const m = it.meta || {};
+        const isBm = state.bookmarks.has(it.item_id);
+        const tierCls = it.source_tier === "KICE" ? "pill-kice" : (it.source_tier === "G2" ? "pill-g2" : "pill-g1");
+        const showTxt = state.cardTextOverride[it.item_id] ?? (state.showText || !it.has_image);
+        const showAns = state.cardAnsOverride[it.item_id] ?? state.showAnswer;
+        const stdShort = (m.primary_standard || "").replace("10통과", "");
+        const secShort = (m.secondary_standards || []).map(s => s.replace("10통과", "")).join(", ");
+        const maskVal = m.hidden_masking != null ? Number(m.hidden_masking).toFixed(1) : "0.0";
+        const errPill = m.error_rate != null ? `<span class="pill pill-err">오답률 ${Number(m.error_rate).toFixed(1)}%</span>` : "";
+        const slotPill = it.slot_label ? `<span class="pill pill-slot">${escapeHtml(it.slot_label)}</span>` : "";
+
+        let rolePill = "";
+        if (it.deck_role === "anchor") {
+          rolePill = `<span class="pill pill-anchor" title="이번 3+1 덱의 기준 문항">🎯 기준</span>`;
+        } else if (it.deck_role === "similar" || it.deck_role === "wildcard") {
+          const ds = it.deck_sim || {};
+          const simTxt = ds.all != null ? Number(ds.all).toFixed(2) : "-";
+          const tip = `balanced 유사도 — A:${ds.a ?? "-"} / B:${ds.b ?? "-"} / C:${ds.c ?? "-"}`;
+          if (it.deck_role === "similar") {
+            rolePill = `<span class="pill pill-sim" title="${escapeHtml(tip)}">≈ 유사 ${simTxt}</span>`;
+          } else {
+            rolePill = `<span class="pill pill-wild" title="${escapeHtml(tip)}">✦ 외곽 ${simTxt}</span>`;
+          }
+        }
+
+        const bTagPills = (m.b_tags || []).map(t => `<span class="pill">${escapeHtml(t)}</span>`).join("");
+        const presPill = m.presentation_label_ko ? `<span class="pill">${escapeHtml(m.presentation_label_ko)}</span>` : "";
+
+        const c = it.canonical || {};
+        const stimHtml = (c.stimulus || []).map(s => `<div class="text-stim">${escapeHtml(s)}</div>`).join("");
+        const figHtml = (c.figure_specs || []).map(f => `<div class="text-fig">[자료 설명]\n${escapeHtml(f)}</div>`).join("");
+        const bogiHtml = (c.bogi && c.bogi.length) ? `<div class="text-bogi">&lt;보기&gt;\n${escapeHtml(c.bogi.join("\n"))}</div>` : "";
+        const choicesHtml = (c.choices && c.choices.length)
+          ? `<div class="text-choices">${c.choices.map(ch => `<div>${escapeHtml(ch)}</div>`).join("")}</div>`
+          : "";
+
+        return `
+          <article class="card ${isBm ? "bookmarked" : ""}" data-item-id="${escapeHtml(it.item_id)}">
+            <div class="card-head">
+              ${rolePill}
+              <span class="item-id">${escapeHtml(it.item_id)}</span>
+              <span class="pill ${tierCls}">${escapeHtml(it.source_tier)}</span>
+              ${slotPill}
+              ${errPill}
+              <button class="bm-btn ${isBm ? "on" : ""}" onclick="toggleBookmark('${escapeHtml(it.item_id)}')" title="북마크 토글">
+                ${isBm ? "★ 북마크됨" : "☆ 북마크"}
+              </button>
+            </div>
+            <div class="meta-strip">
+              ${m.domain ? `<span class="pill">${escapeHtml(m.domain)}</span>` : ""}
+              <span class="pill">${escapeHtml(stdShort)}${secShort ? ` (+${escapeHtml(secShort)})` : ""}</span>
+              <span class="pill">${m.hops ?? 0}홉 · ${escapeHtml(m.pat_label_ko || m.pat_6way || "-")}</span>
+              <span class="pill">mask ${maskVal}${m.cross_panel_link ? " · cross" : ""}</span>
+              ${presPill}
+              ${bTagPills}
+            </div>
+            <div class="card-body">
+              ${(state.showImage && it.has_image) ? `
+                <div class="img-wrap" onclick="openZoom('${escapeHtml(it.image_url)}')">
+                  <img src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.item_id)}" loading="lazy" />
+                </div>
+              ` : ""}
+              ${showTxt ? `
+                <div class="text-box">
+                  <div class="text-stem">${escapeHtml(c.stem || "")}</div>
+                  ${stimHtml}
+                  ${figHtml}
+                  ${bogiHtml}
+                  ${choicesHtml}
+                </div>
+              ` : ""}
+              ${showAns ? `
+                <div class="ans-box">
+                  <div><strong>정답:</strong> ${escapeHtml(it.answer_key || "-")}</div>
+                  ${it.intent ? `<div style="margin-top:4px"><strong>출제의도:</strong> ${escapeHtml(it.intent)}</div>` : ""}
+                  ${it.explanation ? `<div style="margin-top:4px"><strong>해설:</strong> ${escapeHtml(it.explanation)}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="card-foot">
+              <button class="btn btn-sm btn-green-soft" onclick="copyCardSeed('${escapeHtml(it.item_id)}')">🌱 Seed</button>
+              <button class="btn btn-sm" onclick="copyCardQuestion('${escapeHtml(it.item_id)}')">📋 문항</button>
+              <button class="btn btn-sm" onclick="copyCardMeta('${escapeHtml(it.item_id)}')">🏷 메타</button>
+              <button class="btn btn-sm" onclick="copyCardStd('${escapeHtml(it.item_id)}', 'generate')">📘 출제기준</button>
+              <button class="btn btn-sm" onclick="copyCardStd('${escapeHtml(it.item_id)}', 'audit')">🛡 검수기준</button>
+              <button class="btn btn-sm" onclick="copyCardId('${escapeHtml(it.item_id)}')">ID</button>
+              <div class="spacer"></div>
+              <button class="btn btn-sm" onclick="toggleCardText('${escapeHtml(it.item_id)}')">${showTxt ? "텍스트 접기" : "텍스트"}</button>
+              <button class="btn btn-sm" onclick="toggleCardAns('${escapeHtml(it.item_id)}')">${showAns ? "정답 접기" : "정답"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadFilteredPool() {
+      await resetDeckAndDraw();
+    }
+
+    async function toggleBookmark(itemId) {
+      const resp = await fetch("/api/bookmarks/toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ item_id: itemId }),
+      });
+      if (!resp.ok) {
+        showToast("북마크 저장 실패");
+        return;
+      }
+      const data = await resp.json();
+      state.bookmarks = new Set(data.bookmarks || []);
+      updateBookmarkButtons();
+      showToast(data.bookmarked ? `★ ${itemId} 북마크 추가` : `☆ ${itemId} 북마크 해제`);
+      if (state.filters.bookmarked_only) {
+        await loadFilteredPool();
+      } else {
+        renderCurrentBatch();
+      }
+    }
+
+    async function clearAllBookmarks() {
+      if (!confirm(`북마크 ${state.bookmarks.size}건을 모두 비울까요?`)) return;
+      const resp = await fetch("/api/bookmarks/clear", { method: "POST" });
+      if (!resp.ok) return;
+      state.bookmarks = new Set();
+      updateBookmarkButtons();
+      showToast("북마크를 모두 비웠습니다.");
+      if (state.filters.bookmarked_only) {
+        await loadFilteredPool();
+      } else {
+        renderCurrentBatch();
+      }
+    }
+
+    async function copyBookmarkSeedAll() {
+      if (!state.bookmarks.size) return;
+      const resp = await fetch("/api/items?bookmarked_only=1");
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const items = data.items || [];
+      if (!items.length) return;
+      await copyText(buildVectorSeed(items), `북마크 ${items.length}문항 Vector Seed`);
+    }
+
+    function copyCardSeed(itemId) {
+      const it = state.poolById[itemId];
+      if (!it) return;
+      copyText(buildVectorSeed([it]), `${itemId} Vector Seed`);
+    }
+
+    function copyCardQuestion(itemId) {
+      const it = state.poolById[itemId];
+      if (!it) return;
+      copyText(buildQuestionText(it), `${itemId} 문항 텍스트`);
+    }
+
+    function copyCardMeta(itemId) {
+      const it = state.poolById[itemId];
+      if (!it) return;
+      const payload = {
+        item_id: it.item_id,
+        source_tier: it.source_tier,
+        sub_source: it.sub_source,
+        slot: it.slot_label,
+        ...it.meta,
+      };
+      copyText(JSON.stringify(payload, null, 2), `${itemId} 메타데이터`);
+    }
+
+    async function copyCardStd(itemId, role) {
+      const it = state.poolById[itemId];
+      if (!it) return;
+      const stdIds = (it.meta && it.meta.all_standards) || [];
+      const list = await fetchStandardsFor(stdIds);
+      const out = list.map(entry => entry[role]).filter(Boolean);
+      copyText(JSON.stringify(out, null, 2), `${itemId} ${role === "generate" ? "출제기준" : "검수기준"}`);
+    }
+
+    function copyCardId(itemId) {
+      copyText(itemId, "item_id");
+    }
+
+    function toggleCardText(itemId) {
+      const it = state.poolById[itemId];
+      const cur = state.cardTextOverride[itemId] ?? (state.showText || !(it && it.has_image));
+      state.cardTextOverride[itemId] = !cur;
+      renderCurrentBatch();
+    }
+
+    function toggleCardAns(itemId) {
+      const cur = state.cardAnsOverride[itemId] ?? state.showAnswer;
+      state.cardAnsOverride[itemId] = !cur;
+      renderCurrentBatch();
+    }
+
+    function openZoom(url) {
+      document.getElementById("zoomImg").src = url;
+      document.getElementById("zoomModal").classList.add("open");
+    }
+
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    async function init() {
+      const resp = await fetch("/api/meta");
+      state.meta = await resp.json();
+      state.bookmarks = new Set(state.meta.bookmarks || []);
+      state.historyTotal = Number(state.meta.history_total || 0);
+      renderFilterControls();
+      updateHistoryButton();
+      updateGlobalToggleButtons();
+      await loadFilteredPool();
+    }
+
+    // Filter bindings
+    for (const [elId, key] of [
+      ["fStandard", "standard"],
+      ["fDomain", "domain"],
+      ["fSource", "source"],
+      ["fPat", "pat"],
+      ["fHops", "hops"],
+      ["fBtag", "b_tag"],
+    ]) {
+      document.getElementById(elId).addEventListener("change", e => {
+        state.filters[key] = e.target.value;
+        loadFilteredPool();
+      });
+    }
+
+    let searchTimer = null;
+    document.getElementById("fQuery").addEventListener("input", e => {
+      state.filters.q = e.target.value;
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => loadFilteredPool(), 180);
+    });
+
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      state.filters = { standard: "", domain: "", source: "", pat: "", hops: "", b_tag: "", q: "", bookmarked_only: false };
+      renderFilterControls();
+      loadFilteredPool();
+    });
+
+    document.getElementById("btnNext4").addEventListener("click", () => drawNextBatch(false));
+    document.getElementById("btnPrev4").addEventListener("click", () => drawPrevBatch());
+    document.getElementById("btnResetDeck").addEventListener("click", () => resetCurrentDeckProgress());
+    document.getElementById("btnHistoryOpen").addEventListener("click", () => openHistoryModal());
+    document.getElementById("btnCloseHistory").addEventListener("click", () => closeHistoryModal());
+    document.getElementById("btnClearHistory").addEventListener("click", () => clearAllHistory());
+    document.getElementById("btnHistPrev").addEventListener("click", () => drawPrevBatch());
+    document.getElementById("btnHistNext").addEventListener("click", () => drawNextBatch(false));
+    document.getElementById("btnBackToLatest").addEventListener("click", () => goBackToLatest());
+    document.getElementById("historySearch").addEventListener("input", e => renderHistoryList(e.target.value));
+    document.getElementById("historyModal").addEventListener("click", e => {
+      if (e.target.id === "historyModal") closeHistoryModal();
+    });
+
+    document.getElementById("btnBookmarkMode").addEventListener("click", () => {
+      state.filters.bookmarked_only = !state.filters.bookmarked_only;
+      updateBookmarkButtons();
+      loadFilteredPool();
+    });
+    document.getElementById("btnCopyBookmarkSeed").addEventListener("click", () => copyBookmarkSeedAll());
+    document.getElementById("btnClearBookmarks").addEventListener("click", () => clearAllBookmarks());
+
+    document.getElementById("btnToggleImg").addEventListener("click", () => {
+      state.showImage = !state.showImage;
+      updateGlobalToggleButtons();
+      renderCurrentBatch();
+    });
+    document.getElementById("btnToggleTxt").addEventListener("click", () => {
+      state.showText = !state.showText;
+      state.cardTextOverride = {};
+      updateGlobalToggleButtons();
+      renderCurrentBatch();
+    });
+    document.getElementById("btnToggleAns").addEventListener("click", () => {
+      state.showAnswer = !state.showAnswer;
+      state.cardAnsOverride = {};
+      updateGlobalToggleButtons();
+      renderCurrentBatch();
+    });
+
+    document.getElementById("zoomModal").addEventListener("click", e => {
+      if (e.target.id === "zoomModal") closeZoom();
+    });
+
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (e.key === "Escape") {
+        closeZoom();
+        closeHistoryModal();
+        return;
+      }
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.getElementById("historyModal").classList.contains("open")) return;
+      if (e.code === "Space" || e.key === "ArrowRight" || e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        drawNextBatch(false);
+      } else if (e.key === "ArrowLeft" || e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        drawPrevBatch();
+      } else if (e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        openHistoryModal();
+      } else if (e.key === "t" || e.key === "T") {
+        state.showText = !state.showText;
+        state.cardTextOverride = {};
+        updateGlobalToggleButtons();
+        renderCurrentBatch();
+      } else if (e.key === "a" || e.key === "A") {
+        state.showAnswer = !state.showAnswer;
+        state.cardAnsOverride = {};
+        updateGlobalToggleButtons();
+        renderCurrentBatch();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

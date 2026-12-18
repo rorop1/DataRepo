@@ -12,7 +12,7 @@ Reverse-engineered from 15+ official KICE PDFs (2021~2028 수능 / 6·9월 모�
   - Native TTF subset embedding via ReportLab (zero Type3 fonts, 100% selectable text).
 
 Usage:
-  python render_kice_pdf_py.py --input exam_25q_6pages_final_v4.html --output exam_25q_6pages_final_v4_kice.pdf
+  python render_kice_pdf_py.py --input exam_25q_6pages_final_v4.json --output exam_25q_6pages_final_v4_kice.pdf
 """
 
 from __future__ import annotations
@@ -28,9 +28,12 @@ from pathlib import Path
 from typing import Any
 
 from fontTools.ttLib import TTFont as FTFont
+from PIL import Image as PILImage
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as RLTTFont
 from reportlab.pdfgen import canvas as rl_canvas
+
+from panel_combiner import resolve_figure_path
 
 # =============================================================================
 # 1. OFFICIAL KICE GEOMETRY & TYPOGRAPHY CONSTANTS (15-PDF Reverse-Engineered)
@@ -796,7 +799,7 @@ def parse_q_body_blocks(qnum: int, body_html: str) -> list[Block]:
                     blocks.append(Block("p", {"html": sp_html}))
         elif tag == "div" and "fig-box" in cls:
             desc = re.sub(r"^\s*<strong>\s*\[그림\s*설명\]\s*</strong>\s*", "", inner.strip())
-            blocks.append(Block("placeholder", {"html": desc}))
+            blocks.append(Block("placeholder", {"html": desc, "qnum": qnum}))
         elif tag == "div" and "bogi-box" in cls:
             bm = re.search(r'<div class=["\']bogi-body["\']>(.*?)</div>', inner, re.S)
             raw_body = bm.group(1).strip() if bm else inner.strip()
@@ -1087,6 +1090,13 @@ def extract_pages_from_json(json_data: dict[str, Any]) -> list[dict]:
                     break
             blocks.insert(ins_idx, ph_blk)
 
+        # Tag all placeholder blocks with question metadata for Phase 2 figure lookup
+        item_id = str(it.get("id") or "").strip()
+        for b in blocks:
+            if b.kind == "placeholder":
+                b.data.setdefault("qnum", qnum)
+                b.data.setdefault("item_id", item_id)
+
         # Stem block(s)
         stem_txt = str(qj.get("stem") or "").strip()
         if stem_txt:
@@ -1117,7 +1127,7 @@ def extract_pages_from_json(json_data: dict[str, Any]) -> list[dict]:
             blocks.append(Block("choices", {"options": [_md_inline_to_html(str(c).strip()) for c in choices_list]}))
 
         blocks = _auto_box_material_blocks(blocks)
-        by_page.setdefault(pnum, []).append({"qnum": qnum, "col": it.get("col"), "blocks": blocks})
+        by_page.setdefault(pnum, []).append({"qnum": qnum, "item_id": item_id, "col": it.get("col"), "blocks": blocks})
 
     pages: list[dict] = []
     for pnum in sorted(by_page):
@@ -1148,6 +1158,9 @@ def _shift_ops_y(ops: list[tuple[str, Any]], dy: float) -> list[tuple[str, Any]]
         elif kind == "bogi_box":
             bx, by, bw, bh, bfs = data
             shifted.append((kind, (bx, by + dy, bw, bh, bfs)))
+        elif kind == "figure_image":
+            img_path, fx, fy, fw, fh = data
+            shifted.append((kind, (img_path, fx, fy + dy, fw, fh)))
         elif kind == "table":
             tx, tw, col_ws, row_layouts, t_fs, t_dy, pad_x = data
             new_rows = [(ry + dy, rh, is_hdr, cl) for (ry, rh, is_hdr, cl) in row_layouts]
@@ -1160,8 +1173,9 @@ def _shift_ops_y(ops: list[tuple[str, Any]], dy: float) -> list[tuple[str, Any]]
 class KiceBlockRenderer:
     """Measures and renders every KICE question block with 0.01pt coordinate accuracy."""
 
-    def __init__(self, fm: KiceFontMetrics):
+    def __init__(self, fm: KiceFontMetrics, figures_dir: Path | None = None):
         self.fm = fm
+        self.figures_dir = Path(figures_dir) if figures_dir else None
 
     def layout_question(
         self,
@@ -1172,6 +1186,8 @@ class KiceBlockRenderer:
         ph_fs: float = 8.4,
         ph_dy: float = 11.4,
         block_gap: float = 5.5,
+        max_fig_w_ratio: float = 0.92,
+        max_fig_h: float = 175.0,
     ) -> tuple[float, list[tuple[str, Any]]]:
         """
         Pre-layout all blocks of a question starting at local y=0.
@@ -1189,6 +1205,8 @@ class KiceBlockRenderer:
             ph_fs=ph_fs,
             ph_dy=ph_dy,
             block_gap=block_gap,
+            max_fig_w_ratio=max_fig_w_ratio,
+            max_fig_h=max_fig_h,
         )
 
     def _layout_blocks(
@@ -1204,6 +1222,8 @@ class KiceBlockRenderer:
         ph_fs: float = 8.4,
         ph_dy: float = 11.4,
         block_gap: float = 5.5,
+        max_fig_w_ratio: float = 0.92,
+        max_fig_h: float = 175.0,
     ) -> tuple[float, list[tuple[str, Any]]]:
         ops: list[tuple[str, Any]] = []
         y = 0.0
@@ -1260,6 +1280,25 @@ class KiceBlockRenderer:
             elif blk.kind == "placeholder":
                 box_x = box_x_default
                 box_w = box_w_default
+                fig_path = resolve_figure_path(
+                    self.figures_dir,
+                    qnum=blk.data.get("qnum"),
+                    item_id=blk.data.get("item_id"),
+                )
+                if fig_path is not None:
+                    with PILImage.open(fig_path) as im:
+                        img_w, img_h = im.size
+                    if img_w > 0 and img_h > 0:
+                        max_fig_w = (box_w - 4.0) * max_fig_w_ratio
+                        scale = min(max_fig_w / img_w, max_fig_h / img_h)
+                        draw_w = img_w * scale
+                        draw_h = img_h * scale
+                        draw_x = box_x + (box_w - draw_w) / 2.0
+                        draw_y = y + 2.0
+                        ops.append(("figure_image", (fig_path, draw_x, draw_y, draw_w, draw_h)))
+                        y = draw_y + draw_h + 2.0
+                        continue
+
                 pad_x = 7.0
                 pad_top = 5.0
                 pad_bot = 5.0
@@ -1461,6 +1500,8 @@ class KiceBlockRenderer:
                     ph_fs=ph_fs,
                     ph_dy=ph_dy,
                     block_gap=max(3.5, block_gap * 0.85),
+                    max_fig_w_ratio=max_fig_w_ratio,
+                    max_fig_h=max_fig_h,
                 )
                 box_h = inner_h + 2 * pad_y
                 ops.append(("quote_rect", (box_x, box_top, box_w, box_h)))
@@ -1587,6 +1628,17 @@ class KiceBlockRenderer:
             if op_kind == "line":
                 ln, ly = payload
                 draw_typeset_line(c, ln, y_offset + ly)
+            elif op_kind == "figure_image":
+                fig_path, fx, fy, fw, fh = payload
+                c.drawImage(
+                    str(fig_path),
+                    fx,
+                    PAGE_H - (y_offset + fy + fh),
+                    width=fw,
+                    height=fh,
+                    preserveAspectRatio=True,
+                    mask="auto",
+                )
             elif op_kind == "placeholder_rect":
                 bx, bt, bw, bh = payload
                 c.saveState()
@@ -1808,8 +1860,18 @@ def draw_confirm_box(c: rl_canvas.Canvas, fm: KiceFontMetrics, col_x: float, y_b
 
 
 # =============================================================================
-# 7. COLUMN FITTER & MAIN PDF GENERATOR
+# 7. COLUMN FITTER, QUESTION AUTO-CROPPER & MAIN PDF GENERATOR
 # =============================================================================
+@dataclass(frozen=True)
+class RenderedQuestionBox:
+    """Exact render-time coarse bounding box (top-down PDF points) for a laid-out question."""
+
+    q_num: int
+    page: int
+    column: str  # "left" | "right"
+    coarse_bbox_pt: tuple[float, float, float, float]
+
+
 def render_column(
     c: rl_canvas.Canvas,
     br: KiceBlockRenderer,
@@ -1819,26 +1881,29 @@ def render_column(
     y_bottom: float,
     page_num: int,
     side: str,
-) -> None:
+) -> list[RenderedQuestionBox]:
     if not questions:
-        return
+        return []
     avail_h = y_bottom - y_top
 
     # Try authentic KICE 11.21pt first; only if overflowing, tighten placeholder boxes first,
     # then gently scale spacing/font (keeping body text 11.21pt wherever possible!)
     configs = [
-        # (fs, dy, ph_fs, ph_dy, block_gap, min_q_gap)
-        (11.21, 16.75, 8.3, 11.2, 5.5, 14.0),
-        (11.21, 16.50, 7.6, 10.2, 4.5, 10.0),
-        (11.21, 16.20, 7.0,  9.2, 3.8,  7.0),
-        (11.00, 15.80, 6.7,  8.8, 3.4,  6.0),
-        (10.70, 15.20, 6.4,  8.4, 3.0,  5.0),
-        (10.30, 14.50, 6.1,  8.0, 2.8,  4.0),
+        # (fs, dy, ph_fs, ph_dy, block_gap, min_q_gap, fig_w_ratio, fig_max_h)
+        (11.21, 16.75, 8.3, 11.2, 5.5, 14.0, 0.92, 175.0),
+        (11.21, 16.50, 7.6, 10.2, 4.5, 10.0, 0.84, 152.0),
+        (11.21, 16.20, 7.0,  9.2, 3.8,  7.0, 0.76, 132.0),
+        (11.00, 15.80, 6.7,  8.8, 3.4,  6.0, 0.68, 116.0),
+        (10.70, 15.20, 6.4,  8.4, 3.0,  5.0, 0.62, 102.0),
+        (10.30, 14.50, 6.1,  8.0, 2.8,  4.0, 0.56,  90.0),
     ]
     chosen = None
     for cfg in configs:
-        fs, dy, ph_fs, ph_dy, bgap, min_qgap = cfg
-        layouts = [br.layout_question(q, col_x, fs, dy, ph_fs, ph_dy, bgap) for q in questions]
+        fs, dy, ph_fs, ph_dy, bgap, min_qgap, fw_ratio, fmax_h = cfg
+        layouts = [
+            br.layout_question(q, col_x, fs, dy, ph_fs, ph_dy, bgap, fw_ratio, fmax_h)
+            for q in questions
+        ]
         sum_h = sum(h for h, _ in layouts)
         total_min = sum_h + min_qgap * max(len(questions) - 1, 0)
         if total_min <= avail_h:
@@ -1847,8 +1912,11 @@ def render_column(
 
     if chosen is None:
         cfg = configs[-1]
-        fs, dy, ph_fs, ph_dy, bgap, min_qgap = cfg
-        layouts = [br.layout_question(q, col_x, fs, dy, ph_fs, ph_dy, bgap) for q in questions]
+        fs, dy, ph_fs, ph_dy, bgap, min_qgap, fw_ratio, fmax_h = cfg
+        layouts = [
+            br.layout_question(q, col_x, fs, dy, ph_fs, ph_dy, bgap, fw_ratio, fmax_h)
+            for q in questions
+        ]
         sum_h = sum(h for h, _ in layouts)
         chosen = (cfg, layouts, sum_h)
         print(f"[WARN] P{page_num} {side}: tight column ({sum_h:.1f}pt / {avail_h:.1f}pt)")
@@ -1865,53 +1933,195 @@ def render_column(
     else:
         q_gap = 0.0
 
+    # Safe column horizontal bounds (strictly clearing center vertical divider at CENTER_X)
+    col_name = "left" if side == "L" else "right"
+    if side == "L":
+        box_x0 = max(0.0, col_x - 3.0)
+        box_x1 = min(CENTER_X - 2.5, col_x + COL_W + 3.0)
+    else:
+        box_x0 = max(CENTER_X + 2.5, col_x - 3.0)
+        box_x1 = min(PAGE_W, col_x + COL_W + 3.0)
+
+    header_rule_y = 199.0 if page_num == 1 else 147.4
+    rendered_boxes: list[RenderedQuestionBox] = []
+
     cur_y = y_top
-    for h, ops in layouts:
+    for idx, (q, (h, ops)) in enumerate(zip(questions, layouts)):
         br.execute_ops(c, ops, cur_y)
+
+        pad_top = min(3.0, q_gap * 0.45) if idx > 0 else 3.0
+        pad_bot = min(3.0, q_gap * 0.45) if idx < n_q - 1 else 3.0
+        box_y0 = max(header_rule_y + 2.0, cur_y - pad_top)
+        box_y1 = min(y_bottom + 2.0, cur_y + h + pad_bot)
+
+        rendered_boxes.append(
+            RenderedQuestionBox(
+                q_num=int(q.get("qnum", idx + 1)),
+                page=page_num,
+                column=col_name,
+                coarse_bbox_pt=(round(box_x0, 2), round(box_y0, 2), round(box_x1, 2), round(box_y1, 2)),
+            )
+        )
         cur_y += h + q_gap
+
+    return rendered_boxes
+
+
+def crop_rendered_questions(
+    pdf_path: Path,
+    boxes: list[RenderedQuestionBox],
+    crop_dir: Path,
+    dpi: int = 300,
+    pad_pt: float = 4.5,
+    ink_threshold: int = 248,
+) -> list[dict[str, Any]]:
+    """Crop each rendered question using exact layout coordinates + pixel ink-trim + uniform white padding."""
+    import numpy as np
+    import pymupdf
+
+    crop_dir.mkdir(parents=True, exist_ok=True)
+    pad_px = max(1, round(pad_pt * dpi / 72.0))
+    scale = 72.0 / float(dpi)
+
+    records: list[dict[str, Any]] = []
+    verify_errors: list[str] = []
+
+    with pymupdf.open(str(pdf_path)) as doc:
+        for qbox in sorted(boxes, key=lambda b: b.q_num):
+            page = doc[qbox.page - 1]
+            cx0, cy0, cx1, cy1 = qbox.coarse_bbox_pt
+            clip = pymupdf.Rect(cx0, cy0, cx1, cy1)
+            pix = page.get_pixmap(clip=clip, dpi=dpi, colorspace=pymupdf.csGRAY, alpha=False)
+            arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width)
+
+            ys, xs = np.where(arr < ink_threshold)
+            if len(xs) == 0 or len(ys) == 0:
+                verify_errors.append(f"Q{qbox.q_num:02d}: no ink pixels in coarse_bbox {qbox.coarse_bbox_pt}")
+                continue
+
+            px_x0, px_x1 = int(xs.min()), int(xs.max()) + 1
+            px_y0, px_y1 = int(ys.min()), int(ys.max()) + 1
+
+            tight_bbox_pt = [
+                round(cx0 + px_x0 * scale, 2),
+                round(cy0 + px_y0 * scale, 2),
+                round(cx0 + px_x1 * scale, 2),
+                round(cy0 + px_y1 * scale, 2),
+            ]
+
+            cropped = arr[px_y0:px_y1, px_x0:px_x1]
+            padded = np.pad(cropped, pad_width=pad_px, mode="constant", constant_values=255)
+
+            border_min = min(
+                int(padded[0, :].min()),
+                int(padded[-1, :].min()),
+                int(padded[:, 0].min()),
+                int(padded[:, -1].min()),
+            )
+            if border_min < 250:
+                verify_errors.append(f"Q{qbox.q_num:02d}: non-white outer border (min={border_min})")
+
+            filename = f"Q{qbox.q_num:02d}.png"
+            out_path = crop_dir / filename
+            PILImage.fromarray(padded, mode="L").save(out_path, format="PNG")
+
+            records.append(
+                {
+                    "q_num": qbox.q_num,
+                    "file": filename,
+                    "page": qbox.page,
+                    "column": qbox.column,
+                    "coarse_bbox_pt": list(qbox.coarse_bbox_pt),
+                    "tight_bbox_pt": tight_bbox_pt,
+                    "width_px": int(padded.shape[1]),
+                    "height_px": int(padded.shape[0]),
+                }
+            )
+
+    manifest = {
+        "source_pdf": str(pdf_path),
+        "dpi": dpi,
+        "pad_pt": pad_pt,
+        "pad_px": pad_px,
+        "ink_threshold": ink_threshold,
+        "mode": "L",
+        "total_questions": len(records),
+        "verify_errors": verify_errors,
+        "questions": records,
+    }
+    (crop_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    status = "PASS" if not verify_errors else f"WARN({len(verify_errors)})"
+    print(
+        f"[OK] Cropped {len(records)} question images -> {crop_dir} "
+        f"({dpi} DPI, pad={pad_pt}pt/{pad_px}px, mode=L, verify={status})"
+    )
+    for err in verify_errors:
+        print(f"  [CROP-WARN] {err}")
+    return records
 
 
 def render_exam_pdf(
     input_path: Path,
     output_pdf: Path,
     assets_dir: Path = DEFAULT_ASSETS_DIR,
+    figures_dir: Path | None = None,
     exam_title: str = "2028학년도 대학수학능력시험 모의평가 문제지",
     subject_area: str = "과학탐구 영역",
     subject_name: str = "통합과학",
     period_label: str = "제 4 교시",
+    crop_dir: Path | None = None,
+    enable_crops: bool = True,
+    crop_dpi: int = 300,
+    crop_pad_pt: float = 4.5,
 ) -> None:
     raw_text = input_path.read_text(encoding="utf-8")
     if input_path.suffix.lower() == ".json":
         pages = extract_pages_from_json(json.loads(raw_text))
     else:
         pages = extract_pages_from_html(raw_text)
+    resolved_figures_dir = figures_dir if figures_dir is not None else (input_path.parent / "figures_v4")
     fm = KiceFontMetrics(assets_dir)
-    br = KiceBlockRenderer(fm)
+    br = KiceBlockRenderer(fm, figures_dir=resolved_figures_dir)
 
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     c = rl_canvas.Canvas(str(output_pdf), pagesize=(PAGE_W, PAGE_H))
     c.setTitle(f"{exam_title} - {subject_name}")
 
     total_pages = len(pages)
+    rendered_boxes: list[RenderedQuestionBox] = []
     for pg in pages:
         pnum = pg["page"]
         draw_page_chrome(c, fm, pnum, total_pages, exam_title, subject_area, subject_name, period_label)
         y_top = P1_BODY_TOP if pnum == 1 else PN_BODY_TOP
 
         # Left column
-        render_column(c, br, pg["left"], L_COL_X, y_top, BODY_BOTTOM, pnum, "L")
+        rendered_boxes.extend(render_column(c, br, pg["left"], L_COL_X, y_top, BODY_BOTTOM, pnum, "L"))
 
         # Right column (reserve bottom space for * 확인 사항 on last page)
         r_bottom = BODY_BOTTOM
         if pnum == total_pages:
             reserved = draw_confirm_box(c, fm, R_COL_X, BODY_BOTTOM)
             r_bottom = BODY_BOTTOM - reserved
-        render_column(c, br, pg["right"], R_COL_X, y_top, r_bottom, pnum, "R")
+        rendered_boxes.extend(render_column(c, br, pg["right"], R_COL_X, y_top, r_bottom, pnum, "R"))
 
         c.showPage()
 
     c.save()
     print(f"[OK] Pure-Python KICE PDF generated: {output_pdf} ({total_pages} pages, B4 {PAGE_W}x{PAGE_H}pt)")
+
+    if enable_crops:
+        resolved_crop_dir = crop_dir if crop_dir is not None else (output_pdf.parent / f"{output_pdf.stem}_crops")
+        crop_rendered_questions(
+            output_pdf,
+            rendered_boxes,
+            resolved_crop_dir,
+            dpi=crop_dpi,
+            pad_pt=crop_pad_pt,
+        )
 
 
 def main():
@@ -1919,8 +2129,22 @@ def main():
     ap.add_argument("--input", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--assets-dir", type=Path, default=DEFAULT_ASSETS_DIR)
+    ap.add_argument("--figures-dir", type=Path, default=None, help="Directory with rendered figure images (default: <input_dir>/figures_v4)")
+    ap.add_argument("--crop-dir", type=Path, default=None, help="Directory for auto-cropped question PNGs (default: <output_stem>_crops)")
+    ap.add_argument("--no-crops", action="store_true", help="Disable automatic per-question PNG cropping")
+    ap.add_argument("--crop-dpi", type=int, default=300, help="DPI for cropped question PNGs (default: 300)")
+    ap.add_argument("--crop-pad-pt", type=float, default=4.5, help="Uniform white margin in pt for cropped PNGs (default: 4.5)")
     args = ap.parse_args()
-    render_exam_pdf(args.input, args.output, args.assets_dir)
+    render_exam_pdf(
+        args.input,
+        args.output,
+        args.assets_dir,
+        figures_dir=args.figures_dir,
+        crop_dir=args.crop_dir,
+        enable_crops=not args.no_crops,
+        crop_dpi=args.crop_dpi,
+        crop_pad_pt=args.crop_pad_pt,
+    )
 
 
 if __name__ == "__main__":

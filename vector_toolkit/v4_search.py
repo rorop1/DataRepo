@@ -58,7 +58,7 @@ BLOCK_B_PANEL_WEIGHT: float = 0.2
 BLOCK_B_PRES_WEIGHT: float = 0.1
 
 DEFAULT_AUX_DAMP: float = 0.2
-VALID_MODES: tuple[str, ...] = ("aux_damp", "sp", "core_7d", "raw")
+VALID_MODES: tuple[str, ...] = ("aux_damp", "core_7d", "raw")
 VALID_ROLES: tuple[str, ...] = ("generate", "audit", "full")
 
 
@@ -86,9 +86,6 @@ class SearchItem:
     domain_num: int | None
     domain: str
     error_rate: float | None
-    dci_primary: str
-    dci_secondary: tuple[Any, ...]
-    sp_primary: str
     hops: int
     pat_6way: str
     b_tags: tuple[str, ...]
@@ -353,14 +350,6 @@ def load_aux_damp(recipes_path: Path = DEFAULT_RECIPES_PATH) -> float:
     return DEFAULT_AUX_DAMP
 
 
-def load_sp_subweights(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, float]:
-    raw = load_recipes(recipes_path)
-    spec = raw.get("sp_projection_spec")
-    if isinstance(spec, dict) and isinstance(spec.get("sub_weights"), dict):
-        return {str(k): float(v) for k, v in spec["sub_weights"].items()}
-    return {}
-
-
 def load_discipline_dims(recipes_path: Path = DEFAULT_RECIPES_PATH) -> list[tuple[int, str]]:
     raw = load_recipes(recipes_path)
     mapping = raw.get("block_a_discipline_dims")
@@ -370,28 +359,17 @@ def load_discipline_dims(recipes_path: Path = DEFAULT_RECIPES_PATH) -> list[tupl
     return []
 
 
-def load_sp_labels(recipes_path: Path = DEFAULT_RECIPES_PATH) -> dict[str, str]:
-    raw = load_recipes(recipes_path)
-    mapping = raw.get("sp_labels")
-    if isinstance(mapping, dict) and mapping:
-        return dict(sorted((str(k), str(v)) for k, v in mapping.items() if str(k).strip()))
-    return {}
-
-
 def transform_block_b(
     block_b: np.ndarray,
     *,
     mode: str = "aux_damp",
     aux_damp: float = DEFAULT_AUX_DAMP,
-    sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     b = np.asarray(block_b, dtype=np.float64).copy()
     if b.shape[0] < 8:
         return _l2(b)
     if mode == "core_7d":
         b[7] = 0.0
-    elif mode == "sp" and sp_subweights:
-        b[7] *= float(sp_subweights["w_multi_panel"])
     elif mode == "aux_damp":
         b[7] *= float(aux_damp)
     return _l2(b)
@@ -402,18 +380,11 @@ def transform_block_c(
     *,
     mode: str = "aux_damp",
     aux_damp: float = DEFAULT_AUX_DAMP,
-    sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     c = np.asarray(block_c, dtype=np.float64).copy()
-    if c.shape[0] >= 11:
-        if mode == "sp" and sp_subweights:
-            c[0:6] *= float(sp_subweights["w_pat"])
-            c[6:9] *= float(sp_subweights["w_hops"])
-            c[9] *= float(sp_subweights["w_cross"])
-            c[10] *= float(sp_subweights["w_mask"])
-        elif mode == "aux_damp":
-            c[9] *= float(aux_damp)
-            c[10] *= float(aux_damp)
+    if c.shape[0] >= 11 and mode == "aux_damp":
+        c[9] *= float(aux_damp)
+        c[10] *= float(aux_damp)
     return _l2(c)
 
 
@@ -425,12 +396,11 @@ def combine_block_vectors(
     *,
     mode: str = "aux_damp",
     aux_damp: float = DEFAULT_AUX_DAMP,
-    sp_subweights: dict[str, float] | None = None,
 ) -> np.ndarray:
     w_a, w_b, w_c = normalize_weights(weights)
     na = _l2(block_a)
-    nb = transform_block_b(block_b, mode=mode, aux_damp=aux_damp, sp_subweights=sp_subweights)
-    nc = transform_block_c(block_c, mode=mode, aux_damp=aux_damp, sp_subweights=sp_subweights)
+    nb = transform_block_b(block_b, mode=mode, aux_damp=aux_damp)
+    nc = transform_block_c(block_c, mode=mode, aux_damp=aux_damp)
     combined = np.concatenate(
         [
             na * math.sqrt(w_a),
@@ -531,7 +501,6 @@ class V4SearchEngine:
 
         self.presets: dict[str, PresetSpec] = load_preset_specs(self.recipes_path)
         self.aux_damp: float = load_aux_damp(self.recipes_path)
-        self.sp_subweights: dict[str, float] = load_sp_subweights(self.recipes_path)
         self.discipline_dims: list[tuple[int, str]] = load_discipline_dims(self.recipes_path)
 
         self.standards: dict[str, dict[str, Any]] = {}
@@ -622,8 +591,7 @@ class V4SearchEngine:
                        q.image_path, q.secondary_standard_ids_json, q.question_json,
                        q.answer_json, q.intent, q.explanation,
                        fv.primary_standard, fv.domain_num, fv.block_a_json,
-                       fv.block_b_json, fv.block_c_json, fv.dci_primary,
-                       fv.dci_secondary_json, fv.sp_primary, fv.hops, fv.pat_6way,
+                       fv.block_b_json, fv.block_c_json, fv.hops, fv.pat_6way,
                        fv.b_tags_json, fv.cross_panel_link, fv.hidden_masking
                        {e2_select}
                        {e1_select}
@@ -641,7 +609,6 @@ class V4SearchEngine:
                 sec_raw = json.loads(row["secondary_standard_ids_json"] or "[]")
                 sec_stds = tuple(str(s) for s in sec_raw if s)
                 b_tags_raw = json.loads(row["b_tags_json"] or "[]")
-                dci_sec_raw = json.loads(row["dci_secondary_json"] or "[]")
                 q_obj = json.loads(row["question_json"] or "{}")
                 ans_raw = row["answer_json"]
                 ans_obj = json.loads(ans_raw) if ans_raw not in (None, "") else None
@@ -691,9 +658,6 @@ class V4SearchEngine:
                     domain_num=int(row["domain_num"]) if row["domain_num"] is not None else None,
                     domain=dom_name,
                     error_rate=err_val,
-                    dci_primary=str(row["dci_primary"] or ""),
-                    dci_secondary=tuple(dci_sec_raw) if isinstance(dci_sec_raw, list) else (),
-                    sp_primary=str(row["sp_primary"] or ""),
                     hops=int(row["hops"]),
                     pat_6way=str(row["pat_6way"] or ""),
                     b_tags=tuple(str(t) for t in b_tags_raw if t),
@@ -1174,17 +1138,17 @@ class V4SearchEngine:
         if not self.slot_clusters_path or not self.slot_clusters_path.exists():
             return
         self.slot_data = json.loads(self.slot_clusters_path.read_text(encoding="utf-8"))
-        dci_vocab: list[str] = list(self.slot_data.get("dci_vocab") or [])
-        dci_idx = {d: i for i, d in enumerate(dci_vocab)}
+        std_vocab = sorted({it.primary_standard for it in self.items.values() if it.primary_standard})
+        std_idx = {s: i for i, s in enumerate(std_vocab)}
         for iid, it in self.items.items():
-            a_dci = np.zeros(len(dci_vocab), dtype=np.float64)
-            if it.dci_primary in dci_idx:
-                a_dci[dci_idx[it.dci_primary]] = 1.0
+            a_std = np.zeros(len(std_vocab), dtype=np.float64)
+            if it.primary_standard in std_idx:
+                a_std[std_idx[it.primary_standard]] = 1.0
             a_dom = np.zeros(6, dtype=np.float64)
             if it.domain_num and 1 <= it.domain_num <= 6:
                 a_dom[it.domain_num - 1] = 1.0
             a_disc = np.asarray(it.block_a[815:820], dtype=np.float64)
-            self._slot_a_compact[iid] = _l2(np.concatenate([a_dci * 1.2, a_dom * 0.7, a_disc * 0.7]))
+            self._slot_a_compact[iid] = _l2(np.concatenate([a_std * 1.2, a_dom * 0.7, a_disc * 0.7]))
             self._slot_bc_compact[iid] = _l2(
                 np.concatenate([_l2(it.block_b) * math.sqrt(0.30), _l2(it.block_c) * math.sqrt(0.70)])
             )
@@ -1213,13 +1177,17 @@ class V4SearchEngine:
 
     def list_slots(self) -> dict[str, Any]:
         sd = self._require_slot_data()
+        clean_slots = [
+            {k: v for k, v in sd["slots"][sid].items() if k not in ("top_dci", "top_sp")}
+            for sid in sorted(sd["slots"].keys())
+        ]
         return {
             "schema_version": sd.get("schema_version"),
             "champion_name": sd.get("champion_name"),
             "observed_count": sd.get("observed_count"),
             "projected_count": sd.get("projected_count"),
             "kernel_field_default": sd.get("kernel_field_default"),
-            "slots": [sd["slots"][k] for k in sorted(sd["slots"].keys())],
+            "slots": clean_slots,
         }
 
     def _passes_common_filters(
@@ -1228,7 +1196,6 @@ class V4SearchEngine:
         *,
         filter_stds: set[str] | None,
         primary_only: bool,
-        filter_dcis: set[str] | None,
         min_hops: int | None,
         required_b_tags: set[str] | None,
         cross_panel: int | None,
@@ -1239,8 +1206,6 @@ class V4SearchEngine:
         if min_hops is not None and cand.hops < min_hops:
             return False
         if cross_panel is not None and cand.cross_panel_link != cross_panel:
-            return False
-        if filter_dcis is not None and cand.dci_primary not in filter_dcis:
             return False
         if filter_stds is not None:
             cand_stds = {cand.primary_standard} if primary_only else set(cand.all_standards)
@@ -1259,7 +1224,6 @@ class V4SearchEngine:
         top_k: int = 15,
         stds: Sequence[str] | None = None,
         primary_only: bool = False,
-        dcis: Sequence[str] | None = None,
         min_hops: int | None = None,
         b_tags: Sequence[str] | None = None,
         cross_panel: int | None = None,
@@ -1272,11 +1236,12 @@ class V4SearchEngine:
 
         sd = self._require_slot_data()
         slot_id = self.normalize_slot_id(raw_slot)
-        slot_meta = sd["slots"][slot_id]
+        slot_meta = {
+            k: v for k, v in sd["slots"][slot_id].items() if k not in ("top_dci", "top_sp")
+        }
         slot_items = sd["items"]
 
         filter_stds = {self.normalize_std_id(s) for s in stds} if stds else None
-        filter_dcis = {d.strip().upper() for d in dcis if d.strip()} if dcis else None
         required_b_tags = {normalize_b_tag(t) for t in b_tags} if b_tags else None
 
         obs_member_ids = [
@@ -1308,7 +1273,6 @@ class V4SearchEngine:
                 cand,
                 filter_stds=filter_stds,
                 primary_only=primary_only,
-                filter_dcis=filter_dcis,
                 min_hops=min_hops,
                 required_b_tags=required_b_tags,
                 cross_panel=cross_panel,
@@ -1367,7 +1331,6 @@ class V4SearchEngine:
         top_k: int = 15,
         stds: Sequence[str] | None = None,
         primary_only: bool = False,
-        dcis: Sequence[str] | None = None,
         min_hops: int | None = None,
         b_tags: Sequence[str] | None = None,
         cross_panel: int | None = None,
@@ -1451,7 +1414,6 @@ class V4SearchEngine:
         nearest_slot = max(slot_weight_acc.items(), key=lambda kv: kv[1])[0]
 
         filter_stds = {self.normalize_std_id(s) for s in stds} if stds else None
-        filter_dcis = {d.strip().upper() for d in dcis if d.strip()} if dcis else None
         required_b_tags = {normalize_b_tag(t) for t in b_tags} if b_tags else None
 
         obs_hits: list[SlotHit] = []
@@ -1468,7 +1430,6 @@ class V4SearchEngine:
                 cand,
                 filter_stds=filter_stds,
                 primary_only=primary_only,
-                filter_dcis=filter_dcis,
                 min_hops=min_hops,
                 required_b_tags=required_b_tags,
                 cross_panel=cross_panel,

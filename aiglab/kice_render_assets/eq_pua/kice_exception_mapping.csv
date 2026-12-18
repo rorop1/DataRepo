@@ -1,0 +1,44 @@
+﻿font_family,source_font_file,observed_pdf_font,source_codepoint,source_glyph_id,source_glyph_name,target_character,target_codepoint,target_unicode_name,category,reference_occurrences,reference_pages,confidence,notes
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E000,249,uniE000,A,U+0041,LATIN CAPITAL LETTER A,Latin uppercase,1,4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E001,250,uniE001,B,U+0042,LATIN CAPITAL LETTER B,Latin uppercase,1,4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E00A,259,uniE00A,K,U+004B,LATIN CAPITAL LETTER K,Latin uppercase,1,3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E00D,262,uniE00D,N,U+004E,LATIN CAPITAL LETTER N,Latin uppercase,2,2,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E015,270,uniE015,V,U+0056,LATIN CAPITAL LETTER V,Latin uppercase,5,3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E018,273,uniE018,Y,U+0059,LATIN CAPITAL LETTER Y,Latin uppercase,1,1,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E034,301,uniE034,1,U+0031,DIGIT ONE,digit,74,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E035,302,uniE035,2,U+0032,DIGIT TWO,digit,79,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E036,303,uniE036,3,U+0033,DIGIT THREE,digit,34,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E037,304,uniE037,4,U+0034,DIGIT FOUR,digit,17,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E038,305,uniE038,5,U+0035,DIGIT FIVE,digit,20,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E039,306,uniE039,6,U+0036,DIGIT SIX,digit,10,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E03A,307,uniE03A,7,U+0037,DIGIT SEVEN,digit,7,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E03B,308,uniE03B,8,U+0038,DIGIT EIGHT,digit,14,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E03C,309,uniE03C,9,U+0039,DIGIT NINE,digit,7,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E03D,310,uniE03D,0,U+0030,DIGIT ZERO,digit,43,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E044,317,uniE044,(,U+0028,LEFT PARENTHESIS,opening parenthesis,52,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E045,318,uniE045,),U+0029,RIGHT PARENTHESIS,closing parenthesis,52,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E046,319,uniE046,−,U+2212,MINUS SIGN,minus sign,18,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. Both horizontal-bar glyphs are used as mathematical minus signs in context.
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E047,320,uniE047,=,U+003D,EQUALS SIGN,equals sign,9,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E048,321,uniE048,+,U+002B,PLUS SIGN,plus sign,27,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E04F,328,uniE04F,:,U+003A,COLON,colon,8,1;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E053,332,uniE053,.,U+002E,FULL STOP,decimal point / full stop,5,2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. Full stop used between digits is interpreted as a decimal point.
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E054,333,uniE054,/,U+002F,SOLIDUS,solidus,2,4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E056,335,uniE056,>,U+003E,GREATER-THAN SIGN,greater-than sign,10,1;2;3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E06D,358,uniE06D,−,U+2212,MINUS SIGN,minus sign,41,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. Both horizontal-bar glyphs are used as mathematical minus signs in context.
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0E5,478,uniE0E5,a,U+0061,LATIN SMALL LETTER A,Latin lowercase,36,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0E6,479,uniE0E6,b,U+0062,LATIN SMALL LETTER B,Latin lowercase,11,2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0E7,480,uniE0E7,c,U+0063,LATIN SMALL LETTER C,Latin lowercase,6,2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0E8,481,uniE0E8,d,U+0064,LATIN SMALL LETTER D,Latin lowercase,7,2;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0E9,482,uniE0E9,e,U+0065,LATIN SMALL LETTER E,Latin lowercase,2,2,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0EF,488,uniE0EF,k,U+006B,LATIN SMALL LETTER K,Latin lowercase,5,2;3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F0,489,uniE0F0,l,U+006C,LATIN SMALL LETTER L,Latin lowercase,12,1;2;3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F1,490,uniE0F1,m,U+006D,LATIN SMALL LETTER M,Latin lowercase,11,2;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F2,491,uniE0F2,n,U+006E,LATIN SMALL LETTER N,Latin lowercase,7,2;3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F4,493,uniE0F4,p,U+0070,LATIN SMALL LETTER P,Latin lowercase,1,3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F5,494,uniE0F5,q,U+0071,LATIN SMALL LETTER Q,Latin lowercase,16,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F7,496,uniE0F7,s,U+0073,LATIN SMALL LETTER S,Latin lowercase,7,1;3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0F8,497,uniE0F8,t,U+0074,LATIN SMALL LETTER T,Latin lowercase,6,1;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0FB,500,uniE0FB,w,U+0077,LATIN SMALL LETTER W,Latin lowercase,7,4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0FC,501,uniE0FC,x,U+0078,LATIN SMALL LETTER X,Latin lowercase,14,1;2;3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E0FD,502,uniE0FD,y,U+0079,LATIN SMALL LETTER Y,Latin lowercase,5,3;4,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. 
+HyhwpEQ,HYHWPEQ.TTF,INPILL+HyhwpEQ,U+E101,505,uniE101,|,U+007C,VERTICAL LINE,vertical separator,2,3,high,Font-specific mapping; retain original PUA and glyph style/position in SVG. Vertical stroke is used as a fraction separator in the reference.
