@@ -1,14 +1,14 @@
 # KICE (평가원) 통합과학 시험지 직접 PDF 조판 엔진 — Handoff
 
-> **작성일:** 2026-12-17  
-> **현재 상태:** **Phase 1 + 입력 전처리/경고 파이프라인 완료** (Pure-Python 직접 PDF 조판 엔진 + 읽기 전용 `warning.py` + `preprocess.md` + `tests/test_warning.py` 회귀 테스트 3 passed + v4 원본 HTML 오류/Q23 빈 조건 박스 수정 후 전 페이지 Vision 스모크 테스트 통과)  
-> **다음 단계:** **Phase 2** (`placeholder box` 24개 도판을 평가원 스타일 벡터/그림으로 교체)
+> **작성일:** 2026-12-18  
+> **현재 상태:** **Phase 1 + 입력 전처리/경고 파이프라인 완료** (Pure-Python 직접 PDF 조판 엔진 + 읽기 전용 `warning.py` + `preprocess.md` + `tests/test_warning.py` 회귀 테스트 3 passed + exam01 원본 HTML 오류/Q23 빈 조건 박스 수정 후 전 페이지 Vision 스모크 테스트 통과) / **병행 트랙:** `aiglab/LabforJSJ` 정석준T 비기출 66제 **1차 Eval (Round 1)** 완료 (`jsj_eval_round1.md`)  
+> **다음 단계:** **Phase 2** (`placeholder box` 24개 도판을 평가원 스타일 벡터/그림으로 교체) 및 **LabforJSJ Round 2 Eval** 이어가기
 
 ---
 
 ## 1. 프로젝트 목표 및 핵심 원칙 (Hard Constraints)
 
-1. **목표:** 정본 시험지 JSON([exam_25q_6pages_final_v4.json](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.json), 25문항 B4 6페이지 통합과학 모의고사) 및 향후 생성될 시험지 JSON을 **실제 한국교육과정평가원(KICE) 공식 PDF와 동일한 수준의 PDF**로 직접 렌더링하는 **재사용 가능한 조판 파이프라인** 구축. *(레거시 `.html` 입력도 하위 호환 유지)*
+1. **목표:** 정본 시험지 JSON([exam_25q_6pages_final_exam01.json](file:///C:/Workspace/aiglab/exams/exam01/exam_25q_6pages_final_exam01.json), 25문항 B4 6페이지 통합과학 모의고사) 및 향후 생성될 시험지 JSON을 **실제 한국교육과정평가원(KICE) 공식 PDF와 동일한 수준의 PDF**로 직접 렌더링하는 **재사용 가능한 조판 파이프라인** 구축. *(레거시 `.html` 입력도 하위 호환 유지)*
 2. **Chromium 완전 배제 (Approach B 채택):**
    - 초기 Approach A(Patched TTF + HTML/CSS → Chromium PDF)는 Chromium의 줄 단위 자간/어간 분배 한계(`㉠은` vs `㉡과 ㉢은`, `(가)` 주변 공백, `A 시기` vs `B 시기` 비일관성)로 인해 폐기.
    - **현재 엔진은 Pure-Python 직접 PDF 생성 (`ReportLab` + `fontTools` + `PyMuPDF`)**으로 모든 글리프 좌표·장평(`95% Tz`)·자간/어간 압축 및 균등 배분을 0.001pt 단위로 직접 제어.
@@ -29,10 +29,10 @@
 | `C:\Workspace\aiglab\warning.py` | **읽기 전용 사전 경고 체커** (`.json` 정본 + `.html` 지원, `--body-only`, `--json`, `--strict`) | **Active (Canonical)** |
 | `C:\Workspace\aiglab\preprocess.md` | **전처리·경고 워크플로 및 단일 파이프라인 운영 강도 가이드** (1~10회차 vs 11+회차) | **Active** |
 | `C:\Workspace\tests\test_warning.py` | `warning.py` JSON + HTML 회귀 테스트 (`pytest`) | **Active** |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.json` | **정본 입력 시험지 JSON** (25문항, 6페이지, `warning.py` 0 warnings) | **Canonical Input** |
+| `C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01.json` | **정본 입력 시험지 JSON** (25문항, 6페이지, `warning.py` 0 warnings) | **Canonical Input** |
 | `C:\Workspace\aiglab\old\selected\selected_items_v4.json` | 수정 전 초기 버그 원본 JSON (회귀 테스트 픽스처) | Backup Fixture |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4_kice.pdf` | **최종 출력 PDF** (JSON 직접 렌더링, B4 6페이지, Type3 0개, 전 페이지 Vision 통과) | **Canonical Output** |
-| `C:\Workspace\aiglab\exam_25q_6pages_final_v4.html` | 파생 검수용 HTML (레거시 하위 호환 참고) | Legacy Preview |
+| `C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01_kice.pdf` | **최종 출력 PDF** (JSON 직접 렌더링, B4 6페이지, Type3 0개, 전 페이지 Vision 통과) | **Canonical Output** |
+| `C:\Workspace\aiglab\old\exam_25q_6pages_final_v4.html` | 파생 검수용 HTML (레거시 하위 호환 참고) | Legacy Preview |
 | `C:\Workspace\aiglab\kice_render_assets\` | Archive에서 선별 추출한 Tier 1·2 렌더링 에셋 묶음 | Active Assets |
 | ├─ `fonts\hft_ttf\` | `SMJ.ttf`, `JGT.ttf`, `GMJ.ttf`, `TEJMJ.ttf`, `TEJGT.ttf`, `TEDNR.ttf`, `TESGR.ttf` | Active |
 | ├─ `fonts\native_ttf\` | `HYHWPEQ.TTF`, `batang.ttf` | Active |
@@ -47,12 +47,12 @@
 ### 실행 커맨드
 ```powershell
 # 1) 사전 경고 확인 (읽기 전용; 이상 발견 시 에이전트가 정본 JSON in-place 수정)
-python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.json --strict
+python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01.json --strict
 
 # 2) KICE PDF 직접 조판 렌더링 (정본 JSON 직접 입력)
 python C:\Workspace\aiglab\render_kice_pdf_py.py `
-  --input C:\Workspace\aiglab\exam_25q_6pages_final_v4.json `
-  --output C:\Workspace\aiglab\exam_25q_6pages_final_v4_kice.pdf
+  --input C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01.json `
+  --output C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01_kice.pdf
 
 # 3) warning.py 회귀 테스트 (JSON + HTML)
 pytest C:\Workspace\tests\test_warning.py -v
@@ -96,7 +96,7 @@ pytest C:\Workspace\tests\test_warning.py -v
 
 ## 4. Phase 2 계획 (다음 세션 작업)
 
-현재 `exam_25q_6pages_final_v4_kice.pdf`에는 24개의 도판이 점선 `placeholder box`(`[PLACEHOLDER BOX · 도판 미구현]` + 상세 `[그림 설명]`)로 렌더링되어 있음.
+현재 `exam_25q_6pages_final_exam01_kice.pdf`에는 24개의 도판이 점선 `placeholder box`(`[PLACEHOLDER BOX · 도판 미구현]` + 상세 `[그림 설명]`)로 렌더링되어 있음.
 
 ### 다음 세션 권장 진행 순서
 1. **24개 `[그림 설명]` 전수 분류 (난이도·유형별 티어링):**
@@ -109,3 +109,26 @@ pytest C:\Workspace\tests\test_warning.py -v
    - 쉬운 그래프/모식도부터 배치 단위로 구현 → PDF 재렌더링 → 문항별 크롭 Vision 검증 (라벨 겹침, 가독성, 페이지 넘침 여부 확인).
 5. **선택 정리 작업:**
    - 더 이상 쓰지 않는 `exam_25q_6pages_final_v4_kice_py.pdf`, 구 Chromium 스크립트(`render_kice_pdf.py`, `patch_kice_fonts.py`), 잠겨 있던 `layout_refs\평가원 과탐 양식.hwp` 정리 여부 확인.
+
+---
+
+## 5. LabforJSJ — 정석준T 이과반 N제 출제 DNA 해부 & Eval 트랙
+
+> **목적:** `aiglab` 문항 생성 품질을 정석준T 이과반 N제(시즌2·실모급 ★★★★~★★★★★) 수준으로 끌어올리기 위해, 비기출 66문항을 차례대로 해부·평가(Eval)하여 출제 설계 DNA로 체화.
+
+### 관련 파일
+- `C:\Workspace\aiglab\LabforJSJ\jsjguide.md` — 비기출 66문항 전수 해부서 및 6대 설계 연산자(`[OP-1]`~`[OP-6]`).
+- `C:\Workspace\aiglab\LabforJSJ\jeongseokjun_zero_all_questions_final.json` — 시즌 제로 총 91문항 원문/자료/해설 정본 JSON.
+- `C:\Workspace\aiglab\LabforJSJ\jsj_eval_round1.md` — **1차 Eval 리포트 (Round 1)** (사용자 Eval 원문 + 표준 학술 용어 정리 + AI 사견 + 종합 인사이트).
+
+### Round 1 진행 내역 (2026-12-18)
+- **평가 문항 (10문항 제시 중 8문항 완료):** `#04(02-2)`, `#13(09-1)`, `#20(12-5)`, `#26(14-5)`, `#43(20-2)`, `#51(22-4)`, `#56(23-4)`, `#66(25-5)` *(미평가: `#10(06-1)`, `#35(18-4)`)*
+- **핵심 도출 인사이트 (`jsjguide.md` 보강 후보 3축):**
+  1. **역문제(변형지표)의 2단계 계층화:** 단순 정량 역산형(`#04`) vs 정량 + CSP(케이스 분류·매칭) 결합형(`#26`).
+  2. **마스킹 위계의 분리:** 2개 마스킹(이진 스위치, $2!=2$) vs 3개 이상 마스킹(다중 분기 탐색 트리·역추적 탐색, $3!=6$, 관계 복잡도 이론상 인지적 상전이 지점).
+  3. **표상 간섭(Representational Interference) 레버:** 유사 스케일(`1, 2, 3...`, 원자가 전자수 vs 원자번호) 또는 동일 물리 차원·공간 이미지(등수온선 깊이 vs 해수면 높이 편차)의 동시 배치로 인한 작업기억 간섭·속성 대체·단조성 편향. 좋은 변별 vs 나쁜 피로감의 제어 기준 수립 필요.
+
+### 다음 세션 작업 (Round 2)
+- 미평가 2문항(`#10`, `#35`) 포함 또는 남은 비기출 56문항 중 다음 배치 10문항을 추출해 **Round 2 Eval** 진행 (`jsj_eval_round2.md` 축적).
+- Round 누적 결과를 바탕으로 `jsjguide.md`의 설계 연산자 및 `aiglab` 문항 생성 프롬프트/스펙에 반영.
+
