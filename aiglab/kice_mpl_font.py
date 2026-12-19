@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
-FONTS_ROOT = Path(r"C:\Workspace\aiglab\kice_render_assets\fonts")
+FONTS_ROOT = Path(__file__).resolve().parent / "kice_render_assets" / "fonts"
 PATCHED_DIR = FONTS_ROOT / "mpl_patched"
 SRC_JGT = FONTS_ROOT / "hft_ttf" / "JGT.ttf"
 SRC_SMJ = FONTS_ROOT / "hft_ttf" / "SMJ.ttf"

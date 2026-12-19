@@ -12,7 +12,7 @@ Reverse-engineered from 15+ official KICE PDFs (2021~2028 수능 / 6·9월 모�
   - Native TTF subset embedding via ReportLab (zero Type3 fonts, 100% selectable text).
 
 Usage:
-  python render_kice_pdf_py.py --input exam_25q_6pages_final_v4.json --output exam_25q_6pages_final_v4_kice.pdf
+  python render_kice_pdf_py.py --input exams/exam01/exam_25q_6pages_final_exam01.json --output exams/exam01/exam_25q_6pages_final_exam01_kice.pdf
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ CHOICE_DY = 17.10
 CHOICE_5_TABS = [0.0, 61.2, 122.5, 183.8, 245.0]
 CHOICE_32_TABS = [0.0, 104.0, 208.0]
 
-DEFAULT_ASSETS_DIR = Path(r"C:\Workspace\aiglab\kice_render_assets")
+DEFAULT_ASSETS_DIR = Path(__file__).resolve().parent / "kice_render_assets"
 
 # =============================================================================
 # 2. FONT REGISTRY & EXACT GLYPH METRIC ENGINE
@@ -84,6 +84,7 @@ class KiceFontMetrics:
         nat = assets_dir / "fonts" / "native_ttf"
         self.paths = {
             "SMJ": hft / "SMJ.ttf",
+            "ENSMJI": hft / "ENSMJI.ttf",
             "JGT": hft / "JGT.ttf",
             "GMJ": hft / "GMJ.ttf",
             "TEJMJ": hft / "TEJMJ.ttf",
@@ -144,8 +145,10 @@ class KiceFontMetrics:
                 return "HYHWPEQ"
             if cp in self.cmaps["BATANG"]:
                 return "BATANG"
-        # Math-tagged Latin variables -> HYHWPEQ (authentic KICE math slot)
+        # Math-tagged Latin variables -> ENSMJI (authentic KICE italic serif math slot)
         if is_math and (("A" <= ch <= "Z") or ("a" <= ch <= "z")):
+            if cp in self.cmaps["ENSMJI"]:
+                return "ENSMJI"
             if cp in self.cmaps["HYHWPEQ"]:
                 return "HYHWPEQ"
         # Official KICE tables: Korean in JGT, Latin/digits in SMJ serif
@@ -272,6 +275,8 @@ def normalize_plain_text(text: str) -> str:
     text = re.sub(r"\s+", " ", text)
     text = text.replace("^°C", "℃").replace("^℃", "℃")
     text = text.replace("〈보기〉", "<보기>")
+    # Official KICE integer point notation: [2.0점] -> [2점], [3.0점] -> [3점] (keep [1.5점], [2.5점])
+    text = re.sub(r"\[(\d+)\.0점\]", r"[\1점]", text)
     # ASCII tilde between tokens -> KICE centered range operator ∼
     text = re.sub(
         r"(?<=[0-9A-Za-z가-힣ⅠⅡⅢⅣⅤ㉠-㉣\)])\s*~\s*(?=[0-9A-Za-z가-힣ⅠⅡⅢⅣⅤ㉠-㉣\(])",
@@ -387,7 +392,7 @@ def runs_to_glyphs(
             ))
         elif r.is_qnum:
             fs = base_fs * 1.12
-            fnt = "TEJMJ"
+            fnt = "GMJ"
             adv, x_off, y_off = fm.glyph_metrics(ch, next_ch, fnt, fs, 0.95)
             glyphs.append(GlyphItem(
                 ch=ch, font=fnt, fs=fs, adv=adv, x_off=x_off, y_off=y_off,
@@ -691,6 +696,8 @@ class InlineHTMLParser(HTMLParser):
                 is_sup = True
             elif tag == "span" and "math" in cls:
                 is_math = True
+            elif tag == "span" and "rm" in cls:
+                is_math = False
             elif tag == "span" and "q-num" in cls:
                 is_qnum = True
             elif tag == "span" and "box-subhead" in cls:
@@ -726,8 +733,7 @@ def parse_inline(
     base_font: str = "SMJ",
     color: tuple[float, float, float] = (0.0, 0.0, 0.0),
 ) -> list[InlineRun]:
-    # Fix known source markup typos
-    frag = re.sub(r"H<sub>2O</sub>", "H<sub>2</sub>O", frag)
+    # Pure inline HTML parser — math variables must be explicitly tagged via $...$ in canonical JSON
     frag = re.sub(r"<strong>(\[[^\]]+\])</strong>", r'<span class="box-subhead">\1</span>', frag)
     p = InlineHTMLParser(base_font=base_font, color=color)
     p.feed(frag)
@@ -938,14 +944,21 @@ def _latex_to_html(expr: str) -> str:
     s = s.replace(r"\mu", "μ")
     s = s.replace(r"\times", "×").replace(r"\cdot", "·")
     s = s.replace(r"\,", " ")
-    # Unwrap \text{...} and \mathrm{...}
-    s = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", s)
+    # Preserve \text{...} and \mathrm{...} as upright (<span class="rm">) inside math spans
+    rm_tokens: list[str] = []
+    def _stash_rm(m: re.Match) -> str:
+        idx = len(rm_tokens)
+        rm_tokens.append(f'<span class="rm">{html_lib.escape(m.group(1), quote=False)}</span>')
+        return f"\x01R{idx}\x01"
+    s = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", _stash_rm, s)
     s = html_lib.escape(s, quote=False)
     # Braced & single-char sub/superscripts
     s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
     s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
     s = re.sub(r"_([A-Za-z0-9+-])", r"<sub>\1</sub>", s)
     s = re.sub(r"\^([A-Za-z0-9+-])", r"<sup>\1</sup>", s)
+    for idx, tok in enumerate(rm_tokens):
+        s = s.replace(f"\x01R{idx}\x01", tok)
     return f'<span class="math">{s}</span>'
 
 
@@ -1237,7 +1250,7 @@ class KiceBlockRenderer:
                 rest_html = blk.data["rest_html"]
                 # Question number placed at col_x, text starts at col_x + qnum_w + gap
                 q_glyphs = runs_to_glyphs(
-                    [InlineRun(text=qnum_str, font="TEJMJ", is_qnum=True)],
+                    [InlineRun(text=qnum_str, font="GMJ", is_qnum=True)],
                     self.fm, base_fs=fs
                 )
                 q_w = _line_width(q_glyphs)
@@ -1262,11 +1275,14 @@ class KiceBlockRenderer:
 
             elif blk.kind == "p":
                 p_glyphs = runs_to_glyphs(parse_inline(blk.data["html"]), self.fm, base_fs=fs)
+                # Official KICE: indent closing question prompt ("이에 대한 설명으로...") by 1 Hangul char
+                is_top_level = abs(text_x - (col_x + INDENT_AXIS)) < 0.5
+                first_indent = (HAN_ADV_EM * fs) if (is_top_level and _is_closing_prompt(blk)) else 0.0
                 lines = layout_paragraph(
                     p_glyphs,
-                    first_line_w=text_w,
+                    first_line_w=text_w - first_indent,
                     cont_line_w=text_w,
-                    first_x=text_x,
+                    first_x=text_x + first_indent,
                     cont_x=text_x,
                     justify=True,
                 )
@@ -1659,11 +1675,11 @@ class KiceBlockRenderer:
                 bx, bt, bw, bh, fs = payload
                 top_rl = PAGE_H - (y_offset + bt)
                 bot_rl = PAGE_H - (y_offset + bt + bh)
-                # Measure exact '<보 기>' title (ASCII half-width angle brackets, official KICE!)
+                # Measure exact '<보 기>' title (ASCII half-width angle brackets, tight KICE border gap)
                 title_g = runs_to_glyphs([InlineRun(text="<보 기>", font="SMJ")], self.fm, base_fs=fs)
                 tw = _line_width(title_g)
                 cx = bx + bw / 2.0
-                gap_half = tw / 2.0 + 4.5
+                gap_half = tw / 2.0 + 1.2
                 c.saveState()
                 c.setStrokeColorRGB(0.0, 0.0, 0.0)
                 c.setLineWidth(0.52)  # Matches official KICE 2028 <보 기> visual weight (0.36pt x2 overdrawn)
@@ -1677,7 +1693,7 @@ class KiceBlockRenderer:
                 c.line(bx, bot_rl, bx + bw, bot_rl)
                 c.restoreState()
                 # Draw <보 기> centered on top border
-                draw_typeset_line(c, TypesetLine(title_g, cx - tw / 2.0, tw, False), y_offset + bt + fs * 0.30)
+                draw_typeset_line(c, TypesetLine(title_g, cx - tw / 2.0, tw, False), y_offset + bt + fs * 0.28)
             elif op_kind == "table":
                 bx, bw, col_ws, row_layouts, t_fs, t_dy, pad_x = payload
                 c.saveState()
@@ -2080,10 +2096,29 @@ def render_exam_pdf(
 ) -> None:
     raw_text = input_path.read_text(encoding="utf-8")
     if input_path.suffix.lower() == ".json":
-        pages = extract_pages_from_json(json.loads(raw_text))
+        json_obj = json.loads(raw_text)
+        try:
+            import warning as _warn_mod
+            _pre_warns = [w for w in _warn_mod.lint_exam_json(json_obj) if w.zone == "body"]
+            if _pre_warns:
+                print(
+                    f"[PRE-RENDER-WARN] {input_path.name}: {len(_pre_warns)} body warning(s) "
+                    f"(run `python preprocess.py {input_path.name}` first)"
+                )
+        except Exception:
+            pass
+        pages = extract_pages_from_json(json_obj)
     else:
         pages = extract_pages_from_html(raw_text)
-    resolved_figures_dir = figures_dir if figures_dir is not None else (input_path.parent / "figures_v4")
+    if figures_dir is not None:
+        resolved_figures_dir = figures_dir
+    else:
+        _fig_candidates = [
+            input_path.parent / f"figures_{input_path.parent.name}",
+            input_path.parent / "figures",
+            input_path.parent / "figures_exam01",
+        ]
+        resolved_figures_dir = next((c for c in _fig_candidates if c.is_dir()), _fig_candidates[0])
     fm = KiceFontMetrics(assets_dir)
     br = KiceBlockRenderer(fm, figures_dir=resolved_figures_dir)
 
@@ -2129,7 +2164,7 @@ def main():
     ap.add_argument("--input", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--assets-dir", type=Path, default=DEFAULT_ASSETS_DIR)
-    ap.add_argument("--figures-dir", type=Path, default=None, help="Directory with rendered figure images (default: <input_dir>/figures_v4)")
+    ap.add_argument("--figures-dir", type=Path, default=None, help="Directory with rendered figure images (default: <input_dir>/figures_<exam> or <input_dir>/figures)")
     ap.add_argument("--crop-dir", type=Path, default=None, help="Directory for auto-cropped question PNGs (default: <output_stem>_crops)")
     ap.add_argument("--no-crops", action="store_true", help="Disable automatic per-question PNG cropping")
     ap.add_argument("--crop-dpi", type=int, default=300, help="DPI for cropped question PNGs (default: 300)")

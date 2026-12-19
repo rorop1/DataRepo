@@ -8,8 +8,8 @@ from pathlib import Path
 import pymupdf
 from PIL import Image, ImageDraw
 
-AIGLAB_DIR = Path(r"C:\Workspace\aiglab")
-EXAM_JSON = AIGLAB_DIR / "exam_25q_6pages_final_v4.json"
+AIGLAB_DIR = Path(__file__).resolve().parents[1] / "aiglab"
+EXAM_JSON = AIGLAB_DIR / "exams" / "exam01" / "exam_25q_6pages_final_exam01.json"
 
 if str(AIGLAB_DIR) not in sys.path:
     sys.path.insert(0, str(AIGLAB_DIR))

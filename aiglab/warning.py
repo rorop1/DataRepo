@@ -6,9 +6,9 @@ as concise warnings so an agent (or human) can inspect and fix the source
 in-place before/after rendering with render_kice_pdf_py.py.
 
 Usage:
-  python warning.py exam_25q_6pages_final_v4.json
-  python warning.py exam_25q_6pages_final_v4.json --body-only --strict
-  python warning.py exam_25q_6pages_final_v4.html --json
+  python warning.py exams/exam01/exam_25q_6pages_final_exam01.json
+  python warning.py exams/exam01/exam_25q_6pages_final_exam01.json --body-only --strict
+  python warning.py old/exam_25q_6pages_final_v4.html --json
 """
 
 from __future__ import annotations
@@ -65,8 +65,12 @@ def _strip_inline_math(text: str) -> str:
 
 def _format_score(score: Any) -> str:
     if isinstance(score, (int, float)):
-        return f"{float(score):.1f}점"
+        val = float(score)
+        if val.is_integer():
+            return f"{int(val)}점"
+        return f"{val:g}점"
     s = str(score or "").strip()
+    s = re.sub(r"^(\d+)\.0(?=점?$)", r"\1", s)
     return s if s.endswith("점") else (f"{s}점" if s else "")
 
 
@@ -125,6 +129,23 @@ def _scan_json_text(qnum: int, zone: str, text: str) -> list[WarningItem]:
     # 8. Fullwidth 〈보기〉
     if FULLWIDTH_BOGI_RE.search(text):
         warns.append(WarningItem(qnum, zone, "FULLWIDTH_BOGI", "〈보기〉 found (use <보기>)"))
+
+    # 9. Untagged algebraic variables outside $...$ (need LLM/context confirmation -> wrap in $...$)
+    untagged_sub_vars = re.findall(r"<(?:sub|sup)>([a-z][+-]?)</(?:sub|sup)>", no_math)
+    untagged_inline_vars = re.findall(
+        r"(?<![0-9A-Za-z/μ<])([a-ce-z])(?=(?:\s*[:=,<>]|\s*,\s*[a-z]|[은는이가을를와의도]))",
+        re.sub(r"<[^>]+>", " ", no_math),
+    )
+    untagged_hits = list(dict.fromkeys(untagged_sub_vars + untagged_inline_vars))
+    if untagged_hits:
+        warns.append(
+            WarningItem(
+                qnum,
+                zone,
+                "UNTAGGED_MATH_VAR",
+                f"Suspect untagged variable(s) outside $...$: {', '.join(untagged_hits[:8])}",
+            )
+        )
 
     return warns
 

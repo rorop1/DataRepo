@@ -13,9 +13,9 @@ sys.path.insert(0, str(AIGLAB))
 import warning  # noqa: E402
 
 ORIG_BUGGY_JSON = AIGLAB / "old" / "selected" / "selected_items_v4.json"
-CLEAN_JSON = AIGLAB / "exam_25q_6pages_final_v4.json"
-ORIG_BUGGY_HTML = AIGLAB / "exam_25q_6pages_final_v4.orig.bak.html"
-CLEAN_HTML = AIGLAB / "exam_25q_6pages_final_v4.html"
+CLEAN_JSON = AIGLAB / "exams" / "exam01" / "exam_25q_6pages_final_exam01.json"
+ORIG_BUGGY_HTML = AIGLAB / "old" / "exam_25q_6pages_final_v4.orig.bak.html"
+CLEAN_HTML = AIGLAB / "old" / "exam_25q_6pages_final_v4.html"
 WARNING_PY = AIGLAB / "warning.py"
 
 

@@ -1,12 +1,17 @@
 """KICE Phase 2 Engine 2 (Part 2): Vector Schematic Diagrams (Q10, Q12, Q13, Q15, Q18, Q22, Q23).
 
-Generates official KICE-style grayscale 450-DPI PNG schematics into figures_v4/.
+Generates official KICE-style grayscale 450-DPI PNG schematics into figures_exam01/.
 """
 
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
+
+AIGLAB_ROOT = Path(__file__).resolve().parents[3]
+if str(AIGLAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(AIGLAB_ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +22,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle, Wedge
 
 from kice_mpl_font import setup_kice_fonts
 
-OUT_DIR = Path(r"C:\Workspace\aiglab\figures_v4")
+OUT_DIR = Path(__file__).resolve().parents[1] / "figures_exam01"
 DPI = 450
 
 
@@ -200,11 +205,79 @@ def _draw_bohr(ax: plt.Axes, counts: list[int], panel_lbl: str, smj: fm.FontProp
 
 
 def build_q15(out_path: Path, jgt: fm.FontProperties, smj: fm.FontProperties, bat: fm.FontProperties) -> None:
-    """Q15: Bohr models (가) Na (2, 8, 1) and (나) Cl (2, 8, 7)."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(4.0, 2.0), dpi=DPI)
-    _draw_bohr(ax1, [2, 8, 1], "(가)", smj)
-    _draw_bohr(ax2, [2, 8, 7], "(나)", smj)
-    fig.tight_layout(pad=0.25, w_pad=0.5)
+    """Q15: Classroom activity worksheet (<활동지>) + 6 remaining number cards (<남은 숫자 카드>)."""
+    fig, ax = plt.subplots(figsize=(4.35, 2.45), dpi=DPI)
+    ax.set_xlim(0, 10.0)
+    ax.set_ylim(0, 5.65)
+    ax.axis("off")
+
+    # ---- Top section: <활동지> ----
+    ax.text(5.0, 5.42, "<활동지>", fontproperties=jgt, fontsize=8.4, ha="center", va="center")
+
+    x_cols = [0.25, 4.85, 6.08, 7.31, 8.54, 9.77]
+    y_rows = [5.15, 4.45, 3.25, 2.30]  # top, after header, after row1, bottom
+
+    # Header shading
+    ax.add_patch(Rectangle((x_cols[0], y_rows[1]), x_cols[-1] - x_cols[0], y_rows[0] - y_rows[1],
+                           fc="#efefef", ec="none", zorder=1))
+    # Table grid lines
+    for y in y_rows:
+        lw = 1.05 if y in (y_rows[0], y_rows[-1]) else 0.75
+        ax.plot([x_cols[0], x_cols[-1]], [y, y], color="#111111", lw=lw, zorder=3)
+    for x in x_cols:
+        lw = 0.9 if x in (x_cols[0], x_cols[-1]) else 0.65
+        ax.plot([x, x], [y_rows[-1], y_rows[0]], color="#111111", lw=lw, zorder=3)
+
+    # Header labels
+    ax.text((x_cols[0] + x_cols[1]) / 2, (y_rows[0] + y_rows[1]) / 2, "원소",
+            fontproperties=jgt, fontsize=8.0, ha="center", va="center", zorder=4)
+    for idx, lbl in enumerate(("W", "X", "Y", "Z")):
+        cx = (x_cols[idx + 1] + x_cols[idx + 2]) / 2
+        ax.text(cx, (y_rows[0] + y_rows[1]) / 2, lbl,
+                fontproperties=smj, fontsize=8.8, ha="center", va="center", zorder=4)
+
+    # Row labels
+    ax.text((x_cols[0] + x_cols[1]) / 2, (y_rows[1] + y_rows[2]) / 2,
+            "(전자가 들어 있는 전자 껍질 수)\n+ (전자가 모두 채워진 전자 껍질 수)",
+            fontproperties=jgt, fontsize=6.8, ha="center", va="center", linespacing=1.35, zorder=4)
+    ax.text((x_cols[0] + x_cols[1]) / 2, (y_rows[2] + y_rows[3]) / 2,
+            "원자가 전자 수",
+            fontproperties=jgt, fontsize=7.6, ha="center", va="center", zorder=4)
+
+    def _draw_card(cx: float, cy: float, val: str | None, w: float = 0.62, h: float = 0.58) -> None:
+        if val is not None:
+            box = FancyBboxPatch((cx - w / 2, cy - h / 2), w, h,
+                                 boxstyle="round,pad=0.02,rounding_size=0.08",
+                                 fc="#ffffff", ec="#111111", lw=0.95, zorder=5)
+            ax.add_patch(box)
+            ax.text(cx, cy, val, fontproperties=smj, fontsize=8.8, ha="center", va="center", zorder=6)
+        else:
+            box = FancyBboxPatch((cx - w / 2, cy - h / 2), w, h,
+                                 boxstyle="round,pad=0.02,rounding_size=0.08",
+                                 fc="none", ec="#999999", lw=0.7, ls="--", zorder=4)
+            ax.add_patch(box)
+
+    # Cells: Row 1 (W=3, others blank), Row 2 (Z=1, others blank)
+    row1_vals = ["3", None, None, None]
+    row2_vals = [None, None, None, "1"]
+    for idx in range(4):
+        cx = (x_cols[idx + 1] + x_cols[idx + 2]) / 2
+        _draw_card(cx, (y_rows[1] + y_rows[2]) / 2, row1_vals[idx])
+        _draw_card(cx, (y_rows[2] + y_rows[3]) / 2, row2_vals[idx])
+
+    # ---- Bottom section: <남은 숫자 카드> ----
+    ax.text(5.0, 1.82, "<남은 숫자 카드>", fontproperties=jgt, fontsize=8.2, ha="center", va="center")
+    tray = FancyBboxPatch((1.05, 0.42), 7.90, 1.08,
+                          boxstyle="round,pad=0.04,rounding_size=0.14",
+                          fc="#fafafa", ec="#555555", lw=0.85, zorder=2)
+    ax.add_patch(tray)
+
+    cards = ["0", "1", "3", "4", "5", "7"]
+    xs_cards = np.linspace(1.85, 8.15, len(cards))
+    for cx, val in zip(xs_cards, cards):
+        _draw_card(cx, 0.96, val, w=0.70, h=0.64)
+
+    fig.tight_layout(pad=0.18)
     fig.savefig(out_path, dpi=DPI, facecolor="white")
     plt.close(fig)
 

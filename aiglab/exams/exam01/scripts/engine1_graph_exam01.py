@@ -1,7 +1,7 @@
-"""KICE Phase 2 Engine 1: Quantitative Matplotlib Graph Generator (v4).
+"""KICE Phase 2 Engine 1: Quantitative Matplotlib Graph Generator (exam01).
 
 Generates official KICE-style grayscale 450-DPI PNG figures for the 5 pure-graph
-questions in exam_25q_6pages_final_v4.json:
+questions in exam_25q_6pages_final_exam01.json:
   - Q08 (10통과2-01-01): Marine family diversity / 5 mass extinctions
   - Q14 (10통과2-03-01): Dual-axis wastewater virus vs. new cases (weeks 1-12)
   - Q21 (10통과2-03-03): Dual-axis IoT cumulative data vs. prediction error (2020-2025)
@@ -9,13 +9,18 @@ questions in exam_25q_6pages_final_v4.json:
   - Q25 (10통과2-01-03): Stacked bar chart (beaker I / II ion counts)
 
 Usage:
-    python C:\\Workspace\\aiglab\\engine1_graph_v4.py
+    python C:\\Workspace\\aiglab\\exams\\exam01\\scripts\\engine1_graph_exam01.py
 """
 
 from __future__ import annotations
 
 import csv
+import sys
 from pathlib import Path
+
+AIGLAB_ROOT = Path(__file__).resolve().parents[3]
+if str(AIGLAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(AIGLAB_ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -26,7 +31,7 @@ from matplotlib.patches import FancyArrowPatch
 
 from kice_mpl_font import setup_kice_fonts, jgt_prop
 
-OUT_DIR = Path(r"C:\Workspace\aiglab\figures_v4")
+OUT_DIR = Path(__file__).resolve().parents[1] / "figures_exam01"
 REAL_DATA_DIR = OUT_DIR / "real_data"
 DPI = 450
 

@@ -1,12 +1,17 @@
 """KICE Phase 2 Engine 2 (Part 1): Vector Schematic Diagrams (Q01, Q02, Q03, Q04, Q06, Q07, Q09).
 
-Generates official KICE-style grayscale 450-DPI PNG schematics into figures_v4/.
+Generates official KICE-style grayscale 450-DPI PNG schematics into figures_exam01/.
 """
 
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
+
+AIGLAB_ROOT = Path(__file__).resolve().parents[3]
+if str(AIGLAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(AIGLAB_ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +22,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle, Fancy
 
 from kice_mpl_font import setup_kice_fonts
 
-OUT_DIR = Path(r"C:\Workspace\aiglab\figures_v4")
+OUT_DIR = Path(__file__).resolve().parents[1] / "figures_exam01"
 DPI = 450
 
 

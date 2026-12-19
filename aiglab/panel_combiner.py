@@ -12,7 +12,7 @@ from typing import Iterable, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
-DEFAULT_FONT_PATH = Path(r"C:\Workspace\aiglab\kice_render_assets\fonts\hft_ttf\SMJ.ttf")
+DEFAULT_FONT_PATH = Path(__file__).resolve().parent / "kice_render_assets" / "fonts" / "hft_ttf" / "SMJ.ttf"
 SUPPORTED_IMAGE_EXTS = (".png", ".jpg", ".jpeg")
 
 

@@ -47,3 +47,6 @@ corpus/datasets/*/processed/json/*_checkpoint.jsonl
 # GEPA external references (cloned repos & downloaded papers >= 5MB)
 docs/gepa_ref/repos/
 docs/gepa_ref/papers/
+
+# Generated KICE exam inspection crops
+aiglab/**/*_kice_crops/

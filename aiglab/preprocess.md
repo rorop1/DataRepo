@@ -1,6 +1,6 @@
 # KICE 시험지 JSON 전처리·경고 워크플로 (`preprocess.md`)
 
-> **원칙:** **정본(Source of Truth)은 시험지 JSON**([exam_25q_6pages_final_v4.json](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.json))이다. 과잉 코드·과잉 지침을 피하고, 코드는 입력 JSON을 절대 자동 수정하지 않고 **읽기 전용 경고**만 출력하며, 실제 탐색·수정은 에이전트가 **정본 JSON에 직접(in-place)** 수행한다. *(레거시 `.html` 입력도 하위 호환 지원)*
+> **원칙:** **정본(Source of Truth)은 시험지 JSON**([exam_25q_6pages_final_exam01.json](file:///C:/Workspace/aiglab/exams/exam01/exam_25q_6pages_final_exam01.json))이다. 과잉 코드·과잉 지침을 피하고, 코드는 입력 JSON을 절대 자동 수정하지 않고 **읽기 전용 경고**만 출력하며, 실제 탐색·수정은 에이전트가 **정본 JSON에 직접(in-place)** 수행한다. *(레거시 `.html` 입력도 하위 호환 지원)*
 
 ---
 
@@ -8,9 +8,10 @@
 
 | 구성 요소 | 역할 | 금지 사항 |
 |---|---|---|
-| [warning.py](file:///C:/Workspace/aiglab/warning.py) | 입력 HTML의 알려진 표기·구조 이상을 읽기 전용 경고로 출력 | 입력 파일 수정, 복잡한 자동 치환 정규식 누적 |
-| [render_kice_pdf_py.py](file:///C:/Workspace/aiglab/render_kice_pdf_py.py) | 순수 KICE PDF 조판 엔진 | 문항별 일회성 오타 땜질 추가 |
-| **에이전트 (LLM)** | 경고 확인 → 원본 HTML 직접 수정 → 렌더링 → 시각 이상 탐색·재수정 | 사본(`_fixed.html`) 남발, 무분별한 일괄 치환 |
+| [preprocess.py](file:///C:/Workspace/aiglab/preprocess.py) | 1회 원본 자동 백업(`old/*.orig.bak.json`) + 엣지케이스 없는 100% 결정론적 정규화(`[2.0점]`→`[2점]`, `~`→`∼`, `^°C`→`℃`, `〈보기〉`→`<보기>`, 유니코드 첨자→`<sub>`/`<sup>`, 인라인 백틱 제거) | 문맥 의존 수식 변수 등 모호한 항목의 휴리스틱 자동 치환 |
+| [warning.py](file:///C:/Workspace/aiglab/warning.py) | 입력 JSON/HTML의 남은 표기·구조 이상을 읽기 전용 경고로 출력 (`SCORE_MISMATCH`, `UNTAGGED_MATH_VAR` 등) | 입력 파일 수정 |
+| [render_kice_pdf_py.py](file:///C:/Workspace/aiglab/render_kice_pdf_py.py) | 순수 KICE PDF 조판 엔진 (`GMJ` 번호, `ENSMJI` `$...$` 이탤릭, `<보 기>` 밀착, 닫는 질문 1자 들여쓰기) + 렌더 전 비차단 경고 요약 출력 | 문항별 일회성 오타 땜질·휴리스틱 변수 추측 |
+| **에이전트 (LLM)** | `preprocess.py` 실행 후 남은 모호한 경고만 문맥 판단해 정본 JSON 직접 수정 → 렌더링 → 시각 스모크테스트 | 사본 남발, 결정론적 기계 치환 수동 반복 |
 
 ---
 
@@ -18,14 +19,14 @@
 
 시험지 개수와 무관하게 **파이프라인 구조는 하나로 통일**하고, 단계에 따라 **운영 강도**만 조절합니다.
 
-1. **사전 경고 확인:**
+1. **결정론적 자동 전처리 + 잔여 경고 확인:**
    ```powershell
-   python C:\Workspace\aiglab\warning.py C:\Workspace\aiglab\exam_25q_6pages_final_v4.json --body-only
+   python C:\Workspace\aiglab\preprocess.py C:\Workspace\aiglab\exams\exam01\exam_25q_6pages_final_exam01.json
    ```
-   *(필요 시 `--body-only` 없이 `figure_description`까지 함께 확인, `--json`으로 기계 판독 가능)*
-2. **정본 JSON in-place 수정:** 에이전트가 경고 항목의 문맥을 확인해 정본 JSON을 직접 수정하고 변경 내역을 요약.
+   *(100% 결정론적 규칙을 즉시 반영하고, 남은 모호한 경고만 출력. 읽기 전용 확인은 `warning.py <exam.json> --body-only --strict` 사용)*
+2. **모호한 경고만 정본 JSON in-place 수정:** 에이전트가 1단계에서 남은 경고(예: `UNTAGGED_MATH_VAR`, `SCORE_MISSING`)만 문맥을 확인해 정본 JSON에 직접 반영.
 3. **PDF 렌더링:** `render_kice_pdf_py.py --input <exam.json> --output <exam_kice.pdf>` 실행.
-4. **렌더 후 확인:** 렌더링해봐야 드러나는 시각·줄바꿈·기호 이상이 있으면 정본 JSON을 추가 수정하고 1회 재렌더링.
+4. **렌더 후 확인:** 결정론적 PDF 검증(폰트·배점·들여쓰기) + Vision 스모크테스트로 시각 이상 확인.
 
 ### 운영 강도 가이드
 - **초반 (1~10회차 시험지):** 아직 안 겪어본 새 입력 오류가 나올 수 있으므로, 4단계 Vision 확인을 꼼꼼히 수행한다. 실제로 1번 이상 터진 반복 가능한 실수 유형만 `warning.py`에 3~5줄씩 경험 기반으로 추가한다(미리 상상해서 규칙을 쌓지 않는다).
@@ -37,7 +38,7 @@
 
 이전 세션([HTML Exam PDF Rendering Resources](conversation://d564fd55-630f-4a6e-b389-e96a3a61a19c))에서 [render_kice_pdf_py.py](file:///C:/Workspace/aiglab/render_kice_pdf_py.py)에 땜질로 들어갔던 항목과 아예 누락됐던 항목을 `warning.py`의 9개 경고 코드로 통합했습니다.
 
-| 경고 코드 | 기존 위치 / 상태 | 탐지 대상 (원본 v4 기준 실제 사례) |
+| 경고 코드 | 기존 위치 / 상태 | 탐지 대상 (원본 exam01 기준 실제 사례) |
 |---|---|---|
 | `SUSPECT_SCRIPT_TAG` | `render_kice_pdf_py.py` L709 하드코딩(`H<sub>2O</sub>`) | 대문자 원소 포함 또는 과도하게 긴 `<sub>`/`<sup>` (Q7 `H<sub>2O</sub>`) |
 | `RAW_TEX_SCRIPT` | `render_kice_pdf_py.py` L269, L288 땜질 | 미변환 `_a`, `^°C`, `$...$`, `\times` 등 (Q17 `^°C`, Q25 `XCl_a`) |
@@ -57,13 +58,13 @@
 ## 4. 테스트 계획 (초기 버그 회귀 검증 — 스모크 테스트 별도)
 
 ### 기준 데이터(Fixture) 확보 근거
-- `exam_25q_6pages_final_v4.html`과 렌더러 파일은 git untracked 상태라 `git diff`는 없으나, **현재 [exam_25q_6pages_final_v4.html](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.html) 자체가 이전 세션에서 한 번도 수정되지 않은 최초 버그 원본**입니다.
+- `exam_25q_6pages_final_v4.html`과 렌더러 파일은 git untracked 상태라 `git diff`는 없으나, **현재 [exam_25q_6pages_final_v4.html](file:///C:/Workspace/aiglab/old/exam_25q_6pages_final_v4.html) 자체가 이전 세션에서 한 번도 수정되지 않은 최초 버그 원본**입니다.
 - `warning.py` 초기 실행 기준 **총 71건(`body=34`, `fig-box=37`)**의 경고가 확인되었으며, 이전 세션에서 확인된 8종 버그가 모두 포함되어 있습니다.
 
 ### 검증 단계 (2단계 + 선택 1회성)
 
 1. **T1 — 회귀 탐지 단위 테스트 (`tests/test_warning.py` 작성 예정)**
-   - 원본 [exam_25q_6pages_final_v4.html](file:///C:/Workspace/aiglab/exam_25q_6pages_final_v4.html)을 읽기 전용 픽스처로 입력해 아래 필수 탐지 항목이 100% 일치하는지 검증:
+   - 원본 [exam_25q_6pages_final_v4.html](file:///C:/Workspace/aiglab/old/exam_25q_6pages_final_v4.html)을 읽기 전용 픽스처로 입력해 아래 필수 탐지 항목이 100% 일치하는지 검증:
      - `SCORE_MISSING`: Q3, Q11, Q24, Q25 (4건)
      - `SCORE_MISMATCH`: Q8 (1건)
      - `SUSPECT_SCRIPT_TAG`: Q7 `<sub>2O</sub>` (body + fig-box 2건)

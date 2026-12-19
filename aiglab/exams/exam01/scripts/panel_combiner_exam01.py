@@ -9,8 +9,13 @@ from __future__ import annotations
 
 import csv
 import math
+import sys
 import tempfile
 from pathlib import Path
+
+AIGLAB_ROOT = Path(__file__).resolve().parents[3]
+if str(AIGLAB_ROOT) not in sys.path:
+    sys.path.insert(0, str(AIGLAB_ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -22,7 +27,7 @@ from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectang
 from kice_mpl_font import setup_kice_fonts, jgt_prop
 from panel_combiner import PanelCombiner
 
-OUT_DIR = Path(r"C:\Workspace\aiglab\figures_v4")
+OUT_DIR = Path(__file__).resolve().parents[1] / "figures_exam01"
 REAL_DATA_DIR = OUT_DIR / "real_data"
 DPI = 450
 
